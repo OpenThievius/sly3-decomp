@@ -214,6 +214,15 @@ void func_0014EF30(void) {
     func_0014EDF8(1, 0xFFFF);
 }
 
+void func_0014EF78(void*);
+
+void func_0014EF50(void* self, s32 a1, s32 a2)
+{
+    *(s32*)((u8*)self + 4) = a1;
+    *(s32*)self = a2;
+    func_0014EF78(self);
+}
+
 void func_0014EF78(void* p)
 {
     *(s32*)((char*)p + 0x10) = *(s32*)((char*)p + 0x4);
@@ -284,4 +293,14 @@ void func_0014F2E8(s32 arg0, s32 arg1) {
 
 void func_0014F420(void) {
     func_0014F2E8(1, 0xFFFF);
+}
+
+extern u8 D_00475480[];
+extern void func_0013CD10(void*, void*);
+void func_0014D1F0(u8* self, u32 value)
+{
+    if (value == *(u32*)(self + 0x1E8))
+        return;
+    *(u32*)(self + 0x1E8) = value;
+    func_0013CD10(D_00475480, self);
 }

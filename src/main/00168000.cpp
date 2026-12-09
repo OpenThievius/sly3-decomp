@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+typedef long long Quad_00169460 __attribute__((vector_size(16)));
 void func_00168E88(s32,s32);
 void func_00169558(s32,s32);
 void func_00169AA0(s32,s32);
@@ -130,6 +131,12 @@ void func_00168FC0(void) {
 void func_00169480(void* p, f32 v)
 {
     *(f32*)((char*)p + 0x74) = v;
+    func_00169398();
+}
+
+void func_00169460(void* self, Quad_00169460 value)
+{
+    *(Quad_00169460*)((u8*)self + 0x60) = value;
     func_00169398();
 }
 
@@ -323,3 +330,12 @@ void* func_0016B180(void* self, u32 a1, u32 a2, void* a3, void* a4) { func_00169
 Big* func_0016B5E8(Big* self, u32 a1, u32 a2) { func_00169C90(self, a1, a2); self->f1C = &D_00355CC8; self->f8 = 7; self->f160 = (char*)self + 0x70; return self; }
 Foo* func_0016BF10(Foo* self, u32 a1, u32 a2, void* a3) { func_00169C90(self, a1, a2); self->f1C = &D_00355CA0; self->f8 = 8; *(void**)((char*)self + 0x20) = a3; return self; }
 void func_0016BF60(u8* s) { func_00169E28(s); func_001679E0(*(u8**)s, 49.0f); u8* p = *(u8**)(s+0x20); u8* q = *(u8**)s; *(f32*)(q+0x11C) = *(f32*)(p+0x1CC); }
+
+extern u8 D_00355D90[];
+extern void func_00169C18(void*);
+void func_00169CB0(u8* self, s32 flags)
+{
+    *(u8**)(self + 0x1C) = D_00355D90;
+    if (flags & 1)
+        func_00169C18(self);
+}

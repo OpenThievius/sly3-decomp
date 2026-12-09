@@ -8,6 +8,10 @@ s32 func_001D2798(s32, s32);
 s32 func_001D2818(s32);
 extern s32 D_00353CA8;
 s32 func_002BC7F0();
+void* func_002BCD78(void*, s32);
+void* func_002BCCF0(void*, s32);
+void* func_002BD7E8(void*, s32);
+void* func_002BD760(void*, s32);
 extern s32 D_00340BFC;
 extern s32 D_00340C38;
 extern s32 D_00357B08;
@@ -754,6 +758,28 @@ void* func_002BC8C0(u8* self) { func_002B8670(self); *(void**)(self+0xC) = &D_00
 void func_002BCAA0(s32 p0) { func_0028FE20(); *(s32*)((u8*)(*(s32*)((u8*)(p0) + 0xD4)) + 0x0) = (*(s32*)((u8*)(*(s32*)((u8*)(p0) + 0xD4)) + 0x0) + 0x1); }
 void* func_002BCF20(void* a0, s32 a1) { void* s0 = a0; if (a1 == 1) func_002BCE58(s0, 0); return (void*)((u8*)*(void**)((u8*)s0 + 0xD4) + 0x10); }
 void* func_002BCF90(void* a0, s32 a1) { void* s0 = a0; if (a1 == 1) func_002BCE58(s0, 2); return (void*)((u8*)*(void**)((u8*)s0 + 0xD4) + 0x10); }
+s32 func_002BD098(void* self)
+{
+    u8* result = (u8*)func_002BCD78(self, 0);
+    return *(s32*)(result + 0x1C);
+}
+
+s32 func_002BD298(void* self)
+{
+    return *(s32*)func_002BCCF0(self, 0);
+}
+
+s32 func_002BDB08(void* self)
+{
+    u8* result = (u8*)func_002BD7E8(self, 0);
+    return *(s32*)(result + 0x1C);
+}
+
+s32 func_002BDD08(void* self)
+{
+    return *(s32*)func_002BD760(self, 0);
+}
+
 void func_002BD510(s32 p0) { func_0028FE20(); *(s32*)((u8*)(*(s32*)((u8*)(p0) + 0xD4)) + 0x0) = (*(s32*)((u8*)(*(s32*)((u8*)(p0) + 0xD4)) + 0x0) + 0x1); }
 s32 func_002BD990(void* a0, s32 a1) { S_BD990* s0 = (S_BD990*)a0; if (a1 == 1) { func_002BD8C8(a0, 0); } return s0->field + 0x10; }
 s32 func_002BDA00(void* a0, s32 a1) { S_BD990* s0 = (S_BD990*)a0; if (a1 == 1) { func_002BD8C8(a0, 2); } return s0->field + 0x10; }

@@ -210,3 +210,20 @@ void func_0015D728(u8* self) { func_0015C760(self); func_0015D8C8(self, 0); }
 void func_0015D8A8(s32 p0) { func_0015D8C8(p0, 0x1); }
 void* func_0015DC68(u8* a, void* b, P8_15 c, void* d) { void* p = func_0011E118(a + 0x442C); *(void**)p = b; *(P8_15*)((u8*)p + 4) = c; *(void**)((u8*)p + 0xC) = d; return func_0011AD80(a + 0x4444, p); }
 void func_0015E380(u8* s) { func_00238970(s); func_00248EC0(&D_00474FF0); func_00252E40(*(void**)(s+0x10), 0x36); *(s32*)(s+0x30) = -1; *(s32*)(s+0x40) = -1; *(s32*)(s+0x3C) = -1; }
+
+extern void func_0027F158(void*);
+void func_0015CCB0(u8* self)
+{
+    func_0027F158(self);
+    if (*(s32*)(self + 0x244) != 0)
+        *(s32*)(self + 0x12C) = 1;
+}
+
+extern void func_00251000(void*);
+extern void func_00251A58(void*, s32);
+void func_0015F5A0(void* self)
+{
+    func_00251000(self);
+    *(s32*)((u8*)self + 0x17F8) = 0;
+    func_00251A58(self, 0);
+}

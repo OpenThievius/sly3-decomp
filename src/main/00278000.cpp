@@ -212,6 +212,12 @@ void func_00279778(u8* s) ;
 
 void func_00278A48(u8* self) { func_001C7340(self); *(f32*)(self + 0x4C) = 5000.0f; *(f32*)(self + 0x268) = 500.0f; *(s32*)(self + 0x290) = 0x36; *(s32*)(self + 0x40) = -1; *(s32*)(self + 0x284) = 8; s32 f = *(s32*)(self + 0x3C); if (!(f & 1)) { *(s32*)f |= 2; } else { *(s32*)(self + 0x3C) = f | 2; } }
 
+void func_00279120(s32 self, s32 value)
+{
+    *(s32*)((u8*)self + 0x48) = value;
+    func_00278E58(self, 2);
+}
+
 void func_00279140(s32 p0) { func_00278E58(p0, 0x1); }
 
 void func_00279708(u8* a) { (void)func_0023AE08(a); u8* s = a; *(s32*)(s+0x130) = 8; func_001C9118(s, 1); u32 p = *(u32*)(s+0x3C); if (!(p & 1)) *(u32*)p |= 8; else *(u32*)(s+0x3C) = p | 8; *(s64*)(s+0x128) &= -9; }

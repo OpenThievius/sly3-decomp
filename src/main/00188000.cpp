@@ -14,6 +14,7 @@ s32 func_0018B500(s32, s32);
 s32 func_0018B828(s32);
 s32 func_0018BEE8(s32);
 s32 func_002389A0();
+void func_00189160(s32*, s32);
 extern f32 D_0036BB98;
 extern s32 D_0036DB9C;
 extern s32 D_0036DBA0;
@@ -43,6 +44,12 @@ void func_001890B0(s32 arg0, s32 arg1, s32 arg2) {
 s32 func_001890E8(s32 arg0) {
     func_0011AF38(arg0 + 8, 0x14);
     return arg0;
+}
+
+void func_00189118(s32* self)
+{
+    *self = -1;
+    func_00189160(self, 0);
 }
 
 void func_00189140(s32 arg0) {

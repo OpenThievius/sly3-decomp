@@ -14,6 +14,7 @@ s32 func_00170C98(s32, s32);
 s32 func_00170F60(s32, s32);
 s32 func_001FC968();
 s32 func_00171538(s32, s32);
+s32 func_00173778(s32, s32, s32, s32*);
 s32 func_001F3C80();
 s32 func_001718D8(s32, s32);
 f32 func_00171C98();
@@ -156,6 +157,19 @@ void func_00171508(void *obj)
 {
     func_001A9878();
     func_001A99D0((char *)obj + 0x1D4, *(s32 *)((char *)obj + 0x134));
+}
+
+void func_001716F8(s32 self, s32 value)
+{
+    *(s32*)((u8*)self + 0x1A0) = value;
+    func_00171538(self, 2);
+}
+
+s32 func_001738C0(s32 a0, s32 a1, s32 a2)
+{
+    s32 result;
+    func_00173778(a0, a1, a2, &result);
+    return result;
 }
 
 void func_00171718(void* self, s32 value) { u32 i = *(u32*)((char*)self + 0x1A4); if (i < 6U) { *(u32*)((char*)self + (i << 2) + 0x1A8) = value; *(u32*)((char*)self + 0x1A4) = i + 1; } }

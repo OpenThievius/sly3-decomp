@@ -321,11 +321,21 @@ void func_001641B0(void* a0) ;
 
 void func_00166DE8(u8* s, u8* arg1) { v2l buf[4]; func_0028EC08(buf, 0, *(s32*)(s+0x40), arg1); *(v2l*)(s+0x50)=buf[0]; *(v2l*)(s+0x60)=buf[1]; *(v2l*)(s+0x70)=buf[2]; *(v2l*)(s+0x80)=buf[3]; func_00290078(s); }
 
+void func_00167B50(u8* self, s32 value)
+{
+    func_00167AB0(self, value, *(s32*)(self + 0x164), *(s32*)(self + 0x168), *(s32*)(self + 0x16C));
+}
+
 void func_00167B78(u8* a, s32 b) { func_00167AB0(a, *(s32*)(a+0x160), b, *(s32*)(a+0x168), *(s32*)(a+0x16C)); }
 
 void func_00167BA0(u8* a, s32 b) { func_00167AB0(a, *(s32*)(a+0x160), *(s32*)(a+0x164), b, *(s32*)(a+0x16C)); }
 
 void func_00167BC8(u8* a, s32 b) { func_00167AB0(a, *(s32*)(a+0x160), *(s32*)(a+0x164), *(s32*)(a+0x168), b); }
+
+void func_00167C98(u8* self, s32 value)
+{
+    func_00167BF0(self, value, *(s32*)(self + 0x154), *(s32*)(self + 0x158), *(s32*)(self + 0x15C));
+}
 
 void func_00167CC0(u8* a, s32 b) { func_00167BF0(a, *(s32*)(a+0x150), b, *(s32*)(a+0x158), *(s32*)(a+0x15C)); }
 

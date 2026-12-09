@@ -46,7 +46,7 @@ extern void func_002B9478(void*, s32);
 extern void func_002B9230(void*, s32);
 extern void func_002B8E08(void*, s32);
 extern void func_002B89F8(void*, s32);
-extern void func_00118BE8(void*);
+extern void* func_00118BE8(void*);
 extern void func_00118DA0(void*,s32,void*);
 extern void func_00118DA0(s32, s32, s32);
 extern void func_00291DF8(s32, s32, s32);
@@ -102,6 +102,26 @@ void func_00118C30(void* p)
 
 void func_00118DA0(void) {
     func_00118CD8();
+}
+
+struct State_118DC0
+{
+    u8 pad0[4];
+    s32 aligned;
+    s32 cursor;
+};
+
+void func_00118DC0(State_118DC0* self, s32 alignment)
+{
+    s32 old = self->aligned;
+    s32 mask = -alignment;
+    s32 cursor = self->cursor;
+    s32 sum = old - 1;
+    sum += alignment;
+    s32 aligned = sum & mask;
+    s32 difference = aligned - old;
+    self->aligned = aligned;
+    self->cursor = cursor - difference;
 }
 
 void func_00118E10(void* self, s32 a, s32 b)
@@ -160,10 +180,6 @@ void func_0011AD60(void* self, s32 value)
 
 void func_0011AD68(s32 *arg0) {
     *arg0 = 0;
-}
-
-s32 func_0011AEF8(s32 *arg0) {
-    return *arg0 == 0;
 }
 
 void func_0011AF38(void* self, s32 value)
@@ -273,8 +289,88 @@ void func_00119BE8(u8* a, s32 v) { if (v != 0x7FFFFFFF) func_002B8E08(a, v); els
 void func_00119C20(u8* a, s32 v) { if (v != 0x7FFFFFFF) func_002B9478(a, v); else func_002B9230(a, 0); }
 void func_00119C58(u8* a, s32 v) { if (v != 0x7FFFFFFF) func_002B9968(a, v); else func_002B9700(a, 0); }
 void func_00119C90(u8* a, s32 v) { if (v != 0x7FFFFFFF) func_002B9CC0(a, v); else func_002B9C08(a, 0); }
+
+s32 func_0011AEF8(void* self)
+{
+    return *(u32*)self < 1;
+}
+
+void func_0011AD80(void* self, s32 value)
+{
+    u8* bytes = (u8*)self;
+    s32 offset = *(s32*)(bytes + 4);
+    if (offset == 0) {
+        *(s32*)(bytes + 4) = value;
+        *(s32*)bytes = value;
+        return;
+    }
+    *(s32*)(offset + *(s32*)(bytes + 8)) = value;
+    *(s32*)(bytes + 4) = value;
+}
+
+void func_0011ADA8(void* self, s32 value)
+{
+    u8* bytes = (u8*)self;
+    s32 offset = *(s32*)(bytes + 8);
+    s32* destination = (s32*)(value + offset);
+    s32 previous = *(s32*)bytes;
+    if (previous == 0) {
+        *(s32*)(bytes + 4) = value;
+        *(s32*)bytes = value;
+        return;
+    }
+    *destination = previous;
+    *(s32*)bytes = value;
+}
+
+void* func_00118BE8(void* self)
+{
+    extern u8 D_00350EF0[];
+    u8* bytes = (u8*)self;
+    *(s32*)(bytes + 0x0) = 0;
+    *(void**)(bytes + 0x30) = D_00350EF0;
+    *(s32*)(bytes + 0x10) = 0;
+    *(s32*)(bytes + 0x4) = 0;
+    *(s32*)(bytes + 0x14) = 0;
+    *(s32*)(bytes + 0x8) = 0;
+    *(s32*)(bytes + 0x18) = 0;
+    *(s32*)(bytes + 0x1C) = 0;
+    *(s32*)(bytes + 0xC) = 0;
+    *(s32*)(bytes + 0x20) = 0;
+    *(s32*)(bytes + 0x24) = 0;
+    *(s32*)(bytes + 0x2C) = 0;
+    *(s32*)(bytes + 0x28) = 0;
+    return self;
+}
+
 void func_00119CC8(u8* a, s32 v) { if (v != 0x7FFFFFFF) func_002B9EA8(a, v); else func_002B9D98(a, 0); }
 void func_00119ED8(u8* a, v2l v, f32 f) { *(v2l*)a = v; *(f32*)(a+0xC) = f; }
 s32 func_0011AD70(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0x0) = 0; }
 s32 func_0011AF40(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0x0) = 0; }
 s32 func_0011AF50(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0x0) = 0; }
+
+
+extern void func_00119790(void*, void*, void*, s32);
+void func_0011A918(void*** arg0, void* arg1, void* arg2)
+{
+    func_00119790(arg2, arg1, **arg0, 7);
+}
+
+extern void func_001181A8(s32*, s32);
+extern void func_00291E8C(s32, s32, s32);
+void func_00118260(s32* self, s32 length, s32 offset)
+{
+    func_001181A8(self, self[1] + offset);
+    func_00291E8C(self[0] + self[3] * self[1], length, self[3] * offset);
+    self[1] += offset;
+}
+
+
+extern void func_002BA028(void*);
+extern void func_002BA070(void*, void*, void*);
+extern void func_0011A8D0(void);
+void func_0011A8E0(u8* self)
+{
+    func_002BA028(self);
+    func_002BA070(self + 0x34, self, (u8*)func_0011A8D0 + 8);
+}

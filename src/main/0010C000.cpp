@@ -655,3 +655,45 @@ void* func_0010C880(void* a0, void* a1, s32, void* a3) ;
 void* func_0010C800(void* a0, void* a1, s32, void* a3) { u8 local[0x10]; func_0024B2B8(local, 0, a3, 0); func_0012BC20(local); func_0012BDD8(local, 0x22); void* object = *(void**)((u8*)a1 + 0x0C); s32 offset = *(s16*)((u8*)object + 0x1C0); object = *(void**)((u8*)object + 0x1C4); ((void (*)(void*))object)((u8*)a1 + offset); func_0012AF00(a0, local); func_0012BC20(local); return a0; }
 
 void* func_0010C880(void* a0, void* a1, s32, void* a3) { u8 local[0x10]; func_0024B2B8(local, 0, a3, 0); func_0012BC20(local); func_0012BDD8(local, 0x22); void* object = *(void**)((u8*)a1 + 0x0C); s32 offset = *(s16*)((u8*)object + 0x1B0); object = *(void**)((u8*)object + 0x1B4); ((void (*)(void*))object)((u8*)a1 + offset); func_0012AF00(a0, local); func_0012BC20(local); return a0; }
+
+
+struct Stack_0010D660 { u8 pad0[0x10]; s32 value; f32 output; };
+extern void* func_0022F350(void*, f32);
+void* func_0010D660(void* out, void* object, s32 unused, void* arg)
+{
+    Stack_0010D660 stack;
+    stack.value = 1;
+    func_0024B2B8(&stack, 1, arg, &stack.value, &stack.output);
+    func_0012B768(&stack, (s32)func_0022F350(object, stack.output));
+    func_0012AF00(out, &stack);
+    func_0012BC20(&stack);
+    return out;
+}
+
+struct Stack_0010D6E0 { u8 pad0[0x10]; s32 value; f32 output; };
+extern void* func_0022F380(void*, f32);
+void* func_0010D6E0(void* out, void* object, s32 unused, void* arg)
+{
+    Stack_0010D6E0 stack;
+    stack.value = 1;
+    func_0024B2B8(&stack, 1, arg, &stack.value, &stack.output);
+    func_0012B768(&stack, (s32)func_0022F380(object, stack.output));
+    func_0012AF00(out, &stack);
+    func_0012BC20(&stack);
+    return out;
+}
+
+struct Stack_0010C778 { u8 pad0[0x10]; s32 value; f32 output; };
+extern void func_00277EB0(void*, f32);
+void* func_0010C778(void* out, void* object, s32 unused, void* arg)
+{
+    Stack_0010C778 stack;
+    stack.value = 1;
+    func_0024B2B8(&stack, 1, arg, &stack.value, &stack.output);
+    func_0012BC20(&stack);
+    func_0012BDD8(&stack, 0x22);
+    func_00277EB0(object, stack.output);
+    func_0012AF00(out, &stack);
+    func_0012BC20(&stack);
+    return out;
+}

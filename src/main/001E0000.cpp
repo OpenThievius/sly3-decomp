@@ -4,6 +4,7 @@
 s32 func_0013CD00(s32, s32);
 s32 func_00156948();
 s32 func_001C8F20(s32, s32);
+s32 func_001DE690(s32, s32);
 s32 func_00272FB0(void *, s32, s32);
 
 s32 func_001E0988(void* self)
@@ -50,3 +51,9 @@ s32 func_001E0DF8(S_001E0DF8* self) { void* a = self->f1108; s32 cond = 0; if (a
 void* func_001E2768() { return &D_003249C0; }
 
 void func_001E2778(S_1E2778* a0, s32 a1) { a0->flag = a1; func_001854C8(D_0036C700, 0x4D, a0); a0->flag = -1; }
+
+void func_001E28E8(s32 self)
+{
+    *(s32*)((u8*)self + 0x1538) = 0;
+    func_001DE690(self, 3);
+}

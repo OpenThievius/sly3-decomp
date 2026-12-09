@@ -143,6 +143,7 @@ void func_00291088(s32 p0) { s32 buf = p0; func_002914C0(0x14, 0x4, &buf, 0, 0);
 void func_002910E8(s32 p0) { s32 buf = p0; func_002914C0(0x16, 0x4, &buf, 0, 0); }
 void func_00291118(s32 p0) { s32 buf = p0; func_002914C0(0x17, 0x4, &buf, 0, 0); }
 void func_00291148(s32 p0, s32 p1, s32 p2) { s32 buf=p0; func_002914C0(0x19, 4, &buf, p1, p2); }
+void func_002911B0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) { func_002911D0(a0, a1, a2, a3, a4, a5, 0, 0); }
 void func_002911D0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) { s32 buf[6]; buf[0]=p0; buf[1]=p1; buf[2]=p2; buf[3]=p3; buf[4]=p4; buf[5]=p5; func_002914C0(0x21,0x18,buf,p6,p7); }
 void func_00291218(s32 p0,s32 p1,s32 p2,s32 p3) { s32 buf[4]; buf[0]=p0;buf[1]=p1;buf[2]=p2;buf[3]=p3; func_002914C0(0x22,0x10,buf,0,0); }
 void func_002919E8(s32 p0) { s32 buf = p0; func_00291290(0x36, 0x4, &buf); }

@@ -283,7 +283,7 @@ extern u8 D_0035C358[];
 
 extern u8 D_00365408[];
 
-extern void func_002B8670(void*);
+extern void* func_002B8670(void*);
 
 extern u8 D_0035FC60[];
 
@@ -552,3 +552,49 @@ void* func_002BBE90(u8* s) { func_002B8670(s); *(s32*)(s+0x5C)=0; *(void**)(s+0x
 u8* func_002BBEF0(u8* a) { *(void**)(a + 0x0) = &D_00351CC0; return a; }
 
 void* func_002BBF08(u8* self) { func_002BBEF0(self); *(void**)(self+0x0) = &D_00351368; return self; }
+
+void* func_002B8670(void* self)
+{
+    extern u8 D_003521A0[];
+    u8* bytes = (u8*)self;
+    *(s32*)bytes = 0;
+    *(void**)(bytes + 0xC) = D_003521A0;
+    *(s32*)(bytes + 4) = 0;
+    return self;
+}
+
+void func_002BA760(void** destination, u8* object)
+{
+    if (object != 0)
+        ++*(u16*)(object + 2);
+    *destination = object;
+}
+
+void func_002BB898(void** destination, u32* object)
+{
+    if (object != 0)
+        ++*object;
+    *destination = object;
+}
+
+extern u8 D_00353CC0[];
+extern u8 D_0035DC50[];
+extern void func_002B88B0(u8*);
+u8* func_002B6E00(u8* self)
+{
+    func_002B88B0(self);
+    *(u8**)(self + 0x314) = D_00353CC0;
+    *(u8**)(self + 0xC) = D_0035DC50;
+    *(s32*)(self + 0x1B24) = 0;
+    return self;
+}
+
+extern u8 D_0035D8E0[];
+u8* func_002B83C0(u8* self)
+{
+    func_002B58E8(self);
+    *(u8**)(self + 0xC) = D_0035D8E0;
+    func_002B8750((s32*)(self + 0x40));
+    func_002B8750((s32*)(self + 0x60));
+    return self;
+}

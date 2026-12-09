@@ -194,6 +194,15 @@ void func_00241D80(void* self, s32 value)
     *word = (*word & -129) | bits;
 }
 
+void func_00241DA0(u64* self, s32 value)
+{
+    u64 bits = *(u64*)((u8*)self + 0x128);
+    value &= 1;
+    bits &= ~2ULL;
+    bits |= (u64)value << 1;
+    *(u64*)((u8*)self + 0x128) = bits;
+}
+
 s32 func_00241DC0(void* p)
 {
     s64 v = *(s64*)((char*)p + 0x128);

@@ -56,3 +56,13 @@ void func_002075C0(u8* a, s32 v) { u32 n = *(u32*)(a+0x3C4); if (n < 0x4) { *(s3
 s32 func_00207D68(u8* self, u32 a1) { u32 obj = *(u32*)(self + 0xC); s16 off = *(s16*)(obj + 0x288); obj = *(u32*)(obj + 0x28C); if (((Fn_CB)obj)(self + off)) return 1; if (*(u32*)(self + 0x380) == 4) return 1; return func_001F42E8(self, a1); }
 
 s32 func_00207DD8(u8* self) { if (!(*(f32*)(self + 0x39C) > 0.0f)) { return func_001F43C8(self) > 0 ? 0 : 2; } return 1; }
+
+s32 func_002047A8(u8* left, u8* right)
+{
+    f32 a = *(f32*)(left + 4);
+    f32 b = *(f32*)(right + 4);
+    s32 result = 1;
+    if (a < b)
+        result = -1;
+    return result;
+}

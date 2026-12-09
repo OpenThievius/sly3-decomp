@@ -155,6 +155,23 @@ void func_00133510(void* self, s32 value)
     }
 }
 
+s32 func_00133530(void* self)
+{
+    s32 value = *(s32*)((u8*)self + 0xD0);
+    if (value == 0)
+        goto seven;
+    if (value < 0)
+        goto one;
+    if (value >= 5)
+        goto one;
+    if (value < 3)
+        goto one;
+seven:
+    return 7;
+one:
+    return 1;
+}
+
 void func_00133A38(void) {
     func_00133810(1, 0xFFFF);
 }

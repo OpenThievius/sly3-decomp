@@ -160,3 +160,22 @@ void* func_00122808(void* a0, void*, S4* a2) { func_0012AF00(a0, (void*)(s64)a2-
 void* func_001228F8(u8* a, u8* b, u8* c, u8* d) { func_00122880(a, b, c, d, 0x23); return a; }
 void* func_00122928(u8* a, u8* b, u8* c, u8* d) { func_00122880(a, b, c, d, 0x24); return a; }
 void* func_00122BA0(u8* self, s32 p1, s32 p2) { func_0012AF00(self, p2); return self; }
+
+void* func_00121FE0(void* destination, void* unused, void* source)
+{
+    u32 low = *(u32*)((u8*)source + 4);
+    u32 high = *(u32*)((u8*)source + 12);
+    *(s16*)destination = 21;
+    *(u32*)((u8*)destination + 4) = low == high;
+    return destination;
+}
+
+
+void* func_00122740(u8* a, s32 unused, u8* b)
+{
+    s32 type = *(s16*)b;
+    s32 enabled = type == 21 && *(s32*)(b + 4) == 0;
+    *(s16*)a = 21;
+    *(s32*)(a + 4) = enabled;
+    return a;
+}

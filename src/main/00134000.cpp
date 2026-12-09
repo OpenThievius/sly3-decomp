@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+s32 func_001374B0(s32, s32, s32, s32, f32, f32, s32*);
+
 s32 func_001309D8(s32);
 s32 func_00135D30(s32, s32);
 s32 func_00137738(s32, s32);
@@ -177,3 +179,35 @@ void func_00135F80(s32 p0) { *(s32*)((u8*)(p0) + 0xA8) = 0; *(s32*)((u8*)(p0) + 
 s32 func_00137428(s32 p0, s32 p1, s32 p2) { s32 local; func_00136908(p0,p1,p2,&local); return local; }
 
 void func_001378A0(u8* self) { s32 v = *(s32*)(self + 0x10) - 1; *(s32*)(self + 0x10) = v; if (v > 0) return; func_002BAA50(self, 0); func_002BBF40(self + 4, 0); func_0013BDE0(self); func_0011E1F0(D_004799A0, self); }
+
+s32 func_00137568(s32 a0, s32 a1, s32 a2, s32 a3, f32 f12, f32 f13)
+{
+    s32 output;
+    func_001374B0(a0, a1, a2, a3, f12, f13, &output);
+    return output;
+}
+
+s32 func_00135B48(void* self)
+{
+    switch (*(s32*)((u8*)self + 0x30))
+    {
+    case 0:
+    case 1:
+        return 1;
+    case 2:
+        return 7;
+    default:
+        return 0x1000;
+    }
+}
+
+
+extern void func_00135FB0(void*, s32, s32);
+void func_00135F48(u8* self, s32 unused, s32 value, s32 offset)
+{
+    if (*(s32*)(self + 0xA8) == 0)
+    {
+        *(s32*)(self + 0xA8) = 1;
+        func_00135FB0(self, value, offset + 0x50);
+    }
+}

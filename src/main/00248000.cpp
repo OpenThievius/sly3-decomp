@@ -15,6 +15,7 @@ s32 func_0024B940(s32, s32);
 s32 func_00290F00(s32);
 s32 func_002BA9A8();
 s32 func_002BAA50(void *, s32);
+void func_0012CA50(void);
 s32 func_002BE530(s32);
 s32 func_0011E100(s32 *, s32, s32, s32);
 s32 func_00246BB8(s32 *);
@@ -256,6 +257,12 @@ void func_00249980(char *self)
 void func_002499C0(void* self)
 {
     *(float*)((char*)self + 0x3F44) = 0.0f;
+}
+
+void func_002499C8(void* self)
+{
+    func_002BAA50(self, 0);
+    func_0012CA50();
 }
 
 void func_00249BA0(s32 arg0, s32 arg1) {

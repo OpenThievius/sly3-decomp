@@ -107,5 +107,8 @@ void func_002539A0(s32 arg0)
 
 void* func_00252D80(void* self, void* list) { void* arr[16]; s32 tmp[4]; s32 counter; func_0024B330(tmp, list, 0x100F, 0x10, &counter, arr); func_00252B60(self, counter, arr); func_0012BC20(tmp); return self; }
 void func_00253690(s32 a0, u32 a1, s32 a2, s32 a3, u8* a4) { u32 bit = 1; for (int i = 0; i < 26; i++) { if (a1 & bit) { func_00254BB8(a4, a0); *(s32*)(a4 + 4) = a2; *(s32*)(a4 + 0xC) = a3; } bit <<= 1; a4 += 16; } }
+void func_002537D0(u8* self, u32 mask, s32 a2, s32 a3) { func_00253690((s32)self, mask, a2, a3, self + 0xE20); }
+void func_00253810(u8* self, u32 mask, s32 a2, s32 a3) { func_00253690((s32)self, mask, a2, a3, self + 0xC80); }
+void func_00253850(u8* self, u32 mask, s32 a2, s32 a3) { func_00253690((s32)self, mask, a2, a3, self + 0xAE0); }
 void func_002537F0(u8* a, s32 p1, s32 p2, s32 p3) { func_00253728(a, p1, p2, p3, a+0xE20); }
 void func_00253830(u8* a, s32 p1, s32 p2, s32 p3) { func_00253728(a, p1, p2, p3, a+0xC80); }

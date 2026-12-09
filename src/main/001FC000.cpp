@@ -10,11 +10,12 @@ s32 func_00202220(s32, s32, s32);
 extern s32 D_00479C5C;
 s32 func_001FC8F8();
 s32 func_001FECC0(s32, s32);
+s32 func_001FBA28(s32, s32);
 s32 func_001FCAC8();
 s32 func_001FEDA0(s32, s32);
 s32 func_001FC118();
 void *func_001FDC18();
-s32 func_001FCEE8();
+void func_001FCEE8(void*);
 s32 func_001C9118(void *, s32);
 s32 func_0028FD70();
 s32 func_0011B028(s32, void *);
@@ -83,9 +84,22 @@ void func_001FD940(s32 arg0, s32 arg1) {
 
 s32 func_001FDD20() { return *(s32 *)((char *)func_001FDC18() + 0x20); }
 
+s32 func_001FBEA0(s32 self)
+{
+    return func_001FBA28(self, 2) != 0;
+}
+
+void func_001FCEE8(void* self)
+{
+    u16* object = *(u16**)((u8*)self + 0x10);
+    *(u16*)((u8*)object + 0x50) += 1;
+    object = *(u16**)((u8*)self + 0x14);
+    *(u16*)((u8*)object + 0x80) += 1;
+}
+
 void func_001FDEE8(s32* self)
 {
-    func_001FCEE8();
+    func_001FCEE8(self);
     *(u16*)((char*)*(s32*)((char*)self + 0x1C) + 0x20) = (*(u16*)((char*)*(s32*)((char*)self + 0x1C) + 0x20) + 1);
 }
 
@@ -147,7 +161,7 @@ void func_001FD4D0(s32 p0, s32 p1) { *(u16*)((u8*)(*(s32*)((u8*)(p0) + 0x20)) + 
 s32 func_001FD5F8(void* a0, s32 a1) { s32 v = 1; if (a1 == v) { func_001FD4F0(a0, 0); } v = *(s32*)((char*)a0 + 0x20); return *(s32*)(v + 0x10); }
 s32 func_001FD630(void* a0, s32 a1) { s32 v = 1; if (a1 == v) { func_001FD4F0(a0, 1); } v = *(s32*)((char*)a0 + 0x20); return *(s32*)(v + 0x10); }
 s32 func_001FD668(void* a0, s32 a1) { s32 v = 1; if (a1 == v) { func_001FD4F0(a0, 2); } v = *(s32*)((char*)a0 + 0x20); return *(s32*)(v + 0x10); }
-void func_001FD7B0(s32 p0) { func_001FCEE8(); *(u16*)((u8*)(*(s32*)((u8*)(p0) + 0x1C)) + 0x2C) = (*(u16*)((u8*)(*(s32*)((u8*)(p0) + 0x1C)) + 0x2C) + 0x1); }
+void func_001FD7B0(s32 p0) { func_001FCEE8((void*)p0); *(u16*)((u8*)(*(s32*)((u8*)(p0) + 0x1C)) + 0x2C) = (*(u16*)((u8*)(*(s32*)((u8*)(p0) + 0x1C)) + 0x2C) + 0x1); }
 void* func_001FE158(Self_001FE158* self, s32 a1) { if (a1 == 1) func_001FDFD0(self, 2); return self->f20->f1C; }
 void* func_001FE190(Self_001FE190* self, s32 a1) { if (a1 == 1) func_001FDFD0(self, 7); return self->f20->f1C; }
 void* func_001FE1C8(Self_001FE1C8* self, s32 a1) { if (a1 == 1) func_001FDFD0(self, 1); return self->f20->f1C; }

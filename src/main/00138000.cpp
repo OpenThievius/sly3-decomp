@@ -256,3 +256,22 @@ void func_00139260(u8* self) { func_0023C580(self); if ((*(s32*)(self+0xD8))) fu
 void func_00139510(u8* a, s32 v) { u32 n = *(u32*)(a+0x130); if (n < 0x4) { *(s32*)(a + (n<<2) + 0x134) = v; *(u32*)(a+0x130) = n + 1; } }
 void func_00139A98(u8* s, s32 v) { s32 r = func_00139A40(v); *(s32*)(s+0x40) = r; }
 void func_0013AFA8(u8* self, s32 arg) { func_0013B078(self); if (arg & 1) func_001D2818(self); }
+
+
+
+void func_00138B88(u8* self, s32 unused, f32 value)
+{
+    f32 result = *(f32*)(self + 0x44) * value;
+    *(f32*)(self + 0x48) = value;
+    result *= *(f32*)(self + 0x4C);
+    *(f32*)(self + 0x40) = result;
+}
+
+s32 func_0013ADE0(void* self)
+{
+    u8* bytes = (u8*)self;
+    s32 result = 0;
+    if (*(s32*)(bytes + 0x18) == 0 || *(s32*)(bytes + 0x28) != 0)
+        result = 1;
+    return result;
+}

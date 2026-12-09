@@ -182,6 +182,22 @@ f32 func_0022DFB0(void* p)
     return *q;
 }
 
+f32 func_0022DFC0(void* self)
+{
+    u8* bytes = (u8*)self;
+    s32 index = *(s32*)(bytes + 0xD8);
+    f32* values = (f32*)*(u8**)(bytes + 0xDC);
+    return values[index - 1];
+}
+
+f32 func_0022DFD8(void* self)
+{
+    u8* bytes = (u8*)self;
+    s32 index = *(s32*)(bytes + 0xD8);
+    f32* values = (f32*)*(u8**)(bytes + 0xE0);
+    return values[index - 1];
+}
+
 void func_0022E330(s32 arg0, s32 arg1, s32 arg2) {
     func_0022E148(arg0, arg1, arg2, func_0022DE50());
 }
