@@ -1,5 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern void* func_002A24E8(void*, s32, s32, s32);
+extern s32 D_0034DF90;
+
+void* func_002A2610(void* a0, s32 a1, s32 a2)
+{
+    void* result = func_002A24E8(a0, a1, a2, 0x40);
+    if (result == 0)
+        D_0034DF90 = 11;
+    return result;
+}
+
 extern s32 func_002A1018();
 s32 func_002A10B0() { s32 r = func_002A1018(); return r == -1 ? 0 : r; }
 
