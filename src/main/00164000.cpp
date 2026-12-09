@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+
 void func_001648B8(s32 a, s32 b);
 s32 func_00289198(s32 *, s32, s32, s32 *);
 extern s32 D_00468D30;
@@ -344,3 +345,18 @@ void func_00167CE8(u8* a, s32 b) { func_00167BF0(a, *(s32*)(a+0x150), *(s32*)(a+
 void func_00167D10(u8* a, s32 b) { func_00167BF0(a, *(s32*)(a+0x150), *(s32*)(a+0x154), *(s32*)(a+0x158), b); }
 
 void func_00167D38(u8* a, s32 v) { *(f32*)((u8*)a + 0x35C) = D_0036BB98; *(s32*)((u8*)a + 0x360) = v; }
+
+struct __attribute__((aligned(16))) Quad_00165A48 { u64 low; u64 high; };
+extern s32 func_001C7DC8(void*);
+extern s32 func_001C9118(void*, s32);
+void func_00165A48(void* self)
+{
+    func_001C7DC8(self);
+    func_001C9118(self, 2);
+    *(f32*)((u8*)self + 0x2F0) = *(f32*)((u8*)self + 0x118);
+    *(Quad_00165A48*)((u8*)self + 0x2B0) = *(Quad_00165A48*)((u8*)self + 0x50);
+    *(Quad_00165A48*)((u8*)self + 0x2C0) = *(Quad_00165A48*)((u8*)self + 0x60);
+    *(Quad_00165A48*)((u8*)self + 0x2D0) = *(Quad_00165A48*)((u8*)self + 0x70);
+    *(Quad_00165A48*)((u8*)self + 0x2E0) = *(Quad_00165A48*)((u8*)self + 0x80);
+    *(s32*)((u8*)self + 0x2A4) = func_00165DC8((s32)self);
+}

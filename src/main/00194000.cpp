@@ -1,5 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+s32 func_00196A70(u32 value)
+{
+    u32 count = 0;
+    u32 power = 1;
+    while (power < value && count < 31U)
+    {
+        power <<= 1;
+        count++;
+    }
+    return count;
+}
 s32 func_00195278(s32, s32);
 s32 func_002362D0(s32, s32, s32);
 s32 func_00196FC0(s32, s32);

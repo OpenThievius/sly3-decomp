@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern u8 D_002EDFD8[];
+extern s32 D_002EDF10[];
 void func_0025EE50(s32,s32);
 s32 func_002717E0();
 s32 func_0027ED60(s32 *, s32);
@@ -82,6 +84,19 @@ s32 func_0025D5C8(char* self)
 	return *(s32*)(self + 0x3F08) + count * 12;
 }
 
+void func_0025D708(u8* manager, u8* self)
+{
+    s32 value = *(s32*)(self + 0x3C);
+    if (((value ^ 1) & 1) != 0) {
+        *(s32*)(self + 0x3C) = *(s32*)value;
+        *(s32*)value = 0;
+        *(s32*)(value + 4) = 0;
+        s32 count = *(s32*)(manager + 0x464C) + 1;
+        *(s32*)(manager + 0x464C) = count;
+    }
+}
+
+
 s32 func_0025E7A8(void) {
     return 0;
 }
@@ -160,6 +175,22 @@ void func_0025F5E8(s32 arg0) {
 
 
 void func_0025DD00(u8* a) { *(s32*)(a+0x4E4C) = (s32)func_0017E1B8(a, 5, 0x6F1, 0); }
+void* func_0025E070(s32 index)
+{
+    if (index == -1)
+    {
+        return 0;
+    }
+    return D_002EDFD8 + index * 0x40;
+}
+s32 func_0025E160(s32 index)
+{
+    if (index == -1)
+    {
+        return -1;
+    }
+    return D_002EDF10[index];
+}
 void func_0025EAA0(u8* a0, u8* a1) { func_0025EA08(a0, a1, a0 + 0x463C); }
 void func_0025EAC0(u8* a0, u8* a1) { func_0025EA08(a0, a1, a0 + 0x4640); }
 void func_0025EAE0(u8* a0, u8* a1) { func_0025EA08(a0, a1, a0 + 0x4644); }

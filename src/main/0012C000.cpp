@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern void func_0012B3B0(void*, void*);
+extern s32 func_00119128(void* stream);
+extern s32 func_00119178(void* stream);
+extern s32 func_00118FF8(void* stream);
+extern void* func_001306F0(s32);
 
 s32 func_0012BED0(s32, s32);
 void func_0012C4F8(s32,s32);
@@ -94,6 +99,27 @@ void func_0012C4F8(s32 arg0, s32 arg1) {
 
 void func_0012C630(void) {
     func_0012C4F8(1, 0xFFFF);
+}
+
+struct Node_0012C7D0 { u8 pad0[8]; s32 key; u8 padC[8]; Node_0012C7D0* next; };
+struct List_0012C7D0 { u8 pad0[8]; Node_0012C7D0* head; };
+s32 func_0012C7D0(List_0012C7D0* list, s32 key, void* output)
+{
+    Node_0012C7D0* node = list->head;
+    if (node != 0)
+    {
+        do
+        {
+            if (node->key == key)
+            {
+                if (output != 0)
+                    func_0012B3B0(output, &node->padC);
+                return 1;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    return 0;
 }
 
 void func_0012C8E8(s32 arg0, s32 arg1) {
@@ -211,6 +237,16 @@ void func_0012CF70(void) {
     func_0012CE38(1, 0xFFFF);
 }
 
+void func_0012D078(s8* output, void* stream)
+{
+    output[0] = func_00119128(stream);
+    output[1] = func_00118FF8(stream);
+    if (output[0] == 0)
+        func_00118DA0((s32)stream, (u8)output[1], (s32)(output + 2));
+    else
+        func_00118DA0((s32)stream, (u8)output[1] << 1, (s32)(output + 2));
+}
+
 void func_0012D218(s32 arg0, s32 arg1) {
     func_00118DA0(arg1, 0xC, arg0 + 4);
 }
@@ -238,6 +274,14 @@ void func_0012D8E0(s32 unused, s32 a, s32 b)
 void func_0012DEA8(void* self, s32 a, s32 b)
 {
     func_00117B98(a, b + 0xC, 4, 0xF);
+}
+
+void func_0012DED0(void* output, void* stream)
+{
+    *(s16*)((u8*)output + 4) = func_00119128(stream);
+    *(s16*)((u8*)output + 6) = func_00119178(stream);
+    *(s16*)((u8*)output + 8) = func_00119178(stream);
+    *(s16*)((u8*)output + 10) = func_00119178(stream);
 }
 
 void func_0012E080(s32 arg0, s32 arg1) {
@@ -318,6 +362,16 @@ s32 func_0012F448(void* self)
 void func_0012F6B0(void* pobject)
 {
     *(int*)((char*)pobject + 0x70) = 0;
+}
+
+void* func_0012FFB0(s32 type, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    u8* object = (u8*)func_001306F0(type);
+    *(s32*)(object + 4) = a1;
+    *(s32*)(object + 8) = a2;
+    *(s32*)(object + 0xC) = a3;
+    *(s32*)(object + 0x14) = a4;
+    return object;
 }
 
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+
 struct Quad_0011D830 { u32 words[4]; } __attribute__((aligned(16)));
 struct Block_0011D830 { Quad_0011D830 quad[4]; } __attribute__((aligned(16)));
 extern void func_0011D768(void*, void*);
@@ -155,6 +156,19 @@ void func_0011E230(void* self) { void* p = func_0011E118(self); func_0011E1F0(se
 s32 func_0011EE30(f32* values, f32 value)
 {
     return values[0] < value && value < values[1];
+}
+
+extern f32 func_0011E3B8(f32 value);
+extern f32 func_0011E560(f32 value, f32 scale);
+f32 func_0011EE98(f32* bounds, f32 value)
+{
+    f32 low = bounds[0];
+    f32 high = bounds[1];
+    f32 midpoint = (high + low) * 0.5f;
+    f32 half_range = (high - low) * 0.5f;
+    f32 result = func_0011E3B8(value - midpoint);
+    result = func_0011E560(result, half_range);
+    return func_0011E3B8(midpoint + result);
 }
 
 void func_0011EDF8(f32* out, f32 x0, f32 x1, f32 x2, f32 x3)

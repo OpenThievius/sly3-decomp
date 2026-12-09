@@ -27,11 +27,15 @@ s32 func_00131770();
 s32 func_00132C58(s32, s32);
 s32 func_00238A38(s32);
 extern f32 D_0036BB98;
+extern void func_00169E28(void*);
+extern s32 func_00167960(void*, f32);
 s32 func_00133810(s32, s32);
 s32 func_00133EC0(void *, s32, s32);
 s32 func_00238980();
 s32 func_00252FC0(s32, s32);
 s32 func_00238978();
+extern s32 func_002553D8(void*);
+extern void func_00255038(s32, void*);
 s32 func_0012FFB0(s32, s32, s32, s32, s32);
 s32 func_0028ECE0(s32, s32, s32);
 
@@ -122,6 +126,15 @@ s32 func_00130CB0(char* self)
     return *p;
 }
 
+void func_00130D20(void* self)
+{
+    func_00169E28(self);
+    void* object = *(void**)((u8*)self + 0x20);
+    f32 value = *(f32*)((u8*)object + 0x11C);
+    if (value != 0.0f)
+        func_00167960(*(void**)self, value);
+}
+
 void func_00131000(void) {
     func_00130EC8(1, 0xFFFF);
 }
@@ -133,6 +146,24 @@ void func_00131020(s32 arg0) {
 
 void func_00131548(void) {
     func_00131410(1, 0xFFFF);
+}
+
+void func_00131598(void* self)
+{
+    func_00238978();
+    func_00252E40(*(void**)((u8*)self + 0x10), *(s32*)((u8*)self + 0x3C));
+    if (*(s32*)((u8*)self + 0x40) == 0)
+    {
+        s32 result = func_002553D8(*(void**)((u8*)self + 0x10));
+        *(s32*)((u8*)self + 0x40) = result;
+        if (result == 0)
+        {
+            func_00131610(self, 1);
+            return;
+        }
+    }
+    func_00131610(self, 0);
+    func_00255038(*(s32*)((u8*)self + 0x40), *(void**)((u8*)self + 0x10));
 }
 
 void func_00132390(s32 arg0) {

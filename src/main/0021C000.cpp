@@ -153,3 +153,29 @@ void func_0021DEE8(s32 p0) { func_001C7340(); *(s32*)((u8*)(p0) + 0x138) = -0x1;
 void func_0021EB88(u8* a) { *(s32*)(a+0x34) = 0; func_0021EBA8(a); }
 
 void func_0021EDC0(s32 p0) { func_0021ED28(p0, -0x1, -0x1); }
+
+extern void* func_001D2470(void*);
+
+void func_0021CA00(void* self, s32 arg1)
+{
+    s32 local[2];
+    local[0] = arg1 << 4;
+    local[1] = 0x10;
+    *(s32*)((u8*)self + 0xD4) = arg1;
+    *(void**)((u8*)self + 0xD8) = func_001D2470(local);
+}
+
+void func_0021DF20(s32, s32);
+void func_00260FE8(s32);
+void func_0021E4F0(s32 self)
+{
+    func_0021DF20(self, -1);
+    func_00260FE8(self);
+}
+
+void func_00260E30(s32);
+void func_0021E558(s32 self)
+{
+    func_0021DF20(self, 0);
+    func_00260E30(self);
+}

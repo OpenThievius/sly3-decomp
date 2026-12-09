@@ -402,3 +402,11 @@ void func_00210A60(s32 p0, s32 p1) { func_00210C90(p0, 0x3); *(s32*)((u8*)(p0) +
 void func_00210BD8(void* a0, s32 a1) { func_00210C08(a0, (void*)&D_00348068[a1]); }
 void func_00210D58(s32 p0) { func_00210D78(p0, 0, 0); }
 void func_002136D8(Self_2136D8* self, void* list) { s32 tmp[4]; func_0024B330(tmp, list, 6, 6, &self->f230, &self->f234); func_0012BC20(tmp); func_00213728(self, 0); }
+
+void func_001F3B50(s32);
+extern s32 D_00468D08;
+void func_002131F0(s32 value)
+{
+    func_001F3B50(value);
+    D_00468D08 = value;
+}

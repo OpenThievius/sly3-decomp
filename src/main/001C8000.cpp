@@ -1,6 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+
+s32 func_001C8B58(u8* self, s32 value)
+{
+    s32 flag = *(s32*)(self + 0x3C);
+    if (((flag ^ 1) & 1) == 0)
+    {
+        s32 result = flag | value;
+        *(s32*)(self + 0x3C) = result;
+        return result;
+    }
+    s32 result = *(s32*)flag | value;
+    *(s32*)flag = result;
+    return result;
+}
+
 s32 func_0025D708(s32 *, s32);
 extern s32 D_00475480;
 s32 func_0025D5E8(s32 *, s32);
@@ -290,3 +305,14 @@ void func_001C86B8(void* a0, s32 a1) { func_0013BB58(a0, a1); switch (a1) { case
 void* func_001C87B0() { return &D_003174C0; }
 
 s32 func_001C9100(u8* a) { s64 v = *(u64*)((u8*)a + 0x28); s64 r = (v << 12) >> 60; return (s32)r; }
+
+s32 func_001C8738(void* self)
+{
+    s32 result = -1;
+    u8* node = *(u8**)((u8*)self + 0x38);
+    while (node != 0 && *(void**)(node + 0x10) == self) {
+        result = *(s32*)(node + 0x8);
+        node = *(u8**)(node + 0x4);
+    }
+    return result;
+}

@@ -140,3 +140,12 @@ void func_001A9178(u8* a) { *(s32*)(a+0x1108) = 0; func_001A97B8(a); }
 void func_001A91B8(u8* a) { *(s32*)(a+0x110C) = 0; func_001A97B8(a); }
 s32 func_001A9770(u8* a, s32 a1) { return ++*(s32*)((u8*)a + 0x1184); }
 s32 func_001A9780(u8* a, s32 a1) { return --*(s32*)((u8*)a + 0x1184); }
+
+extern void func_00210BD8(void*, s32);
+
+void func_001A9058(void* self, s32 value)
+{
+    if (*(s32*)((u8*)self + 0x1054) >= 3 &&
+        *(s32*)((u8*)self + 0x1050) == 3)
+        func_00210BD8((u8*)self + 0x1124, value);
+}

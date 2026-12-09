@@ -1,8 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+
 s32 func_0011D740(s32, s32);
 s32 func_0012AF00(s32, void *);
-s32 func_0012BC20(void *);
+void func_0012BC20(void *);
+s32 func_0012BAE8(void *, void *);
+extern f32 func_0011EE68(void*, f32);
+extern s32 func_0011EE30(void*, f32);
+extern s32 D_0036BD20;
+extern f32 func_00171C98(void*);
+extern u8 D_004BC230[];
+extern s32 func_00284828(void*, s32, s32);
+extern s32 func_00165B28(char*);
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, s32);
 s32 func_0012BDD8(void *, s32);
 s32 func_0011D830(s32, s32, s32);
 s32 func_0012AF38(void *, s32);
@@ -26,6 +38,8 @@ extern s32 D_004D2F10;
 typedef s32 Q_12[4] __attribute__((aligned(16)));
 struct S4 { u8 pad[4]; s32 p; };
 extern u8 D_00475480[];
+extern u8 D_00474FF0[];
+extern u8 D_0046F770[];
 extern void func_00125E98(u8*,u8*,u8*,u8*,s32);
 extern void func_0013BAC8(void*,s32);
 extern void func_00124248(void*, s32, s32);
@@ -36,6 +50,7 @@ extern s32 D_004794C8;
 extern s32 D_004794C4;
 extern void func_0012B218(void*, s32);
 extern void* func_0012AF00(void*, void*);
+extern void* func_0012B768(void*, void*);
 extern void func_0012B2F0(void*, s32);
 extern void* func_0012B008(u8*, Q_12*);
 extern void* func_0011D628(u8*, void*);
@@ -193,16 +208,132 @@ void* func_001243C0(u8* self, s32 p1, s32 p2) { func_00124248(self, p2, 0x5); re
 void* func_001243F0(u8* self, s32 p1, s32 p2) { func_00124248(self, p2, 0x6); return self; }
 void* func_00124420(u8* self, s32 p1, s32 p2) { func_00124248(self, p2, 0x7); return self; }
 void* func_00124B30(void* a0, void*, S4* a2) { u8 local2[0x10]; u8 local[0x40]; func_0011D628(local, (void*)(s64)a2->p); func_0012B008(local2, (Q_12*)local); func_0012AF00(a0, local2); func_0012BC20(local2); return a0; }
+struct Curve_001250A0 { f32 x0; f32 x1; f32 x2; };
+struct Input_001250A0 { u8 pad0[4]; Curve_001250A0* curve; u8 pad8[4]; };
+struct Result_001250A0 { s16 type; u8 pad2[2]; f32 value; };
+void* func_001250A0(Result_001250A0* self, void* unused, Input_001250A0* input)
+{
+    Curve_001250A0* curve = input->curve;
+    f32 local[3];
+    func_0012BAE8(local, &input->pad8);
+    f32 t = local[1];
+    f32 scaled = t * curve->x2;
+    f32 sum = curve->x1 + scaled;
+    f32 result = curve->x0 + t * sum;
+    self->type = 0x14;
+    self->value = result;
+    func_0012BC20(local);
+    return self;
+}
+struct Input_001252C8 { u8 pad0[4]; void* curve; u8 pad8[4]; };
+struct Result_001252C8 { s16 type; u8 pad2[2]; f32 value; };
+void* func_001252C8(Result_001252C8* self, void* unused, Input_001252C8* input)
+{
+    f32 local[3];
+    void* curve = input->curve;
+    func_0012BAE8(local, &input->pad8);
+    f32 value = func_0011EE68(curve, local[1]);
+    self->value = value;
+    self->type = 0x14;
+    func_0012BC20(local);
+    return self;
+}
+struct Input_00125328 { u8 pad0[4]; void* curve; u8 pad8[4]; };
+struct Result_00125328 { s16 type; u8 pad2[2]; s32 value; };
+void* func_00125328(Result_00125328* self, void* unused, Input_00125328* input)
+{
+    f32 local[3];
+    void* curve = input->curve;
+    func_0012BAE8(local, &input->pad8);
+    s32 inside = func_0011EE30(curve, local[1]) != 0;
+    self->type = 0x15;
+    self->value = inside;
+    func_0012BC20(local);
+    return self;
+}
 void* func_00125A30(u8* self) { s32 r = func_0025E150(self); *(s32*)(self+4) = r; *(u16*)self = 0x13; return self; }
 void* func_00125A68(u8* self) { func_0012B218(self, D_004794C4); return self; }
 void* func_00125A98(u8* self) { func_0012B218(self, D_004794C8); return self; }
 void* func_00125AC8(u8* self) { func_0012B218(self, D_004794CC); return self; }
+struct Result_00125AF8 { s16 type; u8 pad2[2]; f32 value; };
+void* func_00125AF8(Result_00125AF8* self)
+{
+    f32 value = func_00171C98(&D_0036BD20);
+    self->value = value;
+    self->type = 0x14;
+    return self;
+}
 void* func_00125B38(u8* self) { s32 r = func_0025E7A8(self); *(s32*)(self+4) = r; *(u16*)self = 0x13; return self; }
+struct Input_00125B90 { u8 pad0[4]; s32 a; s16 type; u8 padA[2]; union { s32 integer; f32 real; } b; };
+struct Result_00125B90 { s16 type; u8 pad2[2]; s32 value; };
+void* func_00125B90(Result_00125B90* self, void* unused, Input_00125B90* input)
+{
+    s32 a = input->a;
+    s32 b;
+    if (input->type == 0x13)
+        b = input->b.integer;
+    else
+        b = (s32)input->b.real;
+    s32 result = func_00284828(D_004BC230, a, b);
+    self->value = result;
+    self->type = 0x13;
+    return self;
+}
 void* func_00125DC0(u8* a, s32 b, u8* c) { func_0013BAC8(D_00475480, *(s32*)((u8*)c+0x4)); func_0012BDD8(a, 0x22); return a; }
 void* func_00125FA0(u8* a, u8* b, u8* c, u8* d) { func_00125E98(a, b, c, d, 0x72); return a; }
 void* func_00125FD0(u8* a, u8* b, u8* c, u8* d) { func_00125E98(a, b, c, d, 0x73); return a; }
 void* func_00126000(u8* a, u8* b, u8* c, u8* d) { func_00125E98(a, b, c, d, 0x74); return a; }
 void* func_00126030(u8* a, u8* b, u8* c, u8* d) { func_00125E98(a, b, c, d, 0x75); return a; }
+void* func_001265C8(void* self)
+{
+    s16 value = -1;
+    func_0012B768(&value, D_00475480);
+    func_0012AF00(self, &value);
+    func_0012BC20(&value);
+    return self;
+}
+void* func_00126618(void* self)
+{
+    s16 value = -1;
+    func_0012B768(&value, D_00474FF0);
+    func_0012AF00(self, &value);
+    func_0012BC20(&value);
+    return self;
+}
+void* func_00126668(void* self)
+{
+    s16 value = -1;
+    func_0012B768(&value, D_004BC230);
+    func_0012AF00(self, &value);
+    func_0012BC20(&value);
+    return self;
+}
+void* func_00126708(void* self)
+{
+    s16 value = -1;
+    s32 data = func_00165B28((char*)D_00475480);
+    func_0012B768(&value, (void*)(s64)data);
+    func_0012AF00(self, &value);
+    func_0012BC20(&value);
+    return self;
+}
+struct Input_001270F8 { u8 pad0[4]; s32 id; u8 pad8[4]; s32 value; };
+void* func_001270F8(void* self, void* unused, Input_001270F8* input)
+{
+    s32 value = input->value;
+    void* resource = func_002459F8(input->id);
+    func_00244F08(resource, value);
+    func_0012B218(self, (s32)resource);
+    return self;
+}
+void* func_001275B0(void* self)
+{
+    s16 value = -1;
+    func_0012B768(&value, D_0046F770);
+    func_0012AF00(self, &value);
+    func_0012BC20(&value);
+    return self;
+}
 void* func_001274E0(u8* self) { func_0012BDD8(self, 0x22); return self; }
 void* func_00127600(void* a0, void*, S4* a2) { u8 local[0x10]; *(s16*)local = -1; func_0012B2F0(local, func_0021F410((void*)(s64)a2->p) != 0); func_0012AF00(a0, local); func_0012BC20(local); return a0; }
 void* func_00127888(void* self) { s16 x = -1; func_0012AF00(self, &x); func_0012BC20(&x); return self; }

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+
 extern void func_0011AF60(void*, void*);
 extern void func_0011AF90(void*, void*);
 struct Link_0011AFC0 { void* first; u32 pad4; s32 offset; };
@@ -268,7 +270,6 @@ void func_0011BFB8(s32 arg0, s32 arg1) {
     }
 }
 
-
 void func_001180D8(s32 p0, s32 p1) { func_00291DF8(p0, p1, 0x4); }
 void func_001180F8(s32 p0, s32 p1) { func_00291DF8(p0, p1, 0x8); }
 void func_00118118(s32 p0, s32 p1) { func_00291DF8(p0, p1, 0xC); }
@@ -323,6 +324,26 @@ void func_0011ADA8(void* self, s32 value)
     *(s32*)bytes = value;
 }
 
+void func_0011ADD0(void* self, s32 node, s32 value)
+{
+    if (node == 0)
+    {
+        func_0011ADA8(self, value);
+    }
+    else if (node == *(s32*)((u8*)self + 4))
+    {
+        func_0011AD80(self, value);
+    }
+    else
+    {
+        s32 tail = *(s32*)((u8*)self + 8);
+        s32* next = (s32*)(node + tail);
+        s32 old = *next;
+        *(s32*)(value + tail) = old;
+        *next = value;
+    }
+}
+
 void* func_00118BE8(void* self)
 {
     extern u8 D_00350EF0[];
@@ -349,7 +370,6 @@ s32 func_0011AD70(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0
 s32 func_0011AF40(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0x0) = 0; }
 s32 func_0011AF50(u8* a, s32 a1) { *(s32*)((u8*)a + 0x4) = 0; *(s32*)((u8*)a + 0x0) = 0; }
 
-
 extern void func_00119790(void*, void*, void*, s32);
 void func_0011A918(void*** arg0, void* arg1, void* arg2)
 {
@@ -364,7 +384,6 @@ void func_00118260(s32* self, s32 length, s32 offset)
     func_00291E8C(self[0] + self[3] * self[1], length, self[3] * offset);
     self[1] += offset;
 }
-
 
 extern void func_002BA028(void*);
 extern void func_002BA070(void*, void*, void*);

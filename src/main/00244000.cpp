@@ -1,6 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+extern void func_00245320(void*, s32, s32);
+void func_00244CA8(void* self, f32 value)
+{
+    *(f32*)((u8*)self + 0x54) = value;
+    func_00245320(self, 0x1FFF, 8);
+}
+
+extern void* func_00246E10(void);
+f32 func_00246E40(void)
+{
+    void* object = func_00246E10();
+    if (object != 0)
+        return *(f32*)((u8*)object + 0x50);
+    return 0.0f;
+}
+
 void func_00246DE0(s32 value, s64 address)
 {
     u8* bytes = (u8*)address;
@@ -170,3 +186,11 @@ void func_00247EC0(void) {
 u8* func_00244BC8(u8* a) { func_002B8670(a); *(void**)(a+0xC) = &D_00365D50; *(f32*)(a+0x10) = 1.0f; *(f32*)(a+0x48) = 1.0f; *(f32*)(a+0x30) = 300.0f; *(f32*)(a+0x34) = 3000.0f; return a; }
 void func_00245FA0() { func_0011E118(&D_0047500C); }
 void func_00246B70() { func_0011E118(&D_00475024); }
+
+void func_00244C70(void* self)
+{
+    s32 count = *(u16*)((u8*)self + 0x5A) - 1;
+    *(u16*)((u8*)self + 0x5A) = count;
+    if ((count << 16) == 0)
+        func_00245320(self, 6, 4);
+}

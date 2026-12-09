@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
 s32 func_0021C0F0(s32 *);
 extern s32 D_004793C8;
 s32 func_001CEFC8(s32, s32, s32, s32);

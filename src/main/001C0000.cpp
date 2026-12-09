@@ -269,3 +269,11 @@ void func_001C3CD0(u8* self) ;
 struct P { u64 x; } __attribute__((packed));
 
 void func_001C2E58(u8* a, P v) { *(P*)(a+0xC) = v; }
+
+void func_00241928(void*, f32);
+void func_001535E0(void*);
+void func_001C3FE0(void* self)
+{
+    func_00241928(self, 1.0f);
+    func_001535E0(self);
+}

@@ -304,6 +304,33 @@ void func_001A3AD8(char *self)
 
 
 void func_001A0130(u8* a) { func_0019FF00(a, 1); func_00260E30(a); }
+extern s32 func_001A3150(void*, s32, s32);
+extern s32 func_00296F38(s32, s32, s32);
+
+s32 func_001A3018(void* self)
+{
+    s32 value = *(s32*)((u8*)self + 0x38);
+    *(s32*)((u8*)self + 0x10) = value;
+    s32 result = func_00296F38(*(s32*)((u8*)self + 0x3C), value,
+                               *(s32*)((u8*)self + 0x34));
+    *(s32*)((u8*)self + 0x14) = result;
+    return result;
+}
+s32 func_001A3118(void* unused, void* data)
+{
+    s32 result = 0;
+    if (*(s32*)((u8*)data + 0x8) == 2)
+        result = func_001A3150(unused, *(s32*)data, *(s32*)((u8*)data + 0x4));
+    return result;
+}
+extern void func_00260FE8(void*);
+void func_001A0160(void* self)
+{
+    if (*(void**)((u8*)self + 0x120) != 0)
+        func_0019FF00(self, 9);
+    func_00260FE8(self);
+}
+
 void func_001A0950(u8* a) { (void)func_0022D708(a); u8* s1 = a; u8* s0 = s1+0x1A8; func_001A0708(s1+0x180); Vobj_1A0F28* v = *(Vobj_1A0F28**)(s0+0x14); u8* r = v->fn(s0 + v->delta); *(u64*)(r+0x28) |= 0x8000ULL << 45; *(f32*)(s0) = 1250.0f; *(s32*)(s0+0x18) = -1; v = *(Vobj_1A0F28**)(s0+0x14); u8* r2 = v->fn(s0 + v->delta); s32 p = *(s32*)(r2+0x3C); if (!(p & 1)) *(s32*)p &= -0x41; else *(s32*)(r2+0x3C) = p & -0x41; func_001C9118(s1, 2); *(s32*)(s1+0x1CC) = 3; }
 void func_001A0A50(u8* self) { func_0011B028(&D_00479B14, self); }
 void func_001A0F28(u8* a) { (void)func_0028FD70(a); u8* s = a; u8* s1 = s+0xF8; func_001A0708(s+0xD0); func_001C9118(s, 2); Vobj_1A0F28* v = *(Vobj_1A0F28**)(s1+0x14); u8* r = v->fn(s1 + v->delta); *(u64*)(r+0x28) |= 0x8000ULL << 45; *(f32*)(s+0xF8) = 1250.0f; *(s32*)(s1+0x18) = -1; v = *(Vobj_1A0F28**)(s1+0x14); u8* r2 = v->fn(s1 + v->delta); s32 p = *(s32*)(r2+0x3C); if (!(p & 1)) *(s32*)p &= -0x41; else *(s32*)(r2+0x3C) = p & -0x41; }

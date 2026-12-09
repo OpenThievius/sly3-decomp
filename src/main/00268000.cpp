@@ -30,6 +30,7 @@ s32 func_0026A0E0()
     return *(s32 *)((char *)object + 4);
 }
 
+
 void func_0026A198(s32 arg0) {
     func_001FC8F8();
     func_0026A1C8(arg0);
@@ -48,3 +49,12 @@ void func_0026BE08(void) {
 void func_0026A030(u8* a0, s32 a1) { s32 n = *(s32*)(a0 + 0x120); if (n < 2) { *(s32*)(a0 + 0x120) = n + 1; u8* p = a0 + (n * 0xC + 0x124); *(s32*)p = a1; *(s32*)(p + 4) = 0; func_00271448(p + 8, D_00327ED0, 0); } }
 void func_0026A090(u8* a0, s32 a1, s32 a2) { void* p = func_0026A108(a0, a1); if (p && *(s32*)((u8*)p + 4) != a2) { *(s32*)((u8*)p + 4) = a2; func_00271448((u8*)p + 8, D_00327ED0, a2); } }
 void* func_0026A150(u8* a, s32 id) { if (id >= 0x362) return func_002643C8(); if (id < 0x360) return func_002643C8(); return a + (id - 0x360) * 0xC + 0x12C; }
+
+extern u8 D_0036C700[];
+extern s32 func_001852E0(void*);
+s32 func_0026A1C8(s32 self)
+{
+    s32 value = func_001852E0(D_0036C700);
+    *(s32*)((u8*)self + 0x120) = value;
+    return value;
+}

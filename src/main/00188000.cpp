@@ -27,6 +27,24 @@ s32 func_001880F0(void* self)
     return *(s32*)((char*)self + 0xFC) != 3;
 }
 
+void func_00188198(u8* self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7)
+{
+    if (*(s32*)(self + 0x40)) return;
+    s32 count = *(s32*)(self + 0xA0);
+    if (count < 32)
+    {
+        u8* entry = *(u8**)(self + 0xA4) + count * 0x1C;
+        *(s32*)(self + 0xA0) = count + 1;
+        *(s32*)(entry + 0x00) = a1;
+        *(s32*)(entry + 0x04) = a2;
+        *(s32*)(entry + 0x08) = a3;
+        *(s32*)(entry + 0x0C) = a4;
+        *(s32*)(entry + 0x10) = a5;
+        *(s32*)(entry + 0x14) = a6;
+        *(s32*)(entry + 0x18) = a7;
+    }
+}
+
 void func_00188620(s32 arg0) {
     if (func_00188A20() != 0) {
         func_00188928(arg0);
@@ -130,3 +148,11 @@ void func_00189078(void* a0, void* a1, void* a2) ;
 void func_001890B0(void* a0, void* a1, void* a2) ;
 
 void func_0018B6C0(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x40); *(s32*)(s+0x34) = -1; *(s32*)(s+0x3C) = -1; *(s32*)(s+0x48) = -1; }
+
+extern u8 D_0036F864[];
+void func_00210F60(void*);
+void func_0018AD58(void)
+{
+    func_00210F60(D_0036F864);
+    func_00210F60(D_0036F864 + 0x11C0);
+}

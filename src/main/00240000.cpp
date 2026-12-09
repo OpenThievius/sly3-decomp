@@ -173,6 +173,18 @@ void func_00241CD0(f32 x)
     if (p) * (f32 *)((char *)p + 4) = x;
 }
 
+f32 func_00241D00(void* self) {
+    void* first = *(void**)((u8*)self + 0xD8);
+    void* second = 0;
+    if (first != 0) {
+        second = *(void**)((u8*)first + 0xDC);
+    }
+    if (second != 0) {
+        return *(f32*)((u8*)second + 4);
+    }
+    return 0.0f;
+}
+
 s32 func_00241D30(void* p)
 {
 	s64 v = *(s64*)((char*)p + 0x128);
@@ -250,3 +262,21 @@ void func_00241678(u8* s, s32 cond) { if (cond) { s32 local[2]; local[0]=0x70; l
 void func_00241FC0(Self_241FC0* self) { u64 flags = self->flags; if (flags & 0x40) return; self->flags = flags | 0x40; Node_241FC0* n = (Node_241FC0*)func_0011E118(&D_0047A434); n->f0 = self; func_0011AD60((u8*)n + 4, 0xC); func_0011AF60((char*)&D_0047A434 + 0x18, n); func_00242048(self, n); }
 void func_002423B8(u8* s, f32 x) { s32 v = (s32)(x * 1000.0f); *(s16*)(*(u8**)(s+0x24) + 0xAC) = v; func_0028F260(*(u8**)(s+0x20), *(u8**)(s+0x24)); }
 void func_00242420(u8* s, f32 x) { s32 v = (s32)(x * 1000.0f); *(s16*)(*(u8**)(s+0x24) + 0xAE) = v; func_0028F260(*(u8**)(s+0x20), *(u8**)(s+0x24)); }
+
+s32 func_00241EA8(s32, s32);
+s32 func_00240C48(void* self)
+{
+    void* object = *(void**)((u8*)self + 0x18);
+    if (object)
+        return func_00241EA8(*(s32*)((u8*)self + 0x14),
+                             *(s32*)((u8*)object + 0x10));
+    return 0;
+}
+
+extern u8 D_0036BD20[];
+s32 func_00172268(void*, s32, s32);
+void func_00240C78(void* self, s32 arg1)
+{
+    *(s32*)((u8*)self + 0x24) =
+        func_00172268(D_0036BD20, arg1, *(s32*)((u8*)self + 0x1C));
+}

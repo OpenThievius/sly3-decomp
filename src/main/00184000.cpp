@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+struct Entry_001858D0
+{
+    s32 first;
+    s32 second;
+};
 s32 func_00184778(s32);
 s32 func_001FCAC8();
 void func_001847C0(s32,s32);
@@ -52,6 +57,7 @@ extern void* func_001859A8(s32, void*);
 extern void func_001854C8(u8*, s32, void*);
 extern s32 func_00186900(void*);
 extern u8 D_004BC230[];
+extern u8* D_004BC244;
 extern s32 func_002852B0(u8*);
 extern void func_002846A8(u8*);
 extern void func_00284778(u8*);
@@ -241,10 +247,53 @@ s32 func_00185700(void* self, u32 index)
     return result;
 }
 
+s32 func_001858D0(void* unused, Entry_001858D0* entries, s32 limit,
+                  s32* count, s32 first, s32 second)
+{
+    s32 index = *count;
+    s32 next = index + 1;
+    if (index < limit)
+    {
+        *count = next;
+        Entry_001858D0* entry = entries + index;
+        entry->first = first;
+        entry->second = second;
+        return 1;
+    }
+    return 0;
+}
+
 void* func_00185A08(void* self) { void* arr[8]; s32 tmp[4]; s32 counter; func_0024B330(tmp, self, 0x1047, 0x6, &counter, arr); void* result = func_001859A8(counter, arr); func_0012BC20(tmp); return result; }
 void func_00185E40(u8* self) { func_001C7340(self); *(s32*)(self + 0x60) = -1; *(s32*)(self + 0x64) = -1; func_0011AD60(self + 0x80, 0x74); func_0011AD60(self + 0x8C, 0x4C); *(s32*)(self + 0x4C) = -1; *(s32*)(self + 0x40) = -1; *(s32*)(self + 0xC8) = -1; *(s32*)(self + 0xCC) = -1; *(s32*)(self + 0xF8) = -1; ((G_00475480*)&D_00475480)->x4030++; }
+void func_00186080(u8* self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
+{
+    if (*(s32*)(self + 0x50)) return;
+    s32 count = *(s32*)(self + 0xA0);
+    if (count < 32)
+    {
+        u8* entry = *(u8**)(self + 0xA4) + count * 0x1C;
+        *(s32*)(self + 0xA0) = count + 1;
+        *(s32*)(entry + 0x18) = a6;
+        *(s32*)(entry + 0x00) = a1;
+        *(s32*)(entry + 0x04) = a2;
+        *(s32*)(entry + 0x08) = a3;
+        *(s32*)(entry + 0x0C) = a4;
+        *(s32*)(entry + 0x14) = a5;
+        *(s32*)(entry + 0x10) = 0;
+    }
+}
 void func_001860D8(u8* a, s32 v) { s32 n = *(s32*)(a+0x44); if (n < 0x8) { s32* p = (s32*)((n<<2) + *(s32*)(a+0x48)); *p = v; *(s32*)(a+0x44) = n+1; } }
 void func_00186E80(s32 p0, s32 p1) { func_00186EE0(p0, p1, -0x1, -0x1); }
 void func_00186EA0(s32 p0, s32 p1, s32 p2) { func_00186EE0(p0, p1, p2, -0x1); }
 void func_00186EC0(s32 p0, s32 p1, s32 p2) { func_00186EE0(p0, p1, -0x1, p2); }
+s32 func_00186900(u8* self)
+{
+    u8* object = D_004BC244;
+    s32 flag = -1;
+    if (object != 0)
+        flag = *(s32*)(object + 0x50);
+    if (flag == 0)
+        return *(s32*)(object + 0x68);
+    return *(s32*)(self + 0xB0);
+}
 void func_001871C0(S_1871C0* a0) { if (a0->xB8) return; func_001854C8((u8*)&D_0036C700, 0x24, a0); if (func_00186900(a0)) { func_001878E0(a0, 1); return; } u8* s = D_004BC230; if (func_002852B0(s)) { func_002846A8(s); func_00284778(s); func_00283F70(s); } else { func_00187270(a0); func_001874E8(a0); } }

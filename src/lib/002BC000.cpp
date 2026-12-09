@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+extern s32 D_004793C8;
+extern void func_0021C338(void*, void*, s32, s32);
+extern u8 D_00350E40[];
+extern void func_002B89B8(void*);
+extern void func_001D2770(void*);
 extern s32 D_00352B70;
 s32 func_002BBEF0();
 extern s32 D_003532F0;
@@ -186,6 +192,14 @@ void func_002BC4D8(s32 arg0, s32 arg1) {
     if (arg1 & 1) {
         func_001D2818(arg0);
     }
+}
+
+void* func_002BC528(void* self)
+{
+    func_002B89B8(self);
+    *(void**)self = D_00350E40;
+    func_001D2770((u8*)self + 4);
+    return self;
 }
 
 s32 **func_002BC5A0(s32 **arg0) {
@@ -471,6 +485,12 @@ s32 **func_002BE748(s32 **arg0) {
     return arg0;
 }
 
+s32 func_002BE780(s32 self)
+{
+    func_002BE748((s32**)((u8*)self + 0x70));
+    return self;
+}
+
 s32 func_002BE7B0(s32 arg0) {
     func_002BE780(arg0 + 0x180);
     return arg0;
@@ -655,7 +675,7 @@ s32 func_002BF2E8(void) {
     return 1;
 }
 
-void func_002BF578(void) {
+void func_002BF578(void* self, s32 unused) {
     func_002BC7F0();
 }
 
@@ -815,3 +835,62 @@ void* func_002BF2F0(u8* self) { func_002B86C8(self); *(void**)(self+0xC) = &D_00
 void* func_002BF328(u8* self) { func_002B86C8(self); *(void**)(self+0xC) = &D_003508A0; return self; }
 void func_002BF6E8(s32 p0, s32 p1) { *(s32*)((u8*)(*(s32*)((u8*)(p0) + 0x10D0)) + 0x3C8) = p1; }
 void* func_002BFE30(u8* s) { func_002BFE18(s); *(s32*)(s+0x10)=0; *(void**)(s+0x0) = &D_0036A878; return s; }
+
+s32 func_002BF2C0(u8* self)
+{
+    u8* object = *(u8**)(self + 0xD8);
+    u8* child = object ? *(u8**)(object + 0xDC) : 0;
+    return child ? *(s32*)(child + 0x10) : 0;
+}
+
+void* func_002BC010(void* self, s32 arg1, s32 arg2)
+{
+    func_0021C338(self, &D_004793C8, arg1, arg2);
+    return self;
+}
+
+extern u8 D_0036AE38[];
+void func_002B4308(void*);
+void func_002B41C8(void*, void*);
+void func_002BE530(void* self)
+{
+    func_002B4308(self);
+    func_002B41C8(self, D_0036AE38);
+    *(s32*)((u8*)self + 4) |= 0x8000;
+}
+
+void func_002BD870(void* self, s32 mode)
+{
+    switch (mode)
+    {
+    case 0:
+        (void)func_002BD760(self, 1);
+        break;
+    case 1:
+        (void)func_002BD7E8(self, 1);
+        break;
+    }
+}
+
+void func_0021C528(s32, s32, s32, s32, s32);
+void* func_002BC050(void* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_0021C528((s32)self, (s32)&D_004793C8, arg1, arg2, arg3);
+    return self;
+}
+
+void func_00245FC0(s32);
+void func_002BF4E0(void* self, s32 flags)
+{
+    func_002BF578(self, 0);
+    if (flags & 1)
+        func_00245FC0((s32)self);
+}
+
+void func_00246B90(void*);
+void func_002BF528(void* self, s32 flags)
+{
+    func_002BF578(self, 0);
+    if (flags & 1)
+        func_00246B90(self);
+}

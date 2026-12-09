@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+void func_0023B530(u8* self, f32 value)
+{
+    *(f32*)(self + 0x114) = value;
+    u8* object = *(u8**)(self + 0x10C);
+    if (object != 0 && *(u8**)object == self)
+        *(f32*)(object + 0x20) = value;
+}
 s32 func_002380B8(s32, s32);
 s32 func_002383A0(s32, s32);
 s32 func_00238AE8(s32);
@@ -192,6 +200,8 @@ s32 func_0023B610(void* p)
 
 void func_00238CA0(u8* a) { (void)func_0023C580(a); u8* s = a; func_001C9118(s, 1); u32 p = *(u32*)(s+0x3C); if (!(p & 1)) *(u32*)p |= 2; else *(u32*)(s+0x3C) = p | 2; *(s64*)(s+0x128) &= -9; }
 s32 func_00238FC8(s32 p0) { func_001C7340(); *(s32*)((u8*)(p0) + 0x3C) = (*(s32*)((u8*)(p0) + 0x3C) | 0x80); return (*(s32*)((u8*)(p0) + 0x3C) | 0x80); }
+extern void* func_001D2470(void*);
+void func_00239778(void* self, s32 a1, s32 a2, s32 a3) { s32 local[2]; local[0] = 0xC; local[1] = 0x10; u8* object = (u8*)func_001D2470(local); *(void**)((u8*)self + 0x64) = object; *(s32*)object = a1; *(s32*)(object + 4) = a2; *(s32*)(object + 8) = a3; }
 void func_002397E8(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { func_00239808(p0, p1, p2, p3, 0x4, p4); }
 s32 func_002399C8(s32 p0, s32 p1, s32 p2, s32 p3) { s32 ret; func_00239808(p0, p1, p2, p3, 4, (s32)&ret); return ret; }
 s32 func_002399F0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { s32 ret; func_00239808(p0, p1, p2, p3, p4, (s32)&ret); return ret; }

@@ -1452,4 +1452,6 @@ void func_00117D48(s32 a, s32 v) { s32 local[2]; local[1]=0x10; local[0]=v; func
 
 void func_00117D70(s32 a, s32 v1, s32 v2) { s32 local[2]; local[1]=v2; local[0]=v1; func_001D25B0(local); }
 
+void* func_00117DD0(void* self, s32 arg1, s32 arg2) { extern u8 D_00350E10[]; func_002B89B8(self); *(void**)self = D_00350E10; func_00117E78(self, arg1, arg2); return self; }
+
 void* func_00117E30(u8* s) { extern u8 D_00350E10[]; func_002B89B8(s); *(void**)s = &D_00350E10; func_00117E78(s, 0, 0); return s; }

@@ -268,3 +268,11 @@ void func_002264A0(u8* self) ;
 void* func_002262B8(u8* a, u8* b) { func_0024AEF8(a, *(u8**)(b+0x64), 0x6, b+0x68); return a; }
 
 void func_002264A0(u8* self) { s32 v = *(s32*)(self + 0x10) - 1; *(s32*)(self + 0x10) = v; if (v > 0) return; func_002BAA50(self, 0); func_002BBF40(self + 4, 0); func_0013BDE0(self); func_0011E1F0(D_00479D44, self); }
+
+void func_00226AE8(void* self)
+{
+    s32 value = func_00226770();
+    *(s32*)((u8*)self + 0x1C) = value;
+    if (value == 0)
+        *(s32*)((u8*)self + 0x1C) = *(s32*)((u8*)self + 0x14);
+}

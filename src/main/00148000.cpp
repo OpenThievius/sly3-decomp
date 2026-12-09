@@ -12,7 +12,7 @@ s32 func_0011E1F0(s32 *, s32);
 extern s32 D_00479CE4;
 s32 func_001C8168();
 void func_0014AE58(s32,s32);
-s32 func_0014BB50();
+s32 func_0014BB50(s32);
 s32 func_0014BC70(s32);
 s32 func_0014BD58(s32);
 s32 func_0011E118(s32 *);
@@ -189,19 +189,19 @@ void func_0014AF90(void) {
     func_0014AE58(1, 0xFFFF);
 }
 
-void func_0014B7A8(void) {
+void func_0014B7A8(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0014BB50();
+    temp_v0 = func_0014BB50(arg0);
     if (temp_v0 != 0) {
         func_0014BC70(temp_v0);
     }
 }
 
-void func_0014B7D8(void) {
+void func_0014B7D8(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0014BB50();
+    temp_v0 = func_0014BB50(arg0);
     if (temp_v0 != 0) {
         func_0014BD58(temp_v0);
     }
@@ -296,3 +296,29 @@ void func_00149718(u8* a) ;
 void func_00149718(u8* a) { (void)func_0028FD70(a); u8* s = a; (void)func_0011AF38(s+0x438, 0x1090); *(f32*)(s+0x34) = 1.0e10f; *(s32*)(s+0x18) = -1; func_001C9118(s, 1); u32 p = *(u32*)(s+0x3C); if (!(p & 1)) *(u32*)p = (*(u32*)p & 1) | 0xE; else *(u32*)(s+0x3C) = (p & 1) | 0xE; }
 
 void func_0014B218(u8* a, u8* b, u8* c) { if (b) *(v2l*)b = *(v2l*)(a+0x20); if (c) { *(s32*)(c+0x8)=0; *(s32*)(c+0x4)=0; *(s32*)(c+0x0)=0; } }
+
+struct Node_0014BB50 {
+    s32 pad0;
+    s32 key;
+    u8 pad8[0x160 - 0x8];
+    Node_0014BB50* next;
+};
+extern Node_0014BB50* D_00479BF8;
+extern void func_002BC468(s32, s32);
+s32 func_0014BB50(s32 key)
+{
+    s32 scratch[4];
+    Node_0014BB50* node = D_00479BF8;
+
+    if (node != 0) {
+        do {
+            if (node->key == key) {
+                func_002BC468((s32)scratch, 2);
+                return (s32)node;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    func_002BC468((s32)scratch, 2);
+    return 0;
+}

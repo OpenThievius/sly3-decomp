@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
-s32 func_00256720();
-s32 func_00256788(s32);
+struct State_00256720
+{
+    u8 pad0[0x1034];
+    s32 values[8];
+    u32 count;
+};
+void func_00256720(State_00256720*, s32);
+s32 func_00256788(void*);
 s32 func_001C8BF0();
 s32 func_00254FE0(s32);
 s32 func_00238828(s32);
@@ -144,9 +150,22 @@ void func_00256318(char *arg0)
     }
 }
 
-void func_00256758(s32 arg0) {
-    func_00256720();
-    func_00256788(arg0);
+void func_00256720(State_00256720* self, s32 value)
+{
+    if (value != -1)
+    {
+        u32 index = self->count;
+        if (index < 8)
+        {
+            self->values[index] = value;
+            self->count = index + 1;
+        }
+    }
+}
+
+void func_00256758(void* self, s32 value) {
+    func_00256720((State_00256720*)self, value);
+    func_00256788(self);
 }
 
 void func_00256818(void* p)
@@ -234,6 +253,20 @@ void func_00257EC0(void* self, s32 value)
     *(s32*)((char*)self + 0x16EC) = value;
 }
 
+struct State_00257EC8 { u8 pad0[0x1764]; s32* selected; };
+void func_00257EC8(State_00257EC8* self, s32* selected) {
+    if (self->selected == selected) {
+        return;
+    }
+    if (self->selected != 0) {
+        *self->selected = 0;
+    }
+    self->selected = selected;
+    if (selected != 0) {
+        *selected = 1;
+    }
+}
+
 s32 func_00257EF8(char* self)
 {
     s32 result = 0;
@@ -273,3 +306,19 @@ void func_00256C98(u8* a, f32 x, f32 y) { *(f32*)(a+0xA4)=y; *(f32*)(a+0xA0)=x; 
 void func_002571F0(u8* a) { if (*(s32*)(a+0x115C) == 0) func_001C9118(a, 1); (*(s32*)(a+0x115C))++; }
 void func_00257230(u8* a) { s32 v = *(s32*)(a+0x115C) - 1; *(s32*)(a+0x115C) = v; if (v == 0) func_001C9118(a, 0); }
 void func_00257260(u8* self) { func_001C7340(self); s32 f = *(s32*)(self + 0x3C); if (!(f & 1)) { *(s32*)f |= 2; } else { *(s32*)(self + 0x3C) = f | 2; } func_001C9118(self, 1); }
+
+extern s32 D_00349900[];
+extern f32 D_0036BB98;
+void func_002566F0(void* self, s32 index)
+{
+    if (D_00349900[index])
+    {
+        *(f32*)((u8*)self + 4) = D_0036BB98;
+        *(s32*)((u8*)self + 8) = index;
+    }
+}
+
+s32 func_002564C8(void* self)
+{
+    return D_0036BB98 - *(f32*)((u8*)self + 4) > 5.0f;
+}
