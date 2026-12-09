@@ -141,3 +141,14 @@ void func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
     args.fourth = fourth;
     func_0029BFB8(&args);
 }
+
+void func_0029CC78(void*);
+void func_0029CEE0(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    s32 args[4];
+    args[0] = a0;
+    args[1] = a1;
+    args[2] = a2;
+    args[3] = a3;
+    func_0029CC78(args);
+}

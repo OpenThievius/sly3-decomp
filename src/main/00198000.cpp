@@ -9,6 +9,13 @@ s32 func_001C7938();
 s32 func_0019A0B0(s32, s32);
 s32 func_0019B2C8(s32, s32);
 s32 func_0019C570(s32, s32);
+extern void func_0019B668(void*);
+
+void func_0019BE58(void* self)
+{
+    func_0019B668(self);
+    func_0019C570((s32)self, *(s32*)((u8*)self + 0x130) != -1);
+}
 s32 func_001F3C80();
 s32 func_001977A0(s32, s32);
 s32 func_00238AE8(void *);
@@ -132,3 +139,13 @@ void func_00198540(u8* self, s32 p1) { void* p = func_002387A8(self + 0x29C, 0xC
 void func_0019A208(s32 p0) { func_00238970(); *(s32*)((u8*)(p0) + 0x30) = -0x1; }
 void func_0019A238(u8* self) { func_00238978(self); s32 buf[4]; func_00292034(buf, 0, 0x10); buf[0] = 0; func_0019A2D0(self, buf); }
 void func_0019A280(u8* self) { s32 buf[4]; func_00292034(buf, 0, 0x10); buf[0] = -1; func_0019A2D0(self, buf); func_00238980(self); }
+
+extern s32 func_001A29B0(void*);
+
+s32 func_0019AF68(void* self)
+{
+    void* object = *(void**)(*(u8**)((u8*)self + 0x10) + 0x11C8);
+    if (object == 0)
+        return 0;
+    return func_001A29B0(object) != 0;
+}

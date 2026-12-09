@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+typedef long long Quad_00208318 __attribute__((vector_size(16)));
+typedef long long Quad_00208348 __attribute__((vector_size(16)));
 
 void func_00208090(s32,s32);
+void func_002081F8(void*, Quad_00208318, s32, f32*);
+void func_00208288(void*, Quad_00208348, s32, f32*);
 void func_00209640(s32,s32);
 void func_00209D58(s32,s32);
 s32 func_001F3BF8();
@@ -101,6 +105,18 @@ void func_002081C8(void) {
 }
 
 void func_002081E8(char* self) { *(int*)(self + 0xA4) = -1; *(int*)(self + 0x90) = -1; }
+
+f32 func_00208318(void* self) {
+    f32 result;
+    func_002081F8(*(void**)self, *(Quad_00208318*)((u8*)self + 0x10), 0, &result);
+    return result;
+}
+
+f32 func_00208348(void* self) {
+    f32 result;
+    func_00208288(*(void**)self, *(Quad_00208348*)((u8*)self + 0x10), 0, &result);
+    return result;
+}
 
 s32 func_00208A08(char *self, s32 arg1, s32 arg2) {
     s32 result = arg2;

@@ -82,3 +82,13 @@ void func_002858D8(u8* s) { func_001F4548(s); if (func_001F4350(s, -1) == 0) { i
 void func_00286D70(s32 p0) { func_00286360(p0, 0x1); }
 s32 func_00286DD8(u8* self, u32 a1) { u32 obj = *(u32*)(self + 0xC); s16 off = *(s16*)(obj + 0x288); obj = *(u32*)(obj + 0x28C); if (((Fn_CB)obj)(self + off)) return 1; return func_001F42E8(self, a1); }
 s32 func_00286FC0(u8* self) { if (!(*(f32*)(self + 0x1A8) > 0.0f)) { return func_001F43C8(self) > 0 ? 0 : 2; } return 1; }
+
+s32 func_00287B10(void* arg0, void* arg1)
+{
+    if (*(s32*)((u8*)arg1 + 0x50))
+    {
+        func_00287AF8(arg0);
+        return 1;
+    }
+    return 0;
+}

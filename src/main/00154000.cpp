@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
 s32 func_0013ABC8(s32, s32);
 s32 func_001C12B0(s32);
 s32 func_0024E370();
@@ -192,7 +193,7 @@ void func_00156850(char *self, s32 arg1, void *arg2) {
     }
 }
 
-void func_00156928(void) {
+void func_00156928(void* unused) {
     func_00156690();
 }
 
@@ -340,6 +341,18 @@ void func_00157A80(char *self, s32 value)
 void func_001540A0() { void* s = func_002459F8(0x36); func_00244F08(s, 0); func_00244E08(s, 0.7f); }
 s32 func_00154518(S_00154518* self, s32 mode) { if (!func_0021F410(mode)) return 0; if (func_00156998(self)) return 0; switch (mode) { case 2: { void* p = self->f1108; bool cond = false; if (p) cond = func_00173428(p) != 0; return !cond; } case 3: return self->f13E0; default: return (self->f1274 == 0); } }
 void func_00154B48(u8* self, s32 a1) { if (a1) { func_001B40F0(self + 0x500, 5, a1, 0); } else if (*(s32*)(self + 0x508) == 5) { u32 p = *(u32*)(self + 0xC); s16 off = *(s16*)(p + 0x318); p = *(u32*)(p + 0x31C); ((Cb_154B48)p)(self + off, 0); } }
+
+extern void func_002091B0(void*, void*);
+extern void func_002093E8(void*);
+
+void func_00154BA8(void* self, void* value)
+{
+    func_00154B48((u8*)self, 0);
+    if (value != 0)
+        func_002091B0((u8*)self + 0x940, value);
+    else
+        func_002093E8((u8*)self + 0x940);
+}
 void func_00154C00(u8* self, s32 a1) { if (a1) { func_001B40F0(self + 0x500, 5, a1, 0); func_00209490(self + 0x940, a1); } else if (*(s32*)(self + 0x508) == 5) { u32 p = *(u32*)(self + 0xC); s16 off = *(s16*)(p + 0x318); p = *(u32*)(p + 0x31C); ((Cb_154B48)p)(self + off, 0); } }
 void func_00154D40(u8* self, s32 a1) { if (a1) { func_001B40F0(self + 0x500, 9, a1, 0); } else if (*(s32*)(self + 0x508) == 9) { u32 p = *(u32*)(self + 0xC); s16 off = *(s16*)(p + 0x318); p = *(u32*)(p + 0x31C); ((Cb_154B48)p)(self + off, 0); } }
 void func_00154EF0(u8* self, s32 a1, s32 a2, s32 a3) { if (a1 == 0) a1 = *(s32*)(self + 0xA08); *(s32*)(self + 0xA0C) = a1; func_001B40F0(self + 0x500, 0xC, a2, 0); *(s32*)(self + 0x1404) = a3; }
@@ -349,3 +362,23 @@ void func_00156900(s32 p0) { func_00156578(p0, 0x6DC, 0x9, 0x5); }
 void func_00157880(u8* s) { func_00238970(s); *(f32*)(s+0x34) = 40.0f; *(s32*)(s+0x38) = 1; *(f32*)(s+0x3C) = 1.0f; }
 void func_00157950(u8* a) { func_001D8AC0(*(void**)((u8*)a+0x18)); }
 void func_00157AA0(u8* s) { func_00238970(s); f32 f = D_003206C0; *(s32*)(s+0x60) = -1; *(f32*)(s+0x68) = 0.25f; *(f32*)(s+0x78) = 250.0f; *(f32*)(s+0x7C) = 350.0f; *(f32*)(s+0x80) = 1.0f; *(f32*)(s+0x84) = 1.2f; *(f32*)(s+0x6C) = f; *(f32*)(s+0x70) = f; *(s32*)(s+0x74) = 1; }
+
+void func_0024F8C0(void*, s32, s32);
+void func_001568B0(void* self, s32 arg1, s32 enabled)
+{
+    func_0024F8C0(self, arg1, enabled);
+    if (enabled)
+    {
+        s32 count = --*(s32*)((u8*)self + 0x13EC);
+        if (count == 0)
+            func_00156928(self);
+    }
+}
+
+void func_00155ED8(void* self, s32 arg1)
+{
+    if (*(void**)((u8*)self + 0x127C) != 0) {
+        func_00155F80(self, 2, 0);
+        func_0014DC98(*(void**)((u8*)self + 0x127C), arg1);
+    }
+}

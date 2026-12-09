@@ -1,6 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+s32 func_001407B8(u8* self)
+{
+    u8* object = *(u8**)(self + 0x10);
+    if (object == 0)
+    {
+        goto zero;
+    }
+    if (*(s32*)(object + 0x11BC) < 3)
+    {
+        goto zero;
+    }
+    return *(s32*)(object + 0x11B4);
+zero:
+    return 0;
+}
+
 void func_00140F00(s32,s32);
 s32 func_0011AF60(s32 *, s32);
 s32 func_0023BAB8();
@@ -165,3 +181,13 @@ void func_00141308(u8* self, s32 a1) { Q_141308 tmp = *(Q_141308*)(self + 0x41C)
 void func_00141810(void* a0, void* a1) { func_001F48F8(a0); if (func_0013B500(a1, 0x6B) == 0) return; s32 r = func_001F4430(a0); func_001F4438(a0, r + *(s32*)((char*)a1 + 0x1A8)); }
 
 s32 func_00141F20(u8* a) { s32 r = 2; if ((*(s32*)(a+0x2B0) ^ 5) != 0) r = 0; return r; }
+
+extern void func_001546B0(void);
+
+
+void func_001403F8(void* self, s32 mode)
+{
+    func_001546B0();
+    if (mode == 13)
+        *(s32*)((u8*)self + 0x19B8) = 0;
+}

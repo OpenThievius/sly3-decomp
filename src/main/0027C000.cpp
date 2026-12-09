@@ -1,5 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+struct __attribute__((packed)) Packed64_0027C830
+{
+    u64 value;
+};
+struct Record_0027C830
+{
+    u8 pad0[0x14];
+    f32 value14;
+    u64 value18 __attribute__((packed));
+};
 
 void func_0027CA88(s32,s32);
 s32 func_00169BF8(s32);
@@ -55,6 +65,14 @@ void func_0027C238(s32 arg0, s32 *arg1) {
     func_0023E110();
     *(float *)((char *)arg1 + 0x94) = 0.5f;
     *(float *)((char *)arg1 + 0x98) = 0.1f;
+}
+
+void func_0027C830(u8* base, s32 index, Packed64_0027C830* source, f32 value)
+{
+    s32 offset = index * 0x60 + 0x190;
+    Record_0027C830* record = (Record_0027C830*)(base + offset);
+    record->value14 = value;
+    record->value18 = source->value;
 }
 
 void func_0027CA88(s32 arg0, s32 arg1) {
@@ -250,6 +268,14 @@ void func_0027E038(s32 arg0, s32 arg1) {
 
 void func_0027E170(void) {
     func_0027E038(1, 0xFFFF);
+}
+
+struct State_0027E260 { u8 pad0[0xC]; u32* cursor; };
+void func_0027E260(State_0027E260* self, s32 index) {
+    u32* cursor = self->cursor;
+    self->cursor = cursor + 1;
+    s32 adjusted = index < 0 ? index + 7 : index;
+    *cursor = 0x14000000 | (adjusted >> 3);
 }
 
 void func_0027E290(void* self)

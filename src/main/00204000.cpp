@@ -1,6 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+struct Packed64_00207568 { u64 value; } __attribute__((packed));
+void func_00207568(u8* self, s32 index, Packed64_00207568* source, f32 value)
+{
+    s32 offset = index * 0x60;
+    offset += 0x190;
+    u8* record = self + offset;
+    *(f32*)(record + 0x14) = value;
+    u64 copy = source->value;
+    ((Packed64_00207568*)(record + 0x18))->value = copy;
+}
+
 s32 func_00205198();
 s32 func_002051F0(s32);
 s32 func_00205A38();

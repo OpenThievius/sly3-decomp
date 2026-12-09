@@ -1,5 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+void func_00169E28(u8* self)
+{
+    u8* object = *(u8**)self;
+    f32 value = *(f32*)(object + 0x144);
+    *(f32*)(self + 0x18) = value;
+    value = *(f32*)(object + 0x11C);
+    *(f32*)(self + 0x14) = value;
+}
 typedef long long Quad_00169460 __attribute__((vector_size(16)));
 void func_00168E88(s32,s32);
 void func_00169558(s32,s32);
@@ -79,6 +88,33 @@ void func_00168E00(char* self, s32 value)
             *(s32*)(self + (count << 2) + 0x314) = value;
             *(u32*)(self + 0x310) = count + 1;
         }
+    }
+}
+
+struct State_00168E30 { u8 pad0[0x324]; s32 count; void* values[4]; };
+struct Callback_00168E30 { u8 pad0[0x48]; s16 offset; u8 pad1[2]; void* (*invoke)(Callback_00168E30*); };
+struct Item_00168E30
+{
+    u8 pad0[0x0C];
+    Callback_00168E30* callback;
+    u8 pad10[0x14C - 0x10];
+    s32 active;
+    s32 ready;
+};
+void func_00168E30(State_00168E30* self, Item_00168E30* item)
+{
+    if (item)
+    {
+        if ((u32)self->count < 4)
+        {
+            s32 count = self->count;
+            self->values[count] = item;
+            self->count = count + 1;
+        }
+        item->ready = 1;
+        item->active = 1;
+        Callback_00168E30* callback = item->callback;
+        callback->invoke((Callback_00168E30*)((u8*)item + callback->offset));
     }
 }
 
@@ -323,6 +359,19 @@ void func_0016AE88(void* self, f32 value)
 
 void* func_001694C0(u8* a, s32 v) { if (v == 1) *(s32*)((u8*)a + 0xD8) = v; return a; }
 void func_001697A0(u8* s) { extern f32 D_00320E50; func_001FC968(s); *(f32*)(s+0x144) = D_00320E50; }
+struct Settings_001697D0 { u8 pad0[0x90]; u8* state; };
+struct State_001697D0 { u8 pad0[0x60]; f32 value; u8 pad64[0xC]; u8* pointer; };
+struct Self_001697D0 { u8 pad0[0x4C]; Settings_001697D0* settings; u8 pad50[0xE0]; u8* pointer; };
+void func_001697D0(Self_001697D0* self, u8* value)
+{
+    self->pointer = value;
+    State_001697D0* state = (State_001697D0*)self->settings->state;
+    state->pointer = value;
+    if (value != 0)
+        state->value = 3.402823466e+38f;
+    else
+        state->value = -3.402823466e+38f;
+}
 Obj_169F60* func_00169F60(Obj_169F60* self, s32 a1, s32 a2, s32 a3) { func_00169C90(self, a1, a2); self->x1C = D_00355D40; self->x20 = a3; self->x8 = 3; self->x3C = 7.0f; self->x48 = 0; self->x4C = 0; return self; }
 void* func_0016A6F0(void* self, u32 a1, u32 a2) { func_00169C90(self, a1, a2); *(void**)((u8*)self + 0x1C) = D_00355D18; *(u32*)((u8*)self + 0x8) = 4; *(f32*)((u8*)self + 0xC4) = 7.0f; *(f32*)((u8*)self + 0x28) = -1.0f; *(u32*)((u8*)self + 0xD0) = 0; *(u32*)((u8*)self + 0xD4) = 0; return self; }
 void func_0016AE40(u8* s, v2l a, v2l b, f32 f) { *(v2l*)(s+0x90)=a; *(v2l*)(s+0xA0)=b; *(f32*)(s+0xB0)=f; if (*(s32*)(s+0x50)==0) func_0016AE90(s); *(s32*)(s+0x50)=1; }
@@ -338,4 +387,31 @@ void func_00169CB0(u8* self, s32 flags)
     *(u8**)(self + 0x1C) = D_00355D90;
     if (flags & 1)
         func_00169C18(self);
+}
+
+typedef struct __attribute__((packed)) { u32 value; } Unaligned_001691B0;
+extern void func_00236908(void*);
+
+void func_001691B0(void* self, void* src)
+{
+    Unaligned_001691B0* destination = (Unaligned_001691B0*)((u8*)self + 0x20);
+    *destination = *(Unaligned_001691B0*)src;
+    func_00236908(destination);
+}
+
+extern void func_001309D8(void*);
+extern void func_00166548(void*);
+extern void func_00169E40(void*);
+void func_0016B260(u8* self)
+{
+    func_001309D8(self + 0x28);
+    func_00166548(*(void**)self);
+    func_00169E40(self);
+}
+
+extern void func_001679E0(void*, f32);
+void func_00169E40(u8* self)
+{
+    func_001679E0(*(void**)self, *(f32*)(self + 0x18));
+    *(f32*)(*(u8**)self + 0x11C) = *(f32*)(self + 0x14);
 }

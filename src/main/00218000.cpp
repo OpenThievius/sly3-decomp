@@ -103,3 +103,25 @@ void func_0021A7B8(u8* a0, s32 a1) { void* v = D_00468D24; if (a1 < *(s32*)((u8*
 void func_0021AA38(u8* a, s32 v) { s32 n = *(s32*)(a+0x54); if (n < 0x8) { s32* p = (s32*)((n<<2) + *(s32*)(a+0x58)); *p = v; *(s32*)(a+0x54) = n+1; } }
 void func_0021AD38(u8* s) { func_001C78A0(s); *(f32*)(s + 0x60) = D_0036BB98 + 1.0f; }
 void func_0021B4B8(u8* self) { func_001C7340(self); *(s32*)(self + 0x138) = -1; *(s32*)(self + 0x148) = 0x7AF; *(s32*)(self + 0x140) = -1; *(s32*)(self + 0x144) = -1; }
+
+void func_0021B4F8(s32, s32);
+void func_00260FE8(s32);
+void func_0021BBC0(s32 self)
+{
+    func_0021B4F8(self, -1);
+    func_00260FE8(self);
+}
+
+void func_00260E30(s32);
+void func_0021BC28(s32 self)
+{
+    func_0021B4F8(self, 0);
+    func_00260E30(self);
+}
+
+void func_00219A18(s32, s32);
+void func_0021A418(void* self)
+{
+    if (func_0021A710(self))
+        func_00219A18((s32)self, 0);
+}

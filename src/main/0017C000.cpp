@@ -370,3 +370,26 @@ s32 func_0017E1B8(s32 a0, s32 a1, s32 a2, s32 a3)
 {
     return func_0017E1D8(a0, a1, a2, a3, 0);
 }
+
+extern void func_0017C328(void*, s32, s32);
+
+void func_0017C698(void* self)
+{
+    s32 old = *(s32*)((u8*)self + 0x144);
+    *(s32*)((u8*)self + 0x144) = -1;
+    func_0017C328(self, old, -1);
+}
+
+extern void* func_0017BFF0(void*);
+void* func_0017C018(void* self)
+{
+    u8* table = (u8*)func_0017BFF0(self);
+    if (table == 0) {
+        return 0;
+    }
+    s32 index = *(s32*)((u8*)self + 0x12C);
+    if (index < 0 && index >= *(s32*)table) {
+        return 0;
+    }
+    return *(u8**)(table + 4) + index * 0x18;
+}

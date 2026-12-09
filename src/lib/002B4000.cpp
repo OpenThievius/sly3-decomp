@@ -13,7 +13,7 @@ f32 func_002B5708(char* self)
     return *(f32*)(*(char**)(self + 0x24) + 8);
 }
 
-extern void func_002B67D0(void*);
+extern void* func_002B67D0(void*);
 
 extern u8 D_0035A950[];
 
@@ -25,7 +25,7 @@ extern u8 D_003537B8[];
 
 extern u8 D_003537E0[];
 
-extern void func_002B60A8(void*);
+extern void* func_002B60A8(void*);
 
 extern u8 D_00354958[];
 
@@ -367,7 +367,7 @@ extern u8 D_0035C198[];
 
 extern u8 D_0035D9C8[];
 
-extern void func_002B56A0(void*);
+extern void* func_002B56A0(void*);
 
 extern u8 D_0035EEB0[];
 
@@ -479,6 +479,10 @@ void* func_002B55C8(u8* self) { func_002B5360(self); *(void**)(self+0xC) = &D_00
 
 void* func_002B5600(u8* self) { func_002B5328(self); *(void**)(self+0xC) = &D_0035EEB0; return self; }
 
+extern void func_0018D138(void*);
+extern u8 D_00365968[];
+void* func_002B56A0(void* self) { func_002B52F0(self); *(void**)((u8*)self + 0xC) = D_00365968; func_0018D138((u8*)self + 0x70); return self; }
+
 void func_002B56E0(u8* s, f32 x) { *(f32*)(*(u8**)(s+0x24)+8) = x; func_0023DD40(*(u8**)(s+0x20)); }
 
 void func_002B5718(u8* s, s32 v) { *(s16*)(*(u8**)(s+0x24)+0x18) = v; func_0023DD40(*(u8**)(s+0x20)); }
@@ -559,15 +563,21 @@ void* func_002B5FF0(u8* self) { func_002B5FB8(self); *(void**)(self+0xC) = &D_00
 
 void* func_002B6028(u8* self) { func_002B5FB8(self); *(void**)(self+0xC) = &D_0035CC20; return self; }
 
-void* func_002B6148(u8* self) { func_002B60A8(self); *(void**)(self+0x20C) = &D_00354958; *(void**)(self+0x224) = &D_00354998; *(void**)(self+0xC) = &D_00369518; return self; }
+extern void func_002B8848(void*);
+extern void func_002B8718(void*);
+extern u8 D_00354B88[];
+extern u8 D_00354BC8[];
+extern u8 D_00354958[];
+extern u8 D_00354998[];
+extern u8 D_003549C0[];
+void* func_002B6060(void* self) { func_002B56A0(self); func_002B8848((u8*)self + 0x130); *(void**)((u8*)self + 0x21C) = D_00354B88; *(void**)((u8*)self + 0xC) = D_00354BC8; return self; }
+void* func_002B60A8(void* self) { func_002B5B18(self); func_002B8848((u8*)self + 0x120); func_002B8718((u8*)self + 0x210); *(void**)((u8*)self + 0x20C) = D_00354958; *(void**)((u8*)self + 0x224) = D_00354998; *(void**)((u8*)self + 0xC) = D_003549C0; return self; }
 
 void* func_002B6198(u8* self) { func_002B8860(self); *(void**)(self+0xC) = &D_00363FC8; return self; }
 
 void* func_002B61D0(u8* self) { func_002B56A0(self); *(void**)(self+0xC) = &D_00351D68; return self; }
 
 void* func_002B6208(u8* self) { func_002B5328(self); *(void**)(self+0xC) = &D_00366008; return self; }
-
-void* func_002B6240(u8* self) { func_002B60A8(self); *(void**)(self+0x20C) = &D_00354958; *(void**)(self+0x224) = &D_00354998; *(void**)(self+0xC) = &D_0034F148; return self; }
 
 void* func_002B6290(u8* self) { func_002B52F0(self); *(void**)(self+0xC) = &D_00362A78; return self; }
 
@@ -587,7 +597,56 @@ void* func_002B6418(u8* self) { func_002B63E0(self); *(void**)(self+0xC) = &D_00
 
 void* func_002B6450(u8* self) { func_002B63E0(self); *(void**)(self+0xC) = &D_00368030; return self; }
 
-void* func_002B6830(u8* self) { func_002B67D0(self); *(void**)(self+0xF4) = &D_0035A950; *(void**)(self+0x10C) = &D_0035A990; *(void**)(self+0xC) = &D_0035A788; return self; }
+extern void func_002B88B0(void*);
+extern void func_002B8718(void*);
+extern void func_002B8700(void*);
+extern void func_002B8898(void*);
+extern u8 D_00353CC0[];
+extern u8 D_0035BC10[];
+extern u8 D_0035B548[];
+extern u8 D_0035B570[];
+extern u8 D_0035B5B0[];
+extern u8 D_00365DE0[];
+extern u8 D_00365E20[];
+extern u8 D_00365E48[];
+extern u8 D_00361638[];
+extern u8 D_00361678[];
+extern u8 D_003616A0[];
+extern u8 D_0035F750[];
+extern u8 D_0035F790[];
+extern u8 D_0035F7B8[];
+extern u8 D_0035B2C0[];
+extern u8 D_0035B300[];
+extern u8 D_0035B328[];
+extern u8 D_0035B098[];
+extern u8 D_0035B0D8[];
+extern u8 D_0035B100[];
+extern u8 D_0035AE70[];
+extern u8 D_0035AEB0[];
+extern u8 D_0035AED8[];
+extern u8 D_0035AB80[];
+extern u8 D_0035ABC0[];
+extern u8 D_0035ABE8[];
+extern u8 D_0035A9B8[];
+extern u8 D_0035A560[];
+extern u8 D_0035A5A0[];
+extern u8 D_0035A5C8[];
+extern u8 D_0035A270[];
+extern u8 D_0035A2B0[];
+extern u8 D_0035A2D8[];
+void* func_002B6488(void* self) { func_002B88B0(self); *(void**)((u8*)self + 0x314) = D_00353CC0; *(void**)((u8*)self + 0xC) = D_0035BC10; *(s32*)((u8*)self + 0x1EF4) = 0; *(s32*)((u8*)self + 0x1EF8) = 0; return self; }
+void* func_002B64D0(void* self) { func_002B5328(self); func_002B8718((u8*)self + 0xD0); func_002B8898((u8*)self + 0xEC); *(void**)((u8*)self + 0xE4) = D_0035B548; *(void**)((u8*)self + 0x110) = D_0035B570; *(void**)((u8*)self + 0xC) = D_0035B5B0; return self; }
+void* func_002B6530(void* self) { func_002B5328(self); func_002B8898((u8*)self + 0xD0); func_002B8718((u8*)self + 0xF8); *(void**)((u8*)self + 0xF4) = D_00365DE0; *(void**)((u8*)self + 0x10C) = D_00365E20; *(void**)((u8*)self + 0xC) = D_00365E48; return self; }
+void* func_002B6590(void* self) { func_002B5990(self); func_002B8898((u8*)self + 0x180); func_002B8718((u8*)self + 0x1A8); *(void**)((u8*)self + 0x1A4) = D_00361638; *(void**)((u8*)self + 0x1BC) = D_00361678; *(void**)((u8*)self + 0xC) = D_003616A0; return self; }
+void* func_002B65F0(void* self) { func_002B5990(self); func_002B8898((u8*)self + 0x180); func_002B8718((u8*)self + 0x1A8); *(void**)((u8*)self + 0x1A4) = D_0035F750; *(void**)((u8*)self + 0x1BC) = D_0035F790; *(void**)((u8*)self + 0xC) = D_0035F7B8; return self; }
+void* func_002B6650(void* self) { func_002B5990(self); func_002B8898((u8*)self + 0x180); func_002B8718((u8*)self + 0x1A8); *(void**)((u8*)self + 0x1A4) = D_0035B2C0; *(void**)((u8*)self + 0x1BC) = D_0035B300; *(void**)((u8*)self + 0xC) = D_0035B328; return self; }
+void* func_002B66B0(void* self) { func_002B5328(self); func_002B8898((u8*)self + 0xD0); func_002B8718((u8*)self + 0xF8); *(void**)((u8*)self + 0xF4) = D_0035B098; *(void**)((u8*)self + 0x10C) = D_0035B0D8; *(void**)((u8*)self + 0xC) = D_0035B100; return self; }
+void* func_002B6710(void* self) { func_002B5328(self); func_002B8898((u8*)self + 0xD0); func_002B8718((u8*)self + 0xF8); *(void**)((u8*)self + 0xF4) = D_0035AE70; *(void**)((u8*)self + 0x10C) = D_0035AEB0; *(void**)((u8*)self + 0xC) = D_0035AED8; return self; }
+void* func_002B6770(void* self) { func_002B56A0(self); func_002B8898((u8*)self + 0x130); func_002B8700((u8*)self + 0x158); *(void**)((u8*)self + 0x154) = D_0035AB80; *(void**)((u8*)self + 0x16C) = D_0035ABC0; *(void**)((u8*)self + 0xC) = D_0035ABE8; return self; }
+void* func_002B67D0(void* self) { func_002B5328(self); func_002B8898((u8*)self + 0xD0); func_002B8718((u8*)self + 0xF8); *(void**)((u8*)self + 0xF4) = D_0035A950; *(void**)((u8*)self + 0x10C) = D_0035A990; *(void**)((u8*)self + 0xC) = D_0035A9B8; return self; }
+void* func_002B6880(void* self) { func_002B5B18(self); func_002B8898((u8*)self + 0x120); func_002B8718((u8*)self + 0x148); *(void**)((u8*)self + 0x144) = D_0035A560; *(void**)((u8*)self + 0x15C) = D_0035A5A0; *(void**)((u8*)self + 0xC) = D_0035A5C8; return self; }
+void* func_002B68E0(void* self) { func_002B56A0(self); func_002B8898((u8*)self + 0x130); func_002B8700((u8*)self + 0x158); *(void**)((u8*)self + 0x154) = D_0035A270; *(void**)((u8*)self + 0x16C) = D_0035A2B0; *(void**)((u8*)self + 0xC) = D_0035A2D8; return self; }
+
 
 void* func_002B6940(u8* self) { func_002B5898(self); *(void**)(self+0xC) = &D_00355478; return self; }
 
@@ -629,6 +688,17 @@ void* func_002B6D90(u8* self) { func_002B5898(self); *(void**)(self+0xC) = &D_00
 
 void* func_002B6DC8(u8* self) { func_002B56A0(self); *(void**)(self+0xC) = &D_0035E020; return self; }
 
+extern void func_002B88B0(void*);
+extern u8 D_00353CC0[];
+extern u8 D_00352788[];
+extern u8 D_003646C8[];
+extern u8 D_0035E930[];
+extern u8 D_0035F0F8[];
+void* func_002B6E48(void* self) { func_002B88B0(self); *(void**)((u8*)self + 0x314) = D_00353CC0; *(void**)((u8*)self + 0xC) = D_00352788; return self; }
+void* func_002B6E88(void* self) { func_002B88B0(self); *(void**)((u8*)self + 0x314) = D_00353CC0; *(void**)((u8*)self + 0xC) = D_003646C8; return self; }
+void* func_002B6EC8(void* self) { func_002B88B0(self); *(void**)((u8*)self + 0x314) = D_00353CC0; *(void**)((u8*)self + 0xC) = D_0035E930; return self; }
+void* func_002B6F08(void* self) { func_002B88B0(self); *(void**)((u8*)self + 0x314) = D_00353CC0; *(void**)((u8*)self + 0xC) = D_0035F0F8; return self; }
+
 void* func_002B6F48(u8* self) { func_002B5328(self); *(void**)(self+0xC) = &D_003513B0; return self; }
 
 void* func_002B6F80(u8* self) { func_002B56A0(self); *(void**)(self+0xC) = &D_0035F4C8; return self; }
@@ -661,7 +731,6 @@ void* func_002B7258(u8* self) { func_002B58E8(self); *(void**)(self+0xC) = &D_00
 
 void* func_002B7290(u8* self) { func_002B56A0(self); *(void**)(self+0xC) = &D_003539A8; return self; }
 
-void* func_002B72C8(u8* self) { func_002B67D0(self); *(void**)(self+0xF4) = &D_0035A950; *(void**)(self+0x10C) = &D_003537B8; *(void**)(self+0xC) = &D_003537E0; return self; }
 
 void* func_002B7318(u8* self) { func_002B52F0(self); *(void**)(self+0xC) = &D_0034E970; return self; }
 
@@ -752,6 +821,9 @@ void* func_002B7C70(u8* self) { func_002B52F0(self); *(void**)(self+0xC) = &D_00
 void* func_002B7CA8(u8* self) { func_002B56A0(self); *(void**)(self+0xC) = &D_003521E0; return self; }
 
 void* func_002B7CE0(u8* self) { func_002B52F0(self); *(void**)(self+0xC) = &D_00357CF8; return self; }
+
+extern u8 D_00357B20[];
+void* func_002B7D18(void* self) { func_002606A0(self); *(void**)((u8*)self + 0xC) = D_00357B20; func_002B4FB0((u8*)self + 0x1D4); return self; }
 
 void* func_002B7D58(u8* self) { func_002B58E8(self); *(void**)(self+0xC) = &D_00351868; return self; }
 

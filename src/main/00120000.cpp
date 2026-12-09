@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
 struct ListNode_001229A8 { u8 pad0[0x0C]; ListNode_001229A8* next; };
 struct Input_001229A8 { s16 type; u8 pad2[2]; ListNode_001229A8* head; u8 pad8[4]; s32 count; };
 extern void func_0012BDD8(void*, s32);
 extern void func_0012B3B0(void*, void*);
 extern void* func_0012AF00(void*, void*);
+extern void* func_0012B1D8(void*, void*);
 extern void func_0012BC20(void*);
 s32 func_0011E100(s32 *, s32, s32, s32);
 extern s32 D_0036AE78;
@@ -21,7 +23,8 @@ extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 
 struct S4 { u8 pad[4]; s32 p; };
-extern void func_00122880(u8*,u8*,u8*,u8*,s32);
+extern void* func_00122880(void*, void*, void*, void*, s32);
+extern void func_002BA780(void*, void*);
 extern void func_00122220(void*,s32,s32);
 extern void func_0012AF00(void*, s32);
 extern void func_00122008(void*, s32, s32);
@@ -138,6 +141,13 @@ cleanup:
 
 void* func_00121F40(u8* self) { func_0012BDD8(self, 0x22); return self; }
 void* func_00121F70(u8* self) { func_0012BDD8(self, 0x22); return self; }
+void* func_00121FA0(void* self)
+{
+    s16 value = -1;
+    func_0012BDD8(self, 0x22);
+    func_0012BC20(&value);
+    return self;
+}
 void* func_001220F8(u8* self, s32 p1, s32 p2) { func_00122008(self, p2, 0); return self; }
 void* func_00122128(u8* self, s32 p1, s32 p2) { func_00122008(self, p2, 0x1); return self; }
 void* func_00122158(u8* self, s32 p1, s32 p2) { func_00122008(self, p2, 0x2); return self; }
@@ -157,6 +167,35 @@ void* func_001225F8(u8* a, s32 v, u8* b) { s32 x = *(s16*)b; *(u16*)a = 0x15; *(
 void* func_00122618(u8* a, s32 v, u8* b) { s32 x = *(s16*)b; *(u16*)a = 0x15; *(s32*)(a+4) = (x ^ 0x1F) == 0; return a; }
 void* func_00122668(u8* a, s32 v, u8* b) { s32 x = *(s16*)b; *(u16*)a = 0x15; *(s32*)(a+4) = (x ^ 0x20) == 0; return a; }
 void* func_00122808(void* a0, void*, S4* a2) { func_0012AF00(a0, (void*)(s64)a2->p); return a0; }
+struct Input_00122880 { u8 pad0[4]; u8* destination; s16 kind; u8 padA[2]; void* value; };
+void* func_00122880(void* self, void* unused1, Input_00122880* input, void* unused3, s32 type)
+{
+    u8* destination = input->destination;
+    if (type == 0x23)
+    {
+        func_0012B3B0(destination, &input->kind);
+    }
+    else
+    {
+        if (input->kind == 0x1D)
+            func_002BA780(destination + 0xC, input->value);
+        else
+            func_002BA780(destination + 0xC, 0);
+    }
+    func_0012BDD8(self, 0x22);
+    return self;
+}
+struct Nested_00122838 { u8 pad0[0xC]; void* value; };
+struct Input_00122838 { u8 pad0[4]; Nested_00122838* nested; };
+void* func_00122838(void* self, void* unused, Input_00122838* input)
+{
+    void* value = input->nested->value;
+    if (value == 0)
+        func_0012BDD8(self, 0);
+    else
+        func_0012B1D8(self, value);
+    return self;
+}
 void* func_001228F8(u8* a, u8* b, u8* c, u8* d) { func_00122880(a, b, c, d, 0x23); return a; }
 void* func_00122928(u8* a, u8* b, u8* c, u8* d) { func_00122880(a, b, c, d, 0x24); return a; }
 void* func_00122BA0(u8* self, s32 p1, s32 p2) { func_0012AF00(self, p2); return self; }

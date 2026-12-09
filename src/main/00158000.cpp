@@ -231,3 +231,22 @@ void func_0015BEF8(void* self)
     if (value - 1 < 2)
         func_0015C178(self, 0);
 }
+
+void func_00238978(void*);
+void func_001F4E20(s32);
+void func_001586C0(void*, s32);
+void func_00157B28(void* self)
+{
+    func_00238978(self);
+    func_001F4E20(*(s32*)(*(u8**)((u8*)self + 0x10) + 0x140));
+    func_001586C0(self, 0);
+}
+
+void func_00238980(void*);
+void func_001F4E48(s32);
+void func_00157B68(void* self)
+{
+    func_00238980(self);
+    func_001F4E48(*(s32*)(*(u8**)((u8*)self + 0x10) + 0x140));
+    func_001586C0(self, -1);
+}

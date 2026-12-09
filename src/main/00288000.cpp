@@ -108,3 +108,11 @@ void func_0028A818(u8* base, u8* ptr)
     s32 index = (adjusted - base) >> 7;
     *(s32*)(base + (index << 2) + 0x938) = 0;
 }
+
+s32 func_0028A838(void* first, void* second) {
+    f32 difference = *(f32*)first - *(f32*)((u8*)second + 4);
+    if (!(difference < 0.0f)) {
+        return 1;
+    }
+    return -1;
+}

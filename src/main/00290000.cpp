@@ -154,3 +154,11 @@ void func_00291CA8(s32 p0,s32 p1,s32 p2,s32 p3,s32 p4,s32 p5,s32 p6) { s32 buf[7
 void func_00291CE8(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6) { s32 buf[7]; buf[0]=p0; buf[1]=p1; buf[2]=p2; buf[3]=p3; buf[4]=p4; buf[5]=p5; buf[6]=p6; func_002914C0(0x4C,0x1C,buf,0,0); }
 void func_00291D30(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7, u64 p8) { s32 buf[7]; buf[0]=p0; buf[1]=p1; buf[2]=p2; buf[3]=p3; buf[4]=p4; buf[5]=p5; buf[6]=p6; func_002914C0(0x4C,0x1C,(Arg3_00291D30*)buf,p7,p8); }
 void func_00291D90(s32 p0,s32 p1,s32 p2,s32 p3,s32 p4,s32 p5) { s32 buf[4]; buf[0]=p0;buf[1]=p1;buf[2]=p2;buf[3]=p3; func_002914C0(0x68, p2+0xC, buf, p4, p5); }
+
+void func_001C7CC8(s32);
+void func_00290400(s32 self)
+{
+    func_001C7CC8(self);
+    if (*(s32*)((u8*)self + 0x44) != -1)
+        *(s32*)((u8*)self + 0x44) = -1;
+}

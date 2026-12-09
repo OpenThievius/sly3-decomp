@@ -214,6 +214,18 @@ void* func_00129A90(void* output, void* root, s32 key, void* value)
     return output;
 }
 
+s32 func_00129B18(void* root, s32 key, s32 recurse, void* destination)
+{
+    void* found = func_00129B58(root, key, recurse);
+    if (found != 0)
+    {
+        if (destination != 0)
+            func_0012B3B0(destination, found);
+        return 1;
+    }
+    return 0;
+}
+
 void* func_00129B58(State_00129B58* self, s32 key, s32 recurse)
 {
     self->active = 1;
@@ -482,7 +494,6 @@ Counted_12B1F8* func_0012B1F8(Counted_12B1F8* self, s32* count)
     return self;
 }
 
-
 extern void* func_00129B18(void*, void*, s32, void*);
 
 void* func_001283D0(void* a0, void* a1, void* a2) ;
@@ -506,3 +517,17 @@ void* func_0012B6C8(u8* s, u8* v) { *(u16*)(v+2) = *(u16*)(v+2) + 1; func_0012BC
 void* func_0012B718(u8* s, u8* v) { *(s32*)(v+0) = *(s32*)(v+0) + 1; func_0012BC20(s); *(s32*)(s+4)=(s32)v; *(s16*)s=0x1E; return s; }
 
 void* func_0012B7C8(u8* s, u8* v) { *(s32*)(v+0) = *(s32*)(v+0) + 1; func_0012BC20(s); *(s32*)(s+4)=(s32)v; *(s16*)s=0x20; return s; }
+
+struct Value_0012BA98 { s16 type; u8 pad2[2]; union { s32 integer; f32 real; } value; };
+Value_0012BA98* func_0012BA98(Value_0012BA98* destination, Value_0012BA98* source)
+{
+    if (source->type == 0x13)
+        func_0012AF00(destination, source);
+    else
+    {
+        f32 real = source->value.real;
+        destination->type = 0x13;
+        destination->value.integer = (s32)real;
+    }
+    return destination;
+}

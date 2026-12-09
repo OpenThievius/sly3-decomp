@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+
 s32 func_0011B0C0(s32 *, s32);
 extern s32 D_00479994;
 s32 func_00138F78(s32, s32);
@@ -10,13 +12,15 @@ s32 func_0013AE08(s32, s32);
 s32 func_0013B398(s32, s32);
 s32 func_0013CD10(s32 *, void *);
 extern s32 D_00475480;
+extern void func_001A93C8(void*, s32, s32);
+extern void func_001A9420(void*, s32, s32);
 s32 func_0011AF38(void *, s32);
 s32 func_002BB7F0();
 s32 func_002BBF40(void *, s32);
 s32 func_002BBFA8(s32);
 s32 func_0012B0F0(s32 *, s32);
 s32 func_0012BC20(s32 *);
-s32 func_0024AD00(s32 *, s32, s32, s32 *);
+s32 func_0024AD00(s32 *, s32, s32, s32 *, ...);
 s32 func_0013B100(s32 *);
 s32 func_0013B298(s32 *);
 s32 func_0012B088(s32 *, s32);
@@ -45,12 +49,30 @@ extern void func_0013CD10(void*,void*);
 extern void func_0023C580(void*);
 void func_00139510(u8* a, s32 v);
 void func_00139260(u8* self);
+extern void func_0023E110(void);
+extern void* func_00129B58(void*, s32, s32);
+extern void func_0015DCD0(void*, void*, u64, s32);
+struct __attribute__((packed)) PackedU64_00139388 { u64 value; };
+extern PackedU64_00139388 D_0031F9F0;
 void func_0013AFA8(u8* self, s32 arg);
 void func_00138BA8(Self_BA8* self, s32 val);
 void func_00139228(u8* s);
 void func_00139A98(u8* s, s32 v);
 s32 func_00138AC8(s32 arg0) {
     return func_0011B0C0(&D_00479994, arg0) == 0;
+}
+
+void func_00138AF0(void* self, void* value)
+{
+    if (func_00138AC8((s32)self) != 0)
+        return;
+    if (value == *(void**)((u8*)self + 0x58))
+        return;
+    if (value != 0)
+        func_001A93C8(&D_00475480, -1, 3);
+    else
+        func_001A9420(&D_00475480, -1, 3);
+    *(void**)((u8*)self + 0x58) = value;
 }
 
 void func_00138B68(void* self, f32 x)
@@ -67,6 +89,16 @@ void func_001390B0(void) {
 
 void func_00139208(void) {
     func_001390D0(1, 0xFFFF);
+}
+
+void func_00139388(void* self)
+{
+    func_0023E110();
+    void* root = *(void**)self;
+    if (root == 0)
+        return;
+    if (func_00129B58(root, 5, 1) != 0)
+        func_0015DCD0(&D_00475480, self, D_0031F9F0.value, 0);
 }
 
 void func_00139590(void *obj)
@@ -253,6 +285,36 @@ void func_0013BEF8(s32 arg0, s32 arg1) {
 void func_00138BA8(Self_BA8* self, s32 val) { Node_BA8* n = self->f34; if (n == 0) return; n->fC = val; for (;;) { func_0028EE98(n->f4, n->f8); n = n->f28; if (n == 0) break; n->fC = val; } }
 void func_00139228(u8* s) { func_0023AE08(s); s64 v = *(s64*)(s+0x128); *(s64*)(s+0x128) = v | 4; }
 void func_00139260(u8* self) { func_0023C580(self); if ((*(s32*)(self+0xD8))) func_0013CD10(&D_00475480, self); }
+
+void func_00139538(void* self, void* input)
+{
+    u32 count = *(u32*)((u8*)self + 0x130);
+    if (count < 4 && input != 0) {
+        u8* entries = (u8*)self + 0x134;
+        *(s32*)(entries + count * 4) = *(s32*)((u8*)input + 0x18);
+        *(s32*)((u8*)self + 0x130) = count + 1;
+        func_0013CD10(&D_00475480, self);
+    }
+}
+
+extern void func_0011B028(void*, void*);
+
+void func_001399A0(void* self)
+{
+    u8* base = *(u8**)((u8*)self + 0x10) + 0x10EC;
+    if (func_0011B0C0((s32*)base, (s32)self) != 0)
+        func_0011B028(base, self);
+}
+
+extern void func_0011AF90(void*, void*);
+
+void func_001399F0(void* self)
+{
+    u8* base = *(u8**)((u8*)self + 0x10) + 0x10EC;
+    if (func_0011B0C0((s32*)base, (s32)self) == 0)
+        func_0011AF90(base, self);
+}
+
 void func_00139510(u8* a, s32 v) { u32 n = *(u32*)(a+0x130); if (n < 0x4) { *(s32*)(a + (n<<2) + 0x134) = v; *(u32*)(a+0x130) = n + 1; } }
 void func_00139A98(u8* s, s32 v) { s32 r = func_00139A40(v); *(s32*)(s+0x40) = r; }
 void func_0013AFA8(u8* self, s32 arg) { func_0013B078(self); if (arg & 1) func_001D2818(self); }
@@ -274,4 +336,49 @@ s32 func_0013ADE0(void* self)
     if (*(s32*)(bytes + 0x18) == 0 || *(s32*)(bytes + 0x28) != 0)
         result = 1;
     return result;
+}
+
+void func_0013B640(s32 object, s32 arg1, f32 value)
+{
+    u8 storage[0x20];
+    s32* local = (s32*)(storage + 0x10);
+    *(s16*)storage = 0x14;
+    *(f32*)(storage + 4) = value;
+    func_0024AD00(local, object, arg1, (s32*)storage);
+    func_0012BC20(local);
+    func_0012BC20((s32*)storage);
+}
+
+void func_0013B750(s32 object, s32 arg1, s32 arg2)
+{
+    u8 storage[0x20];
+    s32* local = (s32*)(storage + 0x10);
+    s32* args = (s32*)storage;
+    args[1] = arg2;
+    *(s16*)storage = 0x13;
+    func_0024AD00(local, object, arg1, args);
+    func_0012BC20(local);
+    func_0012BC20(args);
+}
+
+extern s32 func_0012B218(void*, s32);
+void func_0013B808(s32 object, s32 arg1)
+{
+    u8 scratch[0x10];
+    s32 local[4];
+    func_0012B218(scratch, 0);
+    func_0024AD00(local, object, arg1, (s32*)scratch);
+    func_0012BC20(local);
+    func_0012BC20((s32*)scratch);
+}
+
+extern s32 func_001296F0(void*);
+extern s32 func_0012B3B0(void*, void*);
+void func_0013B9A0(s32 unused0, s32 unused1, s32 unused2, void* object)
+{
+    u8 local[0x10];
+    func_001296F0(local);
+    if (object)
+        func_0012B3B0(object, local);
+    func_0012BC20((s32*)local);
 }

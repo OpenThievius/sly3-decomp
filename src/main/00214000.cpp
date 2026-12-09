@@ -1,6 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+struct State_00215160 { u8 pad0[0x1D4]; u8* base; s32 count; u8* current; };
+void func_00215160(State_00215160* self, s32 value)
+{
+    s32 index = self->count;
+    if (index < 4)
+    {
+        u8* item = self->base + index * 0x2C;
+        self->count = index + 1;
+        self->current = item;
+        *(s32*)item = value;
+    }
+}
+
 s32 func_00216020(s32);
 s32 func_00217040(s32);
 s32 func_002179A0(s32);

@@ -1,5 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern u8 D_00475490[];
+
+void func_001C7500(u8* self, void** first, void** second)
+{
+    if (self != 0)
+    {
+        *first = self + 0x54;
+        *second = self + 0x60;
+    }
+    else
+    {
+        *first = D_00475490;
+        *second = D_00475490 + 0xC;
+    }
+}
+
 s32 func_001C4718(s32, s32);
 s32 func_001C4DC0(s32, s32);
 s32 func_0017E1B8(s32 *, s32, s32, s32);
@@ -179,6 +195,13 @@ void func_001C5510(u8* a, f32 v) { *(f32*)(a+0x140) = v; func_001C5868(a); }
 void func_001C5530(u8* a, f32 v) { *(f32*)(a+0x144) = v; func_001C5868(a); }
 void func_001C54F0(void* self, Quad_001C54F0 value) { *(Quad_001C54F0*)((u8*)self + 0xE0) = value; func_001C5868(self); }
 void func_001C5550(u8* a, u8* b) { *(Q*)(a+0x154) = *(Q*)b; func_001C5868(a); }
+
+void func_001C54B0(void* self, s32 value)
+{
+    func_001C5A40((s32)self);
+    *(s32*)((u8*)self + 0xD0) = value;
+    func_001C5868(self);
+}
 void* func_001C7068(u8* self, s32 value) { u32 n = *(u32*)self; if (n >= 0x10) return D_00370AD0; *(u32*)self = n + 1; u8* p = self + (0x1C * n + 4); func_00292034(p, 0, 0x1C); *(s32*)p = value; return p; }
 void func_001C74B0(u8* self) { func_0015AD18(&D_00475480, *(void**)(self + 0x14)); func_0011E1F0(((u8*)&D_00475480) + 0x3BCC, *(void**)(self + 0x14)); *(void**)(self + 0x14) = 0; }
 s32 func_001C7D60(void* a0) { if (func_0013B500(a0, 0x2F) != 0) return (s32)a0; return *(s32*)((char*)a0 + 0x10); }

@@ -272,3 +272,11 @@ s32 func_00259B78(void* a0, void* a1) { if ((*(u64*)((char*)a1 + 0x18) & 0x10000
 void func_00259D10(S_259* self) { if (self->fC == 0) { func_00259CA8(self, 0); } self->fC = self->fC + 1; }
 
 void func_0025A288(u8* self, s32 arg) { func_0025A400(self); if (arg & 1) func_001D2818(self); }
+
+void func_00259F88(void*, s32);
+void func_00259D80(void* self)
+{
+    *(s32*)((u8*)self + 4) = -1;
+    *(s32*)((u8*)self + 0x10) = 1;
+    func_00259F88(self, 0);
+}

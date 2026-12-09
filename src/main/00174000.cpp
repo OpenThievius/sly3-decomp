@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern u8 D_00321240[];
+
+void* func_00175240(s32 index)
+{
+    if (index == -1)
+        return 0;
+    return D_00321240 + (index << 3);
+}
 
 s32 func_001742B0(s32, s32);
 s32 func_001749A8(s32, s32);
@@ -18,7 +26,7 @@ s32 func_00177330(s32, s32);
 s32 func_001F4950(s32 *, s32);
 extern s32 D_00475480;
 s32 func_00168AB0(void *, s32, s32, s32);
-void *func_001750B0();
+void *func_001750B0(s32 id);
 s32 func_0013BD88(s32, void *);
 s32 func_0029F158();
 s32 func_0029FA38(s32);
@@ -85,14 +93,14 @@ s32 func_00174FF8(s32 arg0, s32 arg1) {
 s32 func_001751C0(void *self, void * unused, s32 value)
 {
     s32 result;
-    void *object = func_001750B0();
+    void *object = func_001750B0((s32)self);
     s32 kind = *(s32 *)((char *)object + 0x448);
     result = func_00168AB0(object, 1, (kind == 0 ? 3 : 2), value);
     return result;
 }
 
 void func_00175208(s32 arg0, s32 arg1, s32 arg2) {
-    func_00168AB0(func_001750B0(), 2, 2, arg2);
+    func_00168AB0(func_001750B0(arg0), 2, 2, arg2);
 }
 
 void func_001757B0(void) {
@@ -197,9 +205,30 @@ void func_001748B8(S_174828* self) ;
 
 void func_00174550(S_174000* self, u32* out1, u32* out2) ;
 
+extern u8 D_0036B118[];
+
+extern void* func_001D25B0(void*);
+
+void func_001744E8(void* self, s32 arg1)
+{
+    s32 local[2];
+    s32 shifted = arg1 << 4;
+    local[0] = shifted;
+    local[1] = 0x10;
+    void* result = func_001D25B0(local);
+    *(s32*)((u8*)self + 0xC) = (s32)result;
+    *(s32*)self = (s32)result + shifted;
+    *(s32*)((u8*)self + 4) = (s32)result;
+}
+
 void func_00174538(s32 p0, s32 p1, s32 p2) { *(s32*)((u8*)(p0) + 0x4) = p2; *(s32*)((u8*)(p0) + 0xC) = p2; *(s32*)((u8*)(p0) + 0x0) = (p2 + (p1 << 4)); }
 
 void func_00174550(S_174000* self, u32* out1, u32* out2) { func_001748F8(self); func_001746A8(self); if (out1) *out1 = ((u32)(self->cur - (u8*)self->f4)) >> 4; if (out2) *out2 = self->f4; func_001744C0(self); }
+
+void func_001745C8(S_174000* self, u32* arg1, u32* out1, u32* out2)
+{
+    func_00174600(self, D_0036B118, arg1, out1, out2);
+}
 
 void func_00174600(S_174000* self, void* a1, u32* out1, u32* out2, u32* out3) { func_001748F8(self); func_001746A8(self); u32 n = ((u32)(self->cur - (u8*)self->f4)) >> 4; if (out1) *out1 = n; if (out2) *out2 = self->f4; if (out3) *out3 = func_00117BF0(a1, n << 4, self->f4, 4); func_001744C0(self); }
 
@@ -209,6 +238,46 @@ void func_001748B8(S_174828* self) { func_001748F8(self); u8* p = self->cur; sel
 
 s32 func_00175098(s32 i) { return *(s32*)((u8*)D_00321188 + (i << 2)); }
 
+extern s32 func_00175070(s32);
+struct Table_001750B0 { u8 pad0[0x3EBC]; void* values[1]; };
+void* func_001750B0(s32 id)
+{
+    s32 index = func_00175098(func_00175070(id));
+    return ((Table_001750B0*)&D_00475480)->values[index];
+}
+
 void* func_001750E8(s32 i) { extern u8 D_003211C0[]; if (i == -1) return 0; return D_003211C0 + (i<<3); }
 
 void func_00175870(S_00175870* self, s32 arg) { D_0036AEAC = self->field64; if (arg & 1) func_001D2818(self); }
+
+struct __attribute__((packed)) Unaligned_00174000
+{
+    u64 value;
+};
+extern void func_0028FE20(void*);
+void func_00174000(void* self)
+{
+    Unaligned_00174000 value = *(Unaligned_00174000*)((u8*)self + 0xF4);
+    func_0028FE20(self);
+    *(Unaligned_00174000*)((u8*)self + 0xF4) = value;
+}
+
+extern void func_001D2820(void*, s32, s32);
+void func_00174868(void* self, s32 index, s32 arg2)
+{
+    u8** cursor = (u8**)((u8*)self + 0xC);
+    func_001D2820(*cursor, arg2, index);
+    *cursor += index * 0x10;
+}
+
+struct __attribute__((packed)) Unaligned_00177290
+{
+    u64 value;
+};
+extern void func_001C8BF0(void*);
+void func_00177290(void* self)
+{
+    Unaligned_00177290 value = *(Unaligned_00177290*)((u8*)self + 0x40);
+    func_001C8BF0(self);
+    *(Unaligned_00177290*)((u8*)self + 0x40) = value;
+}

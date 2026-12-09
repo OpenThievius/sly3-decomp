@@ -13,6 +13,7 @@ s32 func_00235EC8();
 extern s32 D_00479D98;
 s32 func_00236D58(s32, s32);
 s32 func_001D2898(s32, s32, s32);
+extern f32 D_0036BB98;
 
 void func_00235D50(s32 *arg0) {
     func_001D2898(arg0[2], arg0[1], arg0[0]);
@@ -47,6 +48,15 @@ void func_00236E90(void) {
     func_00236D58(1, 0xFFFF);
 }
 
+s32 func_00237120(void* self) {
+    f32* value = (f32*)((u8*)self + 0x10);
+    if (*value != D_0036BB98) {
+        *value = D_0036BB98;
+        return 1;
+    }
+    return 0;
+}
+
 void func_00237150(void) {
 
 }
@@ -59,6 +69,14 @@ s32 func_00237348(void* a0, void* a1)
 {
     s32 v = *(s32*)((char*)a1 + 0x0);
     return (v ^ *(s32*)((char*)a0 + 0x14)) == 0;
+}
+
+f32 func_002374F8(void* self) {
+    f32 scale = *(f32*)((u8*)self + 0x60);
+    f32 first = (f32)*(s32*)((u8*)self + 0x1C) / scale;
+    f32 second = *(f32*)((u8*)self + 0x64) / scale;
+    f32 total = first + *(f32*)((u8*)self + 0x68);
+    return second / total;
 }
 
 void func_00237DD8(void* self, f32 first, f32 second)

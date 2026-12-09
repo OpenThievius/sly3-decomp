@@ -1,5 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+typedef long long Quad_001A6CA8 __attribute__((vector_size(16)));
+struct Object_001A6CA8
+{
+    u8 pad0[0x20];
+    Quad_001A6CA8 value20;
+    Quad_001A6CA8 value30;
+    u8 pad40[4];
+    s32 value44;
+    u8 pad48[0x54 - 0x48];
+    s32 value54;
+};
+struct State_001A6CA8
+{
+    u8 pad0[0x10];
+    s32 value10;
+    u8 pad14[0x44 - 0x14];
+    Object_001A6CA8* object;
+};
 s32 func_001A4CD0(s32, s32);
 s32 func_00238978();
 s32 func_001A5038(s32, s32);
@@ -113,6 +131,19 @@ s32 func_001A6DD0(const float* a, const float* b)
     return a[4] < b[4] ? 1 : 0;
 }
 
+Quad_001A6CA8 func_001A6CA8(State_001A6CA8* self)
+{
+    Object_001A6CA8* object = self->object;
+    if (object->value54 == 4)
+    {
+        if (object->value44 == self->value10)
+        {
+            return object->value20;
+        }
+    }
+    return object->value30;
+}
+
 void func_001A7720(void) {
     func_001A75E8(1, 0xFFFF);
 }
@@ -136,3 +167,19 @@ void func_001A5CB0(S_1A5CB0* a0, void* a1, void* a2, void* a3) { func_0012F378(a
 void func_001A5CE0(s32 p0) { func_0012F288(); *(s32*)((u8*)(*(s32*)((u8*)(p0) + 0x8)) + 0xA8) = *(s32*)((u8*)(p0) + 0x1C); }
 void func_001A64A8(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x33); f32 f = D_003222A0; *(s32*)(s+0x30) = -1; *(f32*)(s+0x38) = f; *(f32*)(s+0x40) = f; }
 u8* func_001A7B20(s32 i) { return D_00345098 + (i << 4); }
+
+extern void func_00252FC0(s32, s32);
+
+void func_001A4FF8(void* self)
+{
+    func_00238980();
+    func_001A5038((s32)self, -1);
+    func_00252FC0(*(s32*)((u8*)self + 0x10), 0x34);
+}
+
+void func_001A4C90(void* self)
+{
+    func_00238980();
+    func_001A4CD0((s32)self, -1);
+    func_00252FC0(*(s32*)((u8*)self + 0x10), 0x2C);
+}

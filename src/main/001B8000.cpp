@@ -16,3 +16,24 @@ f32 func_001BBC00(u8* self, s32 index, f32 a2, f32 a3)
         return a2 + a3;
     return (a2 + a3) + 1000.0f;
 }
+
+void* func_001BD718(void* self, void* out)
+{
+    s32 index = *(s32*)((u8*)self + 0x1C);
+    void* result;
+    switch (index) {
+    case 12:
+    case 13:
+    case 14:
+        result = *(void**)(*(u8**)self + 0x560);
+        break;
+    case 18:
+        result = *(void**)((u8*)self + 0x74);
+        break;
+    default:
+        result = *(void**)((u8*)self + 0x70);
+        break;
+    }
+    *(s32*)out = 0;
+    return result;
+}

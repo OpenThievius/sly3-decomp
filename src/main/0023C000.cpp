@@ -8,6 +8,15 @@ s32 func_0018FF30(s32);
 s32 func_0011B028(s32 *, void *);
 s32 func_0023DCF0();
 extern s32 D_00479950;
+void func_0023C4D0(void);
+
+void func_0023C4A0(void* self, f32 value) {
+    void* object = *(void**)((u8*)self + 0xD8);
+    f32 old = *(f32*)((u8*)object + 0xD0);
+    f32 scaled = value / old;
+    *(f32*)((u8*)object + 0xD0) = old * scaled;
+    func_0023C4D0();
+}
 
 void func_0023CCA8(void) {
 
@@ -65,6 +74,15 @@ void func_0023EDD8(void) {
 
 s32 func_0023EDE0(void) {
     return 0;
+}
+
+s32 func_0023FC68(void* self) {
+    void* object = *(void**)((u8*)self + 0xDC);
+    if (object == 0) {
+        return 1;
+    }
+    s64 flags = *(s64*)((u8*)object + 0x70);
+    return (s32)((flags << 30) >> 32) & 1;
 }
 
 s32 func_0023FD98(void* self)

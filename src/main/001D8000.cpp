@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+struct State_001DA768 { u8 pad0[0x10]; u8* object; u8 pad14[0x28]; f32 value; };
+s32 func_001DA768(State_001DA768* self)
+{
+    f32 difference = *(f32*)(self->object + 0x10F8) - self->value;
+    return __builtin_fabsf(difference) < 50.0f;
+}
+
 s32 func_001D8B40(s32, s32);
 s32 func_00238980();
 s32 func_001D9940(s32);

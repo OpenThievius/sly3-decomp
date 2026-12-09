@@ -8,7 +8,15 @@ s32 func_00135D30(s32, s32);
 s32 func_00137738(s32, s32);
 s32 func_001355C8(void *, s32);
 s32 func_00238978();
+extern void func_001C7340(void*);
+extern void func_0011AF38(void*, s32);
 s32 func_002541F8(s32, s32);
+extern s32 func_00257F20(s32);
+extern void func_00134860(void*, s32);
+void func_001353D0(s32);
+extern void func_00135288(void*);
+extern void func_00134860(void*, s32);
+extern f32 D_0036BB98;
 s32 func_00238980();
 s32 func_00252FC0(s32, s32);
 s32 func_00135A50(void *, s32);
@@ -20,6 +28,26 @@ s32 func_001519C8();
 extern s32 D_0036B118;
 f32 *func_00136880();
 
+void func_001344D8(void* self)
+{
+    func_00238978();
+    func_002541F8(*(s32*)((u8*)self + 0x10), *(s32*)((u8*)self + 0x38));
+    if (func_00257F20(*(s32*)((u8*)self + 0x10)) != 0)
+        func_00134860(self, 1);
+    else
+        func_00134860(self, 0);
+    func_00135288(self);
+    *(f32*)((u8*)self + 0x3C) = D_0036BB98;
+}
+
+void func_00134548(void* self)
+{
+    func_00238980();
+    func_00134860(self, -1);
+    func_001353D0((s32)self);
+    func_00252FC0(*(s32*)((u8*)self + 0x10), 0x2B);
+}
+
 s32 func_00134AB8(void* p)
 {
 	s32 v = *(s32*)((char*)p + 0x30);
@@ -29,6 +57,16 @@ s32 func_00134AB8(void* p)
 		}
 	}
 	return 0;
+}
+
+f32 func_00134B98(u8* self, f32 value)
+{
+    s32 type = *(s32*)(self + 0x30);
+    if (type == 1)
+        return 2.0f;
+    if (type != 2)
+        return 0.0f;
+    return value * 14.0f + 2.0f;
 }
 
 void func_001353D0(s32 arg0) {
@@ -66,6 +104,20 @@ void func_00135840(char *self)
 
 void func_00135E68(void) {
     func_00135D30(1, 0xFFFF);
+}
+
+void func_00135E88(void* self)
+{
+    func_001C7340(self);
+    func_0011AF38((u8*)self + 0x40, 0x2C);
+    *(f32*)((u8*)self + 0x68) = 1.0f;
+    *(f32*)((u8*)self + 0x70) = 1.0f;
+    s32* vector = (s32*)((u8*)self + 0x70);
+    vector[1] = 0;
+    vector[2] = 0;
+    *(f32*)((u8*)self + 0x84) = 1.0f;
+    *(s32*)((u8*)self + 0x80) = 0;
+    *(s32*)((u8*)self + 0x3C) |= 0x80;
 }
 
 void func_00135EE8(char *self, s32 arg1)
@@ -177,6 +229,29 @@ void func_001357C8(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0
 void func_00135F80(s32 p0) { *(s32*)((u8*)(p0) + 0xA8) = 0; *(s32*)((u8*)(p0) + 0x4C) = 0; *(s32*)((u8*)(p0) + 0x50) = 0; *(s32*)((u8*)(p0) + 0x54) = 0; *(s32*)((u8*)(p0) + 0x58) = 0; *(s32*)((u8*)(p0) + 0x88) = 0; *(s32*)((u8*)(p0) + 0x8C) = 0; *(s32*)((u8*)(p0) + 0x90) = 0; *(s32*)((u8*)(p0) + 0x94) = 0; *(s32*)((u8*)(p0) + 0x98) = 0; *(s32*)((u8*)(p0) + 0x9C) = 0; }
 
 s32 func_00137428(s32 p0, s32 p1, s32 p2) { s32 local; func_00136908(p0,p1,p2,&local); return local; }
+
+extern void func_002BBEC8(void*, s32);
+struct Node_00137448 { u8 pad0[0x18]; s32 key; u8 pad1c[0x10]; Node_00137448* next; };
+struct List_00137448 { u8 pad0[0x40]; Node_00137448* head; };
+Node_00137448* func_00137448(List_00137448* self, s32 key)
+{
+    s32 scratch[4];
+    Node_00137448* node = self->head;
+    if (node != 0)
+    {
+        do
+        {
+            if (node->key == key)
+            {
+                func_002BBEC8(scratch, 2);
+                return node;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    func_002BBEC8(scratch, 2);
+    return 0;
+}
 
 void func_001378A0(u8* self) { s32 v = *(s32*)(self + 0x10) - 1; *(s32*)(self + 0x10) = v; if (v > 0) return; func_002BAA50(self, 0); func_002BBF40(self + 4, 0); func_0013BDE0(self); func_0011E1F0(D_004799A0, self); }
 

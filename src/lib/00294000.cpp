@@ -125,3 +125,13 @@ s32 func_00297DC0(s32 a0, s32 a1, s32 a2)
     s32 result;
     return func_00297BB8(a0, a1, a2, &result);
 }
+
+void func_00296778(void);
+void func_002936E0(s32);
+extern s32 D_0034A6A4;
+s32 func_002967D0(void)
+{
+    func_00296778();
+    func_002936E0(D_0034A6A4);
+    return 0;
+}

@@ -177,3 +177,16 @@ void func_001F3BC8(s32 arg0, s32 arg1) {
 void* func_001F0E88() { return &D_00324FE0; }
 void func_001F3BF8(u8* s) { func_0023C580(s); s32 local[2]; local[0]=0x14; local[1]=0x10; void* p = func_001D2538(local); *(void**)(s+0x140)=p; func_001F4E10(p, s); }
 void func_001F3D10(u8* self, u8* p1) { func_0011B028(self + 0x158, p1); func_00292034(p1, 0, 0x70); }
+
+void func_001F1780(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x494);
+    if (count <= 0 || *(s32*)(self + 0x4A0)) {
+        *(s32*)(self + 0x494) = count + 1;
+        u8* record = self + 0x414 + count * 16;
+        *(s32*)(record + 0x0) = value;
+        *(s32*)(record + 0x4) = 0;
+        *(s32*)(record + 0x8) = -1;
+        *(s32*)(record + 0xC) = 1;
+    }
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 s32 func_0021EB88();
-s32 func_00220E58(s32);
+void func_00220E58(s32);
 s32 func_00221B40();
 s32 func_00150630(s32 *, s32);
 s32 func_00222410(s32);
@@ -52,6 +52,14 @@ void func_00222800(u8* a);
 void func_00220E28(s32 arg0) {
     func_0021EB88();
     func_00220E58(arg0);
+}
+
+void func_00220E58(s32 self) {
+    *(s32*)((u8*)self + 0x50) = -1;
+    *(f32*)((u8*)self + 0x54) = D_0036BBD8;
+    *(s32*)((u8*)self + 0x12C) = -1;
+    *(s32*)((u8*)self + 0x130) = -1;
+    *(s32*)((u8*)self + 0x134) = -1;
 }
 
 s32 func_00221A20(char *self)

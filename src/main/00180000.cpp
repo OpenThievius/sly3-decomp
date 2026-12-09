@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+struct State_00181888
+{
+    s32 type;
+    u8 pad4[4];
+    u8* data;
+};
 s32 func_0017FFD0(s32, s32);
 s32 func_00180460(s32, s32);
 s32 func_00238978();
@@ -322,6 +328,19 @@ void func_00183D60(void) {
 
 
 void func_001813E8(u8* a, u8* b) { *(P*)(a+0x16C) = *(P*)b; *(P*)(a+0x164) = *(P*)(a+0x16C); }
+void func_00181888(State_00181888* self, s32 value, s32 offset)
+{
+    u16 narrowed = (u16)value;
+    switch (self->type)
+    {
+    case 0:
+        self->data[offset] = (u8)narrowed;
+        break;
+    case 1:
+        *(u16*)(self->data + offset * 2) = narrowed;
+        break;
+    }
+}
 void func_00181F30(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x2D); *(s32*)(s+0x30) = -1; }
 void func_00182BE0(void) { func_00293380(5, (void*)func_0018DE80, 0); func_00293DF8(5); D_0036C684 = func_00271B20(0, 2); D_0036C688 = func_00271B20(2, 2); func_0011AF38(&D_0036C658, 0x444); func_0011AF38(&D_0036C668, 0x1090); func_00294260(D_00349F8C, 0); }
 void func_00183000() { func_00292034(D_0036C698, 0, 0x3C); D_0036C694 = 0; D_0036C674 = 0; }
@@ -333,3 +352,6 @@ void func_00181290(void* self)
     u32 index = *(u32*)self;
     ((void**)D_0036C2D0)[index] = self;
 }
+
+extern s32 func_00180850(s32);
+extern u8 D_0036C2D0[];

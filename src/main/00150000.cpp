@@ -1,6 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+typedef struct __attribute__((packed)) { u64 value; } Unaligned_00152390;
+extern void func_0024D9A8(s32);
+
+void func_00152390(void* self)
+{
+    Unaligned_00152390 saved = *(Unaligned_00152390*)((u8*)self + 0x318);
+    func_0024D9A8((s32)self);
+    *(Unaligned_00152390*)((u8*)self + 0x318) = saved;
+}
+
+
 void func_001520C0(s32,s32);
 s32 func_0011B028(s32 *, s32);
 s32 func_0023CE08();
@@ -36,6 +47,10 @@ s32 func_001C3EC8(void *, s32);
 s32 func_001F42E8(void *, s32);
 s32 func_001F4350(s32, s32);
 extern s32 D_00468D08;
+extern void* D_002EDE48[];
+extern u8 D_00320400[];
+extern void* D_002EDEE8[];
+extern u8 D_00320410[];
 
 void func_00150478(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -81,6 +96,24 @@ void func_00150478(s32 arg0, s32 arg1) {
 
 void func_001505B0(void) {
     func_00150478(1, 0xFFFF);
+}
+
+void* func_001505D0(s32 index)
+{
+    if (index == -1)
+    {
+        return D_00320400;
+    }
+    return D_002EDE48[index];
+}
+
+void* func_00150600(s32 index)
+{
+    if (index == -1)
+    {
+        return D_00320410;
+    }
+    return D_002EDEE8[index];
 }
 
 void func_001520C0(s32 arg0, s32 arg1) {

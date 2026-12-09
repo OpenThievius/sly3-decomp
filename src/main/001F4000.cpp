@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
 s32 func_00169BF8(s32);
 s32 func_00274710(s32, s32, s32, s32);
 s32 func_001F5988(s32, s32);
@@ -194,3 +195,17 @@ void func_001F4E98(S_1F4E20* self) { self->fC = self->fC - 1; func_001F4EC0(self
 void func_001F5B28(S_1F5B28* a0) { func_00238978(a0); func_001854C8((u8*)&D_0036C700, 0x1A, a0->x10); func_00170360(((T_1F5B28*)a0->x10)->x10D0); func_001F5C58(a0); func_001F6148(a0, 0, 0); }
 void func_001F5B88(S_1F5B88* a0) { func_00238980(a0); func_001F6148(a0, -1, 0); func_001F5CC8(a0); ((T_1F5B88*)a0->x10)->x164 = a0->x3C; func_001854C8((u8*)&D_0036C700, 0x1B, a0->x10); func_00252FC0(a0->x10, 0x41); ((T_1F5B88*)a0->x10)->x1B8 = 0; }
 void func_001F66D8(u8* self, s32 a1) { func_0023F400(self, a1); u32 obj = *(u32*)(self + 0xC); s16 off = *(s16*)(obj + 0x1C0); obj = *(u32*)(obj + 0x1C4); ((Fn_1F66D8)obj)(self + off, a1, self + 0x160); }
+
+extern u8 D_0036E740[];
+void func_001F4AD0(s32 unused, s32 index)
+{
+    func_001F4B30(D_0036E740 + index * 0x11C0);
+}
+
+s32 func_001F4430(void*);
+void func_001F4438(void*, s32);
+void func_001F4460(void* self, s32 value)
+{
+    *(s32*)((u8*)self + 0x178) = value;
+    func_001F4438(self, func_001F4430(self));
+}

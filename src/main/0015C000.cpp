@@ -1,5 +1,33 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+u8* func_0015D0B8(u8* self)
+{
+    u64 flags = *(u64*)(self + 0x28);
+    u8* result = 0;
+    if ((flags & 0x1000000000000000ULL) != 0)
+    {
+        if (self != 0)
+        {
+            result = self + 0x210;
+        }
+    }
+    return result;
+}
+
+void func_0015E348(u8* self, s32 value0, s32 value1)
+{
+    s32 count = *(s32*)(self + 0x44);
+    if (count < 0x100)
+    {
+        u8* entries = *(u8**)(self + 0x48);
+        u8* entry = entries + count * 12;
+        *(s32*)(entry + 0) = value0;
+        *(s32*)(entry + 4) = value1;
+        *(s32*)(self + 0x44) = *(s32*)(self + 0x44) + 1;
+    }
+}
+
 s32 func_0025D350(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_00475480;
 s32 func_001858D0(s32 *, s32, s32, s32, s32, s32);
@@ -226,4 +254,42 @@ void func_0015F5A0(void* self)
     func_00251000(self);
     *(s32*)((u8*)self + 0x17F8) = 0;
     func_00251A58(self, 0);
+}
+
+extern void func_001C81B8(void*);
+extern void func_0015CE68(void*);
+void func_0015CED0(void* self)
+{
+    func_001C81B8(self);
+    if ((*(u64*)((u8*)self + 0x28) & 0x1000000000000000ULL) != 0)
+        func_0015CE68((u8*)self + 0x210);
+}
+
+extern u8 D_00479BBC[];
+extern void func_001C85E8(void*);
+extern void func_0011AF60(void*, void*);
+void func_0015CF38(void* self)
+{
+    func_001C85E8(self);
+    if ((*(u64*)((u8*)self + 0x28) & 0x1000000000000000ULL) == 0)
+        func_0011AF60(D_00479BBC, self);
+}
+
+extern u8 D_00479BBC[];
+extern void func_001C85C0(void*);
+extern void func_0011B028(void*, void*);
+void func_0015CF88(void* self)
+{
+    func_001C85C0(self);
+    if ((*(u64*)((u8*)self + 0x28) & 0x1000000000000000ULL) == 0)
+        func_0011B028(D_00479BBC, self);
+}
+
+extern s32 func_002533C0(void*, s32);
+extern s32 func_00251B40(void*, s32);
+s32 func_0015F650(void* self, s32 arg1)
+{
+    if (func_002533C0(self, 0x42) == 0)
+        return 0;
+    return func_00251B40(self, arg1);
 }
