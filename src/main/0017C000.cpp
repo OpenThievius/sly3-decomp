@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern s32 func_0017E1D8(s32, s32, s32, s32, s32);
+extern s32 func_0017E208(s32, s32, s32, s32, s32, s32*);
+void func_0017DEC0(s32, s32, s32, s32, s32, s32, s32);
 s32 func_0017CBB0();
 s32 func_0017CC20();
 s32 func_0017CC88();
@@ -177,6 +180,39 @@ void func_0017DB88(void) {
     func_0017DA50(1, 0xFFFF);
 }
 
+void* func_0017DBA8(void* base, s32 index)
+{
+    s32 offset = 0x95675;
+    offset *= index;
+    offset &= 0x1FF;
+    offset *= 12;
+    offset += 0x20;
+    return (u8*)base + offset;
+}
+
+void* func_0017DBD0(void* base, s32 index)
+{
+    s32 offset = 12;
+    offset *= index;
+    offset += 0x3020;
+    return (u8*)base + offset;
+}
+
+void* func_0017DBE8(void* base, s32 index)
+{
+    s32 offset = 0x95675;
+    offset *= index;
+    offset &= 0x1FF;
+    offset *= 12;
+    offset += 0x1820;
+    return (u8*)base + offset;
+}
+
+void func_0017DE98(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+    func_0017DEC0(a0, a1, a2, a3, 0, a4, a5);
+}
+
 void func_0017E608(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -221,6 +257,14 @@ void func_0017E608(s32 arg0, s32 arg1) {
 
 void func_0017E740(void) {
     func_0017E608(1, 0xFFFF);
+}
+
+s32 func_0017E5D8(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    s32 output;
+    if (func_0017E208(a0, a1 | 0x200, a2, a3, 1, &output))
+        return output;
+    return 0;
 }
 
 void func_0017F828(s32 arg0, s32 arg1) {
@@ -321,3 +365,8 @@ void func_0017C848(u8* a0) { void* v = D_0047A3E8; if (v) { void* r = func_0025E
 void func_0017C8A8(u8* a0) { void* v = D_0047A3E8; if (v) { f32 f = func_0025E1F0(*(s32*)((u8*)v + 0x124), D_00468D30); s32 n1 = (s32)(f * 0.00027777778450399637f); f32 g = func_002A4188(f, 3600.0f); s32 n2 = (s32)(g * 0.01666666753590107f); u8 buf[0x20]; func_00271448(buf, D_00321720, n1, n2); func_002717E0(a0, buf); } }
 void func_0017D820(s32 p0, s32 p1) { *(s32*)((u8*)(p0) + 0x60) = p1; func_0017D7D0(); }
 void func_0017F980(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x3C); *(s32*)(s+0x30) = -1; }
+
+s32 func_0017E1B8(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    return func_0017E1D8(a0, a1, a2, a3, 0);
+}

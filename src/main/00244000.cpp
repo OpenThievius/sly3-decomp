@@ -1,5 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+
+void func_00246DE0(s32 value, s64 address)
+{
+    u8* bytes = (u8*)address;
+    *(s32*)(bytes + 0x70) = value;
+    *(s32*)(bytes + 0x6C) = 0;
+}
+
+void func_00246DF8(s32 value, s64 address)
+{
+    u8* bytes = (u8*)address;
+    *(s32*)(bytes + 0xA4) = value;
+    *(s32*)(bytes + 0xA0) = 0;
+}
 s32 func_00244A10(s32, s32);
 s32 func_00245A30(s32, s32);
 s32 func_00245FA0(s32);

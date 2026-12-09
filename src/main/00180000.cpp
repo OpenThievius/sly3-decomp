@@ -326,3 +326,10 @@ void func_00181F30(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0
 void func_00182BE0(void) { func_00293380(5, (void*)func_0018DE80, 0); func_00293DF8(5); D_0036C684 = func_00271B20(0, 2); D_0036C688 = func_00271B20(2, 2); func_0011AF38(&D_0036C658, 0x444); func_0011AF38(&D_0036C668, 0x1090); func_00294260(D_00349F8C, 0); }
 void func_00183000() { func_00292034(D_0036C698, 0, 0x3C); D_0036C694 = 0; D_0036C674 = 0; }
 void func_00183D80(u8* self) { func_001C7340(self); *(f32*)(self + 0x50) = 50.0f; *(f32*)(self + 0x58) = 100.0f; *(f32*)(self + 0x60) = 2000.0f; func_001C9118(self, 1); s32 f = *(s32*)(self + 0x3C); if (!(f & 1)) { *(s32*)f |= 0xA; } else { *(s32*)(self + 0x3C) = f | 0xA; } }
+
+void func_00181290(void* self)
+{
+    extern u8 D_0036C2D0[];
+    u32 index = *(u32*)self;
+    ((void**)D_0036C2D0)[index] = self;
+}

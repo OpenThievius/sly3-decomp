@@ -8,6 +8,7 @@ s32 func_00295970();
 s32 func_00293AB0(s32);
 s32 func_002995A0(s32, s32);
 s32 func_00299648();
+s32 func_00297BB8(s32, s32, s32, s32*);
 
 s32 func_002954F8(s32 unused, s32 a1, s32 a2)
 {
@@ -118,3 +119,9 @@ s32 func_00295C18(s32 a0, s32 a1, s32 a2, void* a3) { return func_00299C68((void
 s32 func_00296AF0() { D_0034A69C = 0; func_00292034(D_004CC728, 0, 4); return 0; }
 
 s32 func_00297B80() { D_0034A6B8 = -1; func_00292034(D_004CCBE8, 0, 4); return 0; }
+
+s32 func_00297DC0(s32 a0, s32 a1, s32 a2)
+{
+    s32 result;
+    return func_00297BB8(a0, a1, a2, &result);
+}

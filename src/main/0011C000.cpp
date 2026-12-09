@@ -8,7 +8,9 @@ extern void func_0011D558(void*, void*, void*);
 s32 func_0011BFB8(s32, s32);
 s32 func_0011C110(s32, s32);
 extern s32 D_0036B124;
-s32 func_0011C2E0(void *, s32);
+struct Pair_0011C2E0 { s32 first; s32 second; };
+extern Pair_0011C2E0 D_00341EE0[];
+void func_0011C2E0(s32*, s32*);
 s32 func_0011C560(s32, s32);
 s32 func_0011D968(s32, s32, s32, s32);
 s32 func_0011DD48(s32, s32, s32, s32);
@@ -33,10 +35,21 @@ void func_0011C2B8(s32 arg0) {
     D_0036B124 = arg0;
 }
 
+void func_0011C2E0(s32* first, s32* second)
+{
+    if ((u32)D_0036B124 >= 8)
+        D_0036B124 = 0;
+    Pair_0011C2E0* pair = &D_00341EE0[D_0036B124];
+    if (first)
+        *first = pair->first;
+    if (second)
+        *second = pair->second;
+}
+
 s32 func_0011C330(void)
 {
     void *args[1];
-    s32 result = func_0011C2E0(args, 0);
+    func_0011C2E0((s32*)args, 0);
     return *(s32 *)args;
 }
 
@@ -138,3 +151,36 @@ void* func_0011CBA0(u8* s, s32 p1) { v2l buf[3]; func_0011CBF0(buf, p1, D_003175
 void func_0011D4F8(u8* a) { func_002A3EE8(*(f32*)((u8*)a+4), *(f32*)a); }
 
 void func_0011E230(void* self) { void* p = func_0011E118(self); func_0011E1F0(self, p); }
+
+s32 func_0011EE30(f32* values, f32 value)
+{
+    return values[0] < value && value < values[1];
+}
+
+void func_0011EDF8(f32* out, f32 x0, f32 x1, f32 x2, f32 x3)
+{
+    f32 x3Offset = x3 - x0;
+    f32 x1Offset = x1 - x0;
+    out[0] = x0;
+    f32 denominator = x2 - 1.0f;
+    f32 value = x3Offset / x2;
+    value = value - x1Offset;
+    value = value / denominator;
+    x1Offset = x1Offset - value;
+    out[2] = value;
+    out[1] = x1Offset;
+}
+
+
+struct Quad_0011F6E8 { f32 x, y, z, w; } __attribute__((aligned(16)));
+extern void func_0011F4E0(void*);
+void func_0011F6E8(Quad_0011F6E8* input, f32* output)
+{
+    Quad_0011F6E8 value = *input;
+    value.y *= 0.003921568859368563f;
+    value.z *= 0.003921568859368563f;
+    func_0011F4E0(&value);
+    output[0] *= 255.0f;
+    output[1] *= 255.0f;
+    output[2] *= 255.0f;
+}

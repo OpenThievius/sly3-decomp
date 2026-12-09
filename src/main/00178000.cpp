@@ -87,3 +87,10 @@ void func_0017A9B8(void) {
 
 void func_0017A9D8(s32 p0) { func_001C7340(); *(s32*)((u8*)(p0) + 0x40) = -0x1; *(s32*)((u8*)(p0) + 0x44) = -0x1; }
 void func_0017AFA8(u8* self) { func_001C7340(self); *(s32*)(self + 0x124) = -1; *(s32*)(self + 0x140) = -1; *(s32*)(self + 0x144) = -1; *(s32*)(self + 0x1E8) = -1; *(s32*)(self + 0x1EC) = -1; *(s32*)D_0047A3E8 = (s32)self; }
+
+extern u8 D_00344D98[];
+u8* func_0017BFF0(u8* self)
+{
+    u32 index = *(u32*)(self + 0x124);
+    return index < 9 ? D_00344D98 + index * 8 : 0;
+}

@@ -231,6 +231,16 @@ s32 func_00187CD0(char* p)
 
 
 void func_00184520(s32 p0) { func_001FC8F8(); *(s32*)((u8*)(p0) + 0x70) = 0; *(s32*)((u8*)(p0) + 0x74) = 0; }
+s32 func_00185700(void* self, u32 index)
+{
+    s32 result;
+    if (index < 2)
+        result = *(s32*)((u8*)self + (index << 2) + 0x10);
+    else
+        result = -1;
+    return result;
+}
+
 void* func_00185A08(void* self) { void* arr[8]; s32 tmp[4]; s32 counter; func_0024B330(tmp, self, 0x1047, 0x6, &counter, arr); void* result = func_001859A8(counter, arr); func_0012BC20(tmp); return result; }
 void func_00185E40(u8* self) { func_001C7340(self); *(s32*)(self + 0x60) = -1; *(s32*)(self + 0x64) = -1; func_0011AD60(self + 0x80, 0x74); func_0011AD60(self + 0x8C, 0x4C); *(s32*)(self + 0x4C) = -1; *(s32*)(self + 0x40) = -1; *(s32*)(self + 0xC8) = -1; *(s32*)(self + 0xCC) = -1; *(s32*)(self + 0xF8) = -1; ((G_00475480*)&D_00475480)->x4030++; }
 void func_001860D8(u8* a, s32 v) { s32 n = *(s32*)(a+0x44); if (n < 0x8) { s32* p = (s32*)((n<<2) + *(s32*)(a+0x48)); *p = v; *(s32*)(a+0x44) = n+1; } }

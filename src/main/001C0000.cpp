@@ -176,6 +176,17 @@ void func_001C1FF8(void) {
     func_001C1EC0(1, 0xFFFF);
 }
 
+void func_001C20D0(void* self, u32 index, s32 a2, s32 a3)
+{
+    u32 offset = index << 4;
+    offset += 0x2C;
+    u8* p = (u8*)self + offset;
+    *(s32*)(p + 0xC) = 0;
+    *(s32*)(p + 0x4) = 0;
+    *(s32*)(p + 0x8) = a3;
+    *(s32*)p = a2;
+}
+
 s32 func_001C21D0(void* self, s32 index)
 {
     return (*(s32*)((char*)self + (index << 4) + 0x2C));

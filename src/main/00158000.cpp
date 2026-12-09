@@ -224,3 +224,10 @@ void func_0015B728(Obj_15B728* self, void* item) { void* list = &self->list; fun
 void func_0015BDF8(u8* a) { *(s32*)a = -1; *(f32*)(a+8) = 1.0f; }
 
 void func_0015BE10(u8* a) { func_0015C178(a, 0); }
+
+void func_0015BEF8(void* self)
+{
+    u32 value = *(u32*)self;
+    if (value - 1 < 2)
+        func_0015C178(self, 0);
+}

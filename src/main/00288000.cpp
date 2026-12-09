@@ -94,4 +94,17 @@ void func_00289678(u8* self) { func_001C7340(self); *(f32*)(self + 0x40) = -1.0f
 
 void func_0028A588(s32 p0) { func_0028A480(p0, 0x1, 0x1); }
 
+void func_0028A600(s32 self, s32 value)
+{
+    func_0028A5A8(self, value, 0);
+}
+
 void func_0028A620(s32 p0, s32 p1) { func_0028A5A8(p0, p1, 0x1); }
+
+void func_0028A818(u8* base, u8* ptr)
+{
+    *(s32*)(ptr + 0x10) = 0;
+    u8* adjusted = ptr - 0x60;
+    s32 index = (adjusted - base) >> 7;
+    *(s32*)(base + (index << 2) + 0x938) = 0;
+}

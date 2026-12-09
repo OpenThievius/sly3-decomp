@@ -46,6 +46,24 @@ s32 func_0024C6A0(char *self)
     return func_00150630(&D_00475480, a1);
 }
 
+s32 func_0024C260(void* unused, void* object)
+{
+    s32 result = 0;
+    if ((*(u64*)((u8*)object + 0x18) & 0x10000ULL) == 0)
+        result = *(s32*)((u8*)object + 0x80) > 0;
+    return result;
+}
+
+s32 func_0024DB68(void* self)
+{
+    u8* object = *(u8**)((u8*)self + 0x288);
+    object = *(u8**)(object + 0x14);
+    s32 result = 0;
+    if (object != 0)
+        result = *(u32*)object < 1;
+    return result;
+}
+
 void func_0024D588(char *arg0) {
     s32 temp_a0;
     func_001C7DC8();
@@ -199,3 +217,11 @@ struct Q_213E90 { u64 x; } __attribute__((packed));
 void func_0024D9A8(void* self, s32 a1) ;
 
 void func_0024E878(u8* s, f32 x) { if (*(s32*)(s+0x1B4) != 0) return; *(f32*)(s+0x1BC)=x; v2l buf[3]; func_0011C8C0(buf, D_00317550); *(v2l*)(s+0x1C0)=buf[0]; *(v2l*)(s+0x1D0)=buf[1]; *(v2l*)(s+0x1E0)=buf[2]; if (*(s32*)(s+0x4C) != 0) func_0028F260(s); }
+
+void func_0024DCE0(void* self)
+{
+    u8* inner = *(u8**)((u8*)self + 0x288);
+    u32* value = *(u32**)(inner + 0x14);
+    if (value)
+        *value = 0;
+}

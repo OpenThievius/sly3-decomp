@@ -100,3 +100,44 @@ extern void func_0029F960(void* self);
 struct State_0029FDE8 { u32 x0; };
 
 s32 func_0029FDE8(State_0029FDE8* self, s32 a1) { if (a1 != 1) { func_0029F960(self); return 0; } return (self->x0 >> 8) & 1; }
+
+s32 func_0029FA38(u32 index)
+{
+    extern s32 D_0034C330[];
+    if (index >= 10)
+        return 0;
+    return D_0034C330[index];
+}
+
+void func_0029EA58(s32 value, u8* entry)
+{
+    extern u8* D_004D0BF8;
+    u8* old = D_004D0BF8;
+    *(s32*)(entry + 0x0C) = value;
+    *(u8**)(entry + 0x14) = old;
+    D_004D0BF8 = entry;
+    *(s32*)(entry + 0x08) = value;
+    *(s32*)entry = 0;
+    *(s32*)(entry + 0x10) = 0;
+    *(s32*)(entry + 0x04) = 0;
+}
+
+
+extern void (*D_0034BCD8)(void);
+void func_0029CF60(void)
+{
+    D_0034BCD8();
+}
+
+
+extern void func_0029BFB8(void*);
+struct Args_0029CBF0 { u32 first; u32 second; u32 third; u32 pad; u64 fourth; };
+void func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
+{
+    Args_0029CBF0 args;
+    args.first = first;
+    args.second = second;
+    args.third = third;
+    args.fourth = fourth;
+    func_0029BFB8(&args);
+}

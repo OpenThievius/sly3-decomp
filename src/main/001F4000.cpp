@@ -62,6 +62,12 @@ s32 func_001F43C8(void* p)
     return *(s32*)((char*)p + 0x16C);
 }
 
+s32 func_001F4618(void* self)
+{
+    extern u8 D_0036E6D0[];
+    return *(void**)((u8*)self + 0x134) != D_0036E6D0;
+}
+
 s32 func_001F43F0(void* self)
 {
     return *(s32*)((char*)self + 0x170);

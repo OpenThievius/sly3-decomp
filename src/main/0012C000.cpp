@@ -17,7 +17,7 @@ s32 func_001D2898(s32, s32, s32);
 f32 func_00119260(s32);
 s32 func_0028B1B0(s32, s32);
 s32 func_0028F068(s32, s32, s32);
-s32 func_0012F448();
+s32 func_0012F448(void* self);
 s32 func_0028ECE0(s32, s32, void *);
 s32 func_0028EDC8(s32, s32, void *);
 s32 func_0011E100(s32 *, s32, s32, s32);
@@ -291,16 +291,28 @@ void func_0012F318(void) {
 
 void func_0012F3D0(char *self)
 {
-    if (func_0012F448() == 0) {
+    if (func_0012F448(self) == 0) {
         func_0028ECE0(*(s32 *)(self + 4), *(s32 *)(self + 8), self);
     }
 }
 
 void func_0012F410(void *pgoal)
 {
-    if (func_0012F448() != 0) {
+    if (func_0012F448(pgoal) != 0) {
         func_0028EDC8(*(s32 *)((char *)pgoal + 4), *(s32 *)((char *)pgoal + 8), pgoal);
     }
+}
+
+s32 func_0012F448(void* self)
+{
+    void* node = *(void**)((u8*)*(void**)((u8*)self + 8) + 0x90);
+    while (node)
+    {
+        if (node == self)
+            return 1;
+        node = *(void**)((u8*)node + 0x10);
+    }
+    return 0;
 }
 
 void func_0012F6B0(void* pobject)
@@ -312,3 +324,11 @@ void func_0012F6B0(void* pobject)
 typedef long long v2l __attribute__((vector_size(16)));
 
 void func_0012F4C8(u8* a, u8* b, u8* c) { if (b) *(v2l*)b = *(v2l*)(a+0x20); if (c) { *(s32*)(c+8)=0; *(s32*)(c+4)=0; *(s32*)(c+0)=0; } }
+
+void func_0012F010(void* source, f32* first, s32* second)
+{
+    if (first != 0)
+        *first = *(f32*)((u8*)source + 4);
+    if (second != 0)
+        *second = 0;
+}

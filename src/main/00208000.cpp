@@ -20,6 +20,7 @@ s32 func_001F48F8();
 s32 func_00208378(s32);
 s32 func_001C7A00(s32, s32, s32);
 s32 func_00209428(void *);
+s32 func_00208B20(s32, s32);
 s32 func_0011B028(s32, void *);
 s32 func_0020BDC0(void *);
 s32 func_0011E100(s32 *, s32, s32, s32);
@@ -128,6 +129,12 @@ void func_002093E8(void *arg0)
         func_001C7A00((s32)target, 0, 0xF);
         func_00209428(arg0);
     }
+}
+
+void func_00209470(s32 self, s32 value)
+{
+    *(s32*)((u8*)self + 0x84) = value;
+    func_00208B20(self, 0);
 }
 
 void func_00209640(s32 arg0, s32 arg1) {

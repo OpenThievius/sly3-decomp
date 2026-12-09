@@ -152,6 +152,13 @@ void func_002812A8(void) {
 
 }
 
+s32 func_00281850(void* unused, void* self)
+{
+    s64 flags = *(s64*)((u8*)self + 0x18);
+    s32 high = (s32)((flags << 13) >> 32);
+    return (high ^ 1) & 1;
+}
+
 void func_00281868(void) {
     func_00240850();
 }
@@ -283,3 +290,20 @@ void func_002832E8(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { func_00283278(p0, p
 void func_00283310(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { func_00283278(p0, p1, -0x1, p2, p3, p4); }
 void func_00283620(State_283620* a0, u8* a1, f32 f) { if (a0->xA0 != 0.0f) { s32 n = (s32)(f * 1000.0f + 0.5f); func_00271448(a1, D_003295C0, n); } else if (a0->x9C != 0.0f) { f32 g = a0->x9C; f32 h = (1.0f - f) * g; f32 r1 = func_002A4188(h, 3600.0f); s32 n1 = (s32)(r1 * 0.01666666753590107f); f32 r2 = func_002A4188(h, 60.0f); s32 n2 = (s32)r2; f32 r3 = func_0011ED10(h); s32 n3 = (s32)((h - r3) * 100.0f); func_00271448(a1, D_003295C8, n1, n2, n3); } }
 u8* func_00283740(u8* a) { func_002B8670(a); *(s32*)(a+0x10) = -1; *(void**)(a+0xC) = &D_00350960; *(s32*)(a+0x34) = -1; *(s32*)(a+0x7CC8) = -1; *(s32*)(a+0x7CCC) = -1; *(s32*)(a+0x7CD0) = -1; return a; }
+
+void func_00283B98(s32* destination, s32* source)
+{
+    s32 value = -1;
+    if (source != 0)
+        value = source[6];
+    *(u32*)(destination + 5) = (u32)source;
+    destination[4] = value;
+}
+
+extern s32 func_0023E228(void*);
+s32 func_002811C8(u8* self, u8* other)
+{
+    *(u32*)(other + 8) = *(u32*)(self + 0x110);
+    *(u32*)(self + 0x110) = (u32)other;
+    return func_0023E228(self);
+}

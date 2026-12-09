@@ -48,9 +48,46 @@ f32 func_00144A70(void* self)
     return value;
 }
 
+f32 func_00144A50(void* self)
+{
+    u8* bytes = (u8*)self;
+    f32 result = *(f32*)(bytes + 0x19C);
+    if (*(s32*)(bytes + 0x3CC))
+        result *= *(f32*)(bytes + 0x1A0);
+    return result;
+}
+
 void func_00146E68(void* pobject)
 {
     *(int*)((char*)pobject + 0x274) = 0;
+}
+
+void func_00147218(void* self, s32 value)
+{
+    u8* bytes = (u8*)self;
+    u32 index = *(u32*)(bytes + 0x4D8);
+    if (index < 4)
+    {
+        u32 offset = index << 2;
+        *(s32*)(bytes + offset + 0x4C8) = value;
+        index++;
+        *(u32*)(bytes + 0x4D8) = index;
+        *(u32*)(bytes + 0x4DC) = index;
+    }
+}
+
+void func_00147248(void* self, s32 value)
+{
+    u8* bytes = (u8*)self;
+    u32 index = *(u32*)(bytes + 0x4F8);
+    if (index < 4)
+    {
+        u32 offset = index << 2;
+        *(s32*)(bytes + offset + 0x4E8) = value;
+        index++;
+        *(u32*)(bytes + 0x4F8) = index;
+        *(u32*)(bytes + 0x4FC) = index;
+    }
 }
 
 void func_00146E70(char* self, s32 a, s32 b)

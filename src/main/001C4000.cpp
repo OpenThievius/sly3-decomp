@@ -49,6 +49,7 @@ void* func_001C7068(u8* self, s32 value) ;
 s32 func_001C7D60(void* a0) ;
 void func_001C74B0(u8* self) ;
 struct Q { u64 x; } __attribute__((packed));
+typedef long long Quad_001C54F0 __attribute__((vector_size(16)));
 void func_001C5550(u8* a, u8* b);
 void func_001C5530(u8* a, f32 v);
 void func_001C4870(u8* self);
@@ -176,6 +177,7 @@ void func_001C4A38(void* self, void* list1, void* list2) { void* arr1[16]; s32 t
 void func_001C5260(u8* a) { (void)func_0028FD70(a); u8* s = a; *(s32*)(s+0xD0) = 0; *(s32*)(s+0xD4) = -1; *(s32*)(s+0x108) = -1; *(f32*)(s+0x154) = 200.0f; *(f32*)(s+0x158) = 2000.0f; *(f32*)(s+0x144) = 240.0f; *(f32*)(s+0x148) = -1.0f; func_001C9118(s, 1); s32 p = *(s32*)(s+0x3C); if (!(p & 1)) *(s32*)p &= -0x41; else *(s32*)(s+0x3C) = p & -0x41; }
 void func_001C5510(u8* a, f32 v) { *(f32*)(a+0x140) = v; func_001C5868(a); }
 void func_001C5530(u8* a, f32 v) { *(f32*)(a+0x144) = v; func_001C5868(a); }
+void func_001C54F0(void* self, Quad_001C54F0 value) { *(Quad_001C54F0*)((u8*)self + 0xE0) = value; func_001C5868(self); }
 void func_001C5550(u8* a, u8* b) { *(Q*)(a+0x154) = *(Q*)b; func_001C5868(a); }
 void* func_001C7068(u8* self, s32 value) { u32 n = *(u32*)self; if (n >= 0x10) return D_00370AD0; *(u32*)self = n + 1; u8* p = self + (0x1C * n + 4); func_00292034(p, 0, 0x1C); *(s32*)p = value; return p; }
 void func_001C74B0(u8* self) { func_0015AD18(&D_00475480, *(void**)(self + 0x14)); func_0011E1F0(((u8*)&D_00475480) + 0x3BCC, *(void**)(self + 0x14)); *(void**)(self + 0x14) = 0; }

@@ -234,3 +234,39 @@ void* func_00127EC8(void* self) { s16 x = -1; func_0012AF00(self, &x); func_0012
 void* func_00127F08(void* self) { s16 x = -1; func_0012AF00(self, &x); func_0012BC20(&x); return self; }
 void* func_00127F48(void* self) { s16 x = -1; func_0012AF00(self, &x); func_0012BC20(&x); return self; }
 void* func_00127F88(void* self) { s16 x = -1; func_0012AF00(self, &x); func_0012BC20(&x); return self; }
+
+void* func_001255C0(u8* destination, s32 unused, u8* source)
+{
+    f32 value = *(f32*)(source + 4);
+    *(s16*)destination = 19;
+    *(s32*)(destination + 4) = (s32)value;
+    return destination;
+}
+
+void* func_001255E0(u8* destination, s32 unused, u8* source)
+{
+    f32 value = *(f32*)(source + 4);
+    *(s16*)destination = 19;
+    *(s32*)(destination + 4) = (s32)(value + 1.0f);
+    return destination;
+}
+
+void* func_00125608(u8* destination, s32 unused, u8* source)
+{
+    f32 value = *(f32*)(source + 4);
+    *(s16*)destination = 19;
+    *(s32*)(destination + 4) = (s32)(value + 0.5f);
+    return destination;
+}
+
+void* func_00125630(u8* destination, s32 unused, u8* source)
+{
+    f32 value = *(f32*)(source + 4);
+    *(s16*)destination = 19;
+    *(s32*)(destination + 4) = (s32)value;
+    return destination;
+}
+
+extern f32 D_0036BB98;
+extern f32 D_0036BB9C;
+extern s32 D_0036BC20;

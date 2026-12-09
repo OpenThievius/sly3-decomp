@@ -266,6 +266,13 @@ void func_0027E2A8(void* self)
     *f = 0x13000000;
 }
 
+void func_0027E2C0(void* self, u32 a1, u32 a2)
+{
+    u32* cursor = *(u32**)((u8*)self + 0x0C);
+    *(u32*)((u8*)self + 0x0C) = (u32)(cursor + 1);
+    *(u32*)cursor = a2 | (a1 << 8) | 0x01000000;
+}
+
 void func_0027E790(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
