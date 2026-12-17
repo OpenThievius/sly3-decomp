@@ -1,0 +1,275 @@
+# Nonmatching research index
+
+The remaining drafts were reviewed with the destination compiler flags and archived locally on 2026-12-17. All 258 differed from retail. Categories are priorities for future work, based on displayed instruction differences, and do not establish semantic equivalence. No functions from this index count toward progress.
+
+Full draft recovery location on the maintainer’s machine is `~/Desktop/sly3-nonmatching-archive-2026-12-17/`. The archive contains a SHA-256 manifest. Restore a draft locally when resuming work.
+
+## Useful nonmatching — further work (96)
+
+- `func_00100CF8` — Near miss: callback context setup and local cleanup scheduling differ from retail.
+- `func_0010B4C8` — Near miss: object layout, parser, mask test, and cleanup are understood. GCC keeps the object chain and parser result in opposite registers from retail, and swaps the initial local-value store with address setup.
+- `func_001181A8` — Near miss: The growth loop and callback are reconstructed, but branch layout, loop scheduling, and callback registers differ.
+- `func_0011AF08` — Unlinked attempt. Loop scheduling differs.
+- `func_0011AF60` — Unlinked attempt. Load order differs.
+- `func_0011AF90` — Unlinked attempt. Load order differs.
+- `func_0011B108` — Counts links while following a variable-stride pointer chain. The loop body, initial zero assignment, and return move match. GCC branches to the return delay slot rather than the jr and uses a loop backedge one word shorter; both goto and structured loop forms remain 4 bytes longer than retail.
+- `func_0011D8A8` — Initialization and arithmetic match, but GCC assigns the four incoming float registers to saved registers in a different order from retail and emits the corresponding member stores in a different order. Natural source statement reorderings did not resolve the register allocation difference.
+- `func_0011EDB8` — No additional research note recorded.
+- `func_001225C8` — Unlinked attempt. Constant kind folding differs from retail.
+- `func_00122688` — Unlinked attempt. Constant kind folding differs from retail.
+- `func_00122958` — Counts links in an input list for type 0x1D, then writes count and type 0x13 to the output object. A natural while loop and equivalent shared-exit goto form produce the same loop instructions, but the outer branch targets are one word later and GCC's C function is 4 bytes longer than retail.
+- `func_00127510` — Near miss: linked-list AND reduction and result fields are correct. Both while and do-while forms compile 4 bytes longer and place the empty-list branch and loop back-edge one instruction off retail.
+- `func_00127560` — Near miss: combines flags across a linked list and writes a type-0x13 result. This idiomatic loop emits an 80-byte function versus retail's 76 bytes; the initial and loop branch offsets are each one instruction too long.
+- `func_00128428` — Near miss: The frame and calls match; initializer and local stack store scheduling still differ.
+- `func_0012AF38` — GCC keeps the returned object in $a1 instead of retail's $a0, then orders the count and vector-copy loads differently. See ~/Desktop/handoff.md for attempts.
+- `func_0012B088` — No additional research note recorded.
+- `func_0012B0F0` — No additional research note recorded.
+- `func_0012BAE8` — No additional research note recorded.
+- `func_00130C40` — Near miss: function-pointer selection is understood. GCC omits the retail nop between `mtc1 $zero` and `c.eq.s $f12,$f0`, shifting the float branch; see handoff.
+- `func_0014CB98` — Unlinked attempt. GCC emits a float comparison and conditional move where retail uses min.s. Both ternary orderings differ.
+- `func_0014DA98` — Near miss: nested conditionals preserve the result but place the first branch target and delay-slot instructions differently from retail.
+- `func_0015C6D0` — Near miss: calls, sentinel, and tagged-pointer update are identified. The compiler moves the sentinel store into the condition sequence and reverses the branch layout compared with retail.
+- `func_00163F28` — Near miss: linked-list clearing and the likely loop branch match, but GCC's function is 4 bytes larger and the entry/loop branch targets are displaced.
+- `func_001653E0` — Near miss after three passes. It clears the supplied word, writes 1.0 to the eight floats at D_0036BB98 offsets +0x28,+0x18,+0x1C,+0x20,+0x2C, +0x30,+0x38,+0x34, then calls func_00165570(self). Reordering stores matches retail's write order, but GCC anchors the first address at D_0036BB98+0x28 (lui v1/addiu v0) instead of forming the base address in v0 and using positive offsets. The differing address setup and prologue order remain after three passes.
+- `func_00166C70` — Near miss after three forms. This comparator orders pointed-to records by key at +0x100, group at +0xD4, float at +0x104, then by their address difference scaled with the 0xF0F0F0F1 reciprocal. The best common-return form matches the field loads and arithmetic but is 120 bytes versus retail's 116; float branch direction/likely scheduling still differs. See ~/Desktop/handoff.md.
+- `func_00169808` — Near miss after three forms. A null-safe wrapper checks func_0013B500(self, 0x33), then dispatches through the object at self+0x0C using signed offset +0x3C0 and method +0x3C4, returning a normalized bool. The best form has the retail frame and calls, but GCC branches-likely when testing the helper result, keeps the dispatch pointer in v1 instead of v0, and normalizes the callback result with sltu rather than retail's branch. See ~/Desktop/handoff.md.
+- `func_00180980` — Clamps the history slot to [0,3], stores the current value in two adjacent fields, increments count, and scales two floats. Three forms reproduce most code, but clamp branch/register layout and final f0/f1 allocation still differ.
+- `func_001809E0` — Decrements count, clamps the history slot to [0,3], then restores two floats from that slot. Three forms reproduce the indexing and first float store; retail stores count before the bounds branch, keeps the clamp constant in a2, and reloads the second field into f0 instead of retaining it in f1.
+- `func_001818C8` — No additional research note recorded.
+- `func_00181A90` — No additional research note recorded.
+- `func_00182FB8` — Returns zero when global state bits 0..1 or the active flag are set; otherwise returns the inverse of hardware register bit 13. Two forms match the conditions and hardware access, but GCC keeps the D_0036DBEC and D_0036C690 address bases in different registers than retail.
+- `func_00196228` — Unlinked attempt. Initial argument move differs.
+- `func_00198A20` — Three natural forms keep self/count in the wrong registers. The quadword argument and SQ store are correct; retail moves self to $a3 and keeps count in $a2, whereas GCC moves self to $a2 and count to $a0.
+- `func_0019AEF8` — Near miss: nested pointer loads allocate the intermediate to v1 rather than retail v0; the byte-mask operation also omits retail's sign-extension pair.
+- `func_0019B940` — Near miss: the loop fill logic is correct, but GCC schedules the store before the counter decrement and emits a different branch target/loop layout.
+- `func_0019BE90` — No additional research note recorded.
+- `func_0019F588` — Count and record stores differ in scheduling and register allocation.
+- `func_001BADC0` — Near miss: both natural forms move the nop after c.lt.s; retail schedules it between mtc1 and c.lt.s. Do not add a synthetic scheduling barrier.
+- `func_001C2018` — No additional research note recorded.
+- `func_001C7ED8` — Near miss after two passes. Both forms use the correct returned object and field values, but SN GCC assigns the node pointer and copied field to the opposite registers from retail and schedules the stores differently.
+- `func_001C92F8` — Unlinked attempt. Constant construction differs.
+- `func_001CBAA0` — Unlinked attempt. Loop branch delay differs.
+- `func_001CDD30` — List append loop differs in branch and head-load scheduling after three forms.
+- `func_001D8FD8` — No additional research note recorded.
+- `func_001E0B10` — No additional research note recorded.
+- `func_001E5070` — Unlinked attempt. Global load alignment and store order differ.
+- `func_001E5FC8` — No additional research note recorded.
+- `func_001EA478` — Near miss: retail shares the epilogue and has a second branch around the helper call; GCC duplicates the epilogue after the call.
+- `func_00203030` — No additional research note recorded.
+- `func_00216318` — No additional research note recorded.
+- `func_00217F10` — Index arithmetic and register allocation differ after two forms.
+- `func_00233668` — Integer branch matches. GCC omits the retail float comparison delay nop and emits separate returns. Three natural forms tested.
+- `func_00235E28` — Unlinked attempt. Global address and delay slot scheduling differ.
+- `func_00236B80` — Near miss: clears four globals. The values and store order match, but GCC assigns different registers to each global address than retail.
+- `func_0023B5C0` — Unlinked attempt. Constant construction differs.
+- `func_0023B620` — No additional research note recorded.
+- `func_00241590` — Unlinked attempt. Constant construction differs.
+- `func_002415F0` — Unlinked attempt. Constant construction differs.
+- `func_002449C8` — Unlinked attempt. Vector return matches in the call path, zero stores differ.
+- `func_00245100` — No additional research note recorded.
+- `func_002539E0` — Unlinked attempt. Loop branch delay scheduling differs.
+- `func_00256BB0` — Unlinked attempt. Floating point scheduling differs.
+- `func_0025BD20` — No additional research note recorded.
+- `func_0025E870` — GCC advances the array pointer instead of scaling the index.
+- `func_00260FE8` — No additional research note recorded.
+- `func_00267818` — No additional research note recorded.
+- `func_0026D1E8` — Near miss: quad copy and comparison match; retail keeps one nop between mtc1 of 1.0f and add.s, extending the branch skip by one instruction.
+- `func_0026DE50` — Near miss: all three forms express `field > 0.0f`; this compiler places the FPU hazard nop after c.lt.s, while retail places it between mtc1 and c.lt.s.
+- `func_002715F8` — Near miss: byte-string length loop. Unsigned loads match retail; the loop backedge and initial exit branch are each one instruction off after four while/do/for and post-increment source forms.
+- `func_002716C8` — Near miss: searches a zero-terminated byte string for a value and returns the matching pointer or null. GCC retains extra load/branch logic vs. the retail loop.
+- `func_00271700` — Near miss: counts zero-terminated 16-bit words. Loads, counter, and loop otherwise match, but GCC's one-instruction-longer function changes both branch offsets.
+- `func_002718A0` — Scans a zero-terminated u16 array for a target and returns its address, or null when absent. Target masking and loop body match. The return/zero exit is one instruction shorter than retail, shifting the branch targets by one word; while, early-return, and explicit goto forms converge on the same layout.
+- `func_00276E80` — Unlinked attempt. Branch and pointer reload scheduling differ.
+- `func_00277610` — Near miss: state mapping is 1 for 10 or 13, else 0. Three equivalent condition forms differ from retail's branch layout and include a dead `li v0,6` delay-slot operation the compiler does not preserve.
+- `func_00279960` — No additional research note recorded.
+- `func_00281178` — Unlinked attempt. Loop branch delay differs.
+- `func_00283278` — Three store order forms differ from retail instruction scheduling.
+- `func_00296108` — Near miss after three forms. Returns true when the first pointer is non-null, its +0x18 word equals self's +4 word, and its +0x10 low bit is set. The combined-condition form follows retail's branch order, but GCC duplicates false returns rather than using retail's shared false/true return blocks.
+- `func_002983B8` — Unlinked attempt. Loop branch scheduling differs.
+- `func_00298518` — Near miss: byte-copy loop operations match, but GCC schedules destination pointer increment into the branch delay slot; retail increments before the branch and leaves the delay slot empty, changing the loop exit offset.
+- `func_002985A0` — Near miss after two loop forms. Copies bytes >> 2 words and returns zero. The unsigned-index form gets the shift and body operations right, but GCC omits a retail nop before the loop and puts the destination increment in the branch delay slot, changing branch offsets and instruction order.
+- `func_00299EB8` — Retail advances the destination pointer before the loop branch. Both indexed and explicit do/while forms are canonicalized with that increment after the branch, shifting the loop exit by one instruction.
+- `func_0029A458` — Near miss: the one-time initialization condition and store match, but GCC emits a framed call instead of retail's tail jump with the store in its delay slot.
+- `func_0029D068` — Near miss: retail calls address 0x0029D090 with jalr; naming it as a C function makes GCC use a direct jal, shifting all surrounding instructions.
+- `func_0029F900` — Unlinked attempt. Saved register widths and stack layout differ.
+- `func_0029FA00` — Near miss: clear `count` bytes, using the retail count-minus-one loop. Four while/for/do-while forms got the loop shape close, but GCC keeps the counter in a1 instead of v0 and the -1 sentinel in v0 instead of v1.
+- `func_002A34F0` — Near miss: clear the sign bit of a float by integer mask; GCC extracts the bits into a0 and inserts a move to v1, while retail extracts directly to v1.
+- `func_002A8AC0` — Unlinked attempt. Bit operation register allocation differs.
+- `func_002A8AE8` — Unlinked attempt. Bit operation register allocation differs.
+- `func_002AA188` — Unlinked attempt. Branch direction and register allocation differ.
+- `func_002AE4B8` — Unlinked attempt. Saved register widths and stack layout differ.
+- `func_002BC420` — A 128-bit load followed by a low-word float transfer. Union scalar access spills through the stack; float vector_size is ignored by this compiler.
+- `func_002BE248` — Near miss: arithmetic and call match; retail has a nop between mtc1 and cvt.s.w, while GCC schedules the conversion immediately.
+- `func_002BE298` — Near miss: integer rounding and float arithmetic match; retail has a nop between mtc1 and cvt.s.w, while GCC schedules the conversion immediately.
+- `func_002BF698` — Counts set bits across four input bytes with the x &= x - 1 loop. The bit clearing inner loop matches; the outer index register/order and branch offsets differ, making GCC's function 4 bytes longer than retail.
+
+## Low priority nonmatching — retirement candidates (113)
+
+- `func_001054C0` — Near miss: the 0x10-byte temporary copied to the by-value Quad argument is understood. Two natural layouts either omit retail's 0x70-byte frame or grow it to 0x80; the larger form also reverses the temporary pointer used for the Quad call. Parked after two attempts.
+- `func_0010EDC8` — Near miss: The frame and calls match; the stack sentinel and local value stores are scheduled in a different order.
+- `func_00117EC0` — Two natural return layouts calculate the aligned end and update the state, but GCC places the empty-input return at a different branch target and adds one instruction. Retail branches to the return delay slot. Stop here unless the control-flow source model changes.
+- `func_00119128` — Signed-byte queue dequeue with an empty-queue refill helper. Three forms reproduce the work but GCC uses a normal branch (or moves the helper) and keeps count in v0; retail uses bgtzl, with the pointer load in its delay slot and the count in v1. Stop without a different natural model.
+- `func_00119178` — Reads a signed 16-bit value from the stream helper when fewer than two bytes remain; otherwise decodes two little-endian bytes from the current pointer, advances that pointer, and subtracts two from the count. Three control/type forms preserve the result. The closest has matching branch/call shape but keeps self and count in different registers than retail; byte-load/store scheduling still differs.
+- `func_0011BF50` — Hashes a string, using D_0031F0D0 when null, and conditionally subtracts 0x20 from each byte according to bit 1 in D_0032A691. Three loop forms were tried. The ternary form is closest, but GCC's empty-string branch target, loop backedge, and register allocation still differ; the do-while form is four bytes too large.
+- `func_0011DD48` — Three loop forms preserve the square-matrix transpose, but GCC chooses different index and pointer registers than retail. The pointer-walk form is closest: inner load/store and branches match, while loop setup and row pointer registers differ.
+- `func_0011E3B8` — Near miss: angle-wrap control flow and the shared normalization call match. GCC omits the interlock nop after loading +pi into f0; retail has a nop before c.lt.s f0,f12, shifting the branch and return block by one word.
+- `func_0011E840` — No additional research note recorded.
+- `func_0011E9F0` — Near miss: C conditional absolute values expand into branches, and the positive scale selection doesn't reproduce retail's abs/max.s sequence.
+- `func_0011F230` — Near miss: converts three bytes to floats scaled by 1/255. The natural C expression matches operations and registers, but retail has an interlock nop after each mtc1 while the compiler emits cvt.s.w immediately.
+- `func_001226C0` — No additional research note recorded.
+- `func_00124450` — No additional research note recorded.
+- `func_00126F68` — Near miss: call flow matches, but the compiler allocates a larger temporary frame and reorders the quad copy.
+- `func_001290B0` — Near miss: The serializer loop is reconstructed, but local and list registers and loop scheduling differ.
+- `func_00129E20` — Copies six global words to neighboring global slots. Three assignment/local orderings preserve the copy, but GCC schedules the address setup and source loads into different registers and emits different store order than retail.
+- `func_0012B008` — No additional research note recorded.
+- `func_0012B160` — No additional research note recorded.
+- `func_0012B400` — No additional research note recorded.
+- `func_0012B560` — No additional research note recorded.
+- `func_0012D240` — Initializes inline fields, copies an unaligned 64-bit value and one word, then copies a 128-bit block to +0xE0. Three source/type layouts were tried. The packed member now emits retail's ldl/ldr/sdl/sdr and the quad copy is exact, but field initialization, source-word stores, and zero-fill ordering still differ.
+- `func_0012F600` — Near miss: vector copies and callback are reconstructed, but GCC reorders rodata loads/stores and temporary registers; the repeated-pointer form also grows the function by 12 bytes. See ~/Desktop/handoff.md.
+- `func_00130100` — Near miss: register save order and quadword copy scheduling differ from retail.
+- `func_00131358` — The body is otherwise aligned, but GCC omits the two transfer-delay nops between mtc1/cvt.s.w pairs, moving the early-exit branch eight bytes earlier.
+- `func_001313B8` — Appends an id, two signed-int-to-float conversions, and a float to one of eight 16-byte entries. Three assignment orderings preserve the result, but GCC shifts the index before the count update and cannot match retail's FP conversion register/order sequence and field-store order.
+- `func_001328B0` — Near miss: the control flow and accesses now match. GCC synthesizes the 64-bit mask in six instructions; retail uses seven, shifting the early-exit branch by four bytes. See ~/Desktop/handoff.md.
+- `func_00135758` — Near miss: the outer result is returned on its nonzero path; the zero path updates the float and returns zero. GCC saves/reloads that result around the float block, unlike retail. See ~/Desktop/handoff.md.
+- `func_001376D0` — Near miss: frame, loop body, float update and cleanup match. GCC omits the retail nop between loading the next node and testing it, shifting the loop back edge and exit by four bytes. See ~/Desktop/handoff.md.
+- `func_00138C70` — Near miss: searches owner->list for an inactive matching node, marks it -1, and calls func_0028EE98. GCC hoists the -1 into $a3 before the loop and emits different exit/back-edge layout in all three loop forms. See handoff.
+- `func_00138DA0` — Near miss: both branches and data updates are understood. GCC preserves self in $a1 across the zero check and moves it back into $a0 for the fallback call; retail keeps the input in $a0 throughout. See ~/Desktop/handoff.md.
+- `func_00139A40` — Near miss: tests/adds masks across the pointer's low/mid bits; GCC folds these checks and allocates registers differently from retail's movn/movz chain.
+- `func_0013B590` — Near miss after three passes. Retail is an 0x40-byte frame with local at sp+0x10, a stack argument block at sp, and its 0x15 halfword store in the helper call delay slot. Our attempts reproduced the helper/callback and cleanup behavior, but the compiler moved argument setup and cleanup, selected different temporaries, or emitted a 0x5C-byte function.
+- `func_0013BD88` — Near miss after two passes. The list walk and refcount behavior are clear, but GCC does not keep the key and cursor in retail's a2/v1 registers and emits a longer loop (108 bytes, then 96 bytes; retail is 88). The retail loop uses a branch-likely compare with the next-link update in its delay slot. Parked after two natural C loop forms.
+- `func_0013C5B8` — Near miss after two passes. The function asks func_0011E118 for a node, copies a field from the source object, appends the node to a list, and links its previous tail. Frame size and operations match; GCC assigns the two live input pointers to s0/s1 opposite retail and consequently emits the post-call loads and stores in a different register order.
+- `func_0013C608` — Searches the node list at owner+0x64 for a node whose +0xC key matches the word at target+0x60; unlinks and returns the node. Three loop forms preserve the operation, but GCC's empty-list/key load ordering, link update, and early exit layout differ from retail's branch-likely chain walk.
+- `func_0013C780` — Walks a callback chain until the list field is cleared by a callback. Two typed forms produce the correct loop and callback but put the loaded entry pointer in a1 instead of retail v1. The raw-offset form repeats the list load and grows the function by eight bytes. Parked after three source forms.
+- `func_0013FDE8` — Near miss after one pass. This wait loop observes self+0x1924, calls func_0013E510(self, 0) when the prior state is 1 and self+0x218 is set, and repeats while the state changes to anything other than -1. GCC builds the conditions with several extra callee-saved registers (0x50-byte frame and 116 bytes) versus retail's 0x30-byte frame and 100 bytes.
+- `func_00148810` — Scans a sequence of float ranges, skips zero-width entries, adjusts a negative delta by tolerance, and optionally writes the first matching delta. The return is 1. Three forms preserve the scan behavior; the closest matches the FP operations but GCC tests count through v0 and constructs a different loop entry/backedge than retail. An explicit-goto revision did not compile because a jump crossed initialization of a local float.
+- `func_0014D188` — Near miss after three passes. It calls func_0023E178(self, other), compares the pointed-to first words of two nested objects, and when equal replaces the result with func_0013CD00(result, 1). The matching frame and call flow are clear, but GCC keeps the result in a3 rather than retail's a1 and orders the nested pointer loads differently. Reversing the comparison operands and trying shared/early return forms did not resolve the register schedule.
+- `func_0014DBB8` — Searches 44-byte entries for a matching first word, stores the matching entry or base pointer at self+0x138, and returns the matching word or base pointer. Three forms preserve the behavior, but GCC keeps an incrementing entry pointer where retail recomputes index*44 and duplicates a loop count check. Returning a saved local also lets GCC substitute the target argument after the equality test.
+- `func_00150630` — Three natural forms still compile to pointer increments. Retail indexes by i * 8 and reloads the table base in the loop branch delay slot.
+- `func_00155328` — Near miss after three passes. It selects one of two float pairs based on self+0x1218, calls func_0011E940, adds D_0036BB98, and stores at +0x121C. Keeping the global across the call gives the right f20 register/frame but GCC schedules the base load before the branch and emits 92 bytes instead of retail's 88; loading it after the call loses the required f20 lifetime.
+- `func_00156400` — Near miss: selector logic is understood, but conditional-return and result-local forms emit longer control flow and different conditional moves.
+- `func_0015CE68` — Near miss after three passes. It calls a virtual method at self+0x14, then reads the returned object's +0x40 child and that child's +0xA4 value (or zero), raising self+0x18 and notifying func_0015B6B0 when needed. GCC uses v1 for the dispatch table instead of v0, and nested conditionals produce extra branches / an 0x6C-byte function versus retail's 0x64 bytes.
+- `func_00163388` — Near miss after three passes. Calls func_001F3C48(self), sets three consecutive fields beginning at +0x1BC to -1, then calls func_001633E0(self, 0). GCC turns counted loops into a countdown or increments a pointer; retail increments an index, scales it by four in the branch delay slot, and calculates self + index*4 each iteration.
+- `func_00169500` — Scans a global array of 0x6C-byte records and updates the matching entry. Attempts with a global manager struct and direct address expressions both differ in loop control and global-address formation; preserve as a draft.
+- `func_00170528` — Returns the third argument when its key appears in up to count records at self+0xDC, each 0x14 bytes. Retail's branch-likely entry and indexed multiply loop do not emerge from the two natural loop forms tried.
+- `func_00174C58` — Near miss after three control-flow forms. Loads and comparisons match, but the compiler branches into the early return where retail falls through to it; this changes all following branch destinations.
+- `func_00174CA0` — Near miss after three control-flow forms. Loads and comparisons match, but the compiler branches into the early return where retail falls through to it; this changes all following branch destinations.
+- `func_0017AF50` — Scans forward from count+1 until limit for a non-null entry, then stores its index in count. Two loop shapes differ in index/limit register allocation, entry-address formation, and retail's branch-likely loop structure.
+- `func_00185720` — Finds the index of the least significant set bit in the object's mask; if the mask is one-hot and the index is below 7, returns base + index*16 + 24. Three forms reproduce the shift/count loop closely, but retail has an extra nop between the zero and bit tests and a different return-tree layout.
+- `func_00185770` — No additional research note recorded.
+- `func_0018CF78` — Calls a virtual method, tags the incoming 64-bit value, appends the tagged value and zero to a two-word slot, and advances the slot pointer. Two forms match the operations but GCC saves self in s0/value in s1 and loads the method into v1; retail saves value in s0/self in s1 and loads the method into v0.
+- `func_001961D0` — Returns D_00345080 for value 1, D_00345070 for 2, and D_00345060 otherwise. A switch, nested conditionals, and shared-default conditionals all differ in branch direction, likely-branch selection, and return-tail placement.
+- `func_00196B18` — Unlinked attempt. Branch layout and size differ.
+- `func_0019AF20` — Checks the nested pointers/flag and returns bit zero of target+0x2F. Two forms differ from retail's branch-likely load of +0x1190 and the fall-through return path; their bit extraction also places the extension around the mask differently. Parked.
+- `func_001A04E0` — Near miss after three forms. Returns zero unless index != -1, index < 5, and type < 2; otherwise reads a corresponding value from one of two arrays selected by `which`. Attempts used combined guards, early returns, and nested guards. All compute the intended value, but GCC lays out the guards and the two array loads differently from retail.
+- `func_001A3150` — Near miss: state initialization and fixed-point size calculation are identified. Two natural forms keep the object in a0 and reorder its loads and stores; retail copies it to a3 and follows a different schedule.
+- `func_001A91E0` — Unlinked attempt. Comparison and branch scheduling differ.
+- `func_001A9960` — Near miss: retail stores the argument before the float comparison and computes the result address without GCC's extra address temporary.
+- `func_001B5830` — Retail updates mode, a reset field, and a global float, then for small positive modes compares an object pointer's field at +0x148 with this object's +0x68 field. The source attempts matched the broad behavior but not retail's likely-branch layout or register/compare order. Stop after three forms.
+- `func_001B5DD8` — No additional research note recorded.
+- `func_001C2058` — No additional research note recorded.
+- `func_001C4088` — Walks the index chain in D_00323740 until the indexed 16-byte record's first word is nonzero or the chain reaches -1; writes zero to output and returns that word. Three loop/control-flow forms preserve the result, but GCC hoists the table address ahead of the record check and produces a longer/different loop layout.
+- `func_001C70D8` — Unlinked incomplete attempt. Retail checks an additional field.
+- `func_001C8610` — Unlinked attempt. Flag load extension differs.
+- `func_001C8768` — Near miss after two quick forms. This searches the primary value at +0x18, then linked nodes from +0x38 for a node whose +0x10 owner is self and whose +8 value equals the argument. Both forms compile the predicate but produce longer loops and different likely-branch direction/layout than retail.
+- `func_001C8B88` — No additional research note recorded.
+- `func_001C90B0` — Unlinked attempt. Flag load extension differs.
+- `func_001C9340` — Near miss after two conditional forms. The function sets or clears bit 3 in either the owner's +0x3C value or the word pointed to by the argument, depending on whether the selected value is zero and its low bit. Both forms preserve behavior but differ in outer branch-likely layout and operand registers from retail.
+- `func_001D2470` — Unlinked attempt. Global count uses a packed flag update in retail.
+- `func_001EB750` — Float comparison delay slots differ after two forms.
+- `func_001EF838` — Unlinked attempt. Global load and float store scheduling differ.
+- `func_001F5838` — Unlinked attempt. Branch and constant scheduling differ.
+- `func_001FE9B8` — Mode selection branches differ after two forms.
+- `func_00205888` — Callback registers and float compare scheduling differ.
+- `func_00205A38` — No additional research note recorded.
+- `func_002151A0` — Near miss: scans count records of stride 0x2C, remembers the last record whose first word equals value, and returns its pointer. GCC strength-reduces the loop to a countdown and pointer stepping; retail keeps an incrementing index and multiplies by the stride on each pass.
+- `func_002210C0` — Unlinked attempt. Value selection and call scheduling differ.
+- `func_002239B8` — No additional research note recorded.
+- `func_00226B78` — No additional research note recorded.
+- `func_0022D4E8` — No additional research note recorded.
+- `func_0022F5B0` — No additional research note recorded.
+- `func_0023B650` — Null checks and conditional return scheduling differ from retail.
+- `func_0023E130` — Unlinked attempt. Loop and early-return layout differ.
+- `func_0023FCD8` — Near miss after three forms. For each record of stride 0xD0, replaces bit 16 in the 64-bit flags word at +0x18 with the low bit of `value`. The 64-bit expression compiles, but GCC hoists mask work and pointer-steps through the records; retail recomputes the scaled address and mask inside the loop.
+- `func_00241628` — Unlinked incomplete attempt. Retail updates a packed flag before the call.
+- `func_00241A38` — Near miss after two forms. Stores zero when value is -1, the count is nonpositive, or no entry matches; otherwise stores -(index+3) at +0xA4. Direct indexed loops are strength-reduced to pointer stepping and differ from retail's per-iteration scaled index and branch-likely loop.
+- `func_00241B18` — Unlinked incomplete attempt. Retail copies eight unaligned bytes.
+- `func_00248858` — No additional research note recorded.
+- `func_0024BC70` — Float and integer stores are scheduled differently in both forms.
+- `func_002533C0` — Unlinked attempt. Packed copy uses different registers and scheduling.
+- `func_002562D8` — No additional research note recorded.
+- `func_00256FB0` — Unlinked attempt. Vector copy and scheduling differ.
+- `func_00257CB0` — No additional research note recorded.
+- `func_00267270` — Near miss after three forms. Scans 24-byte records and returns the first index whose signed halfword at +8 is negative, or zero. The raw-pointer form uses pointer stepping; typed forms retain an index but compile longer than retail. The first typed trial had the wrong record size; corrected here to the observed 24-byte stride. No form matches retail's branch-likely loop.
+- `func_002746B0` — Unlinked attempt. Stack frame and register allocation differ.
+- `func_0027A610` — Unlinked attempt. Floating point comparison and branch scheduling differ.
+- `func_0027E2E8` — Unlinked attempt. Cursor updates and load scheduling differ.
+- `func_00281930` — Aligned by-value payload introduces a stack copy; retail receives a quadword in a2.
+- `func_00283F20` — No additional research note recorded.
+- `func_0028A7D0` — Near miss: searches up to count slots at +0x938 for the first empty entry, writes value there, and returns the associated record at +0x60 + index*0x80. GCC pointer-steps the slot address; retail recomputes index*4 each iteration.
+- `func_002954A0` — Near miss after two forms. With a nonzero remaining count, writes a byte to the current output cursor if value < 256; the byte is zero when count == 1, then the cursor advances and count decrements. For value >= 256 it writes a terminator and returns zero. Both forms preserve behavior but GCC restructures the branch-likely and conditional-byte-write paths from retail.
+- `func_00298198` — Unlinked attempt. Retail includes a load through incoming a3/v1 state and differs in loop scheduling.
+- `func_002981D8` — Unlinked attempt. Loop branch scheduling differs.
+- `func_00299C28` — Unlinked attempt. Argument move scheduling differs.
+- `func_00299C68` — Unlinked attempt. Argument move scheduling differs.
+- `func_0029E2C0` — Unlinked incomplete attempt. Traversal indexes and branches differ.
+- `func_0029FD98` — Unlinked attempt. Mask construction and stack layout differ.
+- `func_002A8650` — Clears bit 63 from a 64-bit value. A direct 64-bit mask is optimized into a short shift sequence; split signed-high/low locals produce a different schedule and final register merge. Retail's longer sequence is not reproduced by these natural expressions.
+- `func_002A91A8` — Near miss: combines the magnitude of the first float with the sign bit of the second. Two operand orderings emit the intended bitwise operations but allocate the mfc1 values and masks differently than retail.
+- `func_002B0D88` — No additional research note recorded.
+- `func_002B2EB8` — Near miss: two equivalent volatile MMIO checks produce a stack frame and jal; retail materializes two masks, uses and/bne, and tail-jumps.
+
+## Needs maintainer review (9)
+
+- `func_00109530` — Near miss: the initializer store and helper argument setup are emitted in a different order than retail.
+- `func_0010A598` — Near miss: helper setup and callback result handling still differ from retail.
+- `func_00118FF8` — Models the buffered byte read and refill call. The natural if/else and early-return forms both compile with blez and a different block order from retail's bgtzl fast path; the unified return also adds stack traffic.
+- `func_00119048` — Near miss: two natural forms preserve the parser and cursor behavior, but GCC keeps the object pointer in a3 instead of retail's a2. Its branch layout also misses the helper-call block by one instruction; a common-result form grows the function by four bytes.
+- `func_0011EE68` — Float range clamp. The C form has the same comparisons and values, but GCC schedules the first bc1t immediately after c.lt.s; retail inserts a nop before the branch and uses different branch-likely polarity. Do not add a synthetic barrier to request the nop.
+- `func_0015CCE8` — Near miss after two passes. Calls func_001C7DC8(self), initializes the object at self+0x120, conditionally creates/stores a 0x100/0x10 object at +0x240, writes the result of func_002407D8(self+0xE0) at +0x210, and calls func_0015D100(self). Everything matches except the +0x244 flag load: GCC uses v1; retail uses v0. Making the test an explicit local did not change the register choice.
+- `func_0015FCF8` — Near miss after one fast pass. The calls and state test are correct, but GCC selects a branch-likely early exit; retail uses an ordinary branch and keeps the constant-one setup in its delay slot. The C object is 100 bytes versus retail's 96. See ~/Desktop/handoff.md.
+- `func_001A9998` — Initializes zeroed float fields and copies D_0036BB98 into two fields. GCC emits the stores at +0x10 and +0x14 before +0x08 and +0x04; retail uses the order +0x0C, +0x08, +0x04, +0x00, +0x14, +0x10. Reordering the source did not alter GCC's chosen order after three attempts.
+- `func_001D0D30` — Global address construction and branch layout differ. Replace the absolute address in this draft with the named global before any future attempt.
+
+## Useful nonmatching — priority (40)
+
+- `func_0010C368` — Near miss: all callback and cleanup instructions match. The parser setup differs only in the order of `addiu a3,sp,0x10` and `sw v0,0x10(sp)`.
+- `func_0010C6F0` — Near miss: all later instructions match, but GCC schedules `move a2,a3` before `li v0,0x202f`; retail puts the constant first.
+- `func_0010CC18` — Near miss: all stack stores and later calls match. GCC schedules `move s1,a1` before `li v0,0x8010`; retail loads the constant before preserving a1.
+- `func_0010D5D8` — All instructions match except the argument setup for func_0012B768: GCC places the returned value in a1 before placing the local pointer in a0; retail places the local pointer first and the value in the jal delay slot.
+- `func_0010EFF0` — Near miss: The wrapper body is close, but initialization and register scheduling still differ.
+- `func_0010F138` — Near miss: the complete callback and cleanup match. GCC schedules the stack argument address before storing its 0x202f initial value; retail stores the value first. A struct and raw byte buffer gave the same order.
+- `func_0010FE68` — Near miss: all stores and calls match. GCC schedules `move s1,a1` before `li v0,0x9040`; retail loads the constant before preserving a1.
+- `func_00111358` — Near miss: all stores and calls match when the input constant is initialized before the result field. GCC still preserves incoming a1 before loading 0x8005, while retail loads 0x8005 before moving a1 to s1.
+- `func_00118C50` — Near miss: the control flow, early return, flags branch, dynamic callback, and common cursor update match. GCC schedules the x4/x8/x10 loads and stores in a different register/order combination than retail.
+- `func_00126E08` — Near miss: the compiler schedules the -1 initializer before saving a0 in the register retail uses.
+- `func_00126E88` — Near miss: Only the order of the sentinel initializer and saved output pointer differs.
+- `func_00136820` — Near miss: the indirect callback and conditional reporting call are modeled. GCC assigns the callback pointer to $v1 instead of $v0; the packed rodata argument also needs an unaligned-load representation. See handoff.
+- `func_00136DB8` — Near miss after three passes. The second form matches the frame and setup, but swaps the two float stores. The other forms swap the saved float registers or allocate an extra local; stop here unless a different type shape is found.
+- `func_00140628` — Near miss: the switch matches flow and constants, but GCC keeps the mode in a0; retail loads and compares it in v1.
+- `func_00156368` — Unlinked attempt. Floating point scheduling differs.
+- `func_00168048` — Near miss after three passes. It calls func_00167FE8(self, arg1), then func_00168098(self, arg2, result, inputFloat). The frame, saves, helper calls, and register values all match; GCC moves arg2 into a1 before moving the input float into f13, while retail moves f13 first and a1 second. Returning the second call directly and reordering its typed parameters did not change the setup order.
+- `func_00170C28` — Near miss: the compiler strength-reduces the indexed loops to pointer walks, and the resulting branch layout and function size differ from retail.
+- `func_0017AE78` — The explicit if/else gets the retail early-success layout close, but GCC folds the field's +8 into the multiplied address and leaves a four-byte size difference. Stop after three natural forms.
+- `func_0017AEB8` — Returns 1 if any non-null entry exists from count+1 up to limit. The closest of three forms matches the index, branch direction, and count/limit loads, but GCC forms an address including +8 before adding the base; retail loads the word at +8 from the already-computed entry address. It also picks v1 for the compare result where retail uses v0. Parked.
+- `func_0017AF08` — Scans entries backward for the last non-null value and updates count. The closest loop has the right indexed-by-12 scan and branch-likely behavior, but keeps the index in a1 instead of v1 and uses v1 instead of v0 for the load.
+- `func_0017D7D0` — If flag bit zero is clear, copies the global float and invokes a virtual callback. The u64 form matches the full function except GCC emits andi before dsll32/dsra32; retail emits the extension pair first. Three source forms used.
+- `func_001812B0` — Near miss after three passes. This binary search returns the entry matching a normalized 16-bit key from the pointer table at self+0x13C; key 0xA0 maps to 0x20. The corrected pointer-table model reproduces the key normalization and branch-likely direction, but GCC keeps self in a2 rather than t0, shifts count/index/result into different registers, and emits 124 bytes versus retail's 120. See ~/Desktop/handoff.md.
+- `func_001855F0` — Unlinked attempt. Global address and branch scheduling differ.
+- `func_0018CB10` — No additional research note recorded.
+- `func_0018CCC0` — No additional research note recorded.
+- `func_0019DDF8` — Unlinked attempt. Floating point scheduling differs.
+- `func_001C8F20` — Near miss: the pointer-chain membership loop matches retail's operations, but GCC removes three retail nops, shortening the function and changing branch offsets. Artificial barriers are prohibited by the matching rules.
+- `func_0022B238` — Unlinked attempt. Global load register differs.
+- `func_00235D08` — No additional research note recorded.
+- `func_00242390` — Unlinked attempt. Load register and floating point scheduling differ.
+- `func_002423F8` — Unlinked attempt. Load register and floating point scheduling differ.
+- `func_00242460` — Unlinked attempt. Load register and floating point scheduling differ.
+- `func_00259638` — Computes the wrapped phase difference divided by input[1]. Every load, branch, and arithmetic operation matches; retail has a nop between the divisor load and div.s, while GCC places div.s immediately afterward. This scheduling-only difference was not forced with a barrier.
+- `func_00264CB0` — No additional research note recorded.
+- `func_00267970` — Unlinked attempt. Indexed address computation differs.
+- `func_00271570` — Unlinked attempt. Final address register differs.
+- `func_00294400` — No additional research note recorded.
+- `func_0029CF88` — Near miss: body instructions match, but GCC saves/restores s0 with lq/sq at 0x10 while retail uses ld/sd at 0 and places ra at 0x10.
+- `func_002A8688` — The C is byte-identical except GCC schedules the mask constant load before the high-word shift; retail schedules the shift first.
+- `func_002A9248` — Unlinked attempt. Saved register stack layout differs.
