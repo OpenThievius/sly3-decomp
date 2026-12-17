@@ -277,3 +277,69 @@ void func_001C3FE0(void* self)
     func_00241928(self, 1.0f);
     func_001535E0(self);
 }
+
+extern void func_001C81B8(u8*);
+extern void func_001C5868(u8*);
+void func_001C5360(u8* self) {
+    func_001C81B8(self);
+    u8* p = *(u8**)(self + 0x40);
+    s32 value = p ? *(s32*)(p + 0xA4) : 0;
+    if (*(s32*)(self + 0xD4) < value) {
+        *(s32*)(self + 0xD4) = value;
+        func_001C5868(self);
+    }
+}
+
+extern void func_001C2138(u8*, u8*);
+void func_001C20F0(u8* self, s32 index, s32 a2, s32 a3) {
+    func_001C20D0(self, index, a2, a3);
+    func_001C2138(self, self + 0x2C + index * 0x10);
+}
+
+struct MethodObject_1C3FB0 { u8 pad0[0x308]; s16 offset; u8 pad30A[2]; s32 (*method)(u8*); };
+struct Table_1C3FB0 { u8 pad0[0xC]; MethodObject_1C3FB0* object; };
+struct Self_1C3FB0 { Table_1C3FB0* table; };
+s32 func_001C3FB0(Self_1C3FB0* self)
+{
+    Table_1C3FB0* table = self->table;
+    MethodObject_1C3FB0* object = table->object;
+    return object->method((u8*)table + object->offset);
+}
+
+extern f32 D_0036BB98;
+void func_001C20A8(u8* self)
+{
+    *(s32*)(self + 0x18) = -1;
+    f32 value = D_0036BB98;
+    *(f32*)(self + 0x1C) = value;
+    *(f32*)(self + 0x20) = value;
+    *(s32*)(*(u8**)self + 0xC0) = 0;
+}
+
+struct Item_1C5DA8
+{
+    u8 pad[0x108];
+    s32 index;
+};
+
+struct State_1C5DA8
+{
+    u8 pad[0x4988];
+    s32 values[256];
+    s32 dirty;
+    u8 gap[0x4DC0 - 0x4D8C];
+    u32 bits[8];
+};
+
+void func_001C5DA8(State_1C5DA8* self, Item_1C5DA8* item)
+{
+    s32 index = item->index;
+    s32 word = index;
+    if (word < 0)
+        word += 31;
+    word >>= 5;
+    self->bits[word] |= 1u << (index - word * 32);
+    self->values[item->index] = 0;
+    item->index = -1;
+    self->dirty = 1;
+}

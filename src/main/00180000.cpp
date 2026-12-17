@@ -355,3 +355,56 @@ void func_00181290(void* self)
 
 extern s32 func_00180850(s32);
 extern u8 D_0036C2D0[];
+
+extern void func_00174708(s32, u32, s32);
+void func_00182D60(s32 self, s32 first, s32 last) { func_00174708(self, (u32)(last - first + 15) >> 4, first); }
+
+extern u16 D_00344FB0[];
+s32 func_00180850(u16 value)
+{
+    s32 index = 0;
+    while (index < 3)
+    {
+        if (value == D_00344FB0[index])
+            return index;
+        ++index;
+    }
+    return -1;
+}
+
+extern u8 D_0036C2D0[];
+extern u32 D_0036BF00;
+void func_00180788(void)
+{
+    D_0036BF00 = *(u32*)D_0036C2D0;
+}
+
+void* func_00180898(u32 value)
+{
+    s32 index = func_00180850((u16)value);
+    if (index != -1)
+        return ((void**)D_0036C2D0)[index];
+    return 0;
+}
+
+struct Packed_1813
+{
+    u32 value;
+} __attribute__((packed));
+
+struct State_1813
+{
+    s32 a, b, c, d, e, f;
+    u8 pad[0x160 - 24];
+    s32 zero;
+    Packed_1813 x, y, z;
+};
+
+void func_001813B0(State_1813* p)
+{
+    p->c = p->b;
+    p->e = p->f;
+    p->y = p->z;
+    p->x = p->y;
+    p->zero = 0;
+}

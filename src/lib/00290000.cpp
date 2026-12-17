@@ -24,3 +24,9 @@ s32 func_00292F20(void)
     *state = value;
     return value & 0x7FFFFFFF;
 }
+
+s32 func_00292480(s32 self)
+{
+    s64 result = func_00293200(self, 0, 10);
+    return result;
+}

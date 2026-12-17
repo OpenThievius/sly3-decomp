@@ -155,3 +155,37 @@ void func_00222840(s32 p0) { func_00222868(); *(s32*)((u8*)(p0) + 0x30) = 0; }
 void func_002236E8(u8* s) { func_0023AE08(s); s64 v = *(s64*)(s+0x128); *(s64*)(s+0x128) = v | 4; }
 void func_002237F8(u8* a, s32 v) { u32 n = *(u32*)(a+0x150); if (n < 0x7) { *(s32*)(a + (n<<2) + 0x154) = v; *(u32*)(a+0x150) = n + 1; } }
 void func_00223858(S_223858* self) { self->x150 = 0; func_0013CD10(&D_00475480, self); }
+
+extern s32 func_00150630(void*,s32);
+extern void func_00271730(void*,s32);
+extern void func_00271828(void*,void*);
+extern s32 D_00475480;
+extern u8 D_003261B8[], D_003261C0[];
+void func_002226F0(void* p) { s32 v=func_00150630(&D_00475480,0x4F); func_00271730(p,v); func_00271828(p,D_003261B8); func_00271828(p,D_003261C0); }
+
+extern void func_0021EB00(void*); extern void func_0021EBA8(void*); extern u8 D_00363CE0[];
+void* func_00221928(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x5BB; *(void**)(s+0xC)=D_00363CE0; func_0021EBA8(s); return s; }
+
+extern void func_0021EB00(void*); extern void func_00220E58(void*); extern u8 D_00363D60[];
+void* func_00220DE0(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x56D; *(void**)(s+0xC)=D_00363D60; func_00220E58(s); return s; }
+
+extern void func_0021EB00(void*); extern void func_00221BA0(void*); extern u8 D_00363C60[];
+void* func_00221A78(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x6A3; *(void**)(s+0xC)=D_00363C60; func_00221BA0(s); return s; }
+
+extern void* func_0023EBD0();
+void* func_00223A78() { u8* p=(u8*)func_0023EBD0(); u64 v=*(u64*)(p+0x70)|0x20; *(u64*)(p+0x70)=v; return p; }
+
+
+s32 func_00220080(u8* self, s32 value)
+{
+    extern s32 D_0034939C;
+    extern s32 D_0046FD40;
+    s32 old = *(s32*)(self + 0x278);
+    s32 result = old + D_0034939C;
+    if (D_0046FD40)
+    {
+        result -= old > 0;
+        result -= result < *(s32*)(self + 0x58);
+    }
+    return result;
+}

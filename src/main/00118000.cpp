@@ -393,3 +393,93 @@ void func_0011A8E0(u8* self)
     func_002BA028(self);
     func_002BA070(self + 0x34, self, (u8*)func_0011A8D0 + 8);
 }
+
+
+struct Stream_001190A8 { u8 pad0[4]; u8* data; s32 length; };
+extern void func_00118DA0(void*, s32, void*);
+
+s32 func_001190A8(Stream_001190A8* self)
+{
+    s32 length = self->length;
+    if (length >= 4)
+    {
+        u8* data = self->data;
+        u32 value = (u32)data[0] + ((u32)data[1] << 8) +
+                    ((u32)data[2] << 16) + ((u32)data[3] << 24);
+        self->data += 4;
+        self->length = length - 4;
+        return value;
+    }
+    s32 value;
+    func_00118DA0(self, 4, &value);
+    return value;
+}
+
+struct Stream_001191E0 { u8 pad0[4]; u8* data; s32 length; };
+extern void func_00118DA0(void*, s32, void*);
+s32 func_001191E0(Stream_001191E0* self)
+{
+    s32 length = self->length;
+    if (length >= 4)
+    {
+        u8* data = self->data;
+        u32 value = (u32)data[0] + ((u32)data[1] << 8) +
+                    ((u32)data[2] << 16) + ((u32)(s8)data[3] << 24);
+        self->data += 4;
+        self->length = length - 4;
+        return value;
+    }
+    s32 value;
+    func_00118DA0(self, 4, &value);
+    return value;
+}
+
+extern void func_00118DA0(void*, s32, void*);
+f32 func_00119260(u8* self)
+{
+    if (*(s32*)(self + 8) >= 4)
+    {
+        u8* data = *(u8**)(self + 4);
+        u32 bits = (u32)data[0] + ((u32)data[1] << 8) + ((u32)data[2] << 16) + ((u32)data[3] << 24);
+        *(u8**)(self + 4) = data + 4;
+        *(s32*)(self + 8) = *(s32*)(self + 8) - 4;
+        return *(f32*)&bits;
+    }
+    f32 value;
+    func_00118DA0(self, 4, &value);
+    return value;
+}
+
+s32 func_0011B0C0(u8* self, s32 node)
+{
+    s32 result = 0;
+    if (*(s32*)(node + *(s32*)(self + 8)) || *(s32*)(self + 4) == node)
+        result = 1;
+    return result;
+}
+
+s32 func_0011AEC8(u8* self, s32 node)
+{
+    s32 result = 0;
+    if (*(s32*)(node + *(s32*)(self + 8)) || *(s32*)(self + 4) == node)
+        result = 1;
+    return result;
+}
+
+struct Method_00118160
+{
+    u8 pad[32];
+    s16 offset;
+    u8 pad2[2];
+    void (*method)(u8*, u8*);
+};
+
+void func_00118160(u8* self)
+{
+    u8* target = *(u8**)(self + 20);
+    Method_00118160* method = *(Method_00118160**)target;
+    method->method(target + method->offset, *(u8**)self);
+    *(s32*)(self + 0) = 0;
+    *(s32*)(self + 8) = 0;
+    *(s32*)(self + 4) = 0;
+}

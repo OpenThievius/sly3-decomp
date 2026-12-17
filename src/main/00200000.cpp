@@ -194,3 +194,17 @@ extern s32 func_0022D708(u8*);
 extern f32 D_003212DC;
 
 void func_00203550(u8* a) { (void)func_0022D708(a); u8* s = a; u8* s1 = s+0x1A8; func_001A0708(s+0x180); func_001C9118(s, 2); *(f32*)(s+0x1D0) = 1000.0f; *(f32*)(s+0x1D4) = 1.0f; *(f32*)(s+0x1DC) = 1.0f; Vobj_1A0F28* v = *(Vobj_1A0F28**)(s1+0x14); u8* r = v->fn(s1 + v->delta); *(u64*)(r+0x28) |= 0x8000ULL << 45; *(f32*)(s+0x1A8) = 1250.0f; *(s32*)(s1+0x18) = -1; v = *(Vobj_1A0F28**)(s1+0x14); u8* r2 = v->fn(s1 + v->delta); s32 p = *(s32*)(r2+0x3C); if (!(p & 1)) *(s32*)p &= -0x41; else *(s32*)(r2+0x3C) = p & -0x41; }
+
+extern void func_001FEEF8(void*);
+extern void func_0011AF38(void*,s32);
+extern void func_002008C0(void*,s32);
+extern void func_001FF4D8(void*);
+extern u8 D_003615B8[];
+void* func_00200868(u8* p) { func_001FEEF8(p); *(void**)(p+0x40)=D_003615B8; func_0011AF38(p+0x50,0x1090); func_002008C0(p,0); func_001FF4D8(p); return p; }
+
+extern void func_001FEEF8(void*);
+extern void func_0011AF38(void*,s32);
+extern void func_00202278(void*,s32);
+extern void func_001FF4D8(void*);
+extern u8 D_00361578[];
+void* func_00202220(u8* p) { func_001FEEF8(p); *(void**)(p+0x40)=D_00361578; func_0011AF38(p+0x50,0x8); func_00202278(p,0); func_001FF4D8(p); return p; }

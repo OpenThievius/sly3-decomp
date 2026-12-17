@@ -184,3 +184,5 @@ void func_0018CC38(Ctx_18CC38* self, s32 a1, s32 a2, s32 a3, s32 a4) { func_0018
 void func_0018CDA0(Ctx_18CDA0* self, u32 a1, f32 f) { func_0018C878((u8*)self, 0, 1); s64* p = (s64*)self->alloc; self->alloc = (u8*)p + 8; FU_18CDA0 conv; conv.f = f; *p = (u64)a1 | ((u64)conv.u << 32); }
 
 u8* func_0018D138(u8* a) { *(s32*)(a+0x4C) = -1; return a; }
+
+void func_0018FF30(u8* p,s32 key) { for(s32 i=0;i<*(s32*)(p+0x38);++i) { u8* a=*(u8**)(p+0x40)+i*0x28; u8* b=*(u8**)(p+0x3C)+i*0x14; if(*(s32*)a==key) { *(s32*)(a+0x1C)=0; *(s32*)(a+0x10)=0; *(s32*)(b+8)=0; } } }

@@ -232,3 +232,100 @@ void func_00131568(s32 p0) { func_00238970(); *(s32*)((u8*)(p0) + 0x3C) = 0; *(s
 void func_00131770(u8* s) { func_00238980(s); func_00131610(s, 1); func_00252FC0(*(s32*)(s+0x10), *(s32*)(s+0x3C)); }
 void func_00131B80(s32 p0) { func_00131568(); *(s32*)((u8*)(p0) + 0x3C) = 0x2; }
 void func_00133A58(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x43); *(s32*)(s+0x30) = -1; }
+
+typedef unsigned int Quad_001302A0 __attribute__((mode(TI)));
+struct __attribute__((aligned(16))) Obj_001302A0 { u8 pad[0x1C]; void* value; Quad_001302A0 copy[4]; };
+extern void* func_0012FFB0(s32, void*, void*, void*, void*);
+extern void func_0028ECE0(void*, void*, void*);
+void* func_001302A0(void* a0, void* a1, void* a2, void* a3, void* a4, Quad_001302A0* a5)
+{
+    Obj_001302A0* result = (Obj_001302A0*)func_0012FFB0(6, a0, a1, a2, a3);
+    result->value = a4;
+    result->copy[0] = a5[0];
+    result->copy[1] = a5[1];
+    result->copy[2] = a5[2];
+    result->copy[3] = a5[3];
+    func_0028ECE0(a0, a1, result);
+    return result;
+}
+
+typedef long long Quad_001304B8 __attribute__((vector_size(16)));
+struct Outer_001304B8 { u8 pad0[8]; struct Inner_001304B8* inner; };
+struct Inner_001304B8 { u8 pad0[0xC0]; Quad_001304B8 value; };
+void func_001304B8(Outer_001304B8* self, Quad_001304B8* output, s32* clear)
+{
+    if (output)
+        *output = self->inner->value;
+    if (clear)
+    {
+        clear[2] = 0;
+        clear[1] = 0;
+        clear[0] = 0;
+    }
+}
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern void func_0028B188(s32, void*);
+void func_001304E8(void* object)
+{
+    *(f32*)(*(u8**)((u8*)object + 8) + 0xA8) = *(f32*)((u8*)object + 0x1C);
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xC0) = *(v2l*)((u8*)object + 0x20);
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xD0) = *(v2l*)((u8*)object + 0x30);
+    *(u16*)(*(u8**)((u8*)object + 8) + 0x9A) = 2;
+    func_0028B188(*(s32*)((u8*)object + 4), *(void**)((u8*)object + 8));
+}
+
+extern void* func_001306F0(void*);
+void* func_00130968(void* a0, void* a1, void* a2, void*)
+{
+    void* object = func_001306F0(*(void**)a0);
+    s32 offset = *(s16*)((u8*)*(void**)((u8*)object + 0x18) + 0x30);
+    ((void (*)(void*, void*, void*, void*))*(u32*)((u8*)*(void**)((u8*)object + 0x18) + 0x34))((u8*)object + offset, a0, a1, a2);
+    return object;
+}
+
+extern s32 func_00166548(s32);
+extern s32 func_00169E40(void*);
+void func_00130D68(void* self)
+{
+    if (*(s32*)((u8*)*(void**)((u8*)self + 0x20) + 0x110) != 0)
+        func_00166548(*(s32*)self);
+    func_00169E40(self);
+}
+
+extern void func_00131770(void*);
+extern s32 func_0028F068(s32, s32, s32);
+void func_00131C48(void* self)
+{
+    func_00131770(self);
+    func_0028F068(*(s32*)((u8*)self + 0x10), *(s32*)((u8*)*(u8**)((u8*)self + 0x10) + 0x48), 2);
+    if (*(s32*)((u8*)self + 0x38) == 0)
+        func_0028F068(*(s32*)((u8*)self + 0x10), *(s32*)((u8*)*(u8**)((u8*)self + 0x10) + 0x4C), 2);
+}
+
+typedef void (*Callback_00133E78)(u8*);
+extern void func_00257EC8(void*, s32);
+void func_00133E78(void* self)
+{
+    u8* vtable = *(u8**)(*(u8**)((u8*)self + 0x10) + 0x0C);
+    Callback_00133E78 callback = *(Callback_00133E78*)(vtable + 0x4C);
+    callback(*(u8**)((u8*)self + 0x10) + *(s16*)(vtable + 0x48));
+    func_00257EC8(*(void**)((u8*)self + 0x10), 0);
+}
+
+typedef long long Q_1305C8 __attribute__((vector_size(16)));
+struct State_1305C8 { u8 pad[8]; u8* parent; u8 rest[0xC]; Q_1305C8 a; Q_1305C8 b; };
+void func_001305C8(State_1305C8* self, Q_1305C8 a, Q_1305C8 b)
+{
+    u8* p = self->parent;
+    self->a = a;
+    self->b = b;
+    if (self == *(State_1305C8**)(p + 0x90))
+    {
+        *(Q_1305C8*)(p + 0xC0) = a;
+        *(Q_1305C8*)(self->parent + 0xD0) = b;
+    }
+}
+
+struct __attribute__((aligned(16))) Q {s32 x[4];}; extern Q D_00317530,D_00317550; extern void func_0028FD70(void*);
+void func_00130B78(u8* p){func_0028FD70(p); *(Q*)(p+0xF0)=D_00317530; *(Q*)(p+0x100)=D_00317550;}

@@ -198,3 +198,37 @@ void func_0011F6E8(Quad_0011F6E8* input, f32* output)
     output[1] *= 255.0f;
     output[2] *= 255.0f;
 }
+
+f32 func_0011E560(f32 x,f32 y) { f32 r=x; if(y<x) { r=y; } else { y=-y; if(x<y) r=y; } return r; }
+
+extern void func_0011C2E0(s32*, s32**);
+extern s32 D_0036B120;
+void func_0011C268(s32 value)
+{
+    if (value == -1) {
+        s32 first;
+        s32* second;
+        func_0011C2E0(&first, &second);
+        D_0036B120 = *second;
+    } else {
+        D_0036B120 = value;
+    }
+}
+
+
+struct Vec3_0011EAD0 { f32 x, y, z; };
+
+f32 func_0011EAD0(Vec3_0011EAD0* source, Vec3_0011EAD0* destination,
+                  f32 first, f32 second)
+{
+    destination->z = source->z * first * first;
+    destination->y = source->z * 2.0f * first * second + source->y * first;
+    f32 z = source->z * second;
+    z = z * second;
+    f32 y = source->y * second;
+    f32 x = source->x;
+    destination->x = z + y + x;
+    return z + y + x;
+}
+
+void func_0011F288(const f32* s,u8 a,u8* d) { d[0]=(u8)(s[0]*255.0f+0.5f); d[1]=(u8)(s[1]*255.0f+0.5f); d[2]=(u8)(s[2]*255.0f+0.5f); d[3]=a; }

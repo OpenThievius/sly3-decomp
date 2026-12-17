@@ -190,3 +190,43 @@ void func_001F1780(u8* self, s32 value)
         *(s32*)(record + 0xC) = 1;
     }
 }
+
+extern void func_001FC968(void*);
+extern void func_001FCB20(void*);
+extern void func_001F4DD8(void*, s32, s32, f32);
+void func_001F3C48(void* self)
+{
+    func_001FC968(self);
+    func_001F4DD8(self, 0, -1, 0.0f);
+}
+void func_001F3C80(void* self)
+{
+    func_001FCB20(self);
+    func_001F4DD8(self, 0, -1, 0.0f);
+}
+
+extern s32 func_001530F8(u8*);
+s32 func_001F0E38(u8* self) {
+    s32 result = func_001530F8(self);
+    if (result != -1) return result;
+    s32 state = *(s32*)(self + 0x1470);
+    if (state == 1 || state == 4) return 1;
+    return -1;
+}
+
+extern f32 func_0022DFB0(void*); extern f32 func_0022DFD8(void*);
+s32 func_001F3990(void* self,f32* output) { if (*(s32*)((u8*)self+0xD4)) { output[0]=func_0022DFB0(self); output[1]=func_0022DFD8(self); return 1; } return 0; }
+
+s32 func_001F1A08(u8* self)
+{
+    s32 flag = *(s32*)(self + 0x40C);
+    if (flag >= -1)
+    {
+        if (flag <= 0)
+            return 0;
+    }
+    return !*(u32*)(self + 0x4A4);
+}
+
+struct Rec_1F1738 { s32 type,zero,sentinel,value; }; struct State_1F1738 { u8 pad[0x414]; Rec_1F1738 records[8]; s32 count; u8 pad2[8]; s32 enabled; };
+void func_001F1738(State_1F1738* p,s32 x) { if(p->enabled) { Rec_1F1738* r=p->records+p->count++; r->value=x; r->type=0x30A; r->sentinel=-1; r->zero=0; } }

@@ -322,3 +322,63 @@ s32 func_002564C8(void* self)
 {
     return D_0036BB98 - *(f32*)((u8*)self + 4) > 5.0f;
 }
+
+struct Packed_002553D8 { u64 words[2]; } __attribute__((packed));
+extern void func_00255130(void*, void*);
+void func_002553D8(void* self)
+{
+    Packed_002553D8 scratch;
+    scratch = *(Packed_002553D8*)((u8*)self + 0x2F4);
+    func_00255130(self, &scratch);
+}
+
+extern void func_00257F50(u8*);
+void func_00257FC0(u8* self, s32 index, s32 value) {
+    func_00257F50(self);
+    ((s32*)*(u8**)(self + 0x17C4))[index] = value;
+}
+
+extern s32 func_002533C0(void*, s32);
+s32 func_00255A98(u8* self) {
+    if (func_002533C0(self, 0x2A)) {
+        return *(s32*)((u8*)func_002387A8(self + 0x29C, 0xDA) + 0x58);
+    }
+    return 0;
+}
+
+struct S_259
+{
+    u8 pad[4];
+    s32 f4;
+    u8 pad2[4];
+    s32 fC;
+};
+extern void func_00259D10(S_259*);
+void func_00257588(void* self, s32 enabled)
+{
+    u8* p = (u8*)self;
+    if ((enabled == 0) != *(s32*)(p + 0x4C0))
+    {
+        *(s32*)(p + 0x4C0) = 1;
+        func_00259D10((S_259*)(p + 0x4B0));
+    }
+}
+
+extern void func_002595B0(void*);
+
+void func_00254BB8(s32* self)
+{
+    if (self[0] == 3)
+    {
+        func_002595B0((void*)self[1]);
+        self[1] = 0;
+    }
+    self[1] = -1;
+    self[0] = -1;
+}
+
+typedef long long Q_257E98 __attribute__((vector_size(16)));
+struct __attribute__((packed)) Tail_257E98 { u64 x; };
+struct State_257E98 { u8 pad[0x16F0]; Q_257E98 a,b,c; Tail_257E98 d; };
+void func_00257E98(State_257E98* self, Q_257E98 a, Q_257E98 b, Q_257E98 c, const Tail_257E98* d)
+{ self->a = a; self->b = b; self->c = c; self->d = *d; }

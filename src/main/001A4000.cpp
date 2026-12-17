@@ -183,3 +183,31 @@ void func_001A4C90(void* self)
     func_001A4CD0((s32)self, -1);
     func_00252FC0(*(s32*)((u8*)self + 0x10), 0x2C);
 }
+
+extern s32 func_001A7A80(void*, s32, f32);
+s32 func_001A7AE0(u8* self, s32 required, s32 mask)
+{
+    s32 flags = *(s32*)(self + 0x18);
+    s32 result = 0;
+    if ((flags & (required | mask)) == required)
+        result = func_001A7A80(self, required, 0.0f) != 0;
+    return result;
+}
+
+extern void func_00238980(void*);
+extern void func_001A6850(void*,s32);
+extern void func_00252FC0(void*,s32);
+extern void func_001A6B00(void*,s32);
+void func_001A6520(u8* p) { func_00238980(p); func_001A6850(p,-1); func_00252FC0(*(void**)(p+0x10),0x33); func_001A6B00(p,0); }
+
+struct DispatchTable_001A7A80 {
+    u8 pad[8]; s16 firstOffset; u8 pad2[2]; s32(*first)(void*);
+    s16 secondOffset; u8 pad3[2]; void(*second)(void*,s32);
+};
+struct Object_001A7A80 { u8 pad[0x2C]; DispatchTable_001A7A80* table; };
+s32 func_001A7A80(Object_001A7A80* p)
+{
+    s32 r=p->table->first((u8*)p+p->table->firstOffset);
+    p->table->second((u8*)p+p->table->secondOffset,r);
+    return r;
+}

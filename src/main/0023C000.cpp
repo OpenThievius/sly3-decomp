@@ -131,3 +131,96 @@ extern u8 D_00479944[];
 void func_0023DCA0(Self_23DCA0* self) { Node_23DCA0* p = self->node; if (p) { u64 f = p->flags; if ((f & 1) == 0) { p->flags = f | 1; func_0011AF60(&D_00479944, self->node); } } }
 
 void func_0023DD40(Self_23DCA0* self) { func_0023DCA0(self); Node_23DCA0* p = self->node; if (p) { u64 f = p->flags; if ((f & 2) == 0) { p->flags = f | 2; func_0011AF60(&D_00479950, self->node); } } }
+
+void func_0023C840(u8* self)
+{
+    s32 value = *(s32*)(*(u8**)self + 0xA4);
+    if (*(s32*)(self + 0xBC) != value)
+    {
+        *(s32*)(self + 0xBC) = value;
+        func_0023DD40((Self_23DCA0*)*(void**)(self + 4));
+    }
+}
+
+extern void func_0023DF78(void*);
+void func_0023FC90(u8* self, s32 enabled)
+{
+    u8* parent = *(u8**)(self + 0xDC);
+    if (parent)
+    {
+        u64* flags = (u64*)(parent + 0x70);
+        *flags = (*flags & ~4ULL) | ((enabled & 1) << 2);
+        func_0023DF78(self);
+    }
+}
+
+typedef u32 Vector_0023D480 __attribute__((mode(TI)));
+extern s32 D_00317560;
+extern Vector_0023D480 func_0028BCD0(void*, s32, Vector_0023D480);
+Vector_0023D480 func_0023D480(u8* self)
+{
+    u8* item = *(u8**)(self + 0x48);
+    if (!item || *(s32*)(item + 0x94) != 1)
+        return *(Vector_0023D480*)&D_00317560;
+    return func_0028BCD0(item, 0, *(Vector_0023D480*)(item + 0x70));
+}
+
+
+void* func_0023F370(u8* p,s32 v) { s32 n=*(s32*)(p+0xA8); s32 i=0; if(n>0) do { u8* e=*(u8**)(p+0xB0)+i*0x28; if(*(s32*)e==v) return e; ++i; } while(i<n); return 0; }
+
+void* func_0023F3B8(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0xD0);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u32 offset = index * 0xD0;
+        u8* entry = (u8*)(offset + (u32)*(u8**)(self + 0xD4));
+        if (*(s32*)(entry + 0x10) == value)
+            return entry;
+    }
+    return 0;
+}
+
+void* func_0023DDA0(u8* self, s32 first, s32 second)
+{
+    s32 count = *(s32*)(self + 0x40);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u8* entry = (u8*)((u32)(index << 8) + (u32)*(u8**)(self + 0x44));
+        if (*(s32*)(entry + 0x9C) == first && *(s32*)(entry + 0x94) == second)
+            return entry;
+    }
+    return 0;
+}
+
+s32 func_0023E1F0(u8* self)
+{
+    u8* object = *(u8**)(self + 0xD8);
+    return !object || (*(s32*)(object + 0xC0) == 3 &&
+                       *(s32*)(object + 0xA0) == *(s32*)(object + 0xC0));
+}
+
+struct Entry_23C468
+{
+    s32 first, second;
+    f32 value;
+};
+struct State_23C468
+{
+    u8 pad[0xD8];
+    u8* ptr;
+};
+
+void func_0023C468(State_23C468* self)
+{
+    Entry_23C468* entry = (Entry_23C468*)(self->ptr + 0x80);
+    entry->first = 0;
+    entry->value = -1750.0f;
+    entry->second = 0;
+    *(s32*)(self->ptr + 0xC0) = 3;
+    *(s32*)(self->ptr + 0xA0) = 3;
+}
+
+typedef long long Quad __attribute__((vector_size(16)));
+extern s32 func_001ED678(Quad,s32); extern void func_0023C750(void*,s32);
+void func_0023C7F0(u8* p) { u8* t=*(u8**)(p+0xC); typedef void*(*Fn)(void*); void* r=(*(Fn*)(t+0x124))(p+*(s16*)(t+0x120)); s32 v=func_001ED678(*(Quad*)((u8*)r+0x30),1); func_0023C750(p,v); }

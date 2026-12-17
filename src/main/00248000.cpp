@@ -369,3 +369,32 @@ void func_0024B558(void) {
 void func_0024BC50(void) {
     func_0024B940(1, 0xFFFF);
 }
+
+struct Entries_00249B78 { u8 prefix[8]; void** entries; };
+struct Lookup_00249B78 { u8 prefix[0x3F18]; Entries_00249B78* table; };
+void* func_00249B78(Lookup_00249B78* self, s32 index)
+{
+    if (index == -1) return 0;
+    return self->table->entries[index];
+}
+
+struct Pair_248E98 { u32 a,b,c; };
+struct State_248E98 { u8 pad[0x1D4]; f32 value; Pair_248E98 pair; };
+void func_00248E98(State_248E98* self, const Pair_248E98* p, f32 value)
+{
+    self->value = value;
+    self->pair = *p;
+}
+
+struct List_2489A0 { u8 pad[0x1E4]; s32 count; s32 values[32]; };
+s32 func_002489A0(List_2489A0* self, s32 value)
+{
+    s32 count = self->count;
+    s32 i = 0;
+    while (i < count)
+    {
+        if (self->values[i] == value) return i;
+        i++;
+    }
+    return -1;
+}

@@ -198,3 +198,27 @@ void func_0016E0D0(void* self)
     func_00131770(self);
     func_00240DB0((s32)*(void**)((u8*)self + 0x10));
 }
+
+extern void* func_002B52F0(void*);
+extern void func_00117E30(void*);
+extern u8 D_003561F8[];
+void* func_0016EE50(u8* self)
+{
+    func_002B52F0(self);
+    *(u8**)(self + 0xC) = D_003561F8;
+    func_00117E30(self + 0x50);
+    *(s32*)(self + 0x698) = -1;
+    return self;
+}
+
+struct Entry_0016F5E8 { u8 pad0[0x40]; s32 value; u8 pad44[0x48 - 0x44]; };
+struct State_0016F5E8 { u8 pad0[0x44]; Entry_0016F5E8* entries; u8 pad48[0x698 - 0x48]; s32 index; };
+s32 func_0016F5E8(State_0016F5E8* self)
+{
+    if (self->index < 0)
+        return -1;
+    return self->entries[self->index].value;
+}
+
+extern void func_0016C9C0(void*);
+void func_0016D138(u8* p) { func_0016C9C0(p); u8* obj=*(u8**)(*(u8**)(p+0x10)+0x1148); if(!obj) return; u8* table=*(u8**)(obj+12); s32 delta=*(s16*)(table+72); void (*fn)(void*)=*(void(**)(void*))(table+76); fn(obj+delta);  }

@@ -164,3 +164,21 @@ s32 func_001CFDF8(s32 arg0) { return *(s32*)(arg0 + 0x1395C); }
 s32 func_001CEFB8(u8* a, s32 a1) { return ~*(s32*)((u8*)a + 0x4) != 0; }
 s32 func_001CF7A0() { return ((((u8*)&D_0031E5E8)) - (((u8*)&D_00317FE0))); }
 void func_001CFB40(s32 a0, s32 a1, u8* a2) { s32 d = a1 - 0x24; s32 n = ((d - a0) * 0x4A38A229) >> 2; func_00271448(a2, D_00323AA0, D_00323AB0, D_00323AC8, n + 1); }
+
+s32 func_001CF3B8(const u8* a, const u8* b) {
+    s32 diff = *(const u16*)(a + 0x54) - *(const u16*)(b + 0x54);
+    if (!diff) {
+        diff = a[0x52] - b[0x52];
+        if (!diff) {
+            diff = a[0x53] - b[0x53];
+            if (!diff) {
+                diff = a[0x56] - b[0x56];
+                if (!diff) {
+                    diff = a[0x57] - b[0x57];
+                    if (!diff) diff = a[0x58] - b[0x58];
+                }
+            }
+        }
+    }
+    return diff;
+}

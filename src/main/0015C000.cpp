@@ -293,3 +293,90 @@ s32 func_0015F650(void* self, s32 arg1)
         return 0;
     return func_00251B40(self, arg1);
 }
+
+s32 func_0015F908(u8* p) { u8* q=*(u8**)(p+0x10); return *(s32*)(q+0x134); }
+
+
+void func_0015C260(u8* self, s32 value)
+{
+    s32* count = (s32*)(self + 0x18);
+    if ((u32)*count < 8) {
+        u8* entry = self + 0x1C + *count * 8;
+        *(s32*)entry = value;
+        *(s32*)(entry + 4) = 0;
+        *count = *count + 1;
+        u8* interface = *(u8**)(self + 0xEC);
+        s16 offset = *(s16*)(interface + 0x30);
+        (*(void (**)(u8*))(interface + 0x34))(self + offset);
+    }
+}
+
+struct State_0015C4A8
+{
+    u8 pad0[0x5C];
+    s32 count;
+    s32 values[4];
+    u8 pad70[0xEC - 0x70];
+    void* callback;
+};
+struct Callback_0015C4A8
+{
+    u8 pad0[0x30];
+    s16 offset;
+    u8 pad1[2];
+    void* (*invoke)(Callback_0015C4A8*);
+};
+void func_0015C4A8(State_0015C4A8* self, s32 value)
+{
+    if ((u32)self->count < 4)
+    {
+        s32 count = self->count;
+        self->values[count] = value;
+        self->count = count + 1;
+        Callback_0015C4A8* callback = (Callback_0015C4A8*)self->callback;
+        callback->invoke((Callback_0015C4A8*)((u8*)self + callback->offset));
+    }
+}
+
+void func_0015C688(u8* self, s32 first, s32 second, s32 third)
+{
+    *(s32*)(self + 0xE0 + 12 * *(s32*)(self + 0xDC)) = first;
+    *(s32*)(self + 0xE4 + 12 * *(s32*)(self + 0xDC)) = second;
+    *(s32*)(self + 0xE8 + 12 * *(s32*)(self + 0xDC)) = third;
+    *(s32*)(self + 0xDC) = *(s32*)(self + 0xDC) + 1;
+}
+
+extern f32 D_0036BB98;
+extern s32 func_0015F050(void*, s32);
+extern s32 func_00251A58(s32, s32);
+extern s32 func_00238978(void*);
+void func_0015E3D0(void* self)
+{
+    func_00238978(self);
+    func_0015F050(self, 0);
+    s32 object = *(s32*)((u8*)self + 0x10);
+    f32 value = D_0036BB98;
+    *(f32*)((u8*)self + 0x48) = value;
+    func_00251A58(object, 0);
+}
+
+struct __attribute__((aligned(16))) Quad_0015E628 { u64 low; u64 high; };
+extern s32 func_00198D78(Quad_0015E628*, s32, f32, f32, s32);
+s32 func_0015E628(void* self)
+{
+    u8* object = *(u8**)((u8*)self + 0x10);
+    if (*(s32*)(object + 0x218) != 0) return 0;
+    u8* table = *(u8**)(object + 0x0C);
+    s16 offset = *(s16*)(table + 0x120);
+    void* (*method)(void*) = *(void* (**)(void*))(table + 0x124);
+    Quad_0015E628 quad = *(Quad_0015E628*)((u8*)method(object + offset) + 0x30);
+    return func_00198D78(&quad, 0, 100.0f, -350.0f, 0) == 0;
+}
+
+u8* func_0015F030(u8* self)
+{
+    s32 index = *(s32*)(self + 0x3C);
+    u8* owner = *(u8**)(self + 0x38);
+    u8* table = *(u8**)(owner + 0x48);
+    return *(u8**)(table + index * 12 + 8);
+}

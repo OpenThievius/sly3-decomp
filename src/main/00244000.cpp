@@ -194,3 +194,62 @@ void func_00244C70(void* self)
     if ((count << 16) == 0)
         func_00245320(self, 6, 4);
 }
+
+void* func_00246E98(u8* self, s32 index)
+{
+    if (index < 0 || index >= *(s32*)(self + 0x18))
+        return 0;
+    s32 slot = *(s32*)(*(u8**)(self + 0x100) + index * 4);
+    if (slot < 0)
+        return 0;
+    return *(u8**)(self + 0xFC) + slot * 4;
+}
+
+void func_00244C28(u8* self)
+{
+    s16* count = (s16*)(self + 0x5A);
+    ++*count;
+    if (*count == 1)
+        func_00245320(self, 6, 2);
+}
+
+extern void func_002BF4E0(void*, s32);
+extern void func_002BF528(void*, s32);
+void func_00245F68(u8* self)
+{
+    u16* count = (u16*)(self + 0x58);
+    s32 value = *count - 1;
+    *count = value;
+    if ((s16)value == 0 && self)
+        func_002BF4E0(self, 3);
+}
+void func_00246B38(u8* self)
+{
+    u16* count = (u16*)(self + 0x58);
+    s32 value = *count - 1;
+    *count = value;
+    if ((s16)value == 0 && self)
+        func_002BF528(self, 3);
+}
+
+extern void func_00245320(u8*, s32, s32);
+void func_00244ED0(u8* self, f32 value) {
+    if (value != *(f32*)(self + 0x18)) {
+        *(f32*)(self + 0x18) = value;
+        func_00245320(self, 0x40, 0x40);
+    }
+}
+
+struct Dispatch_00245960 { u8 pad0[0x10]; s16 offset; u8 pad12[2]; void (*method)(void*); };
+struct Object_00245960 { u8 pad0[0xC]; Dispatch_00245960* dispatch; };
+void func_00245960(s32 value, s64 self) {
+    Object_00245960* object = (Object_00245960*)(s32)self;
+    *(s32*)((u8*)object + 0x44) = value;
+    *(s16*)((u8*)object + 0x5E) = 0;
+    object->dispatch->method((u8*)object + object->dispatch->offset);
+}
+
+s32 func_00246EE0(void* self, s32 value)
+{
+    return (value - *(s32*)((u8*)self + 0xFC)) >> 2;
+}

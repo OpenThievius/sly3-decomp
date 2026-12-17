@@ -274,3 +274,30 @@ void func_0013F8D0(void* self)
     *(s32*)((u8*)self + 0x19A4) = 0;
     *(s32*)((u8*)self + 0x1824) = 0;
 }
+
+extern void func_00152828(void*);
+struct Dispatch_13D440 { u8 pad0[0x3A0]; s16 offset; u8 pad[2]; s32 (*method)(void*, s32); };
+void func_0013D440(void* self)
+{
+    func_00152828(self);
+    Dispatch_13D440* dispatch = *(Dispatch_13D440**)((u8*)self + 0xC);
+    dispatch->method((u8*)self + dispatch->offset, 0xD);
+}
+
+extern void func_0013F8D0(void*);
+extern void func_001B7268(void*, f32, s32, s32, s32);
+void func_0013F870(u8* p)
+{
+    u8* obj = *(u8**)(p + 0x19A4);
+    u8* table = *(u8**)(obj + 0xC);
+    s32 offset = *(s16*)(table + 0x280);
+    void (*fn)(void*) = *(void (**)(void*))(table + 0x284);
+    fn(obj + offset);
+    func_0013F8D0(p);
+    func_001B7268(p + 0x320, 1.0f, 0xB, 0, 0);
+}
+
+void* func_0013AF60(u8* p,s32 first,s32 size) { *(s32*)(p+0x14)=first; *(s32*)(p+4)=-1; *(s32*)(p+0x18)=(size+63)&-64; *(s32*)(p+8)=0; *(s32*)(p+16)=0; *(s32*)(p+32)=0; *(s32*)(p+44)=0; *(s32*)(p+40)=0; *(s32*)(p+12)=0; *(s32*)(p+36)=0; *(s32*)(p+28)=0; return p; }
+
+extern s32 D_004798D0[]; extern s32 func_0011E1F0(s32*,u32*);
+void func_0013BDE0(u32* p) { u32* node=(u32*)p[2]; while(node) { u32* next=(u32*)node[2]; func_0011E1F0(D_004798D0,node); node=next; } p[2]=0; }

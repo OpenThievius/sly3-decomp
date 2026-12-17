@@ -48,6 +48,7 @@ extern void func_001679E0(u8*,f32);
 extern void func_00169E28(void*);
 extern void func_001FC968(void*);
 extern void func_0016AE90(u8*);
+
 extern void func_00169C90(void* a0, u32 a1, u32 a2);
 extern u8 D_00355CC8[];
 extern u8 D_00355CA0[];
@@ -414,4 +415,39 @@ void func_00169E40(u8* self)
 {
     func_001679E0(*(void**)self, *(f32*)(self + 0x18));
     *(f32*)(*(u8**)self + 0x11C) = *(f32*)(self + 0x14);
+}
+
+extern s32 D_0036DBEC;
+extern u8 D_0036E340[];
+extern s32 D_0036C328;
+u8* func_00168968(s32 flags)
+{
+    if (((D_0036DBEC >> 1) & 1) == 0 || (flags & 4) != 0)
+        return D_0036E340;
+    return (u8*)D_0036C328 + 0x100;
+}
+
+struct Child_0016B630
+{
+    u8 pad0[0x7C];
+    u32 flags;
+};
+void func_0016B630(u8* p) { func_00169E40(p); u8* q=*(u8**)(p+0x160); if(*(u32*)(q+0x7C)&0x20) func_00166548(*(void**)p); }
+
+extern u8 D_00355D90[];
+void* func_00169C90(u8* p,u32 a,u32 b) { *(u8**)(p+0x1C)=D_00355D90; *(u32*)p=a; *(u32*)(p+4)=b; *(u32*)(p+8)=0; return p; }
+
+struct State_169150 { u8 pad0[0x10]; s32 id; u8 pad14[0xC8]; s32 count; s32 values[1]; };
+s32 func_00169150(State_169150* self, s32 value)
+{
+    s32 id=self->id;
+    if (id==-1 || value==-1 || id==value) return 1;
+    s32 count=self->count;
+    s32 i=0;
+    while (i<count)
+    {
+        if (self->values[i]==value) return 1;
+        ++i;
+    }
+    return 0;
 }

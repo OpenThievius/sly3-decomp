@@ -17,7 +17,9 @@ extern s32 D_00475480;
 void func_0021E6B8(s32);
 s32 func_0021E980(s32, s32);
 s32 func_0021EB88();
-s32 func_0021EE50(s32);
+void func_0021EE50(s32);
+
+
 s32 func_001C0130(s32 *);
 s32 func_0021F510();
 s32 func_0021FE08(s32);
@@ -178,4 +180,63 @@ void func_0021E558(s32 self)
 {
     func_0021DF20(self, 0);
     func_00260E30(self);
+}
+
+extern void func_0021EB00(void*); extern void func_0021FE08(void*); extern u8 D_00363DE0[];
+void* func_0021FD90(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x429; *(void**)(s+0xC)=D_00363DE0; func_0021FE08(s); return s; }
+
+extern u8 D_00363E60[];
+extern void func_0021EB00(void*);
+void* func_0021EDE0(u8* self)
+{
+    func_0021EB00(self);
+    *(void**)(self + 0xC) = D_00363E60;
+    func_0021EE50((s32)self);
+    return self;
+}
+
+extern f32 D_0036BBD8;
+void func_0021EBE0(u8* s) { func_0021DD20(); if (*(f32*)(s+0x44)<=D_0036BBD8) func_0021ED28((s32)s,-1,-1); }
+
+extern f32 D_0036BBD8;
+void func_0021EE50(s32 self)
+{
+    u8* bytes = (u8*)self;
+    *(s32*)(bytes + 0x50) = -1;
+    *(f32*)(bytes + 0x54) = D_0036BBD8;
+}
+
+
+void* func_0021F310(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x5C);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u8* entry = *(u8**)(self + 0x60) + index * 0x20;
+        if (*(s32*)entry == value)
+            return entry;
+    }
+    return 0;
+}
+
+struct Node_0021DC30 { u8 pad0[0x10]; Node_0021DC30* next; u32 pad14; u32 key; };
+Node_0021DC30* func_0021DC30(Node_0021DC30** list, s32 key) {
+    Node_0021DC30* node = *list;
+    for (;;) {
+        if (node == 0 || key == -1 || node->key == (u32)key) {
+            break;
+        }
+        node = node->next;
+    }
+    return node;
+}
+
+extern f32 D_0036BBD8;
+extern void func_0021ED28(u8*, s32, s32);
+
+void func_0021EBA8(u8* self)
+{
+    *(s32*)(self + 0x38) = -1;
+    *(f32*)(self + 0x3C) = D_0036BBD8;
+    func_0021ED28(self, -1, -1);
 }

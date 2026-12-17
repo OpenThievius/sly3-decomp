@@ -92,3 +92,48 @@ s32 func_00287B10(void* arg0, void* arg1)
     }
     return 0;
 }
+
+void func_00287A28(u8* self, s32 a, s32 b, s32 c, f32 d, f32 e)
+{
+    u32 count = *(u32*)(self + 0x2E8);
+    if (count < 12 && b != -1)
+    {
+        *(u32*)(self + 0x2E8) = count + 1;
+        u8* entry = self + 0x2EC + count * 0x14;
+        *(s32*)(entry + 0x00) = a;
+        *(s32*)(entry + 0x04) = b;
+        *(s32*)(entry + 0x08) = c;
+        *(f32*)(entry + 0x0C) = d;
+        *(f32*)(entry + 0x10) = e;
+    }
+}
+
+typedef unsigned int Quad_00287AC0 __attribute__((mode(TI)));
+extern void func_0023C580(void*);
+extern void func_0023ED58(void*, Quad_00287AC0);
+extern Quad_00287AC0 D_00317560;
+void func_00287AC0(void* self)
+{
+    func_0023C580(self);
+    func_0023ED58(self, D_00317560);
+}
+
+struct __attribute__((packed)) Pair_00285848 { u64 value; };
+extern Pair_00285848 D_00329688;
+extern s32 D_00475480;
+extern void func_0023BBE0(void*);
+extern void func_0023CE08(void*);
+extern void func_0015DCD0(void*, void*, u64, s32);
+void func_00285848(void* self)
+{
+    func_0023BBE0(self);
+    func_0015DCD0(&D_00475480, self, D_00329688.value, 0);
+}
+void func_00285890(void* self)
+{
+    func_0023CE08(self);
+    func_0015DCD0(&D_00475480, self, D_00329688.value, 0);
+}
+
+extern void func_00284DC8(void*,s32);
+void func_00284568(u8* p) { func_00284DC8(p,0); u8* obj=*(u8**)(p+0x18); if(!obj) return; u8* table=*(u8**)(obj+12); s32 delta=*(s16*)(table+432); void (*fn)(void*)=*(void(**)(void*))(table+436); fn(obj+delta);  }

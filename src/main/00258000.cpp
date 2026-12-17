@@ -280,3 +280,55 @@ void func_00259D80(void* self)
     *(s32*)((u8*)self + 0x10) = 1;
     func_00259F88(self, 0);
 }
+
+extern void func_00136908(void*, f32, f32);
+void func_002591B0(u8* self)
+{
+    void* item = *(void**)(self + 0x40);
+    if (item)
+        func_00136908(item, 0.0f, 1.0f);
+}
+
+s32 func_00258CE0(u8* p) { u8* q=*(u8**)(p+4); return *(s32*)(q+0x40); }
+
+
+void func_002589D0(u8* self)
+{
+    *(s32*)(self + 0xA4) = 0;
+    u8* object = *(u8**)(self + 4);
+    if (*(s32*)(object + 0xA4))
+    {
+        u8* table = *(u8**)(object + 0xC);
+        s16 offset = *(s16*)(table + 0x80);
+        void (*callback)(u8*, s32) = *(void (**)(u8*, s32))(table + 0x84);
+        callback(object + offset, -1);
+    }
+}
+
+struct Flags_25AE28
+{
+    u8 pad[0x4344];
+    s32 first;
+    u8 gap[0xDC];
+    s32 second;
+};
+extern s32 D_004C4090;
+s32 func_0025AE28(Flags_25AE28* self)
+{
+    if (self->first)
+        return 1;
+    if (self->second)
+        return 1;
+    return D_004C4090 == 1;
+}
+
+extern void func_001C7DC8(void*);
+extern void func_00258FD0(void*);
+void func_00258F90(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 12);
+    void (*call)(u8*) = *(void (**)(u8*))(table + 0x4C);
+    call(self + *(s16*)(table + 0x48));
+    func_00258FD0(self);
+}

@@ -163,3 +163,63 @@ void func_001F8260(u8* a) { func_001F7700(a, 0); }
 void func_001F9868() { func_002936C0(D_00467BE4); func_002936E0(D_00467BE8); D_0036AEB0 = 0; }
 
 void func_001FB508(s32 p0) { func_001FBB08(p0, 0x2); }
+
+extern void func_001F6798(void*);
+extern f32 func_0011E940(f32, f32);
+void func_001F9188(u8* self)
+{
+    func_001F6798(self);
+    *(s32*)(self + 0x1A8) = (s32)func_0011E940(*(f32*)(self + 0x1A0), *(f32*)(self + 0x1A4));
+}
+
+extern s32 func_001FBA28(void*, s32);
+s32 func_001FBEA0(void* self)
+{
+    return func_001FBA28(self, 2) != 0;
+}
+
+s32 func_001FB5D8(u8* self, u32 value)
+{
+    u8* inner = *(u8**)(self + 0xD0);
+    u32 difference = value - *(u32*)(inner + 0x68);
+    s32 scaled = (s32)(difference * 0xCCCCCCCDU);
+    return (scaled >> 4) + *(s32*)(inner + 0x0C);
+}
+
+
+s32 func_001FB600(void* self, s32 index)
+{
+    u8* object = *(u8**)((u8*)self + 0xD0);
+    return *(s32*)(object + 0x68) + (index - *(s32*)(object + 0x0C)) * 0x50;
+}
+
+struct Table_1FBEC0 { u32 pad; void** entries; }; struct State_1FBEC0 { u8 pad[0xD0]; Table_1FBEC0* table; u32 unused; void* object; }; extern s32 func_001FB5D8(State_1FBEC0*,void*);
+void* func_001FBEC0(State_1FBEC0* p) { if(!p->object) return 0; s32 i=func_001FB5D8(p,p->object); return p->table->entries[i]; }
+
+struct Packed_1F94
+{
+    u32 value;
+} __attribute__((packed));
+
+struct State_1F94
+{
+    u32 a, b, c, d;
+    u8 pad[0x54 - 16];
+    Packed_1F94 values[4];
+};
+
+State_1F94* func_001F94F0(State_1F94* p, Packed_1F94* a,
+                        Packed_1F94* b, Packed_1F94* c, Packed_1F94* d)
+{
+    p->values[0] = *a;
+    p->values[1] = *b;
+    p->values[2] = *c;
+    p->values[3] = *d;
+    p->a = 0;
+    *(u32*)((u8*)p + 80) = 0;
+    p->d = 0;
+    p->c = 0;
+    p->b = 0;
+    *(u8*)((u8*)p + 16) = 0;
+    return p;
+}

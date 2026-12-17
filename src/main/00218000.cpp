@@ -125,3 +125,19 @@ void func_0021A418(void* self)
     if (func_0021A710(self))
         func_00219A18((s32)self, 0);
 }
+
+extern void func_002159D8(void*,s32);
+extern void func_0021A570(void*,void*);
+void func_00218B68(void* p) { func_002159D8(p,6); func_0021A570(D_00468D24,p); }
+
+typedef unsigned int Slot_219420 __attribute__((mode(TI)));
+void func_00219420(u8* self, Slot_219420 value)
+{
+    u32 i = *(u32*)(self + 0x46C);
+    if (i < 8)
+    {
+        Slot_219420* dst = (Slot_219420*)(self + 0x470 + i * 16);
+        *(u32*)(self + 0x46C) = i + 1;
+        *dst = value;
+    }
+}

@@ -162,3 +162,19 @@ void func_00290400(s32 self)
     if (*(s32*)((u8*)self + 0x44) != -1)
         *(s32*)((u8*)self + 0x44) = -1;
 }
+
+extern s32 D_0034A2A0;
+extern s32 D_0034A280;
+extern void func_002908F0(void*);
+void func_00291838(void* arg)
+{
+    s32 index = D_0034A2A0;
+    s32* item = ((s32**)&D_0034A280)[index];
+    *item = *item + 1;
+    func_002908F0(arg);
+}
+
+s32 func_00291DD0(s32 value)
+{
+    return value * 1524 / 741;
+}

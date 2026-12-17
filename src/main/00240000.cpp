@@ -102,18 +102,13 @@ s32 func_002415E0(void* self)
     return (s32)(flags >> 0x3D) & 1;
 }
 
-void func_002417F8(char *arg0, f32 fparg0, f32 fparg1) {
-    s32 var_s0;
-    s32 var_s1;
-    var_s1 = 0;
-    if (*(s32 *)(arg0 + 0x94) > 0) {
-        do {
-            var_s0 = *(s32 *)(*(char **)(arg0 + 0x98) + var_s1 * 4);
-            if (func_0013B500(var_s0, 0xB3) != 0) {
-                func_00237DD8(var_s0, fparg0, fparg1);
-            }
-            var_s1 += 1;
-        } while (var_s1 < *(s32 *)(arg0 + 0x94));
+void func_002417F8(char* p,f32 a,f32 b)
+{
+    s32 i=0;
+    while(i<*(s32*)(p+0x94)) {
+        s32 entry=*(s32*)(*(char**)(p+0x98)+i*4);
+        if(func_0013B500(entry,0xB3)) func_00237DD8(entry,a,b);
+        ++i;
     }
 }
 
@@ -279,4 +274,82 @@ void func_00240C78(void* self, s32 arg1)
 {
     *(s32*)((u8*)self + 0x24) =
         func_00172268(D_0036BD20, arg1, *(s32*)((u8*)self + 0x1C));
+}
+
+void* func_00241AA0(s32 value)
+{
+    extern u8* D_00479B74;
+    u8* node = D_00479B74;
+    while (node)
+    {
+        if (*(s32*)(node + 0xC) == value)
+            return node;
+        node = *(u8**)(node + 0x20);
+    }
+    return 0;
+}
+
+s32 func_002424C8(u8* self, s32 mode)
+{
+    if (mode == 1)
+        func_0028F260(*(u8**)(self + 0x20), *(u8**)(self + 0x24));
+    return *(s32*)(self + 0x24);
+}
+
+typedef unsigned int Quad_0024E370 __attribute__((mode(TI)));
+extern void func_0023D0E8(void*);
+extern Quad_0024E370 func_001C9428(void*, s32, Quad_0024E370);
+void func_0024E370(u8* self)
+{
+    func_0023D0E8(self);
+    Quad_0024E370 value = *(Quad_0024E370*)(self + 0x250);
+    *(Quad_0024E370*)(self + 0x240) = func_001C9428(self, 0, value);
+}
+
+struct Entry_241CA0 { u8 pad[12]; f32 value; };
+struct Inner_241CA0 { u8 pad[0xDC]; Entry_241CA0* entry; };
+struct Outer_241CA0 { u8 pad[0xD8]; Inner_241CA0* inner; };
+f32 func_00241CA0(Outer_241CA0* self)
+{
+    Entry_241CA0* entry = 0;
+    if (self->inner)
+        entry = self->inner->entry;
+    if (entry)
+        return entry->value;
+    return 0.0f;
+}
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// GCC advances the pointer array; retail reloads the base and scales the index.
+
+u8* func_002419F0(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x94);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u8* entry = *(u8**)(*(u8**)(self + 0x98) + index * 4);
+        if (*(s32*)(entry + 0x18) == value)
+            return entry;
+    }
+    return 0;
+}
+
+s32 func_00240E10(u8* self, s32 mask)
+{
+    u8* entries = *(u8**)(self + 0x100);
+    s32 result = 0;
+    if (entries)
+    {
+        s32 index = 0;
+        s32 bit = 1;
+        do
+        {
+            if (bit & mask)
+                result |= *(entries + index + 4);
+            ++index;
+            bit <<= 1;
+        } while (index < 26);
+    }
+    return result;
 }

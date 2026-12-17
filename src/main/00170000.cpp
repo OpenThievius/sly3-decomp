@@ -413,3 +413,76 @@ s32 func_00170968(s32 arg0, void* arg1)
     }
     return func_0013B868(*(s32*)((u8*)arg1 + 4)) == 0x30;
 }
+
+extern s32 D_00344898;
+extern s32 D_00321130;
+extern s32 func_0021CCD0(void*, s32);
+void func_00171A58(u8* self)
+{
+    *(void**)(self + 0x14) = &D_00344898;
+    *(s32*)(self + 8) = func_0021CCD0(&D_00321130, 0);
+    *(s32*)(self + 0x10) = 1;
+}
+
+extern void func_001F3C48(void*);
+extern void func_00171538(void*,s32);
+extern void func_00171670(void*,s32);
+void func_00171138(u8* p) { func_001F3C48(p); func_00171538(p,-1); func_00171538(p,*(s32*)(p+0x1C8)!=0); func_00171670(p,-1); }
+
+extern void func_00239FE0(void*,s32);
+extern void func_00170F60(void*,s32);
+struct Entry_171090 { s32 first; s32 second; };
+extern Entry_171090 D_003210E0[];
+void func_00171090(u8* p) { s32 n=*(s32*)(p+0x140); *(s32*)(p+0x144)=n; func_00239FE0(*(void**)(p+0x13C), D_003210E0[n].second); func_00170F60(p,3); }
+
+extern void func_00172C30(void*);
+extern s32 func_00172A90(void*,s32);
+extern void func_00172E60(void*,s32);
+extern void func_00173280(void*,s32);
+void func_00172D10(void* p,s32 n) { func_00172C30(p); s32 v=func_00172A90(p,n); func_00172E60(p,v); func_00173280(p,-1); }
+
+extern s32 func_00170528(u8*,s32); extern void func_00170410(u8*,s32,s32);
+void func_001703C8(u8* self,s32 key,s32 value) { s32 p=func_00170528(self,key); if(p) func_00170410(self,p,value); }
+
+s32 func_00173560(s32 value)
+{
+    switch (value)
+    {
+    case 0x26: return 0x759;
+    case 0x27: return 0x75A;
+    case 0x28: return 0x75B;
+    default: return -1;
+    }
+}
+
+s32 func_001733B8(u8* self)
+{
+    return *(s32*)(*(u8**)(self + 0x50) + 0x18);
+}
+
+s32 func_001733F8(u8* self)
+{
+    return *(s32*)(*(u8**)(self + 0x50) + 0x4);
+}
+
+void* func_00173408(void* self)
+{
+    u8* p = *(u8**)((u8*)self + 0x50);
+    if (*(u32*)(p + 0x34) == 0)
+        return 0;
+    return p + 0x30;
+}
+
+struct Group_172A90 { u8 pad[0xE0]; s32 id; u8 rest[12]; };
+struct State_172A90 { u8 pad[0x5C]; s32 count; Group_172A90* groups; };
+Group_172A90* func_00172A90(State_172A90* self,s32 id)
+{
+    if (id==-1) return 0;
+    s32 count=self->count;
+    for (s32 i=0;i<count;++i)
+    {
+        Group_172A90* group=self->groups+i;
+        if (group->id==id) return group;
+    }
+    return 0;
+}

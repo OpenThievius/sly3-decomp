@@ -144,3 +144,12 @@ void func_00233760(s32 arg0, s32 arg1) {
 void func_00233898(void) {
     func_00233760(1, 0xFFFF);
 }
+
+s32 func_00233C90(u8* self)
+{
+    switch (self[4]) {
+    case 1: return 2;
+    case 7: return (self[5] & 0x10) ? 2 : 3;
+    default: return 1;
+    }
+}

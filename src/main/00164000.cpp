@@ -360,3 +360,102 @@ void func_00165A48(void* self)
     *(Quad_00165A48*)((u8*)self + 0x2E0) = *(Quad_00165A48*)((u8*)self + 0x80);
     *(s32*)((u8*)self + 0x2A4) = func_00165DC8((s32)self);
 }
+
+void func_00166548(void* self) { s32* p=(s32*)((u8*)self+0x2F4); s32 n=*p; s32 r=1; if (n>r) r=n; *p=r; }
+
+s32 func_00166560(void* self, f32 a, f32 b) { u8* p=(u8*)self; s32 n=*(s32*)(p+0x2F4); *(f32*)(p+0x2FC)=b; s32 r=2; if (n>r) r=n; *(f32*)(p+0x2F8)=a; *(s32*)(p+0x2F4)=r; return r; }
+
+
+struct Dispatch_001679E0
+{
+    u8 pad0[0x1B8];
+    s16 adjustment;
+    u8 pad1BA[2];
+    s32 (*callback)(void*);
+};
+
+struct State_001679E0
+{
+    u8 pad0[0xC];
+    Dispatch_001679E0* dispatch;
+    u8 pad10[0x144 - 0x10];
+    f32 value;
+};
+
+s32 func_001679E0(State_001679E0* self, f32 value)
+{
+    self->value = value;
+    return self->dispatch->callback((u8*)self + self->dispatch->adjustment);
+}
+
+
+void func_00167A50(u8* self, f32 value)
+{
+    *(f32*)(self + 0x148) = value;
+    u8* object = *(u8**)(self + 0x0C);
+    s16 offset = *(s16*)(object + 0x1B8);
+    (*(void (**)(u8*, f32))(object + 0x1BC))(self + offset, value);
+}
+
+
+void func_00167A80(u8* self, f32 value)
+{
+    *(f32*)(self + 0x110) = value;
+    u8* object = *(u8**)(self + 0x0C);
+    s16 offset = *(s16*)(object + 0x1B8);
+    (*(void (**)(u8*, f32))(object + 0x1BC))(self + offset, value);
+}
+
+extern s32 D_0036DBEC;
+extern void* D_0036C328;
+extern void* func_00167DA8(void*, void*);
+extern void func_00292034(void*, s32, s32);
+void func_00167D50(void* self)
+{
+    s32* state = &D_0036DBEC;
+    if (((*state >> 1) & 1) != 0) {
+        void* resource = func_00167DA8(self, D_0036C328);
+        func_00292034(resource, 0, 0x50);
+    }
+    *(s32*)((u8*)self + 0x448) = 0;
+}
+
+extern u8 D_0036C330[];
+u8* func_00167DA8(u8* base, u8* address)
+{
+    return base + (((((s32)(u32)address - (s32)(u32)D_0036C330) *
+                     (s32)0xC28F5C29) >> 4) * 0x50 + 0x370);
+}
+
+struct List_165B48 { u8 pad[0x3EB8]; s32 count; s32 values[1]; };
+s32 func_00165B48(List_165B48* self, s32 value)
+{
+    s32 count = self->count;
+    s32 i = 0;
+    while (i < count)
+    {
+        if (self->values[i] == value) return i;
+        i++;
+    }
+    return -1;
+}
+
+struct State_165570
+{
+    u8 pad[8];
+    f32 product, selected;
+    u8 gap[8];
+    f32 values[10];
+};
+
+void func_00165570(State_165570* self)
+{
+    self->product = 1.0f;
+    u32 index = 0;
+    do
+    {
+        self->product = self->product * self->values[index];
+        ++index;
+    } while (index < 10);
+    self->selected = self->values[8];
+}

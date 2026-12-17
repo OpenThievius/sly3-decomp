@@ -149,3 +149,100 @@ s32 func_0019AF68(void* self)
         return 0;
     return func_001A29B0(object) != 0;
 }
+
+extern void* func_002387A8(void*, s32);
+s32 func_001985F0(u8* self, s32 value)
+{
+    u8* item = (u8*)func_002387A8(self + 0x29C, 0xD3);
+    s32 result = 0;
+    if (item)
+    {
+        if (!value || *(s32*)(item + 0x30) == value)
+            result = 1;
+    }
+    return result;
+}
+
+extern void func_001F3C48(void*);
+extern s32 func_001F43F0(void*);
+extern void func_001F43D0(void*,s32);
+extern void func_0019BB00(void*,s32,s32);
+void func_0019B668(void* p) { func_001F3C48(p); s32 v=func_001F43F0(p); func_001F43D0(p,v); func_0019BB00(p,0,0); }
+
+struct Entry_001990D0 { s32 key; u8 pad04[0x30 - 4]; };
+struct State_001990D0 { u8 pad0[0x4C]; s32 count; Entry_001990D0* entries; };
+Entry_001990D0* func_001990D0(State_001990D0* self, s32 key)
+{
+    for (s32 i = 0; i < self->count; ++i)
+    {
+        Entry_001990D0* entry = (Entry_001990D0*)((u8*)self->entries + i * 0x30);
+        if (entry->key == key)
+            return entry;
+    }
+    return 0;
+}
+
+
+struct Callback_0019BC38 {
+    u8 pad[0x48];
+    s16 offset;
+    u16 pad4A;
+    void (*callback)(void*);
+};
+
+void func_0019BC38(void* self)
+{
+    Callback_0019BC38* object = *(Callback_0019BC38**)((u8*)self + 0x0C);
+    void* argument = (u8*)self + object->offset;
+    void (*callback)(void*) = object->callback;
+    callback(argument);
+}
+
+struct Record_198
+{
+    s32 type, value;
+    u8 rest[28];
+};
+
+struct Queue_198
+{
+    u8 pad[64];
+    s32 count;
+    Record_198* data;
+};
+
+void func_00198970(Queue_198* self, s32 value)
+{
+    s32 count = self->count;
+    if (count < 128)
+    {
+        Record_198* record = self->data + count;
+        self->count = count + 1;
+        record->type = 1;
+        record->value = value;
+    }
+}
+
+void func_001989B0(Queue_198* self, s32 value)
+{
+    s32 count = self->count;
+    if (count < 128)
+    {
+        Record_198* record = self->data + count;
+        self->count = count + 1;
+        record->type = 2;
+        record->value = value;
+    }
+}
+extern void func_0023D338(void*);
+extern f32 func_002A3EE8(f32,f32);
+void func_0019BE08(u8* p)
+{
+    func_0023D338(p);
+    u8* t=*(u8**)(p+12);
+    typedef f32*(*Fn)(void*);
+    f32* r=(*(Fn*)(t+0x124))(p+*(s16*)(t+0x120));
+    f32 v=func_002A3EE8(r[1],r[0]);
+    *(f32*)(p+0x288)=v;
+    *(f32*)(p+0x268)=v;
+}

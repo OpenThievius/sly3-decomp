@@ -276,3 +276,54 @@ void func_00226AE8(void* self)
     if (value == 0)
         *(s32*)((u8*)self + 0x1C) = *(s32*)((u8*)self + 0x14);
 }
+
+void func_00226320(u8* self, s32 value)
+{
+    u8* item = *(u8**)(self + 0x54);
+    if (!item) return;
+    if (**(u8**)(item + 0x34) != 0x15) return;
+    *(s32*)(item + 0x1C) = value;
+}
+
+struct List_226270 { u8 pad[0x64]; s32 count; s32 values[32]; };
+s32 func_00226270(List_226270* self, s32 value)
+{
+    s32 i = 0;
+    if (self->count > 0)
+    {
+        do
+        {
+            if (self->values[i] == value) return 1;
+            ++i;
+        } while (i < self->count);
+    }
+    return 0;
+}
+
+struct State_2261A0 { u8 pad[0x64]; s32 count; s32 values[16]; };
+void func_002261A0(State_2261A0* self,s32 key)
+{
+    s32 count=self->count;
+    s32 i=0;
+    while (i<count)
+    {
+        if (self->values[i]==key) return;
+        ++i;
+    }
+    if ((u32)count<16)
+    {
+        self->values[count]=key;
+        self->count=count+1;
+    }
+}
+
+struct Node_2262F0 { u8 pad[0x1C]; s32 value; u8 rest[0x14]; u8* type; };
+struct State_2262F0 { u8 pad[0x54]; Node_2262F0* node; };
+s32 func_002262F0(State_2262F0* self)
+{
+    Node_2262F0* node=self->node;
+    if (!node) return 0;
+    u8* type=node->type;
+    if (*type==0x15) return node->value;
+    return 0;
+}

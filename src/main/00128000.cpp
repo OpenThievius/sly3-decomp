@@ -531,3 +531,86 @@ Value_0012BA98* func_0012BA98(Value_0012BA98* destination, Value_0012BA98* sourc
     }
     return destination;
 }
+
+struct Stack_00128610 { s16 type; u8 pad[0x0E]; u8 local[0x10]; };
+extern void func_001296F0(void*, void*);
+extern void func_0012B3B0(void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00128610(void* a0, void* a1)
+{
+    Stack_00128610 stack;
+    s32 sentinel = -1;
+    stack.type = sentinel;
+    void* descriptor = *(void**)((u8*)a1 + 0x04);
+    void* source = *(void**)((u8*)descriptor + 0x0C);
+    if (source)
+    {
+        func_001296F0(stack.local, source);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+    }
+    else
+    {
+        func_0012BC20(&stack);
+        func_0012BDD8(&stack, 0x22);
+    }
+    func_0012AF00(a0, &stack);
+    func_0012BC20(&stack);
+    return a0;
+}
+
+void* func_0012B218(void* destination, void* object)
+{
+    if (object != 0)
+    {
+        u8* table = *(u8**)((u8*)object + 0xC);
+        s32 offset = *(s16*)(table + 8);
+        void (*callback)(void*) = *(void (**)(void*))(table + 0xC);
+        callback((u8*)object + offset);
+    }
+    *(void**)((u8*)destination + 4) = object;
+    *(u16*)destination = 0x1F;
+    return destination;
+}
+
+extern void* func_0012BB38(void* value);
+extern void func_0012BC20(void* value);
+struct Value_0012B3B0 { u16 type; u8 pad2[2]; s32 value; };
+Value_0012B3B0* func_0012B3B0(Value_0012B3B0* destination, Value_0012B3B0* source)
+{
+    func_0012BB38(source);
+    func_0012BC20(destination);
+    destination->type = source->type;
+    destination->value = source->value;
+    return destination;
+}
+
+extern void func_0012BC20(void* value);
+struct Callback_0012B768 { u8 pad0[8]; s16 offset; };
+struct Data_0012B768 { u8 pad0[0xC]; Callback_0012B768* callback; };
+struct Result_0012B768 { s16 type; u8 pad2[2]; void* value; };
+void* func_0012B768(Result_0012B768* self, Data_0012B768* data)
+{
+    if (data != 0)
+    {
+        Callback_0012B768* callback = data->callback;
+        void (*method)(void*) = *(void (**)(void*))( (u8*)callback + 0xC );
+        method((u8*)data + callback->offset);
+    }
+    func_0012BC20(self);
+    self->value = data;
+    self->type = 0x1F;
+    return self;
+}
+
+void* func_0012AF00(void* destination, void* source)
+{
+    u8* dst = (u8*)destination;
+    u8* src = (u8*)source;
+    *(u16*)dst = *(u16*)src;
+    *(u32*)(dst + 4) = *(u32*)(src + 4);
+    func_0012BB38(dst);
+    return dst;
+}

@@ -41,6 +41,21 @@ extern s32 D_004D2D60;
 extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 
+extern void* func_001D2470(void*);
+
+void func_0014C070(void* self)
+{
+    func_0023C580();
+    s32 flag = *(s32*)((u8*)self + 0x1DC);
+    if (flag != 0)
+    {
+        s32 params[2];
+        params[0] = 0xC0;
+        params[1] = 0x10;
+        *(void**)((u8*)self + 0x1E4) = func_001D2470(params);
+    }
+}
+
 void func_0014C040(s32 arg0) {
     func_0023F400();
     func_0014D1F0(arg0, arg0);
@@ -318,4 +333,23 @@ void func_0014D1F0(u8* self, u32 value)
         return;
     *(u32*)(self + 0x1E8) = value;
     func_0013CD10(D_00475480, self);
+}
+
+void func_0014E770(u8* self, f32 value)
+{
+    u8* link = *(u8**)(self + 0x138);
+    if (*(u32*)(link + 12) != 0) {
+        *(f32*)(self + 0x170) = value;
+        *(f32*)(self + 0x174) = value - 5.0f;
+    }
+}
+
+extern void func_001A1E58(void*);
+void func_0014E9B0(u8* self)
+{
+    func_001A1E58(self);
+    u8* base = D_00475480;
+    s32 value = *(s32*)(base + 0x4E50);
+    *(s32*)(self + 0x190) = value;
+    *(s32*)(base + 0x4E50) = value + 1;
 }

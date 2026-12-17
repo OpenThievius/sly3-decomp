@@ -191,3 +191,37 @@ void func_001403F8(void* self, s32 mode)
     if (mode == 13)
         *(s32*)((u8*)self + 0x19B8) = 0;
 }
+
+extern void func_00141FD8(void*, s32);
+struct Dispatch_00141F80 { u8 pad0[8]; s16 offset; u8 pad0A[2]; s32 (*method)(void*); };
+struct Object_00141F80 { Dispatch_00141F80* dispatch; };
+void func_00141F80(void* self)
+{
+    if (*(s32*)((u8*)self + 0x198) != 0) return;
+    Object_00141F80* object = *(Object_00141F80**)((u8*)self + 0x434);
+    if (object == 0) return;
+    func_00141FD8(self, object->dispatch->method((u8*)object + object->dispatch->offset));
+}
+
+extern s32 func_00138AC8(s32);
+void func_001408B0(void* self)
+{
+    u8* first = *(u8**)((u8*)self + 0x10);
+    if (func_00138AC8(*(s32*)(first + 0x113C))) {
+        u8* object = *(u8**)((u8*)self + 0x10);
+        u8* table = *(u8**)(object + 0x0C);
+        s16 offset = *(s16*)(table + 0x318);
+        void (*method)(void*, s32) = *(void (**)(void*, s32))(table + 0x31C);
+        method(object + offset, 0);
+    }
+}
+
+extern void func_001546B8(void*); extern s32 func_0021F410(s32);
+void func_001405D8(u8* self)
+{
+    func_001546B8(self);
+    if (func_0021F410(11))
+        *(s32*)(self + 0x4B0) = 3;
+    else
+        *(s32*)(self + 0x4B0) = 1;
+}

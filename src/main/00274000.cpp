@@ -174,3 +174,24 @@ s32 func_002772E8(void* a0, void* a1) ;
 Foo* func_00274710(Foo* self, u32 a1, u32 a2, void* a3) { func_00169C90(self, a1, a2); self->f1C = &D_00368008; self->f8 = 2; self->f28 = a3; return self; }
 
 s32 func_002772E8(void* a0, void* a1) { s32 r = func_0023E178(a0, a1); u32 v = *(u32*)((char*)a0 + 0x130); if (v == 0 || v == 4) { if (func_0013B500(a1, 0x33) != 0) { r = func_0013CD00(r, 1); } } return r; }
+
+extern void func_00169E28(void*);
+extern void func_001F3CB8(void*, void*);
+void func_00274760(u8* self)
+{
+    func_00169E28(self);
+    func_001F3CB8(*(void**)(self + 0x28), self + 0x30);
+    *(s32*)(self + 0xEC) = 1;
+}
+
+void func_00274680(void* self, f32 value) {
+    u8* p = (u8*)*(void**)((u8*)self + 0x114);
+    *(f32*)(p + 0x74) = value;
+    *(f32*)(p + 0x70) = value;
+    p = (u8*)*(void**)((u8*)self + 0x114);
+    *(f32*)(p + 0x78) = 1.0f;
+}
+
+s32 func_00274668(u8* p) { return *(s32*)(*(u8**)(p+0x114)+0x0); }
+
+s32 func_00277588(u8* p) { s32 n=*(s32*)(p+0x130); if(n>0 && (n<3 || n==6)) return 1; return 0; }

@@ -439,3 +439,15 @@ u8* func_00209B60() { func_00292034(D_00468D00, 0, 0x10); u8* p = D_00468D00; u8
 s32 func_0020ADE0(u8* a, s32 a1) { *(s32*)((u8*)a + 0x424) = 0; *(s32*)((u8*)a + 0x46C) = 0; *(s32*)((u8*)a + 0x470) = 0; }
 
 void func_0020B0C0(u8* a) { (void)func_0023AE08(a); u8* s = a; (void)func_0011AF38(s+0x134, 8); func_001C9118(s, 1); u32 p = *(u32*)(s+0x3C); if (!(p & 1)) *(u32*)p = (*(u32*)p & 1) | 0xE; else *(u32*)(s+0x3C) = (p & 1) | 0xE; *(s64*)(s+0x128) &= -9; if (*(s32*)(s+0x130) == 1) { (void)func_0023B6A0(s); (void)func_0023FC90(s, 1); } }
+
+extern void func_001309D8(void*);
+void func_00209428(u8* self) {
+    if (*(s32*)(self + 0xA0)) {
+        func_001309D8(self + 0x94);
+        func_001309D8(self + 0x98);
+        func_001309D8(self + 0x9C);
+        *(s32*)(self + 0xA0) = 0;
+    }
+}
+
+void func_0020AE20(u8* p,s32 a,s32 b,s32 c) { *(s32*)(p+0x490)=a; *(s32*)(p+0x494)=b; *(s32*)(p+0x498)=c; u8* t=*(u8**)(p+12); typedef void(*Fn)(void*,s32,void*,void*,void*,void*); (*(Fn*)(t+0x1C))(p+*(s16*)(t+0x18),32,0,0,0,0); }

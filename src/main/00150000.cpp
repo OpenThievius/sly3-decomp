@@ -257,3 +257,18 @@ s32 func_00153668(u8* self, s32 a1) ;
 void func_00150860(u8* a, s32* b) { void* v = func_0017E1B8(D_00475480, 4, b[0], a); *(s32*)(a + b[1]) = (s32)v; }
 
 void* func_00151A38(u8* s) { func_002BC5A0(s); *(void**)s = &D_00353C90; *(s32*)(s+4)=0; *(s32*)(s+8)=0; *(s32*)(s+0xC)=0; return s; }
+
+
+extern s32 func_001A9478(void*, s32);
+extern u8 D_00475480[];
+
+s32 func_001530F8(void* self)
+{
+    if (func_001A9478(D_00475480, *(s32*)((u8*)self + 0x130)) != 0)
+        return 0;
+    if (*(s32*)((u8*)self + 0x10D4) != -1) {
+        if (*(s32*)(*(u8**)((u8*)self + 0x10DC) + 0x78) != 0)
+            return 1;
+    }
+    return -1;
+}

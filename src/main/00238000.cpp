@@ -207,3 +207,78 @@ s32 func_002399C8(s32 p0, s32 p1, s32 p2, s32 p3) { s32 ret; func_00239808(p0, p
 s32 func_002399F0(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { s32 ret; func_00239808(p0, p1, p2, p3, p4, (s32)&ret); return ret; }
 void func_00239BC0(u8* self) { s32 v = *(s32*)(self + 0x10) - 1; *(s32*)(self + 0x10) = v; if (v > 0) return; func_002BAA50(self, 0); func_002BBF40(self + 4, 0); func_0013BDE0(self); func_0011E1F0(D_00479A14, self); }
 s32 func_0023B5F8(u8* a) { s64 v = *(u64*)((u8*)a + 0x120); s64 r = (v << 8) >> 60; return (s32)r; }
+
+extern void func_00238AE8(void*);
+void func_00238568(u8* self)
+{
+    if (*(s32*)(self + 4) > 0)
+    {
+        s32 value = *(s32*)(self + 8);
+        func_00238AE8(&value);
+    }
+    *(s32*)(self + 4) = 0;
+}
+
+struct Dispatch_00238770 { u8 pad0[0x2E0]; s16 offset; u8 pad2E2[2]; void (*method)(void*); };
+struct Child_00238770 { u8 pad0[0xC]; Dispatch_00238770* dispatch; };
+struct State_00238770 { Child_00238770* child; s32 count; };
+void func_00238770(State_00238770* self) {
+    self->count -= 1;
+    Child_00238770* child = self->child;
+    child->dispatch->method((u8*)child + child->dispatch->offset);
+}
+
+
+s32 func_00239A78(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x40);
+    for (s32 index = 0; index < count; ++index)
+    {
+        if (*(s32*)(*(u8**)(self + 0x44) + index * 8) == value)
+            return index;
+    }
+    return -1;
+}
+
+
+void* func_00239AD8(u8* p,u32 m) { s32 n=*(s32*)(p+0x50); s32 i=0; if(n>0) do { u8* e=*(u8**)(p+0x54)+i*8; if(*(u32*)e & m) return e; ++i; } while(i<n); return 0; }
+
+struct List_239B80 { u8 pad[0x40]; s32 count; s32* entries; };
+s32 func_00239B80(List_239B80* self, s32 index)
+{
+    s32 result = -1;
+    if (index < 0 || index >= self->count)
+        return result;
+    result = self->entries[index*2];
+    return result;
+}
+
+struct Pair_239E90
+{
+    s32 value, other;
+};
+
+struct Owner_239E90
+{
+    u8 pad[0x44];
+    Pair_239E90* entries;
+};
+
+struct State_239E90
+{
+    u8 pad[0x24];
+    Owner_239E90* owner;
+    u8 gap[0xC];
+    s32 fallback, index;
+};
+
+s32 func_00239E90(State_239E90* self)
+{
+    s32 index = self->index;
+    if (index >= 0)
+        return self->owner->entries[index].value;
+    index = self->fallback;
+    if (index >= 0)
+        return self->owner->entries[index].value;
+    return -1;
+}

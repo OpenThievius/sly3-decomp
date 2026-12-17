@@ -211,3 +211,42 @@ void func_001D99B0(u8* s) { u32 x = (*(u32*)(s+0x34)<<5) + 0x50; func_001EE878(*
 void func_001D9CA8(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x3E); *(s32*)(s+0x50) = -1; }
 void func_001DA438(u8* s) { func_00238970(s); *(s32*)(s+0x30) = -1; *(f32*)(s+0x38) = 1.0f; func_00252E40(*(void**)(s+0x10), 0x2F); }
 s32 func_001DA860(S_001DA860* a0, s32 a1, s32 a2) { if (a1 == 1) { T_001DA860* p = (T_001DA860*)a0->x10; if (p->x10F4 == a2) { func_00256DF0(p); return 1; } } return func_00238AD8((s32)a0); }
+
+extern void func_002389A0();
+extern s32 func_001D7F90(s32);
+extern void func_001D9500(void*, s32);
+void func_001D94C0(u8* self)
+{
+    func_002389A0();
+    if (func_001D7F90(*(s32*)(self + 0x18)))
+        func_001D9500(self, 0);
+}
+
+typedef unsigned int Quad_001D9080 __attribute__((mode(TI)));
+extern void func_001D89B0(void*);
+extern void func_001572A0(void*, Quad_001D9080);
+void func_001D9080(u8* self)
+{
+    func_001D89B0(self);
+    func_001572A0(*(u8**)(self + 0x10) + 0x10A0, *(Quad_001D9080*)(self + 0x60));
+}
+
+extern void func_00238980(void*);
+extern void func_001DA2C8(void*,s32);
+extern void func_00252FC0(void*,s32);
+void func_001DA168(u8* p) { func_00238980(p); func_001DA2C8(p,-1); func_00252FC0(*(void**)(p+0x10),0x39); }
+
+extern void func_00238980(void*);
+extern void func_001DA630(void*,s32);
+extern void func_00252FC0(void*,s32);
+void func_001DA4B0(u8* p) { func_00238980(p); func_001DA630(p,-1); func_00252FC0(*(void**)(p+0x10),0x2F); }
+
+extern void func_00291BC0(void*);
+extern void func_00290E98(s32,s32);
+extern void func_00291118(u32);
+void func_001DB368(u8* p) { *(s32*)p=0; func_00291BC0(p); func_00290E98(2,*(s32*)(p+0xA0)); func_00290E98(0x10,*(s32*)(p+0xA4)); func_00291118(0xFFFFFFFF); }
+
+extern void func_001D8070(void*);
+extern void func_001573A0(void*);
+extern void func_001572A0(void*,Quad_001D9080);
+void func_001D9040(u8* p) { func_001D8070(p); func_001573A0(*(u8**)(p+0x10)+0x10A0); func_001572A0(*(u8**)(p+0x10)+0x10A0,*(Quad_001D9080*)(p+0x60)); }

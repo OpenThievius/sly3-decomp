@@ -91,3 +91,82 @@ s32 func_0019CC40(void* a0, void* a1) { void* p = *(void**)((char*)a0 + 0x1F8); 
 void func_0019CED8(void* self) { func_0019B668(self); func_0019DC10(self, 0); *(s32*)((u8*)self + 0x3F8) = 0; }
 void func_0019CF40(s32 p0) { func_0019DC10(p0, 0x5); }
 s32 func_0019DBA8(u8* self, u8* a1) { u32 v = *(u32*)(self + 0x1F0); if (v - 4 < 2) return 0; s32 w = *(s32*)(a1 + 0x14); *(s32*)(self + 0x3F8) = w; if (!func_0019B6E0(self, a1)) return 0; if (func_001F43C8(self) > 0) func_0019DC10(self, 4); return 1; }
+
+struct Entry_0019C9D0 { s32 first, unused[2], last; };
+struct Table_0019C9D0 { u8 prefix[0x1F8]; Entry_0019C9D0 entries[7]; };
+void func_0019C9D0(Table_0019C9D0* self, u32 index, s32 a, s32 b)
+{
+    if (index < 7)
+    {
+        self->entries[index].first = a;
+        self->entries[index].last = b;
+    }
+}
+
+struct Table_0019DD10 { u8 prefix[0x250]; Entry_0019C9D0 entries[6]; };
+void func_0019DD10(Table_0019DD10* self, u32 index, s32 a, s32 b)
+{
+    if (index < 6)
+    {
+        self->entries[index].first = a;
+        self->entries[index].last = b;
+    }
+}
+
+struct Table_0019E138 { u8 prefix[0x200]; Entry_0019C9D0 entries[3]; };
+void func_0019E138(Table_0019E138* self, u32 index, s32 a, s32 b)
+{
+    if (index < 3)
+    {
+        self->entries[index].first = a;
+        self->entries[index].last = b;
+    }
+}
+
+struct __attribute__((packed)) Pair_0019DD80 { u64 value; };
+struct Entry_0019DD80 { u32 unused, active; u8 padding[0x10]; Pair_0019DD80 first, second; };
+struct Table_0019DD80 { u8 prefix[0x2B0]; Entry_0019DD80 entries[6]; };
+void func_0019DD80(Table_0019DD80* self, u32 index, const void* first, const void* second)
+{
+    if (index < 6)
+    {
+        Entry_0019DD80* entry = &self->entries[index];
+        entry->active = 1;
+        entry->first = *(const Pair_0019DD80*)first;
+        entry->second = *(const Pair_0019DD80*)second;
+    }
+}
+
+extern void func_0019E060(void*,s32);
+extern void func_0025D3F8(void*,s32,void*,void*,s32);
+void func_0019DFE0(u8* p) { func_0019B668(p); func_0019E060(p,0); func_0025D3F8(&D_00475480,*(s32*)(p+0x230),p+0x234,p,0); }
+
+extern f32 D_00322058[];
+void func_0019DDC8(u8* self, f32 scale) {
+    f32 x = D_00322058[0];
+    f32 y = D_00322058[1];
+    f32 z = D_00322058[2];
+    x *= scale;
+    y *= scale;
+    *(f32*)(self + 0x3F0) = z;
+    *(f32*)(self + 0x3E8) = x;
+    *(f32*)(self + 0x3EC) = y;
+}
+
+extern void func_0019B420(void*);
+void func_0019C9F8(void* self) { func_0019B420(self); *(s32*)((u8*)self + 0x190) = 10; }
+
+void func_0019DD38(Table_0019DD80* self,u32 index,const void* first,const void* second) { if (index<6) { Entry_0019DD80* entry=&self->entries[index]; entry->unused=1; *(Pair_0019DD80*)((u8*)entry+8)=*(const Pair_0019DD80*)first; *(Pair_0019DD80*)((u8*)entry+16)=*(const Pair_0019DD80*)second; } }
+
+struct Table_0019E1A0 {
+    u8 pad[24]; s16 offset; u8 pad2[2];
+    void (*call)(void*,s32,void*,void*,void*,void*);
+};
+struct Object_0019E1A0 { u8 pad[12]; Table_0019E1A0* table; };
+extern void func_0019C570(s32,s32);
+void func_0019E1A0(Object_0019E1A0* p)
+{
+    func_0019C570(*(s32*)((u8*)p+0x1F8),1);
+    *(s32*)((u8*)p+0x1F8)=0;
+    p->table->call((u8*)p+p->table->offset,6,0,0,0,0);
+}

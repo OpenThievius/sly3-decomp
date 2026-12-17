@@ -5,7 +5,7 @@ struct Entry_001858D0
     s32 first;
     s32 second;
 };
-s32 func_00184778(s32);
+void func_00184778(s32);
 s32 func_001FCAC8();
 void func_001847C0(s32,s32);
 s32 func_0011C2B8(s32);
@@ -297,3 +297,125 @@ s32 func_00186900(u8* self)
     return *(s32*)(self + 0xB0);
 }
 void func_001871C0(S_1871C0* a0) { if (a0->xB8) return; func_001854C8((u8*)&D_0036C700, 0x24, a0); if (func_00186900(a0)) { func_001878E0(a0, 1); return; } u8* s = D_004BC230; if (func_002852B0(s)) { func_002846A8(s); func_00284778(s); func_00283F70(s); } else { func_00187270(a0); func_001874E8(a0); } }
+
+extern void func_002BC010(void*,s32,void*);
+extern void func_0012BC20(void*);
+extern s32 D_00479504;
+extern s32 D_00468D30;
+s32 func_001852E0() { s32 buf[4]; func_002BC010(buf,D_00479504,&D_00468D30); s32 v=buf[1]; func_0012BC20(buf); return v; }
+
+struct State_00184728 { u8 pad0[0x54]; u8* object; u8 pad58[0x6C - 0x58]; s32 initialized; };
+void func_00184728(State_00184728* self)
+{
+    if (!self->initialized)
+    {
+        u8* object = self->object;
+        u8* vtable = *(u8**)(object + 0x0C);
+        s16 offset = *(s16*)(vtable + 0x40);
+        void (*invoke)(u8*) = *(void (**)(u8*))(vtable + 0x44);
+        invoke(object + offset);
+        self->initialized = 1;
+    }
+}
+
+extern s32 D_004797C8;
+extern s32 D_00468D30;
+extern s32 D_0036BD20;
+extern void func_0021D360(void*);
+extern void func_00171A58(void*);
+void func_00184A60()
+{
+    if (D_004797C8 & 0x10)
+        func_0021D360(&D_00468D30);
+    func_00171A58(&D_0036BD20);
+}
+
+extern f32 D_0036BB98;
+struct State_00185420 { u8 pad0[0x42FC]; u8* object; u8 pad4300[0x4F60 - 0x4300]; f32 value; };
+void func_00185420(State_00185420* self, f32 value)
+{
+    f32 saved = value;
+    u8* object = self->object;
+    if (object)
+    {
+        *(s32*)(object + 0x7C) = 0;
+        u8* vtable = *(u8**)(object + 0x0C);
+        ((void (*)(u8*))*(void**)(vtable + 0x1C4))(object + *(s16*)(vtable + 0x1C0));
+    }
+    self->value = D_0036BB98 + saved;
+}
+
+struct State_00185480 { u8 pad0[0x42FC]; u8* object; u8 pad4300[0x4F60 - 0x4300]; f32 value; };
+struct Callback_00185480 { u8 pad0[0x1B0]; s16 offset; u8 pad1B2[2]; void (*invoke)(u8*); };
+void func_00185480(State_00185480* self)
+{
+    u8* object = self->object;
+    if (object)
+    {
+        Callback_00185480* callback = *(Callback_00185480**)(object + 0x0C);
+        callback->invoke(object + callback->offset);
+    }
+    self->value = 0.0f;
+}
+
+
+extern s32 D_004794C4;
+
+s32 func_00187CB8(s32 value)
+{
+    return D_004794C4 == value;
+}
+
+struct State_186200
+{
+    u8 pad[0x40];
+    s32 result, count;
+    s32* values;
+};
+
+s32 func_00186200(State_186200* self, s32 value)
+{
+    if (!self->count)
+        return self->result;
+    for (s32 index = 0; index < self->count; ++index)
+        if (value == self->values[index])
+            return self->result;
+    return 0;
+}
+
+struct State_00184778 { u8 pad0[0x54]; u8* object; u8 pad58[0x6C - 0x58]; s32 initialized; };
+struct Object_00184778 { u8 pad0[0x0C]; s32* vtable; };
+struct Vtable_00184778 { u8 pad0[0x48]; s16 offset; u8 pad4A[2]; void (*invoke)(u8*); };
+// If initialized, invokes the virtual method and clears the flag. The same
+// callback register allocation miss as sibling func_00184728 appears: GCC uses
+// a1/v1 where retail uses v1/v0. Parked after one form; avoid repeating it.
+void func_00184778(s32 address)
+{
+    State_00184778* self = (State_00184778*)address;
+    if (self->initialized)
+    {
+        u8* object = self->object;
+        Vtable_00184778* vtable = (Vtable_00184778*)((Object_00184778*)object)->vtable;
+        vtable->invoke(object + vtable->offset);
+        self->initialized = 0;
+    }
+}
+
+struct Counter_187D00 { u8 pad[0x44]; s32 value; };
+struct State_187D00 { u8 pad[0x54]; Counter_187D00* first; Counter_187D00* second; };
+s32 func_00187D00(State_187D00* self)
+{
+    s32 value = self->first->value;
+    if (value >= 2)
+    {
+        s32 result = 1;
+        s32 second = self->second->value;
+        if (result < second)
+            result = second;
+        return result;
+    }
+    return value;
+}
+
+extern void func_00261030(void*);
+void func_001853D8(u8* p) { u8* obj=*(u8**)(p+0x42E4); if(!obj) return; u8* table=*(u8**)(obj+12); s32 delta=*(s16*)(table+448); void (*fn)(void*)=*(void(**)(void*))(table+452); fn(obj+delta); func_00261030(obj); }

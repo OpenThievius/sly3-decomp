@@ -1455,3 +1455,98 @@ void func_00117D70(s32 a, s32 v1, s32 v2) { s32 local[2]; local[1]=v2; local[0]=
 void* func_00117DD0(void* self, s32 arg1, s32 arg2) { extern u8 D_00350E10[]; func_002B89B8(self); *(void**)self = D_00350E10; func_00117E78(self, arg1, arg2); return self; }
 
 void* func_00117E30(u8* s) { extern u8 D_00350E10[]; func_002B89B8(s); *(void**)s = &D_00350E10; func_00117E78(s, 0, 0); return s; }
+
+extern s32 D_0036B080;
+s32 func_001158A0(void)
+{
+    return D_0036B080;
+}
+
+extern s32 func_00292034(s32, s32, s32);
+struct Method_00117B98 { u8 pad0[0x10]; s16 offset; u8 pad12[2]; s32 (*method)(u8*); };
+s32 func_00117B98(u8* self, s32 arg1)
+{
+    Method_00117B98* method = *(Method_00117B98**)self;
+    s32 result = method->method(method->offset + self);
+    func_00292034(result, 0, arg1);
+    return result;
+}
+
+extern s32 func_001D2898(s32, s32, s32);
+struct Method_00117BF0 { u8 pad0[8]; s16 offset; u8 padA[2]; s32 (*method)(u8*, s32, s32); };
+s32 func_00117BF0(u8* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    Method_00117BF0* method = *(Method_00117BF0**)self;
+    s32 result = method->method(self + method->offset, arg1, arg3);
+    func_001D2898(result, arg2, arg1);
+    return result;
+}
+
+struct Dispatch_00117D08 {
+    u8 pad0[8];
+    s16 offset;
+    u8 pad0A[2];
+    s32 (*method)(void*, s32, s32);
+};
+struct Object_00117D08 {
+    Dispatch_00117D08* dispatch;
+    s32 field4;
+};
+s32 func_00117D08(Object_00117D08* self, s32 unused, s32 arg2, s32 fallback) {
+    s32 value = self->field4;
+    if (value == -1) {
+        value = fallback;
+    }
+    return self->dispatch->method((u8*)self + self->dispatch->offset, arg2, value);
+}
+
+struct Dispatch_00117D98 {
+    u8 pad0[8];
+    s16 offset;
+    u8 pad0A[2];
+    s32 (*method)(void*, s32, s32);
+};
+struct Object_00117D98 {
+    Dispatch_00117D98* dispatch;
+};
+s32 func_00117D98(Object_00117D98* self, s32 unused, s32 arg1, s32 arg2) {
+    s16 offset = self->dispatch->offset;
+    return self->dispatch->method((u8*)self + offset, arg1, arg2);
+}
+
+void func_00117F10(void* self, s32 unused, s32 arg2, s32 arg3)
+{
+    u8* inner = *(u8**)self;
+    s32 offset = *(s16*)(inner + 8);
+    ((void (*)(void*, s32, s32))*(u32*)(inner + 0xC))((u8*)self + offset, arg2, arg3);
+}
+
+struct Method_00117B40
+{
+    u8 pad[8];
+    s16 offset;
+    u8 padA[2];
+    s32 (*method)(u8*);
+};
+
+s32 func_00117B40(u8* self, s32 arg)
+{
+    Method_00117B40* m = *(Method_00117B40**)self;
+    s32 result = m->method(self + m->offset);
+    func_00292034(result, 0, arg);
+    return result;
+}
+
+struct Method_00117E90
+{
+    u8 pad[16];
+    s16 offset;
+    u8 pad2[2];
+    s32 (*method)(u8*, s32, s32, s32);
+};
+
+s32 func_00117E90(u8* self, s32 a, s32 b)
+{
+    Method_00117E90* m = *(Method_00117E90**)self;
+    return m->method(self + m->offset, a, 16, b);
+}

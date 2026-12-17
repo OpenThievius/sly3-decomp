@@ -42,3 +42,28 @@ void func_00299FE8(void) {
 
 
 void func_00299738(s32 p0, s32 p1) { *(s32*)((u8*)(p1) + 0x8) = *(s32*)((u8*)(p0) + 0x10); }
+
+extern u8* D_0034B668;
+
+struct Link_298B70
+{
+    Link_298B70* prev;
+    Link_298B70* next;
+};
+
+Link_298B70* func_00298B70(Link_298B70* node)
+{
+    Link_298B70* next = node->next;
+    Link_298B70* prev = node->prev;
+    if (next)
+        next->prev = prev;
+    else
+        D_0034B668 = (u8*)prev;
+    if (prev)
+        prev->next = node->next;
+    node->next = 0;
+    return prev;
+}
+
+extern u8* D_004CF764; extern u8* D_004CF76C;
+void func_00299AA0(s32 i) { if(i<0) *(s32*)(D_004CF764+((u32)i & 0x7FFFFFFF)*12)=0; else *(s32*)(D_004CF76C+i*12)=0; }

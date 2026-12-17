@@ -250,3 +250,43 @@ void func_00157B68(void* self)
     func_001F4E48(*(s32*)(*(u8**)((u8*)self + 0x10) + 0x140));
     func_001586C0(self, -1);
 }
+
+extern u8 D_00344070[];
+extern void func_0023C580(void*);
+extern void func_001C8970(void*, s32, void*, s32);
+struct Dispatch_00159E50 { u8 pad0[0x48]; s16 offset; u8 pad4A[2]; void (*method)(void*); };
+struct Object_00159E50 { u8 pad0[0x0C]; Dispatch_00159E50* dispatch; };
+void func_00159E50(void* self)
+{
+    func_0023C580(self);
+    func_001C8970(self, 2, D_00344070, 0);
+    Object_00159E50* object = (Object_00159E50*)self;
+    object->dispatch->method((u8*)self + object->dispatch->offset);
+}
+
+extern s32 func_0011B0C0(void*, void*);
+extern void func_0011AF60(void*, void*);
+struct Dispatch_0015B5E0 { u8 pad0[0x10]; s16 offset; u8 pad12[2]; s32 (*method)(void*); };
+struct Item_0015B5E0 { u8 pad0[0x14]; Dispatch_0015B5E0* dispatch; };
+void func_0015B5E0(void* self, void* item)
+{
+    void* list = (u8*)self + 0x3E90;
+    if (func_0011B0C0(list, item)) return;
+    func_0011AF60(list, item);
+    Item_0015B5E0* object = (Item_0015B5E0*)item;
+    (void)object->dispatch->method((u8*)item + object->dispatch->offset);
+}
+
+extern s32 func_0011B0C0(void*, void*);
+extern void func_0011B028(void*, void*);
+struct Dispatch_0015B580 { u8 pad0[0x18]; s16 offset; u8 pad1A[2]; void (*method)(void*); };
+struct Item_0015B580 { u8 pad0[0x14]; Dispatch_0015B580* dispatch; };
+void func_0015B580(void* self, void* item)
+{
+    void* list = (u8*)self + 0x3E90;
+    if (func_0011B0C0(list, item)) {
+        Item_0015B580* object = (Item_0015B580*)item;
+        object->dispatch->method((u8*)item + object->dispatch->offset);
+        func_0011B028(list, item);
+    }
+}
