@@ -230,3 +230,16 @@ void func_001975C8(s32 p0) { func_00197628(p0, 0x10, -0x1); }
 void func_001975E8(s32 p0, s32 p1) { func_00197628(p0, 0x11, p1); }
 void func_00197608(s32 p0, s32 p1) { func_00197628(p0, 0x12, p1); }
 void func_001977F8(u8* s) { func_00238970(s); *(s32*)(s+0x54) = 0; *(s32*)(s+0x4C) = -1; *(s32*)(s+0x50) = -1; func_00252E40(*(void**)(s+0x10), 0x35); }
+
+extern s32 D_0036E690;
+extern s32 D_0036E69C;
+extern void func_002936E0(s32);
+void func_00195688(void)
+{
+    s32 value = D_0036E690;
+    D_0036E69C = 1;
+    func_002936E0(value);
+}
+
+struct __attribute__((aligned(16))) Quad_195168 {s32 x[4];}; extern Quad_195168 D_00317560; extern void func_0027E2E8(void*,void*);
+void func_00195168(u8* p,void* arg,f32 v){*(Quad_195168*)(p+0x90)=D_00317560; *(f32*)(p+0x9C)=v; func_0027E2E8(arg,p+0x90);}

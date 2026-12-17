@@ -427,3 +427,16 @@ void func_001628C8(Self_1628C8* self, void* list) { s32 tmp[4]; func_0024B330(tm
 s32 func_00162A68(s32 i) { return *(s32*)((u8*)D_003440B8 + (i << 2)); }
 void func_00163338(u8* a) { func_001F3BF8(a); *(s32*)(a+0x194) = (s32)func_0017E1B8(D_00475480, 0x405, 0x416, 0); func_001F4670(a, 1); }
 void func_00163928(u8* s) { func_00163C10(s, -1); func_00238980(s); func_00252FC0(*(s32*)(s+0x10), 0x37); }
+
+extern s32 func_001633E0(void*, s32);
+struct Dispatch_001636B0 { u8 pad0[0x1B0]; s16 offset; u8 pad1B2[2]; s32 (*method)(void*); };
+struct Object_001636B0 { u8 pad0[0x0C]; Dispatch_001636B0* dispatch; };
+void func_001636B0(void* self)
+{
+    Object_001636B0* object = *(Object_001636B0**)((u8*)self + 0x194);
+    if (object != 0)
+        (void)object->dispatch->method((u8*)object + object->dispatch->offset);
+    func_001633E0(self, 0);
+}
+
+void func_00162108(u8* p) { *(s32*)(p+8)=-1; *(f32*)(p+0x24)=1.0f; *(f32*)(p+0x20)=0.5f; *(f32*)(p+0x18)=3000.0f; *(f32*)(p+0x1C)=4000.0f; }

@@ -382,3 +382,93 @@ void func_00155ED8(void* self, s32 arg1)
         func_0014DC98(*(void**)((u8*)self + 0x127C), arg1);
     }
 }
+
+
+struct Entry_00154758
+{
+    s32 id;
+    s32 x4;
+    s32 x8;
+};
+
+struct State_00154758
+{
+    u8 pad0[0x1250];
+    Entry_00154758 entries[3];
+};
+
+s32 func_00154758(State_00154758* self, s32 id)
+{
+    for (s32 i = 0; i < 3; i++)
+    {
+        if (id == self->entries[i].id)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+s32 func_001566D0(u8* self)
+{
+    u8* object = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(object + 0x320);
+    s32 result = (*(s32 (**)(void*))(object + 0x324))(self + offset);
+    return (u32)(result - 5) < 2;
+}
+
+extern void func_002502E8(void*);
+struct Dispatch_00156A70 { u8 pad0[0x2A0]; s16 offset; u8 pad2A2[2]; void (*method)(void*, s32); };
+struct Object_00156A70 { u8 pad0[0x0C]; Dispatch_00156A70* dispatch; };
+void func_00156A70(void* self)
+{
+    func_002502E8(self);
+    Object_00156A70* object = (Object_00156A70*)self;
+    object->dispatch->method((u8*)self + object->dispatch->offset,
+                             *(s32*)((u8*)self + 0x1440));
+}
+
+extern s32 D_00349040[];
+s32 func_00154798(u8* self,s32 key)
+{
+    s32 result=0;
+    for (s32 i=0;i<3;i++)
+    {
+        if (key==*(s32*)(self+0x1250+i*12))
+            result |= D_00349040[i];
+    }
+    return result;
+}
+
+extern s32 func_001566D0(u8*);
+void func_00156690(u8* self)
+{
+    if (func_001566D0(self)) {
+        u8* interface = *(u8**)(self + 0x0C);
+        s16 offset = *(s16*)(interface + 0x318);
+        void (*method)(u8*, s32) = *(void (**)(u8*, s32))(interface + 0x31C);
+        method(self + offset, 0);
+    }
+}
+
+struct Packed_155AB8 { s64 value; } __attribute__((packed));
+void func_00155AB8(u8* self, Packed_155AB8* a, Packed_155AB8* b, Packed_155AB8* c)
+{
+    *(Packed_155AB8*)(self + 0x11F0) = *a;
+    *(Packed_155AB8*)(self + 0x11F8) = *b;
+    *(Packed_155AB8*)(self + 0x1200) = *c;
+}
+
+typedef u32 Slot_154D10 __attribute__((mode(TI)));
+struct Packed_154D10 { s64 value; } __attribute__((packed));
+void func_00154D10(u8* self, Packed_154D10* a, Slot_154D10 b,
+                   Slot_154D10 c, f32 x, f32 y, f32 z, f32 w)
+{
+    *(f32*)(self + 0x12A4) = x;
+    *(f32*)(self + 0x12A8) = y;
+    *(Packed_154D10*)(self + 0x12AC) = *a;
+    *(f32*)(self + 0x12B4) = z;
+    *(f32*)(self + 0x12B8) = w;
+    *(Slot_154D10*)(self + 0x1370) = b;
+    *(Slot_154D10*)(self + 0x12C0) = c;
+}

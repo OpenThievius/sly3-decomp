@@ -286,3 +286,85 @@ void func_00135F48(u8* self, s32 unused, s32 value, s32 offset)
         func_00135FB0(self, value, offset + 0x50);
     }
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+typedef u8* (*Callback_00134AE0)(u8*);
+extern v2l D_00317550;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00134AE0(void* self)
+{
+    u8* owner = *(u8**)((u8*)self + 0x38);
+    u8* vtable = *(u8**)(owner + 0x0C);
+    u8* data = (*(Callback_00134AE0*)(vtable + 0x124))(owner + *(s16*)(vtable + 0x120));
+    func_00240CB0(*(void**)((u8*)self + 0x10), 0, *(void**)((u8*)self + 0x38),
+                  0x1000, 0x1E, 0, *(v2l*)(data + 0x30), D_00317550, 0);
+}
+
+typedef long long v2l __attribute__((vector_size(16)));
+typedef u8* (*Callback_00135080)(u8*);
+v2l func_00135080(void* self)
+{
+    u8* container = *(u8**)((u8*)self + 0x10);
+    u8* object = *(u8**)(container + 0x176C);
+    if (object == 0)
+    {
+        u8* vtable = *(u8**)(container + 0x0C);
+        Callback_00135080 callback = *(Callback_00135080*)(vtable + 0x124);
+        u8* result = callback(container + *(s16*)(vtable + 0x120));
+        return *(v2l*)result;
+    }
+    u8* vtable = *(u8**)(object + 0x0C);
+    Callback_00135080 callback = *(Callback_00135080*)(vtable + 0x124);
+    u8* result = callback(object + *(s16*)(vtable + 0x120));
+    return *(v2l*)result;
+}
+
+struct Entry_00136880 { u8 pad0[4]; s32 type; s32 key; u8 pad0C[8]; };
+struct State_00136880 { u8 pad0[0x90]; s32 count; Entry_00136880* entries; };
+Entry_00136880* func_00136880(State_00136880* self, s32 key)
+{
+    s32 i = 0;
+    while (i < self->count)
+    {
+        Entry_00136880* entry = &self->entries[i];
+        if (entry->type == 11 && entry->key == key)
+            return entry;
+        i++;
+    }
+    return 0;
+}
+
+typedef void (*Callback_00137628)(u8*);
+extern void func_00137B00(void*);
+void func_00137628(void** self) { void* orig=*self; if(!orig) return; func_00137B00(orig); u8* obj=(u8*)*self; if(obj==orig) { u8* vt=*(u8**)(obj+0xC); Callback_00137628 fn=*(Callback_00137628*)(vt+0x14); fn(obj+*(s16*)(vt+0x10)); *self=0; } }
+
+struct MethodObject_00137688 { u8 pad0[0x10]; s16 offset; u8 pad12[2]; void (*method)(u8*); };
+struct Table_00137688 { u8 pad0[0xC]; MethodObject_00137688* object; };
+struct Self_00137688 { Table_00137688* table; };
+void func_00137688(Self_00137688* self) { u8* table=*(u8**)self; if(table) { u8* obj=*(u8**)(table+0xC); void (*fn)(u8*)=*(void (**)(u8*))(obj+0x14); fn(table+*(s16*)(obj+0x10)); *(u8**)self=0; } }
+
+struct State_134B48
+{
+    u8 pad[0x30];
+    s32 mode;
+};
+
+f32 func_00134B48(State_134B48* self, f32 value)
+{
+    s32 mode = self->mode;
+    f32 result;
+    if (mode == 1)
+        result = 150.0f;
+    else if (mode == 2)
+        result = (1.0f - value) * 150.0f;
+    else
+        result = 0.0f;
+    return result;
+}
+
+extern void func_00136908(void*, f32, f32, s32, s32, s32);
+void func_001367F0(void* self, u8* values)
+{
+    func_00136908(self, *(f32*)values, *(f32*)(values + 4),
+                  0, *(s32*)(values + 8), 0);
+}

@@ -90,3 +90,11 @@ s32 func_0022BB50(char *self)
 void func_0022BEE8(s32 arg0) {
     func_00169C40(arg0 + 0x8C);
 }
+
+extern void* func_00226828(void*, void*, void*);
+void func_0022BF08(u8* self, void* argument)
+{
+    void* result = func_00226828(self, *(void**)(self + 0x2C), argument);
+    if (result)
+        *(void**)(self + 0x34) = result;
+}

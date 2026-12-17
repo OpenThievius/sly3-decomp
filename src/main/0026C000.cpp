@@ -320,3 +320,43 @@ void func_0026D450(s32 p0) { func_0026CD30(p0, 0x3); }
 Foo* func_0026DE78(Foo* self, u32 a1, u32 a2, void* a3) { func_00169C90(self, a1, a2); self->f1C = &D_00367990; self->f8 = 0xD; *(void**)((char*)self + 0x20) = a3; return self; }
 void func_0026DEC8(u8* s) { func_00169E28(s); func_00167960(*(u8**)s, 1.4f); func_001679E0(*(u8**)s, 10.0f); func_001C7A00(*(u8**)s, *(u8**)(s+0x20), 0); func_001C8FB0(*(u8**)s, *(u8**)(s+0x20)); func_00166A40(*(u8**)s); }
 void func_0026EE98(S_0026EE98* a0, void* a1, void* a2, T_0026EE98* a3) { func_0012F378(a0, a1, a2, a3); a0->x1C = a3->xA8; }
+
+extern void func_0023AE08(void*);
+void func_0026E0D0(u8* self)
+{
+    func_0023AE08(self);
+    *(f32*)(self + 0x150) = 1.0f;
+    u8* field = self + 0x150;
+    *(s32*)(field + 4) = 0;
+    *(s32*)(field + 8) = 0;
+    *(f32*)(self + 0x164) = 100.0f;
+}
+
+extern void func_0023BAB8(void*);
+extern void func_0026E150(void*);
+void func_0026E118(u8* self)
+{
+    func_0023BAB8(self);
+    if (*(void**)(self + 0x140))
+        func_0026E150(self);
+}
+
+struct __attribute__((packed)) SavedPair_0026F9C0 { u64 value; };
+extern void func_0028FE20(void*);
+void func_0026F9C0(u8* self)
+{
+    SavedPair_0026F9C0 saved = *(SavedPair_0026F9C0*)(self + 0xD0);
+    func_0028FE20(self);
+    *(SavedPair_0026F9C0*)(self + 0xD0) = saved;
+}
+
+extern void func_0012F288(void*);
+void func_0026EED0(u8* self)
+{
+    func_0012F288(self);
+    *(u8**)(*(u8**)(self + 8) + 0xA8) = *(u8**)(self + 0x1C);
+    *(s32*)(*(u8**)(self + 0x1C) + 0x68) = 1;
+}
+
+extern void func_0023D338(void*); extern void func_0011D048(void*,void*,void*);
+void func_0026CC78(u8* p) { func_0023D338(p); u8* t=*(u8**)(p+0xC); s32 delta=*(s16*)(t+288); void* (*fn)(void*)=*(void*(**)(void*))(t+292); void* result=fn(p+delta); func_0011D048(result,p+0x1DC,p+0x1E0); }

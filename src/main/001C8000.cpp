@@ -316,3 +316,72 @@ s32 func_001C8738(void* self)
     }
     return result;
 }
+
+extern void func_001CAC30(void*, s32);
+extern void func_001F4B00(void*, s32, void*);
+void func_001CAF30(u8* self, s32 value)
+{
+    *(s32*)(self + 0x1F0) = value;
+    func_001CAC30(self, 1);
+    func_001F4B00(&D_00475480, 0, self);
+}
+
+void func_001C3D78(u8* self, u8* other) {
+    *(u32*)(other + 0x6C) |= 1;
+    s32 value = *(s32*)(self + 4);
+    if (value == 5) *(s32*)(other + 0x54) = 0;
+    else if (value < 5) return;
+    else if (value >= 14) return;
+    else if (value >= 9) *(s32*)(other + 0x54) = 0;
+}
+
+
+void func_001C8EF8(u8* p) { u8* q=*(u8**)(p+0xC); void (*fn)(u8*)=*(void (**)(u8*))(q+0x16C); fn(p+*(s16*)(q+0x168)); }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+typedef long long v2l_001C85A8 __attribute__((vector_size(16)));
+extern v2l_001C85A8 D_00317560;
+v2l_001C85A8 func_001C85A8(void)
+{
+    return D_00317560;
+}
+
+v2l_001C85A8 func_001C8590(void)
+{
+    return D_00317560;
+}
+
+struct Values_1CAFC8
+{
+    u8 pad[0x20C];
+    s32 values[3];
+};
+
+s32 func_001CAFC8(Values_1CAFC8* self)
+{
+    u32 index = 0;
+    do
+    {
+        s32 value = self->values[index];
+        if (value < 7)
+        {
+            if (value < 5)
+                return 0;
+        }
+        else
+            return 0;
+        ++index;
+    } while (index < 3);
+    return 1;
+}
+
+struct ReadTable_001C8FB0 { u8 pad[0x128]; s16 offset; u8 pad2[2]; void*(*first)(void*,void*); };
+struct ReadObject_001C8FB0 { u8 pad[12]; ReadTable_001C8FB0* table; };
+struct WriteTable_001C8FB0 { u8 pad[0x158]; s16 offset; u8 pad2[2]; void(*second)(void*,void*,void*); };
+struct WriteObject_001C8FB0 { u8 pad[12]; WriteTable_001C8FB0* table; };
+void func_001C8FB0(WriteObject_001C8FB0* p,ReadObject_001C8FB0* arg)
+{
+    u32 buf[16];
+    void* r=arg->table->first((u8*)arg+arg->table->offset,buf);
+    p->table->second((u8*)p+p->table->offset,r,buf);
+}

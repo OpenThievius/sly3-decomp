@@ -94,3 +94,31 @@ u8* func_0017BFF0(u8* self)
     u32 index = *(u32*)(self + 0x124);
     return index < 9 ? D_00344D98 + index * 8 : 0;
 }
+
+struct State_0017E810 { u8 pad[0x40C]; s32 tag; u8 rest[0x94]; s32 flags; };
+struct Inner_0017E810 { u8 pad[0x11B4]; State_0017E810* next; u32 unused; s32 tag; };
+s32 func_0017E810(Inner_0017E810** self) {
+    Inner_0017E810* inner = *self;
+    if (inner->tag != 3) return 0;
+    State_0017E810* next = inner->next;
+    if (next->tag != 2 || next->flags) return 0;
+    return 1;
+}
+
+void* func_0017A2E0(u8* self)
+{
+    u8* object = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(object + 0x1C0);
+    void* (*callback)(void*) = *(void* (**)(void*))(object + 0x1C4);
+    return callback(self + offset);
+}
+
+extern void func_00292034(void*,s32,s32);
+void func_00179E10(u8* p)
+{
+    u32 buf[16];
+    func_00292034(buf,0,64);
+    u8* t=*(u8**)(p+0xC);
+    typedef void(*Fn)(void*,void*);
+    (*(Fn*)(t+0x1BC))(p+*(s16*)(t+0x1B8),buf);
+}

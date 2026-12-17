@@ -230,3 +230,49 @@ void func_001E5E10(u8* a, s32 b) { if (b == -1) b = *(s32*)(a + 0x18); void* p =
 void func_001E5EF8(u8* a, u8* b, u8* c) { void* p = func_001E5F60(a, 0xC); s32 local[2]; local[0] = 0x8; local[1] = 0x10; void* q = func_001D25B0(local); *(void**)((u8*)p+4) = q; *(void**)q = b; *(void**)((u8*)*(void**)((u8*)p+4)+4) = c; }
 void func_001E6238(u8* s) { func_0022D780(s); s32 v = (*(s32*)(s+0xD8) << 4) - 0x10; s32 local[2]; local[1]=0x10; local[0]=v; void* p = func_001D2538(local); *(void**)(s+0x1DC) = p; }
 void func_001E7EF0(Self_1E7EF0* self, void* item) { self->f1C8 = item; func_0011AF60((char*)item + 0x1B4, self); func_001E73D8(self); void* list = &D_0047A26C; if (func_0011B0C0(list, self) != 0) func_0011B028(list, self); }
+
+extern void func_0022D708(void*);
+extern void func_0011AF38(void*, s32);
+void func_001E6200(u8* self)
+{
+    func_0022D708(self);
+    *(s32*)(self + 0x1D8) = -1;
+    func_0011AF38(self + 0x1B4, 0x1C0);
+}
+
+extern void func_00241628(u8*, s32);
+void func_001E5AB0(u8* self, s32 value, s32 arg) {
+    s32 count = *(s32*)(self + 0x130);
+    if (count < 8) {
+        s32* entry = (s32*)(*(u8**)(self + 0x134) + count * 8);
+        *(s32*)(self + 0x130) = count + 1;
+        entry[0] = value;
+        entry[1] = arg;
+        if (arg) {
+            func_00241628(self, 1);
+        }
+    }
+}
+
+extern void func_001FC968(void*);
+extern void func_001E50B0(void*, s32);
+extern void func_0023EBF8(void*, s32);
+extern void func_0023EC98(void*, s32);
+void func_001E6058(u8* self) {
+    func_001FC968(self);
+    func_001E50B0(self, 0x6DA);
+    if (*(s32*)(self + 0xD8)) {
+        func_0023EBF8(self, 1);
+        func_0023EC98(self, 1);
+    }
+}
+
+extern s32 func_001EC300(u8*, s32, s32, s32, s32);
+extern void func_0022DB08(void*);
+s32 func_001EC688(u8* self, s32 a1, s32 a2, u8* state) {
+    s32 result = func_001EC300(self + 0xD0, a1, a2, 0x10, *(s32*)(state + 0xE4));
+    if (result < 2) return 0;
+    *(s32*)(state + 0xD8) = result;
+    func_0022DB08(state);
+    return 1;
+}

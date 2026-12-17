@@ -401,3 +401,60 @@ void* func_00125630(u8* destination, s32 unused, u8* source)
 extern f32 D_0036BB98;
 extern f32 D_0036BB9C;
 extern s32 D_0036BC20;
+
+extern void* D_00468D24;
+extern void* func_0012B768(void* output, void* data);
+extern void* func_0012AF00(void* self, void* value);
+extern void func_0012BC20(void* value);
+void* func_001266B8(void* self)
+{
+    void* data = D_00468D24;
+    void* receiver = self;
+    s16 value = -1;
+    func_0012B768(&value, data);
+    func_0012AF00(receiver, &value);
+    func_0012BC20(&value);
+    return receiver;
+}
+
+extern s32 D_0036BC20;
+void* func_00125B70(u8* p) { s32 n=D_0036BC20; *(u16*)p=0x13; *(s32*)(p+4)=n; return p; }
+
+extern f32 D_0031F4D4;
+void* func_00124228(u8* p) { f32 v=D_0031F4D4; *(u16*)(p+0x0)=20; *(f32*)(p+0x4)=v; return p; }
+
+extern f32 D_0036BB98;
+void* func_001259F0(u8* self)
+{
+    f32 value = D_0036BB98;
+    *(u16*)self = 20;
+    *(f32*)(self + 4) = value;
+    return self;
+}
+
+extern f32 D_0036BB9C;
+void* func_00125A10(u8* self)
+{
+    f32 value = D_0036BB9C;
+    *(u16*)self = 20;
+    *(f32*)(self + 4) = value;
+    return self;
+}
+
+extern f32 D_0036BB98;
+
+struct Input_1276B8 { u32 pad; s32 offset; };
+extern s32 D_0036C700;
+extern s32 func_001852E0(void*);
+extern void func_00185328(void*, s32);
+void* func_001276B8(void* self, void*, Input_1276B8* input)
+{
+    u8 local[16];
+    func_0012BDD8(local, 0x22);
+    s32 offset = input->offset;
+    s32 base = func_001852E0(&D_0036C700);
+    func_00185328(&D_0036C700, base + offset);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}

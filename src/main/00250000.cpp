@@ -112,3 +112,47 @@ void func_00253810(u8* self, u32 mask, s32 a2, s32 a3) { func_00253690((s32)self
 void func_00253850(u8* self, u32 mask, s32 a2, s32 a3) { func_00253690((s32)self, mask, a2, a3, self + 0xAE0); }
 void func_002537F0(u8* a, s32 p1, s32 p2, s32 p3) { func_00253728(a, p1, p2, p3, a+0xE20); }
 void func_00253830(u8* a, s32 p1, s32 p2, s32 p3) { func_00253728(a, p1, p2, p3, a+0xC80); }
+
+extern void func_001F3D48(void*, void*);
+extern s32 D_00349890;
+void func_00250690(void* arg, u8* self)
+{
+    func_001F3D48(arg, self);
+    *(s32*)(self + 0x70) = 5;
+    *(void**)(self + 0x74) = &D_00349890;
+}
+
+extern s32 func_002533C0(void*, s32);
+s32 func_00252408(u8* self)
+{
+    if (*(s32*)(self + 0x35C) || *(s32*)(self + 0x180))
+        return 1;
+    return func_002533C0(self, 0x3B) != 0;
+}
+
+typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
+extern void func_0018B1E0(void*);
+Quad_00250600 func_00250600(u8* self)
+{
+    u8* item = *(u8**)(self + 0x288);
+    if (*(void**)(item + 0xC0) != *(void**)(*(u8**)item + 0xA4))
+        func_0018B1E0(item);
+    return *(Quad_00250600*)*(void**)(self + 0x224);
+}
+
+typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
+extern void func_0018B1E0(void*);
+Quad_00250600 func_00250648(u8* self)
+{
+    u8* item = *(u8**)(self + 0x288);
+    if (*(void**)(item + 0xC0) != *(void**)(*(u8**)item + 0xA4))
+        func_0018B1E0(item);
+    return *(Quad_00250600*)*(void**)(self + 0x228);
+}
+
+extern void func_00253AE0(void*);
+void func_00253AA8(u8* self)
+{
+    if (*(u64*)(self + 0x28) & (1UL << 59))
+        func_00253AE0(self);
+}

@@ -219,3 +219,31 @@ char* func_00271670(char* dst, char* src) { int n1 = func_002715F8(dst); int n2 
 void* func_00271730(void* a0, u16* a1) { int n = (func_00271700(a1) + 1) * 2; func_001D2898(a0, a1, n); return a0; }
 u16* func_00271780(u16* dst, u16* src) { int n1 = func_00271700(dst); int n2 = func_00271700(src); func_001D2898((char*)dst + n1 * 2, src, (n2 + 1) * 2); return dst; }
 void func_00271C10(S_00271C10* a0) { if (--a0->f0 == 0) { a0->f4 = -1; func_002936C0((u8*)a0->f8); } }
+
+extern void func_00292034(void*,s32,s32);
+extern s32 func_002936A0(void*);
+s32 func_00271B20(s32 a,s32 b) { s32 buf[6]; func_00292034(buf,0,24); buf[2]=a; buf[1]=b; return func_002936A0(buf); }
+
+extern u8 D_0032A691[];
+s32 func_002718D8(u16 c)
+{
+    if(c<128) return D_0032A691[c]&8;
+    switch(c) {
+    case 0xA0:
+    case 0x3000: return 1;
+    default: return 0;
+    }
+}
+
+extern u16 D_00349D88[];
+u16* func_002717E0(u16* dst,const u8* src)
+{
+    u16* cursor=dst;
+    if(*src) do {
+        *cursor=D_00349D88[*src];
+        ++src;
+        ++cursor;
+    } while(*src);
+    *cursor=0;
+    return dst;
+}

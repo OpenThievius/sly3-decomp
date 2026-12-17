@@ -178,3 +178,22 @@ void func_001B26B8(void *self, s32 value)
     func_00258930((char *)self + 0x240, value, 0x6F);
     func_002081E8((char *)self + 0x440);
 }
+
+typedef long long Quad_001B18E0 __attribute__((vector_size(16)));
+extern void func_00244828(s32, Quad_001B18E0);
+extern void func_00244890(s32, Quad_001B18E0);
+void func_001B18E0(u8* self) {
+    func_00244828(*(s32*)(*(u8**)(self + 0x1A04) + 4), *(Quad_001B18E0*)(self + 0x1A30));
+    func_00244890(*(s32*)(*(u8**)(self + 0x1A04) + 4), *(Quad_001B18E0*)(self + 0x1A40));
+}
+
+extern void func_00147E08(u8*, s32, s32, s32, s32, s32, s32, u32*);
+void func_001B0C70(u8* self, s32 value, u32* out) {
+    u32 result[2];
+    func_00147E08(self, 12, 3, value, 0, 0, 0, result);
+    if (out) *out = result[0];
+}
+
+struct Table_001B2038 {u8 pad[0x120];s16 off;u8 pad2[2]; f32*(*call)(void*);}; struct Object_001B2038 {u8 pad[12];Table_001B2038* t;}; struct State_001B2038 {u8 pad[0x19F4]; Object_001B2038* obj;};
+extern f32 func_002A3EE8(f32,f32);
+f32 func_001B2038(State_001B2038* p){Object_001B2038* obj=p->obj; f32* r=obj->t->call((u8*)obj+obj->t->off);return func_002A3EE8(r[1],r[0]);}

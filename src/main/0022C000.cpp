@@ -250,3 +250,13 @@ void func_0022F578(s32 a0, s32 a1) { func_00231078(func_0022F450(a0, 1), 1, a1);
 f32 func_0022F600(s32 a0, f32 f) { return func_00231240(func_0022F450(a0, 1), f); }
 
 void func_0022F638(s32 a0, Quad_22F638* src) { Quad_22F638 tmp = *src; *(Quad_22F638*)func_0022F450(a0, 1) = tmp; }
+
+
+extern s32 func_001530F8(void*);
+s32 func_0022D028(u8* self)
+{
+    s32 result = func_001530F8(self);
+    if (result != -1) return result;
+    if (*(s32*)(self + 0x1470) != 1) return -1;
+    return 1;
+}

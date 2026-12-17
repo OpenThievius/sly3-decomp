@@ -307,3 +307,36 @@ s32 func_002811C8(u8* self, u8* other)
     *(u32*)(self + 0x110) = (u32)other;
     return func_0023E228(self);
 }
+
+extern void func_0023C468(void*);
+extern void func_0023FCD8(void*, s32);
+void func_002804A0(u8* self)
+{
+    func_0023C468(self);
+    func_0023FCD8(self, 1);
+    u8* item = *(u8**)(self + 0xD8);
+    *(f32*)(item + 0xD8) = 1.0f;
+    *(f32*)(item + 0xD4) = 1.0f;
+}
+
+
+void* func_00281E28(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x15C);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u8* entry = self + 0x160 + index * 0xC;
+        if (*(s32*)entry == value)
+            return entry;
+    }
+    return 0;
+}
+
+s32 func_00280DC8(void* extra, u8* input)
+{
+    u8* target = *(u8**)(input + 4);
+    u8* object = *(u8**)(target + 0xC);
+    s16 offset = *(s16*)(object + 0x260);
+    s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(object + 0x264);
+    return callback(target + offset, extra);
+}

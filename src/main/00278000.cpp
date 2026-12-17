@@ -227,3 +227,40 @@ void func_00279778(u8* s) { func_0023C580(s); s32 v = *(s32*)(s+0x130) << 4; *(s
 void func_00279998(u8* a) { *(s32*)((u8*)a + 0x134) = 0; }
 
 Foo* func_002799C0(Foo* self, u32 a1, u32 a2, void* a3) { func_00169C90(self, a1, a2); self->f1C = &D_00368988; self->f8 = 0xE; *(void**)((char*)self + 0x20) = a3; return self; }
+
+extern void func_00169E40(void*);
+extern void func_00167AB0(void*, s32, s32, s32, s32);
+extern s32 D_0036DBE0[];
+void func_00279AB0(u8* self)
+{
+    func_00169E40(self);
+    func_00167AB0(*(void**)self, 0, 0, D_0036DBE0[1], D_0036DBE0[2]);
+}
+
+extern void func_002793F0(u8*);
+extern s32 func_00279660(u8*);
+void func_002793A0(u8* self) {
+    *(s32*)(self + 0x27C) = 0;
+    ++*(s32*)(self + 0x278);
+    func_002793F0(self);
+    if (*(u8**)(self + 0x50)) {
+        s32 value = func_00279660(self);
+        *(s32*)(*(u8**)(self + 0x50) + 0xBC) = value;
+    }
+}
+
+struct State_279660 { u8 pad[0x15C]; s32 fallback[32]; s32 overrideValues[32]; s32 enabled; u8 pad2[0x278-0x260]; s32 index; };
+s32 func_00279660(State_279660* p) { s32 r; if (p->enabled) { r=p->overrideValues[p->index]; if (r!=-1) goto done; } r=p->fallback[p->index]; done: return r; }
+
+struct State_279190 { u8 pad[0x158]; s32 count; s32 first[32]; s32 second[32]; };
+void func_00279190(State_279190* self, s32 value, s32 other)
+{
+    s32 index = self->count;
+    if ((u32)index < 32)
+    {
+        self->first[index] = value;
+        index = self->count;
+        self->second[index] = other;
+        self->count = index + 1;
+    }
+}

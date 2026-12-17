@@ -156,3 +156,48 @@ void func_0018AD58(void)
     func_00210F60(D_0036F864);
     func_00210F60(D_0036F864 + 0x11C0);
 }
+
+s32 func_0018A890(void** pa, void** pb) {
+    u8* a = (u8*)*pa;
+    u8* b = (u8*)*pb;
+    s32 x = *(s32*)(a + 0x10C);
+    s32 y = *(s32*)(b + 0x10C);
+    if (x != y) return x - y;
+    u8* ca = *(u8**)(a + 0x6C);
+    x = ca ? *(s32*)(ca + 0x18) : -1;
+    u8* cb = *(u8**)(b + 0x6C);
+    y = cb ? *(s32*)(cb + 0x18) : -1;
+    if (x != y) return x - y;
+    x = *(s32*)(a + 0x108);
+    y = *(s32*)(b + 0x108);
+    if (x != y) return x - y;
+    return *(s32*)(a + 0x18) - *(s32*)(b + 0x18);
+}
+
+
+void func_00188420(void* self)
+{
+    if (*(s32*)((u8*)self + 0xC0) != -1)
+        return;
+    void* parent = *(void**)((u8*)self + 0x84);
+    if (parent == 0) {
+        *(s32*)((u8*)self + 0xC0) = 12;
+        return;
+    }
+    *(s32*)((u8*)self + 0xC0) = *(s32*)(*(u8**)(*(u8**)((u8*)self + 0x88)) + 0xC0);
+}
+
+s32 func_00188AA0(u8* self)
+{
+    switch (*(s32*)(self + 0x44))
+    {
+    case 0: return 0x6E3;
+    case 1: return 0x6E4;
+    case 2: return 0x6E5;
+    case 3: return 0x6E6;
+    default: return -1;
+    }
+}
+
+extern s32 D_004794C8;
+s32 func_00188A20(s32 value) { return D_004794C8 == value; }

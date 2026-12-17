@@ -634,3 +634,65 @@ S190* func_0027E190(S190* self) { func_00174480(self); self->f10 = 1; self->f18 
 void func_0027E568(s32 a0, s32 a1, s32 a2, void* self, s32 a4) { s32 p0; void* p4; func_0027E420(a0, a1, a2, a4, &p0, &p4); func_00118DA0(self, p0, p4); }
 
 void func_0027E8E8(s32 p0) { func_0028FD70(); *(s32*)((u8*)(p0) + 0x100) = -0x1; }
+
+struct Range_0027E760 { u32 pad; u32 begin; u32 unused; u32 end; };
+extern void func_0027E660(void*, u32, u32, u32);
+void func_0027E760(void* self, Range_0027E760* range)
+{
+    func_0027E660(self, (range->end - range->begin) >> 4, range->begin, 0);
+}
+
+extern void func_0027EB50(void*, s32);
+void func_0027ED18(u8* self)
+{
+    *(s32*)self = -1;
+    u32 value;
+    func_0027EB50(&value, -1);
+    __builtin_memcpy(self + 4, &value, 4);
+    *(s32*)(self + 8) = 0;
+}
+
+extern void func_001F3BF8(void*);
+extern void func_0027D608(void*, s32);
+void func_0027CCB0(u8* self)
+{
+    func_001F3BF8(self);
+    if (*(s32*)(self + 0x1DC))
+    {
+        *(s32*)(self + 0x1DC) = 0;
+        func_0027D608(self, 1);
+    }
+}
+
+extern void func_0015CB98(void*);
+extern void func_0015C4A8(void*, s32);
+void func_0027F658(u8* self)
+{
+    func_0015CB98(self);
+    *(s32*)(self + 0x244) = 1;
+    func_0015C4A8(self + 0x120, 0x3A);
+    *(u32*)(self + 0x254) = 0x03FFFFFF;
+}
+
+
+void func_0027E388(void* self, u32 value)
+{
+    u32* cursor = *(u32**)((u8*)self + 0x0C);
+    *(u32*)((u8*)self + 0x0C) = (u32)(cursor + 1);
+    *cursor = value | 0x05000000;
+}
+
+struct Cursor_7E { u8 pad[12]; u32* ptr; };
+void func_0027E228(Cursor_7E* p,u32 a,u32 b) { u32* c=p->ptr; p->ptr=c+1; *c=a|0x03000000; u32* d=p->ptr; p->ptr=d+1; *d=b|0x02000000; }
+
+struct Cursor_7E350 { u8 pad[12]; u32* ptr; u8 pad2[12]; u32 value; };
+void func_0027E350(Cursor_7E350* p,u32 v) { if (v) { u32* c=p->ptr; p->ptr=c+1; *c=0x20000000; u32* d=p->ptr; p->ptr=d+1; *d=v; } p->value=v; }
+
+extern void func_001C8FB0(void*,void*);
+void func_0027FA70(u8* p,void* arg)
+{
+    func_001C8FB0(arg,p);
+    u8* t=*(u8**)(p+0xC);
+    typedef void(*Fn)(void*,s32,void*,void*,void*,void*);
+    (*(Fn*)(t+0x1C))(p+*(s16*)(t+0x18),5,0,0,0,0);
+}

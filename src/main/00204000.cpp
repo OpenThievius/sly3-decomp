@@ -77,3 +77,13 @@ s32 func_002047A8(u8* left, u8* right)
         result = -1;
     return result;
 }
+
+extern void func_00244CA8(void*, f32);
+extern void func_002BBCD8(void*, s32);
+void func_002051F0(u8* self) {
+    u8* p = self + 0x3F4;
+    if (p && *(u8**)p) {
+        func_00244CA8(*(u8**)p, 0.0f);
+        func_002BBCD8(p, 0);
+    }
+}

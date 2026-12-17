@@ -393,3 +393,65 @@ void* func_0017C018(void* self)
     }
     return *(u8**)(table + 4) + index * 0x18;
 }
+
+extern s32 func_0017DEC0(s32, s32, s32, s32, s32, s32, void*);
+s32 func_0017E1D8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    s32 value;
+    if (func_0017DEC0(a0, a1 | 0x200, a2, a3, a4, 1, &value))
+        return value;
+    return 0;
+}
+
+extern s32 func_00150630(void*,s32);
+extern void func_00271730(void*,s32);
+extern void func_00271828(void*,void*);
+extern s32 D_00475480;
+extern u8 D_00321730[], D_00321738[];
+void func_0017C950(void* p) { s32 v=func_00150630(&D_00475480,0x4F); func_00271730(p,v); func_00271828(p,D_00321730); func_00271828(p,D_00321738); }
+
+extern void func_00238980(void*);
+extern void func_00170360(void*);
+extern void func_00252FC0(void*, s32);
+void func_0017F9E8(void* self)
+{
+    func_00238980(self);
+    func_0017FE90((s32)self, -1);
+    func_00170360(*(void**)(*(u8**)((u8*)self + 0x10) + 0x10D0));
+    func_00252FC0(*(void**)((u8*)self + 0x10), 0x3C);
+}
+
+struct Row_17C6C8
+{
+    u32 pad;
+    void* value;
+    u32 rest;
+};
+
+struct Item_17C6C8
+{
+    u8 pad[0x40];
+    s32 state, id, count;
+    Row_17C6C8* rows;
+    s32 index;
+};
+
+struct State_17C6C8
+{
+    u8 pad[0x124];
+    s32 id;
+    u8 gap[8];
+    Item_17C6C8* item;
+};
+
+void* func_0017C6C8(State_17C6C8* self)
+{
+    Item_17C6C8* item = self->item;
+    if (!item) return 0;
+    if (item->state) return 0;
+    if (self->id != item->id) return 0;
+    s32 index = item->index;
+    if (index < 0) return 0;
+    if (index >= item->count) return 0;
+    return item->rows[index].value;
+}

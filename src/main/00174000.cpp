@@ -281,3 +281,26 @@ void func_00177290(void* self)
     func_001C8BF0(self);
     *(Unaligned_00177290*)((u8*)self + 0x40) = value;
 }
+
+s32 func_00175070(s32 n) { if(n==-1) return -1; s32 q=n/16; return q; }
+
+
+extern s32 func_001C7D60(void*);
+extern void func_001C7A00(void*, s32, s32);
+
+void func_00177B38(void* self)
+{
+    s32 result = func_001C7D60(*(void**)(*(u8**)(*(u8**)((u8*)self + 0xD4) + 0x8)));
+    func_001C7A00(self, result, 0);
+}
+
+extern void func_001748F8(void*);
+void func_001746C0(u8* p)
+{
+    func_001748F8(p);
+    u8* node=*(u8**)(p+12);
+    *(u8**)(p+8)=node;
+    *(u8**)(p+12)=node+16;
+    *(u64*)node=0x10000000;
+    *(u64*)(*(u8**)(p+8)+8)=0;
+}

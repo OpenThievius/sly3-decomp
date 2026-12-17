@@ -58,3 +58,25 @@ s32 func_0026A1C8(s32 self)
     *(s32*)((u8*)self + 0x120) = value;
     return value;
 }
+
+void* func_0026A108(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x120);
+    for (s32 index = 0; index < count; ++index)
+    {
+        u8* entry = self + 0x124 + index * 0xC;
+        if (*(s32*)entry == value)
+            return entry;
+    }
+    return 0;
+}
+
+struct Entry_2683F8 { u32 pad, flags, rest[2]; };
+struct State_2683F8 { u32 pad; Entry_2683F8* entries; u32 rest; void* target; };
+extern void func_00267970(void*, s32);
+void func_002683F8(State_2683F8* self, s32 index, s32 value)
+{
+    Entry_2683F8* entry = self->entries + index;
+    if ((entry->flags & 0x1000000) != 0)
+        func_00267970(self->target, value);
+}

@@ -130,3 +130,21 @@ void func_00237760(O16* self, O16* src) { func_00236FE0(self, src); f32 a = src-
 void func_00237850(O32* self, O32* src) { func_00236FE0(self, src); self->f60 = src->f1C; f32 v = src->fC; self->f50 = v; f32 a = src->f10; f32 b = src->f14; self->f58 = b; self->f54 = a; v = src->f18; self->f64 = -1; self->f5C = v; func_002378C0(self, 0); }
 
 void func_00237DE8(O16* self, O16* src) { func_00236FE0(self, src); f32 v; v = src->fC; self->f50 = v; v = src->f10; self->f54 = v; v = src->f14; self->f58 = v; v = src->f18; self->f5C = v; }
+
+extern void func_00196D28(s32, u32, u32, u32, u32, s32, s32);
+void func_00236298(u8* self, s32 arg, s32 extra)
+{
+    func_00196D28(arg, self[0xD], self[0xC], *(u16*)(self + 8),
+                  *(u16*)(self + 0xA), *(s32*)(self + 0x18), extra);
+}
+
+struct Packed_00234780 { u64 words[3]; } __attribute__((packed));
+void* func_00234780(u8* dest, u8* src)
+{
+    *(Packed_00234780*)dest = *(Packed_00234780*)src;
+    *(u32*)(dest + 0x18) = (*(u32*)(dest + 0x10) + 15) >> 4;
+    return dest;
+}
+
+extern u8 D_0036DBEC[];
+u32 func_00234500(void) { return (*(u32*)D_0036DBEC & 3)==0; }

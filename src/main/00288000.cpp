@@ -60,7 +60,7 @@ extern void func_00289070(s32, s32, s32, s32, s32);
 
 extern void func_0028A5A8(s32, s32, s32);
 
-extern void func_0028A480(s32, s32, s32);
+extern void* func_0028A480(void*,s32,s32);
 
 extern f32 D_003212DC;
 
@@ -92,7 +92,7 @@ void func_00289048(s32 p0) { func_00289070(p0, 0, 0x1A8, 0x2, -0x1); }
 
 void func_00289678(u8* self) { func_001C7340(self); *(f32*)(self + 0x40) = -1.0f; *(s32*)(self + 0x460) = -1; *(s32*)(self + 0x4C) = -1; func_0011AD60(self + 0x678, 0xA4); func_001C9118(self, 1); }
 
-void func_0028A588(s32 p0) { func_0028A480(p0, 0x1, 0x1); }
+void func_0028A588(s32 p0) { func_0028A480((void*)p0, 0x1, 0x1); }
 
 void func_0028A600(s32 self, s32 value)
 {
@@ -116,3 +116,12 @@ s32 func_0028A838(void* first, void* second) {
     }
     return -1;
 }
+
+extern u8 D_004C4130[],D_004C4138[];
+void func_0028C210(void* v) { u32 i=*(u32*)D_004C4130; ((void**)D_004C4138)[i++]=v; *(u32*)D_004C4130=i; }
+
+extern void func_00287F48(void*); extern void func_001C8FB0(void*,s32);
+void func_00288050(u8* p) { func_00287F48(p); u8* t=*(u8**)(p+0xC); s32 delta=*(s16*)(t+72); void (*fn)(void*)=*(void(**)(void*))(t+76); fn(p+delta); func_001C8FB0(p,*(s32*)(*(u8**)(p+0x164)+0x208)); }
+
+struct __attribute__((aligned(16))) Quad_28A558 {s32 x[4];}; extern Quad_28A558 D_00317530;
+void func_0028A558(void* p){u8* r=(u8*)func_0028A480(p,0,2); *(Quad_28A558*)(r+0x20)=D_00317530;}

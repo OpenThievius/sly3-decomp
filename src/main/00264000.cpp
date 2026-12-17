@@ -55,3 +55,16 @@ extern void func_00264F10(void*);
 void func_00264B18(u8* self, s32 arg1) { if (arg1) *(s32*)(self + 0x0) = arg1; *(s32*)(self + 0x4) = *(s32*)(self + 0x0); *(s32*)(self + 0x8) = *(s32*)(self + 0xC); *(P_264B18*)(self + 0x14) = *(P_264B18*)(self + 0x18); *(s32*)(self + 0x1C) = (s32)0x80000000; *(u8*)(self + 0x1F) = *(u8*)(self + 0x17); func_00264F10(self); }
 
 void func_00264B70(u8* self, u8* src) { *(P_264B70*)(self + 0x18) = *(P_264B70*)src; *(P_264B70*)(self + 0x14) = *(P_264B70*)(self + 0x18); func_00264F10(self); }
+
+s32 func_00267960(u8* p) { return *(s32*)(*(u8**)(p+0x8)+0x10); }
+
+s32 func_00267938(u8* self)
+{
+    u8* object = *(u8**)(self + 8);
+    if (*(s16*)(object + 8) > 0)
+    {
+        if (*(void**)(object + 0x10) == 0)
+            return 1;
+    }
+    return 0;
+}

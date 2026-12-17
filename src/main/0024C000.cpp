@@ -225,3 +225,46 @@ void func_0024DCE0(void* self)
     if (value)
         *value = 0;
 }
+
+extern s32 func_0023F3B8(u8*, s32);
+extern void func_0024DF48(u8*, s32, s32);
+void func_0024DF00(u8* self, s32 key, s32 value) {
+    s32 p = func_0023F3B8(self, key);
+    if (p) {
+        func_0024DF48(self, p, value);
+    }
+}
+
+struct State_0024C1B0 {
+    u8 pad0[0x30];
+    s32 count;
+    void* objects[1];
+};
+void func_0024C1B0(State_0024C1B0* self) {
+    for (s32 index = 0; index < self->count; ++index) {
+        *(s32*)((u8*)self->objects[index] + 0xF8) = 0;
+    }
+}
+
+extern void func_0028FD70(void*);
+void func_0024D4B8(u8* self)
+{
+    func_0028FD70(self);
+    *(s32*)(self + 0xE4) = -1;
+    *(s32*)(self + 0x100) = -1;
+    *(s32*)(self + 0xEC) = -1;
+    *(s32*)(self + 0xE8) = -2;
+}
+
+extern void func_0023D338(void*);
+extern f32 func_002A3EE8(f32,f32);
+extern void func_0024E878(void*,f32);
+void func_0024E3A8(u8* p)
+{
+    func_0023D338(p);
+    u8* t=*(u8**)(p+12);
+    typedef f32*(*Fn)(void*);
+    f32* r=(*(Fn*)(t+0x124))(p+*(s16*)(t+0x120));
+    f32 v=func_002A3EE8(r[1],r[0]);
+    func_0024E878(p,v);
+}

@@ -118,3 +118,35 @@ void func_0020C6C8(S_20C6C8* self, void* b) ;
 void func_0020C6C8(S_20C6C8* self, void* b) { void* p = func_0011E118(D_004798D0); *(void**)p = b; *(u32*)((u8*)p + 8) = self->field; *(void**)&self->field = p; }
 
 void func_0020E2A8(Self_20E2A8* self) { func_0020BC20(self); self->f18 = 5.0f; self->fA0 = D_00325AC0; }
+
+struct Dispatch_0020D710 { u8 prefix[0x40]; s16 offset; u16 pad; void (*call)(void*); };
+struct Object_0020D710 { u8 prefix[0xC]; Dispatch_0020D710* dispatch; };
+struct Owner_0020D710 { u8 prefix[0x1C]; Object_0020D710* object; };
+extern void func_0020BD70(void*);
+void func_0020D710(Owner_0020D710* self)
+{
+    Object_0020D710* object = self->object;
+    Dispatch_0020D710* dispatch = object->dispatch;
+    dispatch->call((u8*)object + dispatch->offset);
+    func_0020BD70(self);
+}
+
+typedef unsigned int Quad_0020F798 __attribute__((mode(TI)));
+extern void func_0023D0E8(void*);
+extern void func_0012F4F8(void*, Quad_0020F798);
+void func_0020F798(u8* self)
+{
+    func_0023D0E8(self);
+    void* item = *(void**)(self + 0x1D0);
+    if (item)
+        func_0012F4F8(item, *(Quad_0020F798*)(*(u8**)(self + 0x48) + 0x30));
+}
+
+extern s32 func_001F43F0(void*);
+extern void func_001F43D0(void*,s32);
+extern void func_0020F868(void*,s32);
+void func_0020F820(u8* p) { s32 v=func_001F43F0(p); func_001F43D0(p,v); *(s32*)(p+0x1C8)=0; *(s32*)(p+0xC0)=0; func_0020F868(p,1); }
+
+struct __attribute__((aligned(16))) Quad { s32 x[4]; };
+
+void func_0020D7A0(u8* p) { *(Quad*)(p+0x80)=*(Quad*)(p+0x70); u8* obj=*(u8**)(p+0xF0); u8* t=*(u8**)(obj+0xC); typedef void*(*Fn)(void*); void* r=(*(Fn*)(t+0x124))(obj+*(s16*)(t+0x120)); *(Quad*)(p+0x70)=*(Quad*)((u8*)r+0x30); }

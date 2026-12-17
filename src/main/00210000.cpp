@@ -410,3 +410,21 @@ void func_002131F0(s32 value)
     func_001F3B50(value);
     D_00468D08 = value;
 }
+
+struct Stack_00211148 { u32 count; void* entries[1]; };
+void* func_00211148(Stack_00211148* self)
+{
+    if (!self->count) return 0;
+    --self->count;
+    return self->entries[self->count];
+}
+
+struct Dispatch_00212738 { u8 prefix[0x48]; s16 offset; u16 pad; void (*call)(void*); };
+struct Object_00212738 { u8 prefix[0xC]; Dispatch_00212738* dispatch; };
+extern void func_001C7DC8(void*);
+void func_00212738(Object_00212738* self)
+{
+    func_001C7DC8(self);
+    Dispatch_00212738* dispatch = self->dispatch;
+    dispatch->call((u8*)self + dispatch->offset);
+}

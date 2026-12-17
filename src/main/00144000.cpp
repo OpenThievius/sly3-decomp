@@ -204,3 +204,24 @@ void func_00147FA8(State_147FA8* self)
 void func_00147FC8(void) {
 
 }
+
+struct Entry_146EA8
+{
+    s32 first, second, active;
+};
+struct Table_146EA8
+{
+    u8 pad[0x244];
+    Entry_146EA8 entries[4];
+    u32 count;
+};
+void func_00146EA8(Table_146EA8* p, s32 a, s32 b)
+{
+    if (p->count < 4)
+    {
+        Entry_146EA8* e = &p->entries[p->count++];
+        e->first = a;
+        e->second = b;
+        e->active = 1;
+    }
+}

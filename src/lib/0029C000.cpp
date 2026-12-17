@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern s32 (*D_0034BCDC)();
-extern s32 D_0034A5F4;
+extern u8 D_0034A5F4[];
 extern s32 D_0034C2F0;
 s32 func_002939C0();
 
@@ -81,9 +81,7 @@ u8 *func_0029DF08(u8 *arg0, s32 *arg1) {
     return var_a0;
 }
 
-s32 func_0029EE48(void) {
-    return D_0034A5F4;
-}
+s32 func_0029EE48(void) { u8* address=D_0034A5F4; return *(s32*)address; }
 
 s32 *func_0029F148(void) {
     return &D_0034C2F0;

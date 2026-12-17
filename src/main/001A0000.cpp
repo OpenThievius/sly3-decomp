@@ -347,3 +347,62 @@ void func_001A3508(u8* self) { func_0011B028(&D_00479B44, self); }
 void func_001A3708(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x3); *(s32*)(s+0x38) = -1; }
 s32 func_001A37B0(Self_A37* a0, s32 a1, Data_A37* a2) { if (a1 == 0xA) { void* p = a0->x34; if (p == 0) goto fail; s32 r = func_00254F80(p); if (r != a2->x0) goto fail; switch (a2->x8) { case 0x4A: a0->x10->x10A8 = 1; return 1; case 0x4B: a0->x10->x10A8 = 0; return 1; } } fail: a0 = (Self_A37*)a0; call: return func_00238AD8((s32)a0, a1, (s32)a2); }
 void func_001A3A48(u8* s) { func_00238970(s); func_00252E40(*(void**)(s+0x10), 0x31); *(s32*)(s+0x34) = -1; }
+
+extern void func_00238980(void*);
+extern void func_001A3860(void*,s32);
+extern void func_00252FC0(void*,s32);
+void func_001A3770(u8* p) { func_00238980(p); func_001A3860(p,-1); func_00252FC0(*(void**)(p+0x10),3); }
+
+extern s32 func_001C8F20(void*, s32);
+s32 func_001A22F8(u8* self, u8* other)
+{
+    if (*(s32*)(other + 0xE4) != *(s32*)(self + 0x1AC))
+        return 1;
+    return func_001C8F20(other, *(s32*)(self + 0x190));
+}
+
+
+extern f32 D_00345700;
+
+struct State_001A21B0
+{
+    u8 pad0[0x120];
+    f32 value;
+};
+
+void func_001A21B0(State_001A21B0* self, f32* value)
+{
+    *value = *value - (self->value - (D_00345700 - 150.0f));
+}
+
+s32 func_001A1190(void* p,f32* out) { f32* v=(f32*)((u8*)p+0x11C); f32 x=*v * -3.1415927f; out[0]=x; x=*v * 3.1415927f; out[1]=x; return 1; }
+
+extern f32 D_00322190;
+void func_001A0708(u8* p) { *(f32*)(p+8)=D_00322190; *(s32*)(p+0x14)=-1; *(s32*)(p+0x20)=255; *(s32*)(p+0x1C)=1; }
+
+extern void func_001A1D70(void*);
+void func_001A21E0(u8* self)
+{
+    func_001A1D70(self);
+    *(s32*)(self + 0x194) = -1;
+    *(s32*)(self + 0x19C) = -1;
+    *(s32*)(self + 0x1A4) = -1;
+    *(s32*)(self + 0x1AC) = -1;
+    *(s32*)(self + 0xE0) = -1;
+    *(s32*)(self + 0xF0) = 4;
+}
+
+struct State_1A0480
+{
+    u8 pad[0x13C];
+    s32 first[2][5], second[2][5];
+};
+
+void func_001A0480(State_1A0480* self, s32 type, s32 index, s32 amount)
+{
+    if (index != -1 && index < 5 && (u32)type < 2)
+    {
+        self->first[type][index] += amount;
+        self->second[type][index] += amount;
+    }
+}

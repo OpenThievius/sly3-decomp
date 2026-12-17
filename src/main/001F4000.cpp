@@ -209,3 +209,70 @@ void func_001F4460(void* self, s32 value)
     *(s32*)((u8*)self + 0x178) = value;
     func_001F4438(self, func_001F4430(self));
 }
+
+extern void* func_001C9A50(s32);
+extern void func_002B86C8(void*);
+extern u8 D_00350860[];
+void* func_001F4900(void* arg) { void* p=func_001C9A50(0x30); func_002B86C8(p); *(void**)((u8*)p+0x20)=arg; *(void**)((u8*)p+0xC)=D_00350860; return p; }
+
+extern u8 D_0036E740[];
+extern void func_001F4B38(void*, s32);
+void func_001F4B00(s32 unused, s32 index, s32 value)
+{
+    func_001F4B38(D_0036E740 + index * 0x11C0, value);
+}
+
+
+void func_001F4438(void* self, s32 value)
+{
+    s32 v = *(s32*)((u8*)self + 0x178);
+    *(s32*)((u8*)self + 0x17C) = 0;
+    v = value < v ? value : v;
+    if (!(0 < v)) v = 0;
+    *(s32*)((u8*)self + 0x174) = v;
+}
+
+extern void func_00238970(void*);
+extern void func_00252E40(void*, s32);
+void func_001F5AE0(u8* self)
+{
+    func_00238970(self);
+    func_00252E40(*(void**)(self + 0x10), 0x41);
+    u8* item = *(u8**)(self + 0x10);
+    *(s32*)(self + 0x30) = -1;
+    *(s32*)(self + 0x3C) = *(s32*)(item + 0x164);
+}
+
+struct Dispatch_001F67F0 { u8 prefix[0x280]; s16 offset; u16 pad; void (*call)(void*, s32); };
+struct Object_001F67F0 { u8 prefix[0xC]; Dispatch_001F67F0* dispatch; };
+extern void func_001FCB20(void*);
+void func_001F67F0(Object_001F67F0* self)
+{
+    func_001FCB20(self);
+    Dispatch_001F67F0* dispatch = self->dispatch;
+    dispatch->call((u8*)self + dispatch->offset, -1);
+}
+
+
+void func_001F7700(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x130) == 1)
+        return;
+    *(s32*)(self + 0x16C) = value;
+    u8* table = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(table + 0x280);
+    void (*callback)(u8*, s32) = *(void (**)(u8*, s32))(table + 0x284);
+    callback(self + offset, 1);
+}
+
+void func_001F43D0(u8* p,s32 value) { s32 v=*(s32*)(p+0x170); v=value<v?value:v; if(!(0<v)) v=0;*(s32*)(p+0x16C)=v; }
+
+struct List_1F4630 { u8 pad[0x45E8]; s32 count; s32 values[32]; };
+extern List_1F4630 D_00475480;
+s32 func_001F4630(s32 value)
+{
+    s32 i = D_00475480.count;
+    while (--i >= 0)
+        if (D_00475480.values[i] == value) return 1;
+    return 0;
+}

@@ -280,3 +280,61 @@ void func_001EE930(u8* s) { func_001C78A0(s); u8* base = D_00475480; s32 v = *(s
 void func_001EE9A0(void* a0, void* a1) { u32 idx = *(u32*)((char*)a0 + 0x40); if (idx >= 6) return; struct S_1EE9* s = &((struct S_1EE9*)((char*)a0 + 0x50))[idx]; *(u32*)((char*)a0 + 0x40) = idx + 1; if (func_0013B500(a1, 0x9) != 0) { s->f0 = a1; } else { s->f4 = a1; } }
 
 void func_001EF5B0(u8* self) { s32 v = *(s32*)(self + 0x288) - 1; *(s32*)(self + 0x288) = v; if (v > 0) return; u8* base = D_0047A418; func_0011B028(base, self); func_0011E1F0(base - 0x18, self); }
+
+extern void func_001C7938();
+void func_001EE968()
+{
+    func_001C7938();
+    u8* global = D_00475480;
+    s32 value = *(s32*)(global + 0x4510) + 1;
+    u8* item = *(u8**)(global + 0x4DFC);
+    *(s32*)(global + 0x4510) = value;
+    *(s32*)(item + 0x28) = value;
+}
+
+extern void func_001ED170(s32, s32, s32);
+extern void func_001ED1F0(s32, s32, s32);
+void func_001ED320(s32 a0, s32 a1, s32 mode)
+{
+    if (!mode)
+        func_001ED170(a0, a1, 0);
+    else
+        func_001ED1F0(a0, a1, 0);
+}
+
+extern void func_001EFAB8(void*,s32);
+extern void func_00238980(void*);
+extern void func_00252FC0(void*,s32);
+void func_001EF910(u8* p) { func_001EFAB8(p,-1); func_00238980(p); func_00252FC0(*(void**)(p+0x10),0x32); }
+
+extern void func_0028FD70(void*);
+extern void func_0011AF38(void*,s32);
+void func_001ECC10(u8* p) { func_0028FD70(p); *(s32*)(p+0x100)=-1; func_0011AF38(p+0x108,0x60); *(s32*)(p+0x114)=-1; }
+
+typedef u32 Slot_001EC6D8 __attribute__((mode(TI)));
+Slot_001EC6D8* func_001EC6D8(Slot_001EC6D8* self, Slot_001EC6D8 value)
+{
+    self++;
+    *self = value;
+    return self;
+}
+
+typedef unsigned int Q_1EEA00 __attribute__((mode(TI)));
+struct Entry_1EEA00 { Q_1EEA00 value; u8 rest[16]; };
+struct State_1EEA00
+{
+    u8 pad[0x40];
+    u32 count;
+    u8 pad2[0x1C];
+    Entry_1EEA00 entries[6];
+};
+void func_001EEA00(State_1EEA00* self, Q_1EEA00 value)
+{
+    u32 i = self->count;
+    if (i < 6)
+    {
+        Entry_1EEA00* dst = &self->entries[i];
+        self->count = i + 1;
+        dst->value = value;
+    }
+}
