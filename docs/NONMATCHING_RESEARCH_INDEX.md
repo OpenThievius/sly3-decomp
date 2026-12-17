@@ -2,7 +2,7 @@
 
 The remaining drafts were reviewed with the destination compiler flags and archived locally on 2026-12-17. All 258 differed from retail. Categories are priorities for future work, based on displayed instruction differences, and do not establish semantic equivalence. No functions from this index count toward progress.
 
-Full draft recovery location on the maintainer’s machine is `~/Desktop/sly3-nonmatching-archive-2026-12-17/`. The archive contains a SHA-256 manifest. Restore a draft locally when resuming work.
+Tracked drafts remain in `nonmatching/`. Local draft recovery location on the maintainer’s machine is `~/Desktop/sly3-nonmatching-archive-2026-12-17/`. The archive contains a SHA-256 manifest. Restore a draft locally when resuming work.
 
 ## Useful nonmatching — further work (96)
 

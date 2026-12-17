@@ -1,6 +1,6 @@
 # Superseded draft research
 
-These notes were retained from retired drafts. Linked implementations in `src/` are authoritative. Historical observations may describe earlier attempts.
+These notes were collected from reviewed drafts. Tracked drafts remain in `nonmatching/`. Linked implementations in `src/` are authoritative. Historical observations may describe earlier attempts.
 
 ## func_0010C800
 
