@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import check  # noqa: E402
 import disc  # noqa: E402
 import todo  # noqa: E402
 import c_layout  # noqa: E402
@@ -242,7 +243,7 @@ class RunAlignmentTest(unittest.TestCase):
         self.assertEqual(c_layout.run_alignment(["  .align 4"]), 16)
 
 
-def tiny_object(rtypes=(5, 6), text_words=(0x3C020000, 0x8C420000)):
+def tiny_object(rtypes=(5, 6), text_words=(0x3C020000, 0x8C420000), function_size=None):
     """A little-endian ELF32 object: one function in .text.func_X, a .rodata and its .rel.text."""
     import struct
     shstr = b"\0.text.func_X\0.rodata\0.rel.text.func_X\0.symtab\0.strtab\0.shstrtab\0"
@@ -251,7 +252,8 @@ def tiny_object(rtypes=(5, 6), text_words=(0x3C020000, 0x8C420000)):
     text = b"".join(struct.pack("<I", w) for w in text_words)
     ro = b"\0\0\x80\x3f"
     sym = lambda name, value, size, info, shndx: struct.pack("<IIIBBH", name, value, size, info, 0, shndx)
-    symtab = sym(0, 0, 0, 0, 0) + sym(0, 0, 0, 3, 2) + sym(1, 0, len(text), 2, 1)
+    size = len(text) if function_size is None else function_size
+    symtab = sym(0, 0, 0, 0, 0) + sym(0, 0, 0, 3, 2) + sym(1, 0, size, 2, 1)
     rels = b"".join(struct.pack("<II", 4 * n, (1 << 8) | r) for n, r in enumerate(rtypes))
     bodies = [text, ro, rels, symtab, strtab, shstr]
     base = 52
@@ -277,6 +279,18 @@ def tiny_object(rtypes=(5, 6), text_words=(0x3C020000, 0x8C420000)):
 
 
 class RodataBakeTest(unittest.TestCase):
+    def test_literal_relocation_past_function_end_is_refused(self):
+        with self.assertRaisesRegex(rodata.RodataError, "outside its instruction range"):
+            rodata.patch(tiny_object(function_size=4), self.Image(), self.Resolver())
+
+    def test_unaligned_literal_instructions_are_refused(self):
+        class WrongImage:
+            def read_vaddr(self, addr, size):
+                return (0x24020000).to_bytes(4, "little")
+
+        with self.assertRaisesRegex(rodata.RodataError, "unaligned literal"):
+            rodata.patch(tiny_object(), WrongImage(), self.Resolver())
+
     class Image:
         def read_vaddr(self, addr, size):
             words = {0x100000: 0x3C020025, 0x100004: 0x8C42A124}   # lui v0,0x25 ; lw v0,-0x5edc(v0)
@@ -299,3 +313,98 @@ class RodataBakeTest(unittest.TestCase):
     def test_a_rodata_relocation_that_is_not_hi_or_lo_is_refused(self):
         with self.assertRaises(rodata.RodataError):
             rodata.patch(tiny_object(rtypes=(5, 2)), self.Image(), self.Resolver())
+
+
+class WordDistanceTests(unittest.TestCase):
+    def test_disassembly_preserves_zero_word_offsets(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        output = "  1000: 00000000 nop\n  1004: 00000000 nop\n"
+        with patch.object(check.subprocess, "run", return_value=SimpleNamespace(stdout=output)) as run:
+            self.assertEqual(len(check.disassemble(bytes(8), 0x1000)), 2)
+            self.assertIn("-z", run.call_args.args[0])
+
+    def test_literal_width_rejects_out_of_section_offsets(self):
+        for offset in (-1, 4, 20):
+            self.assertEqual(check.literal_width(0x24000000, b"abc\x00", offset), 0)
+        self.assertEqual(check.literal_width(0x24000000, b"abc\x00", 1), 3)
+        self.assertEqual(check.literal_width(0x24000000, b"abc", 1), 0)
+
+    def test_instruction_window_rejects_invalid_offsets(self):
+        for offsets in ((-4, 0, 1), (0, 2, 1), (0, 0, 0)):
+            with self.assertRaises(ValueError):
+                check.disassembly_window({}, *offsets)
+
+    def test_instruction_shapes_distinguish_regimm_and_cop1_branches(self):
+        words = [0x04210000, 0x04200000, 0x45000000, 0x45010000]
+        code = b"".join(w.to_bytes(4, "little") for w in words)
+        shapes = check.instruction_shape(code)
+        self.assertNotEqual(shapes[0], shapes[1])
+        self.assertNotEqual(shapes[2], shapes[3])
+
+    def test_alignment_finds_shifted_opcode_runs(self):
+        words = [0x24020000 + i for i in range(10)]
+        code = b"".join(w.to_bytes(4, "little") for w in words)
+        shifted = bytes.fromhex("00000008") + code
+        self.assertIn((0, 4, 10), list(check.aligned_shapes(code, shifted)))
+
+    def test_literal_address_requires_a_lui(self):
+        code = bytes.fromhex("1000023c fcff428c")
+        self.assertEqual(check.retail_literal_address(code, 0, 4, 0x8C420000), 0xFFFFC)
+        self.assertIsNone(check.retail_literal_address(code, 4, 0, 0x3C020000))
+        self.assertIsNone(check.retail_literal_address(code, 0, 8, 0x8C420000))
+        self.assertIsNone(check.retail_literal_address(code, None, 4, 0x8C420000))
+        self.assertIsNone(check.retail_literal_address(code, 0, 4, 0xC4420000))
+
+    def test_literal_mismatch_identifies_instruction(self):
+        message = check.literal_mismatch(0, 0x102B0003, 0x26E4, 2)
+        self.assertIn("instruction +0x26E4, 2 bytes", message)
+
+    def test_equal_and_different_words(self):
+        self.assertEqual(check.word_distance(b"abcdefgh", b"abcdEFGH"), (1, 2))
+        self.assertEqual(check.word_distance(b"abcd", b"abcd"), (0, 1))
+
+    def test_different_lengths_and_partial_words(self):
+        self.assertEqual(check.word_distance(b"abcdx", b"abcd"), (1, 2))
+        self.assertEqual(check.word_distance(b"", b"abcd"), (1, 1))
+
+
+class FrameDistanceTests(unittest.TestCase):
+    @staticmethod
+    def words(*words):
+        return b"".join(word.to_bytes(4, "little") for word in words)
+
+    def test_frame_and_accesses(self):
+        # addiu sp,sp,-32; sw v0,16(sp); lw v1,16(sp)
+        code = self.words(0x27BDFFE0, 0xAFA20010, 0x8FA30010)
+        frame, slots = check.stack_profile(code)
+        self.assertEqual(frame, 32)
+        self.assertEqual(slots, {16: ["sw", "lw"]})
+        a, b, distance = check.frame_distance(code, code)
+        self.assertEqual(a, b)
+        self.assertEqual(distance, 0)
+
+    def test_differing_accesses(self):
+        a = self.words(0x27BDFFE0, 0xAFA20010)
+        b = self.words(0x27BDFFD0, 0x8FA30014)
+        ours, retail, distance = check.frame_distance(a, b)
+        self.assertEqual((ours[0], retail[0], distance), (32, 48, 2))
+
+    def test_frame_differences_ignores_access_order(self):
+        a = (32, {16: ["lw", "sw"], 20: ["lw"]})
+        b = (32, {16: ["sw", "lw"], 24: ["sw"]})
+        self.assertEqual(list(check.frame_differences(a, b)),
+                         [(20, ["lw"], []), (24, [], ["sw"])])
+
+    def test_entry_stack_profile_accounts_for_frame_size(self):
+        a = self.words(0x27BDFFE0, 0xAFA20010)
+        b = self.words(0x27BDFFC0, 0xAFA20030)
+        self.assertEqual(check.entry_stack_profile(a)[1], {-16: ["sw"]})
+        self.assertEqual(list(check.frame_differences(
+            check.entry_stack_profile(a), check.entry_stack_profile(b))), [])
+
+    def test_unaligned_stack_accesses(self):
+        code = self.words(0x27BDFFE0, 0x8BA20013, 0x9BA20010,
+                          0xABA20013, 0xBBA20010)
+        self.assertEqual(check.stack_profile(code)[1],
+                         {19: ["lwl", "swl"], 16: ["lwr", "swr"]})

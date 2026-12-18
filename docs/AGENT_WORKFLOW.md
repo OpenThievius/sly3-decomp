@@ -188,3 +188,86 @@ A worker's `EXACT` is not a match: the full build is. The lead (or you, alone):
 - Every brief says: the rules of AGENTS.md (plain C++, no per-function flags, nothing from any
   prototype or other projects), the bound (about ten compiles a function), where results go, and
   to leave `src/` alone.
+
+## Diagnostic word distance
+
+Add `--score` to `tools/check.py` to count unequal four-byte words at
+the same offsets. For example
+
+```sh
+python3 tools/check.py nonmatching/func_0018FF98.cpp func_0018FF98 --score
+```
+
+The count includes length differences. Instruction shifts and unresolved
+literal comparisons can make the distance large or misleading. A score
+of zero does not override the checker's status or the full-build gate.
+
+An unresolved literal message includes the instruction offset within
+the compiled function and the number of bytes compared. The retail
+instruction at that offset may belong to a different operation when
+the generated code has shifted.
+
+Use `--frame` to compare stack allocation sizes and the kinds of
+stack-relative memory accesses at each offset. The diagnostic ignores
+register names and instruction order. It may include saved registers
+and argument slots, and does not establish a byte match.
+
+```sh
+python3 tools/check.py nonmatching/func_0018FF98.cpp func_0018FF98 --frame --score
+```
+
+### Interpreting the diagnostics
+
+`--score` counts unequal four-byte words at identical offsets after
+the checker's relocation handling. It includes length differences.
+A literal that could not be resolved is marked as an unresolved
+comparison. Instruction movement can inflate the count considerably.
+
+`--frame` reads the first negative `addiu sp,sp,imm` as the frame
+allocation and compares stack-relative load/store kinds at each offset.
+It includes saved registers and spills. It ignores register identities
+and access order, and does not infer local variable types. A zero frame
+size means no recognized allocation was found.
+
+Use both diagnostics together when investigating a draft
+
+```sh
+python3 tools/check.py nonmatching/func_0018FF98.cpp func_0018FF98 --score --frame
+python3 tools/check.py nonmatching/func_0018FF98.cpp func_0018FF98 --version eu --score --frame
+```
+
+The checker's exit status and the full linked build remain the
+authoritative verification. The diagnostics never promote a draft.
+
+Use `--frame-slots` to print the offsets and access kinds that differ.
+This implies `--frame` and can produce a long listing for large functions.
+Offsets are relative to the stack pointer at each instruction.
+
+Use `--entry-stack --summary` to compare offsets relative to the incoming
+stack pointer. This helps identify saved registers and incoming arguments
+when the two frame sizes differ. Local variables can still move within
+the frame, so this diagnostic does not establish a match.
+
+Add `--summary` to suppress the disassembly listing during repeated
+comparisons. Explicit `--diff` still prints the listing.
+
+When a retail instruction at the candidate literal's offset lacks a
+corresponding `lui`, the checker reports an unaligned address pair.
+This diagnostic does not establish whether the literal itself differs.
+The build's `tools/rodata.py` also refuses to bake a literal when the
+retail instruction at that offset has a different opcode.
+Unresolved or unsupported relocations produce `ERROR` even if an earlier
+literal comparison already reported a difference.
+
+Use `--align --summary` to list runs of at least eight matching opcode
+shapes, including runs shifted in the draft. Operands are ignored, so
+these runs are navigation hints and may be coincidental.
+
+Use `--window OURS RETAIL COUNT` to inspect independent byte offsets
+after locating a run with `--align`. Offsets must be word aligned.
+For example, `--window 0x20 0x24 12` shows twelve instructions from each
+function. The listing is for inspection and does not change match status.
+
+```sh
+python3 tools/check.py nonmatching/func_0018FF98.cpp func_0018FF98 --score --frame --summary
+```
