@@ -348,6 +348,12 @@ class WordDistanceTests(unittest.TestCase):
         shifted = bytes.fromhex("00000008") + code
         self.assertIn((0, 4, 10), list(check.aligned_shapes(code, shifted)))
 
+    def test_alignment_finds_shifted_repetitive_shapes(self):
+        words = [op << 26 for op in (9, 0x23, 0x2B, 4, 0x0F)] * 100
+        code = b"".join(w.to_bytes(4, "little") for w in words)
+        shifted = bytes.fromhex("00000008") + code
+        self.assertIn((0, 4, 500), list(check.aligned_shapes(code, shifted)))
+
     def test_literal_address_requires_a_lui(self):
         code = bytes.fromhex("1000023c fcff428c")
         self.assertEqual(check.retail_literal_address(code, 0, 4, 0x8C420000), 0xFFFFC)

@@ -390,7 +390,9 @@ def instruction_shape(code):
 def aligned_shapes(ours, retail, minimum=8):
     """Yield long equal opcode-shape runs at possibly different offsets."""
     a, b = instruction_shape(ours), instruction_shape(retail)
-    matcher = difflib.SequenceMatcher(None, a, b, autojunk=True)
+    # Opcode alphabets are small. Popular shapes are often the very
+    # instructions needed to find a shifted run in a large function.
+    matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for x, y, length in matcher.get_matching_blocks():
         if length >= minimum:
             yield x * 4, y * 4, length

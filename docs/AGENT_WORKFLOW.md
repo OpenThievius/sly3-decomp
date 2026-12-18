@@ -262,6 +262,8 @@ literal comparison already reported a difference.
 Use `--align --summary` to list runs of at least eight matching opcode
 shapes, including runs shifted in the draft. Operands are ignored, so
 these runs are navigation hints and may be coincidental.
+Frequent shapes are retained to find repetitive sequences. Alignment
+can take quadratic time on large, repetitive inputs.
 
 Use `--window OURS RETAIL COUNT` to inspect independent byte offsets
 after locating a run with `--align`. Offsets must be word aligned.
