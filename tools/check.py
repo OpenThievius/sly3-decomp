@@ -25,6 +25,7 @@ object then has no .rodata, and the relocation reaches retail's address by name.
 """
 
 import argparse
+import difflib
 import json
 import re
 import subprocess
@@ -179,10 +180,30 @@ def literal_width(insn, section, start):
     and including its terminating NUL.
     """
     op = insn >> 26
+    if start < 0 or start >= len(section):
+        return 0
     if op == 0x09:
         end = section.find(b"\0", start)
-        return (end + 1 - start) if end >= 0 else len(section) - start + 1
+        return (end + 1 - start) if end >= 0 else 0
     return LOAD_WIDTH.get(op, 4)
+
+
+def literal_mismatch(addend, address, instruction_offset, width):
+    return ("the .rodata literal at +0x%X is not retail's constant "
+            "at 0x%X (instruction +0x%X, %d bytes)"
+            % (addend, address, instruction_offset, width))
+
+
+def retail_literal_address(retail, hi_offset, lo_offset, candidate_lo):
+    """Return a paired LUI/low address only when the instructions agree."""
+    if hi_offset is None or min(hi_offset, lo_offset) < 0 or max(hi_offset, lo_offset) + 4 > len(retail):
+        return None
+    hi = int.from_bytes(retail[hi_offset:hi_offset + 4], "little")
+    lo = int.from_bytes(retail[lo_offset:lo_offset + 4], "little")
+    if (hi >> 26 != 0x0F or lo >> 26 != candidate_lo >> 26
+            or (hi >> 16) & 31 != (lo >> 21) & 31):
+        return None
+    return ((hi & 0xFFFF) << 16) + s16(lo & 0xFFFF)
 
 
 def s16(x):
@@ -223,6 +244,7 @@ def check_function(obj, name, key, resolver, image):
     # for the next LO16 of its symbol; every HI16 pending for that symbol takes that LO16's address,
     # as the GNU linker pairs them. A later LO16 without a pending HI16 reuses the last pairing's.
     pending, last_hi, last_full, forward, failure = {}, {}, {}, {}, None
+    resolution_error = None
     for n_reloc, (offset, rtype, rsym) in enumerate(relocs):
         i = offset - sym["value"]
         insn = words(code, i)
@@ -232,7 +254,7 @@ def check_function(obj, name, key, resolver, image):
         if rtype == elf.R_MIPS_26:
             t = target(rsym, (insn & 0x3FFFFFF) << 2)
             if t is None:
-                failure = failure or "a call to %s, which has no address in this version" % rsym["name"]
+                resolution_error = resolution_error or "a call to %s, which has no address in this version" % rsym["name"]
                 continue
             code[i:i + 4] = ((insn & 0xFC000000) | ((t >> 2) & 0x3FFFFFF)).to_bytes(4, "little")
         elif rtype == elf.R_MIPS_HI16:
@@ -259,24 +281,25 @@ def check_function(obj, name, key, resolver, image):
             addend = hi_addend + s16(insn & 0xFFFF)
             if in_rodata:
                 # Retail's own constant: read the address retail's hi/lo pair forms and compare the bytes.
-                r_hi = (words(retail, his[0]) & 0xFFFF) << 16 if his else \
-                    ((words(retail, ahead) & 0xFFFF) << 16 if ahead is not None else 0)
-                full = r_hi + s16(words(retail, i) & 0xFFFF)
+                full = retail_literal_address(retail, his[0] if his else ahead, i, insn)
                 section = obj.contents(obj.sections[rsym["shndx"]])
                 start = addend + rsym["value"]
                 width = literal_width(insn, section, start)
                 lit = section[start:start + width]
                 try:
-                    theirs = image.read_vaddr(full, len(lit))
+                    theirs = image.read_vaddr(full, len(lit)) if full is not None else None
                 except ValueError:
                     theirs = None
-                if theirs != lit or len(lit) != width:
-                    failure = failure or "the .rodata literal at +0x%X is not retail's constant at 0x%X" % (addend, full)
+                if width <= 0 or theirs != lit or len(lit) != width:
+                    failure = failure or (literal_mismatch(addend, full, i, width) if full is not None else
+                                          "the .rodata address pair at instruction +0x%X is unaligned with retail" % i)
                 uses_rodata = True
+                if full is None:
+                    continue
             else:
                 t = target(rsym, 0)
                 if t is None:
-                    failure = failure or "a reference to %s, which has no address in this version" % rsym["name"]
+                    resolution_error = resolution_error or "a reference to %s, which has no address in this version" % rsym["name"]
                     continue
                 full = t + addend
             last_full[key_sym] = full
@@ -287,9 +310,9 @@ def check_function(obj, name, key, resolver, image):
                 code[h:h + 4] = ((hi_insn & 0xFFFF0000) | (((full + 0x8000) >> 16) & 0xFFFF)).to_bytes(4, "little")
             code[i:i + 4] = ((insn & 0xFFFF0000) | (full & 0xFFFF)).to_bytes(4, "little")
         elif rtype == elf.R_MIPS_32:
-            failure = failure or "a 32-bit relocation in code (a jump table?): not supported yet"
+            resolution_error = resolution_error or "a 32-bit relocation in code (a jump table?): not supported yet"
         else:
-            failure = failure or "relocation type %d is not supported yet" % rtype
+            resolution_error = resolution_error or "relocation type %d is not supported yet" % rtype
     # A %hi whose %lo came earlier (a lui in a loop's delay slot) takes the address that %lo formed.
     for key_sym in list(pending):
         if key_sym in last_full:
@@ -297,10 +320,10 @@ def check_function(obj, name, key, resolver, image):
                 hi_insn = words(code, h)
                 code[h:h + 4] = ((hi_insn & 0xFFFF0000) | (((last_full[key_sym] + 0x8000) >> 16) & 0xFFFF)).to_bytes(4, "little")
     if pending:
-        failure = failure or "a %%hi without its %%lo (%s)" % ", ".join(k[0] for k in pending)
-    shown = {"ours": bytes(code), "retail": retail, "address": addr}
-    if failure and failure.startswith(("a call", "a reference", "a 32-bit", "relocation", "a %hi")):
-        return dict(shown, status="ERROR", note=failure)
+        resolution_error = resolution_error or "a %%hi without its %%lo (%s)" % ", ".join(k[0] for k in pending)
+    shown = {"ours": bytes(code), "retail": retail[:size] if size else retail, "address": addr}
+    if resolution_error:
+        return dict(shown, status="ERROR", note=resolution_error)
     if failure:
         return dict(shown, status="DIFFER", note=failure)
     if size is not None and n > size:
@@ -318,7 +341,7 @@ def disassemble(data, addr):
     with tempfile.NamedTemporaryFile(suffix=".bin") as f:
         f.write(data)
         f.flush()
-        out = subprocess.run(["mips-linux-gnu-objdump", "-D", "-b", "binary", "-m", "mips:5900", "-EL",
+        out = subprocess.run(["mips-linux-gnu-objdump", "-D", "-z", "-b", "binary", "-m", "mips:5900", "-EL",
                               "--adjust-vma=0x%X" % addr, f.name], capture_output=True, text=True).stdout
     lines = []
     for line in out.splitlines():
@@ -339,6 +362,94 @@ def show(result):
         print("  %s %-*s   %s" % (mark, width, (a[0] + " " + a[1]).strip()[:width], (b[0] + " " + b[1]).strip()))
 
 
+def word_distance(ours, retail):
+    """Count differing four-byte words at identical offsets, including length differences."""
+    total = max((len(ours) + 3) // 4, (len(retail) + 3) // 4)
+    return sum(ours[i * 4:i * 4 + 4] != retail[i * 4:i * 4 + 4]
+               for i in range(total)), total
+
+
+def instruction_shape(code):
+    """Return opcode shapes, ignoring operands and relocation immediates."""
+    shapes = []
+    for i in range(0, len(code) - 3, 4):
+        word = int.from_bytes(code[i:i + 4], "little")
+        op = word >> 26
+        if op == 0:
+            shapes.append((op, word & 63))
+        elif op == 1:
+            shapes.append((op, (word >> 16) & 31))
+        elif op == 0x11:
+            fmt = (word >> 21) & 31
+            shapes.append((op, fmt, (word >> 16) & 3 if fmt == 8 else word & 63))
+        else:
+            shapes.append((op,))
+    return shapes
+
+
+def aligned_shapes(ours, retail, minimum=8):
+    """Yield long equal opcode-shape runs at possibly different offsets."""
+    a, b = instruction_shape(ours), instruction_shape(retail)
+    # Opcode alphabets are small. Popular shapes are often the very
+    # instructions needed to find a shifted run in a large function.
+    matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for x, y, length in matcher.get_matching_blocks():
+        if length >= minimum:
+            yield x * 4, y * 4, length
+
+
+def disassembly_window(result, ours_offset, retail_offset, count):
+    """Select independent instruction windows from the two disassemblies."""
+    if min(ours_offset, retail_offset) < 0 or ours_offset % 4 or retail_offset % 4 or count < 1:
+        raise ValueError("offsets must be nonnegative and word aligned, and count must be positive")
+    ours = disassemble(result["ours"], result["address"])
+    retail = disassemble(result["retail"], result["address"])
+    return (ours[ours_offset // 4:ours_offset // 4 + count],
+            retail[retail_offset // 4:retail_offset // 4 + count])
+
+
+STACK_OPS = {
+    0x1A: "ldl", 0x1B: "ldr", 0x22: "lwl", 0x26: "lwr",
+    0x2A: "swl", 0x2C: "sdl", 0x2D: "sdr", 0x2E: "swr",
+    0x20: "lb", 0x21: "lh", 0x23: "lw", 0x24: "lbu", 0x25: "lhu",
+    0x28: "sb", 0x29: "sh", 0x2B: "sw", 0x31: "lwc1", 0x39: "swc1",
+    0x1E: "lq", 0x1F: "sq", 0x37: "ld", 0x3F: "sd",
+}
+
+
+def stack_profile(code):
+    """Extract stack frame allocation and stack-relative access kinds from MIPS words."""
+    frame, slots = 0, {}
+    for i in range(0, len(code) - 3, 4):
+        word = int.from_bytes(code[i:i + 4], "little")
+        op, base, imm = word >> 26, (word >> 21) & 31, s16(word & 0xFFFF)
+        if op == 9 and base == 29 and (word >> 16) & 31 == 29 and imm < 0 and not frame:
+            frame = -imm
+        if base == 29 and op in STACK_OPS:
+            slots.setdefault(imm, []).append(STACK_OPS[op])
+    return frame, slots
+
+
+def frame_differences(a, b):
+    """Yield offsets with different access counts, ignoring instruction order."""
+    for offset in sorted(set(a[1]) | set(b[1])):
+        ours, retail = a[1].get(offset, []), b[1].get(offset, [])
+        if sorted(ours) != sorted(retail):
+            yield offset, ours, retail
+
+
+def frame_distance(ours, retail):
+    """Compare access kinds per stack offset, ignoring register names and order."""
+    a, b = stack_profile(ours), stack_profile(retail)
+    return a, b, sum(1 for _ in frame_differences(a, b))
+
+
+def entry_stack_profile(code):
+    """Express stack accesses relative to the incoming stack pointer."""
+    frame, slots = stack_profile(code)
+    return frame, {offset - frame: accesses for offset, accesses in slots.items()}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("src")
@@ -346,7 +457,23 @@ def main(argv=None):
     parser.add_argument("--version", default="us", choices=["us", "eu"])
     parser.add_argument("--flags", help="override the file's flags (to explore only: matches count with its own)")
     parser.add_argument("--diff", action="store_true", help="show the disassembly for EXACT too")
+    parser.add_argument("--summary", action="store_true",
+                        help="omit disassembly unless --diff is also given")
+    parser.add_argument("--score", action="store_true",
+                        help="report differing words at identical offsets (diagnostic only)")
+    parser.add_argument("--frame", action="store_true",
+                        help="report stack frame sizes and differing stack access offsets")
+    parser.add_argument("--frame-slots", action="store_true",
+                        help="show differing stack offsets and access kinds")
+    parser.add_argument("--entry-stack", action="store_true",
+                        help="compare stack accesses relative to the incoming stack pointer")
+    parser.add_argument("--align", action="store_true",
+                        help="show long runs of similar instruction shapes at shifted offsets")
+    parser.add_argument("--window", nargs=3, type=lambda s: int(s, 0), metavar=("OURS", "RETAIL", "COUNT"),
+                        help="compare independent word-aligned byte offsets for COUNT instructions")
     args = parser.parse_args(argv)
+    if args.window and (min(args.window[:2]) < 0 or any(x % 4 for x in args.window[:2]) or args.window[2] < 1):
+        parser.error("--window requires nonnegative aligned offsets and a positive instruction count")
 
     with tempfile.TemporaryDirectory(prefix="sly3-check-") as tmp:
         out = Path(tmp) / "unit.o"
@@ -365,7 +492,39 @@ def main(argv=None):
         except KeyError as e:
             r = {"status": "ERROR", "note": str(e).strip("'\"")}
         print("%s: %s %s%s" % (r["status"], name, args.version, (" (%s)" % r["note"]) if r.get("note") else ""))
-        if "ours" in r and (r["status"] != "EXACT" or args.diff):
+        if args.score and "ours" in r and r["status"] != "ERROR":
+            different, total = word_distance(r["ours"], r["retail"])
+            unresolved = any(term in r.get("note", "") for term in ("literal", "unaligned"))
+            print("  word distance: %d / %d%s" %
+                  (different, total, " (unresolved comparison)" if unresolved else ""))
+        if (args.frame or args.frame_slots) and "ours" in r and r["status"] != "ERROR":
+            a, b, count = frame_distance(r["ours"], r["retail"])
+            print("  stack frame: ours 0x%X, retail 0x%X; %d differing offsets" %
+                  (a[0], b[0], count))
+            if args.frame_slots:
+                for offset, ours, retail in frame_differences(a, b):
+                    print("    sp%+d: ours [%s] retail [%s]" %
+                          (offset, " ".join(ours), " ".join(retail)))
+        if args.align and "ours" in r and r["status"] != "ERROR":
+            print("  opcode-shape runs (minimum 8 instructions; operands ignored):")
+            for ours, retail, length in aligned_shapes(r["ours"], r["retail"]):
+                print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
+        if args.entry_stack and "ours" in r and r["status"] != "ERROR":
+            a = entry_stack_profile(r["ours"])
+            b = entry_stack_profile(r["retail"])
+            print("  stack differences relative to entry SP:")
+            for offset, ours, retail in frame_differences(a, b):
+                print("    entry_sp%+d: ours [%s] retail [%s]" %
+                      (offset, " ".join(ours), " ".join(retail)))
+        if args.window and "ours" in r and r["status"] != "ERROR":
+            ours, retail = disassembly_window(r, *args.window)
+            print("  independent instruction windows (ours | retail):")
+            for i in range(max(len(ours), len(retail))):
+                a = " ".join(ours[i]) if i < len(ours) else ""
+                b = " ".join(retail[i]) if i < len(retail) else ""
+                print("    +0x%X %-44s | +0x%X %s" %
+                      (args.window[0] + i * 4, a, args.window[1] + i * 4, b))
+        if "ours" in r and (args.diff or (r["status"] != "EXACT" and not args.summary and not args.window)):
             show(r)
         worst = max(worst, {"EXACT": 0, "DIFFER": 1, "ERROR": 2}[r["status"]])
     return worst

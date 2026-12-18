@@ -174,19 +174,19 @@ Near miss: conditions and return values are understood, but source control flow 
 
 Linked source `src/main/0012C000.cpp`.
 
-Near miss: all call, frame, vector store, branch, and return instructions match. GCC emits the three zero stores in a different order than retail after three natural source orderings; see ~/Desktop/handoff.md.
+Near miss: all call, frame, vector store, branch, and return instructions match. GCC emits the three zero stores in a different order than retail after three natural source orderings; see the handoff in the local recovery archive.
 
 ## func_0012F378
 
 Linked source `src/main/0012C000.cpp`.
 
-Near miss: two natural statement orders reproduce the copy and callback. GCC retains two source loads in $t1 and uses $t2 for the global address, where retail uses $v0 and $t1 respectively. See ~/Desktop/handoff.md.
+Near miss: two natural statement orders reproduce the copy and callback. GCC retains two source loads in $t1 and uses $t2 for the global address, where retail uses $v0 and $t1 respectively. See the handoff in the local recovery archive.
 
 ## func_0012F478
 
 Linked source `src/main/0012C000.cpp`.
 
-Near miss: three natural forms reproduce the data copies and callback. GCC assigns different temporary registers around the rodata quad and target pointer; see ~/Desktop/handoff.md.
+Near miss: three natural forms reproduce the data copies and callback. GCC assigns different temporary registers around the rodata quad and target pointer; see the handoff in the local recovery archive.
 
 ## func_0012F670
 
@@ -210,7 +210,7 @@ Near miss: frame, null branch, nested callback lookup, indirect call, argument a
 
 Linked source `src/main/0012C000.cpp`.
 
-Near miss: three natural callback forms reproduce the control flow and frame, but GCC reverses setup loads and allocates callback temporaries differently. See ~/Desktop/handoff.md.
+Near miss: three natural callback forms reproduce the control flow and frame, but GCC reverses setup loads and allocates callback temporaries differently. See the handoff in the local recovery archive.
 
 ## func_001302A0
 
@@ -228,7 +228,7 @@ Optional 128-bit copy and three zero stores are reconstructed. Reversing the zer
 
 Linked source `src/main/00130000.cpp`.
 
-Near miss: all memory operations and callback match; GCC places the constant in $a2 and assigns different target pointer temporaries. See ~/Desktop/handoff.md.
+Near miss: all memory operations and callback match; GCC places the constant in $a2 and assigns different target pointer temporaries. See the handoff in the local recovery archive.
 
 ## func_001305C8
 
@@ -246,13 +246,13 @@ Near miss: the compiler keeps the callback table base in a different temporary r
 
 Linked source `src/main/00130000.cpp`.
 
-Near miss: call, frame, stores and return match. The two constant quads use different temporary registers and load/store order across two source orders. See ~/Desktop/handoff.md.
+Near miss: call, frame, stores and return match. The two constant quads use different temporary registers and load/store order across two source orders. See the handoff in the local recovery archive.
 
 ## func_00130D68
 
 Linked source `src/main/00130000.cpp`.
 
-Near miss: all calls, branches, frame and return match. GCC uses $v1 instead of retail's $v0 for the nested flag load and zero branch after two equivalent expressions. See ~/Desktop/handoff.md.
+Near miss: all calls, branches, frame and return match. GCC uses $v1 instead of retail's $v0 for the nested flag load and zero branch after two equivalent expressions. See the handoff in the local recovery archive.
 
 ## func_00131C48
 
@@ -264,13 +264,13 @@ Near miss: direct reloads match the calls and control flow. GCC puts the status 
 
 Linked source `src/main/00130000.cpp`.
 
-Near miss: two natural indirect-call forms match the frame and final call. GCC uses $a1 for the container, $v1 for callback, while retail uses $v1 and $v0. See ~/Desktop/handoff.md.
+Near miss: two natural indirect-call forms match the frame and final call. GCC uses $a1 for the container, $v1 for callback, while retail uses $v1 and $v0. See the handoff in the local recovery archive.
 
 ## func_00134AE0
 
 Linked source `src/main/00134000.cpp`.
 
-Near miss: vector call arguments and the full frame match. GCC uses $a1 for the owner pointer instead of retail's $v1, altering four callback instructions. See ~/Desktop/handoff.md.
+Near miss: vector call arguments and the full frame match. GCC uses $a1 for the owner pointer instead of retail's $v1, altering four callback instructions. See the handoff in the local recovery archive.
 
 ## func_00134B48
 
@@ -282,7 +282,7 @@ Returns 150 for mode 1, (1 - value) * 150 for mode 2, and zero otherwise. GCC em
 
 Linked source `src/main/00134000.cpp`.
 
-Near miss: both null and non-null callback paths return the correct 128-bit value. After three forms GCC chooses different pointer registers from retail. See ~/Desktop/handoff.md.
+Near miss: both null and non-null callback paths return the correct 128-bit value. After three forms GCC chooses different pointer registers from retail. See the handoff in the local recovery archive.
 
 ## func_00135B48
 
@@ -306,7 +306,7 @@ Searches count records (20-byte stride) for type 11 and a matching key. Three fo
 
 Linked source `src/main/00134000.cpp`.
 
-Near miss: all branches, calls and stores match. GCC uses $a1 for the reloaded self pointer and $v1 for the callback, while retail uses $v1/$v0. See ~/Desktop/handoff.md.
+Near miss: all branches, calls and stores match. GCC uses $a1 for the reloaded self pointer and $v1 for the callback, while retail uses $v1/$v0. See the handoff in the local recovery archive.
 
 ## func_00137688
 
@@ -324,13 +324,13 @@ Unlinked attempt. Instruction scheduling differs.
 
 Linked source `src/main/00138000.cpp`.
 
-Near miss: list traversal, callbacks and float update are understood, but GCC saves the constant 8 in $s1 and allocates a 64-byte frame; retail rematerializes it in $v1 and uses 48 bytes. See ~/Desktop/handoff.md.
+Near miss: list traversal, callbacks and float update are understood, but GCC saves the constant 8 in $s1 and allocates a 64-byte frame; retail rematerializes it in $v1 and uses 48 bytes. See the handoff in the local recovery archive.
 
 ## func_00138DF0
 
 Linked source `src/main/00138000.cpp`.
 
-Near miss: control flow and offsets match; GCC loads the intermediate target pointer into $v1 instead of reusing $v0 for both stores. See ~/Desktop/handoff.md.
+Near miss: control flow and offsets match; GCC loads the intermediate target pointer into $v1 instead of reusing $v0 for both stores. See the handoff in the local recovery archive.
 
 ## func_0013ADE0
 
@@ -666,7 +666,7 @@ Near miss: pointer, offsets, load/store order, and return delay slot match; GCC 
 
 Linked source `src/main/00168000.cpp`.
 
-Near miss after two forms. Calls func_00169E40(self), then checks bit 0x20 of the child flags at self+0x160+0x7C and conditionally calls func_00166548(*(void**)self). All code matches except GCC loads the child pointer into v1 and dereferences v1; retail reuses v0 for both loads. Raw and struct-typed forms produced identical output. See ~/Desktop/handoff.md.
+Near miss after two forms. Calls func_00169E40(self), then checks bit 0x20 of the child flags at self+0x160+0x7C and conditionally calls func_00166548(*(void**)self). All code matches except GCC loads the child pointer into v1 and dereferences v1; retail reuses v0 for both loads. Raw and struct-typed forms produced identical output. See the handoff in the local recovery archive.
 
 ## func_0016EE50
 
@@ -684,7 +684,7 @@ Returns -1 for a negative index; otherwise returns field 0x40 from a 0x48-byte t
 
 Linked source `src/main/00170000.cpp`.
 
-Near miss after one form. Saves a2 across func_00170528(); if its result is non-null, calls func_00170410(self, result, a2). Calls, branches and register use match, but GCC saves s1 before moving a0 into s0; retail moves a0 into s0 before saving s1. See ~/Desktop/handoff.md.
+Near miss after one form. Saves a2 across func_00170528(); if its result is non-null, calls func_00170410(self, result, a2). Calls, branches and register use match, but GCC saves s1 before moving a0 into s0; retail moves a0 into s0 before saving s1. See the handoff in the local recovery archive.
 
 ## func_00172A90
 
@@ -750,7 +750,7 @@ Returns an indexed item only when state, identity, and range guards pass. The tw
 
 Linked source `src/main/0017C000.cpp`.
 
-Near miss after three forms. It calls func_00238980(self), func_0017FE90(self, -1), func_00170360(object->field10D0), and func_00252FC0(object, 0x3C). Removing the cached object fixes the oversized frame; the best raw form then matches every instruction except GCC keeps the nested object in v1 instead of retail v0. A typed object model produced identical bytes. See ~/Desktop/handoff.md.
+Near miss after three forms. It calls func_00238980(self), func_0017FE90(self, -1), func_00170360(object->field10D0), and func_00252FC0(object, 0x3C). Removing the cached object fixes the oversized frame; the best raw form then matches every instruction except GCC keeps the nested object in v1 instead of retail v0. A typed object model produced identical bytes. See the handoff in the local recovery archive.
 
 ## func_00180788
 
@@ -1536,7 +1536,7 @@ Near miss: wrapper call and signed 32-bit result extension match, but GCC perfor
 
 Linked source `src/lib/00298000.cpp`.
 
-Near miss after three forms. Removes a node from a doubly linked list, updating D_0034B668 when there is no successor and clearing node->next. The best raw-pointer early-return form is 60 bytes vs retail's 56. Retail keeps the successor in v0 and uses a branch-likely clear; GCC keeps it in a1 and emits a different branch/return layout. Typed and direct-field forms also repeat loads and grow the body. See ~/Desktop/handoff.md.
+Near miss after three forms. Removes a node from a doubly linked list, updating D_0034B668 when there is no successor and clearing node->next. The best raw-pointer early-return form is 60 bytes vs retail's 56. Retail keeps the successor in v0 and uses a branch-likely clear; GCC keeps it in a1 and emits a different branch/return layout. Typed and direct-field forms also repeat loads and grow the body. See the handoff in the local recovery archive.
 
 ## func_002B4658
 

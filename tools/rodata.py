@@ -86,9 +86,15 @@ def patch(data, image, resolver, label="object"):
             addr = resolver.us_address(func["name"])
             if addr is None:
                 raise RodataError("%s: %s has no address" % (label, func["name"]))
+            if offset < func["value"] or offset + 4 > func["value"] + func["size"] or offset % 4:
+                raise RodataError("%s: %s has a literal relocation outside its instruction range"
+                                  % (label, func["name"]))
             retail, = struct.unpack("<I", image.read_vaddr(addr + offset - func["value"], 4))
             word_at = target["offset"] + offset
             ours, = struct.unpack_from("<I", data, word_at)
+            if ours >> 26 != retail >> 26 or (rtype == elf.R_MIPS_HI16 and ours >> 26 != 0x0F):
+                raise RodataError("%s: %s has an unaligned literal instruction at +0x%X"
+                                  % (label, func["name"], offset - func["value"]))
             struct.pack_into("<I", data, word_at, (ours & 0xFFFF0000) | (retail & 0xFFFF))
             struct.pack_into("<II", data, at, offset, R_MIPS_NONE)
             baked += 1
