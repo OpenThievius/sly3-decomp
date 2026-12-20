@@ -17,8 +17,8 @@ extern s32 D_0046F550;
 s32 func_001D2228(s32, s32);
 extern s32 D_00388C44;
 extern s32 D_00388C48;
-s32 func_001D26D0();
-s32 func_001D2720();
+void func_001D26D0();
+void func_001D2720();
 s32 func_001D2818(s32);
 extern f32 D_0036BBD8;
 void func_001D2970(s32, s32);
@@ -483,4 +483,24 @@ void* func_001D2538(Packed64* request)
     void* result = func_001D2470(&local);
     if (result) func_00292034(result, 0, *(u32*)request);
     return result;
+}
+
+extern s32 D_00388C50[];
+extern s32 D_00388C5C;
+extern s32 D_00388C60[];
+extern void func_00271BB8(s32*);
+extern void func_00271C10(void*);
+
+void func_001D26D0()
+{
+    func_00271BB8(D_00388C50);
+    s32 depth = D_00388C5C + 1;
+    D_00388C5C = depth;
+    D_00388C60[depth] = D_00388C48;
+}
+
+void func_001D2720()
+{
+    D_00388C48 = D_00388C60[D_00388C5C--];
+    func_00271C10(D_00388C50);
 }
