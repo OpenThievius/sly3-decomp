@@ -2400,6 +2400,7 @@ func_001D0B60	func_001D0F00	match
 func_001D0BB0	func_001D0F50	match
 func_001D0BD0	func_001D0F70	match
 func_001D0D10	func_001D10B0	match
+func_001D0D30	func_001D10D0	match
 func_001D1A70	func_001D1E18	match
 func_001D1B98	func_001D1F40	match
 func_001D1BF0	func_001D2038	match
