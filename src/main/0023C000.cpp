@@ -224,3 +224,19 @@ void func_0023C468(State_23C468* self)
 typedef long long Quad __attribute__((vector_size(16)));
 extern s32 func_001ED678(Quad,s32); extern void func_0023C750(void*,s32);
 void func_0023C7F0(u8* p) { u8* t=*(u8**)(p+0xC); typedef void*(*Fn)(void*); void* r=(*(Fn*)(t+0x124))(p+*(s16*)(t+0x120)); s32 v=func_001ED678(*(Quad*)((u8*)r+0x30),1); func_0023C750(p,v); }
+
+struct KeyEntry_0023FDE8 { s32 key; u8 rest[36]; };
+struct ValueEntry_0023FDE8 { u8 bytes[20]; };
+struct Table_0023FDE8 {
+    u8 prefix[0xA8];
+    s32 count;
+    ValueEntry_0023FDE8* values;
+    KeyEntry_0023FDE8* keys;
+};
+ValueEntry_0023FDE8* func_0023FDE8(Table_0023FDE8* self, s32 key) {
+    for (s32 i = 0; i < self->count; ++i) {
+        KeyEntry_0023FDE8* entry = (KeyEntry_0023FDE8*)((u32)self->keys + (u32)(i * 40));
+        if (entry->key == key) return self->values + i;
+    }
+    return 0;
+}
