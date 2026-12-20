@@ -353,3 +353,26 @@ void func_0014E9B0(u8* self)
     *(s32*)(self + 0x190) = value;
     *(s32*)(base + 0x4E50) = value + 1;
 }
+
+struct __attribute__((packed)) Argument_0014EAB0
+{
+    u64 value;
+};
+
+extern Argument_0014EAB0 D_00320360;
+extern u8 D_00475480[];
+extern void func_001A1ED0(void*);
+extern void func_001A1EF8(void*);
+extern void func_0015DCD0(u8*, void*, u64, s32);
+
+void func_0014EAB0(void* self)
+{
+    func_001A1ED0(self);
+    func_0015DCD0(D_00475480, self, D_00320360.value, 0);
+}
+
+void func_0014EAF8(void* self)
+{
+    func_001A1EF8(self);
+    func_0015DCD0(D_00475480, self, D_00320360.value, 0);
+}
