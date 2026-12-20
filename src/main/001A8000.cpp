@@ -199,3 +199,15 @@ s32 func_001A9478(void* unused, s32 mode)
         value += D_00370A80;
     return value > 0;
 }
+
+extern f32 D_0036BB98;
+void func_001A9960(u8* self, f32 value)
+{
+    *(f32*)(self + 8) = value;
+    s32 offset = 0;
+    f32 now = D_0036BB98;
+    if (value > 0.0f)
+        offset = 4;
+    u8* destination = self + 0x1C;
+    *(f32*)(destination + offset) = now;
+}
