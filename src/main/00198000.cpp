@@ -246,3 +246,11 @@ void func_0019BE08(u8* p)
     *(f32*)(p+0x288)=v;
     *(f32*)(p+0x268)=v;
 }
+
+extern void func_001F4548(u8*);
+void func_0019BE90(u8* self)
+{
+    func_001F4548(self);
+    if (*(s32*)(self + 0x1F0) != -1)
+        func_0019C570((s32)self, *(s32*)(self + 0x130) != -1);
+}

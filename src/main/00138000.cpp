@@ -496,3 +496,17 @@ s32 func_0013B030(s32* p,s32 a,s32 b)
     func_0013B100(p);
     return 1;
 }
+
+extern void func_0012F288(u8*);
+void func_00138DA0(u8* self)
+{
+    s32* fields = (s32*)self;
+    if (fields[8])
+    {
+        s32* state = (s32*)(*(s32*)(fields[2] + 0xA8));
+        state[0xA4 / 4] = fields[8];
+        *(s32*)(*(s32*)(fields[2] + 0xA8) + 0xA8) = fields[9] + 0x1C;
+    }
+    else
+        func_0012F288(self);
+}
