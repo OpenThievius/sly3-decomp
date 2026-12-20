@@ -358,3 +358,21 @@ void func_0023FEC0(char* self, s32 value)
         } while (index < *(s32*)(self + 0xA8));
     }
 }
+
+typedef u32 MatrixRow_23C878 __attribute__((mode(TI)));
+
+void func_0023C878(char* self)
+{
+    char* base = self;
+    for (s32 index = 0; index < *(s32*)(base + 0xD0); ++index) {
+        char* entry = *(char**)(base + 0xD4) + index * 0xD0;
+        if ((*(u64*)(entry + 0x18) & 0x80000UL) == 0) {
+            char* source = *(char**)entry;
+            *(MatrixRow_23C878*)(entry + 0x30) = *(MatrixRow_23C878*)(source + 0x40);
+            *(MatrixRow_23C878*)(entry + 0x40) = *(MatrixRow_23C878*)(source + 0x50);
+            *(MatrixRow_23C878*)(entry + 0x50) = *(MatrixRow_23C878*)(source + 0x60);
+            *(MatrixRow_23C878*)(entry + 0x60) = *(MatrixRow_23C878*)(source + 0x70);
+            *(s32*)(entry + 0xB8) = *(s32*)(source + 0xA4);
+        }
+    }
+}
