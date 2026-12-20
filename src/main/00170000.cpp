@@ -535,3 +535,17 @@ void func_00170360(void* self)
         } while (i < count);
     }
 }
+
+struct Entry_001702A0 { u8 bytes[0x14]; };
+extern void func_00291F38(void*, void*, s32);
+void func_001702A0(u8* self, s32 key)
+{
+    Entry_001702A0* entry = (Entry_001702A0*)func_00170528(self, key);
+    if (entry)
+    {
+        func_00170410(self, entry, 0);
+        s32 count = --*(s32*)(self + 0xD8);
+        Entry_001702A0* end = (Entry_001702A0*)(self + 0xDC + count * 0x14);
+        func_00291F38(entry, entry + 1, (end - entry) * sizeof(*entry));
+    }
+}
