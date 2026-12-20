@@ -14,7 +14,7 @@ extern s32 D_00375220;
 extern s32 D_00475480;
 s32 func_001D45B0(s32 *);
 extern s32 D_0046F550;
-s32 func_001D2228(s32, s32);
+void func_001D2228(s32, s32);
 extern s32 D_00388C44;
 extern s32 D_00388C48;
 void func_001D26D0();
@@ -706,6 +706,58 @@ extern s32 D_004D2D60;
 extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 extern s32* func_0011E100(s32*, s32, s32, s32);
+extern void func_002BE6C0(void*, s32);
+extern void func_002BE6A0(void*, s32);
+extern u8 D_00375240[];
+
+void func_001D2228(s32 self, s32 mode)
+{
+    if (mode == 0xFFFF)
+    {
+        if (self)
+        {
+            func_001D0B60((u8*)&D_003751D0);
+            func_001D2080(D_00375240);
+            s32 temp_v0, temp_v0_2, temp_v0_3, temp_v0_4, temp_v0_5, temp_v0_6;
+            temp_v0 = D_0036AE78 + 1;
+            D_0036AE78 = temp_v0;
+            if (temp_v0 == 1) {
+                func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+            }
+            temp_v0_2 = D_0036AE7C + 1;
+            D_0036AE7C = temp_v0_2;
+            if (temp_v0_2 == 1) {
+                func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+            }
+            temp_v0_3 = D_0036AE80 + 1;
+            D_0036AE80 = temp_v0_3;
+            if (temp_v0_3 == 1) {
+                func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+            }
+            temp_v0_4 = D_0036AE84 + 1;
+            D_0036AE84 = temp_v0_4;
+            if (temp_v0_4 == 1) {
+                func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+            }
+            temp_v0_5 = D_0036AE88 + 1;
+            D_0036AE88 = temp_v0_5;
+            if (temp_v0_5 == 1) {
+                func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+            }
+            temp_v0_6 = D_0036AE8C + 1;
+            D_0036AE8C = temp_v0_6;
+            if (temp_v0_6 == 1) {
+                func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+            }
+        }
+        else
+        {
+            func_002BE6C0(D_00375240, 2);
+            func_002BE6A0(&D_003751D0, 2);
+        }
+    }
+}
+
 void func_001D2970(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
