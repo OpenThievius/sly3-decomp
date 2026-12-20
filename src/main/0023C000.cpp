@@ -306,3 +306,55 @@ void func_0023CC40(char* self)
                       *(void**)(self + 0x10C));
     }
 }
+
+void func_0023FF30(char* self)
+{
+    s32 index = 0;
+    if (*(s32*)(self + 0xA8) > 0) {
+        do {
+            char* entry = *(char**)(self + 0xB0) + index * 0x28;
+            if ((*(u32*)(entry + 0xC) & 7) - 2 < 2) {
+                char* target = *(char**)(entry + 0x24);
+                *(u32*)(entry + 0xC) |= 0x1000;
+                if (target != 0) {
+                    *(u64*)(target + 0x10) |= 0x4000000000000UL;
+                }
+            }
+            ++index;
+        } while (index < *(s32*)(self + 0xA8));
+    }
+}
+
+void func_0023FFA0(char* self)
+{
+    s32 index = 0;
+    if (*(s32*)(self + 0xA8) > 0) {
+        do {
+            char* entry = *(char**)(self + 0xB0) + index * 0x28;
+            char* target = *(char**)(entry + 0x24);
+            *(u32*)(entry + 0xC) |= 0x1000;
+            if (target != 0) {
+                *(u64*)(target + 0x10) |= 0x4000000000000UL;
+            }
+            ++index;
+        } while (index < *(s32*)(self + 0xA8));
+    }
+}
+
+void func_0023FEC0(char* self, s32 value)
+{
+    s32 index = 0;
+    if (*(s32*)(self + 0xA8) > 0) {
+        do {
+            char* entry = *(char**)(self + 0xB0) + index * 0x28;
+            if (*(s32*)entry == value) {
+                char* target = *(char**)(entry + 0x24);
+                *(u32*)(entry + 0xC) |= 0x1000;
+                if (target != 0) {
+                    *(u64*)(target + 0x10) |= 0x4000000000000UL;
+                }
+            }
+            ++index;
+        } while (index < *(s32*)(self + 0xA8));
+    }
+}
