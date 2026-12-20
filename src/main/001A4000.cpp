@@ -218,3 +218,14 @@ void func_001A77A0() {
     for (u32 i = 0; i < 2; ++i)
         func_001A7D80(D_0036E740 + i * 0x11C0);
 }
+
+extern void func_001A8188(void*);
+extern void func_001A7CE0(void*);
+void func_001A77F0() {
+    for (u32 i = 0; i < 2; ++i)
+        func_001A8188(D_0036E740 + i * 0x11C0);
+}
+void func_001A7840() {
+    for (u32 i = 0; i < 2; ++i)
+        func_001A7CE0(D_0036E740 + i * 0x11C0);
+}
