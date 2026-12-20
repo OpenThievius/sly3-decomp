@@ -150,3 +150,12 @@ void func_0029CEE0(s32 a0, s32 a1, s32 a2, s32 a3)
     args[3] = a3;
     func_0029CC78(args);
 }
+
+extern s32 func_0029D090();
+
+void func_0029D068()
+{
+    s32 (*initialize)() = func_0029D090;
+    D_0034BCDC = initialize;
+    initialize();
+}
