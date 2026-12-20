@@ -330,3 +330,16 @@ void func_001E5BC8(u8* self, s32 value)
     s32 entry = func_001E6018((char*)self, (s32)D_00324BA8);
     if (entry && value) *(s32*)(entry + 4) = value;
 }
+
+extern s32 func_001E4FC8(void*, s32, s32);
+extern void func_001E5070(void*, s32, s32);
+
+bool func_001E4EE8(void* self, u8* values)
+{
+    s32 result = func_001E4FC8(self, *(s32*)(values + 0x50),
+                             *(s32*)(values + 0x14));
+    if (!result)
+        return false;
+    func_001E5070(self, *(s32*)(values + 0x14), *(s32*)(values + 0x20));
+    return true;
+}
