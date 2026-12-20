@@ -583,3 +583,35 @@ s32 func_00171868(State_001717A8* self)
             return 0;
     return 1;
 }
+
+struct Item_171670 { u8 pad[0x148]; s32 value; };
+struct State_171670
+{
+    u8 pad[0x198];
+    s32 mode;
+    f32 time;
+    u8* child;
+    s32 count;
+    Item_171670* items[7];
+    s32 index;
+};
+extern f32 D_0036BB98;
+extern void func_00154B48(u8*, s32);
+void func_00171670(State_171670* self, s32 mode)
+{
+    if (self->mode == mode)
+        return;
+    if (self->mode == 2)
+    {
+        func_00154B48(self->child, self->items[self->index]->value);
+        self->mode = mode;
+    }
+    else
+        self->mode = mode;
+    self->time = D_0036BB98;
+    if (mode == -1)
+    {
+        self->index = -1;
+        func_00154B48(self->child, 0);
+    }
+}
