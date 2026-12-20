@@ -408,3 +408,38 @@ void func_001813B0(State_1813* p)
     p->x = p->y;
     p->zero = 0;
 }
+
+s32 func_00181800(u8* self, s32 index)
+{
+    switch (*(s32*)self)
+    {
+    case 0:
+    {
+        u32 address = *(u32*)(self + 8) + index;
+        if (address >= *(u32*)(self + 4) && address < *(u32*)(self + 12))
+            return *(u8*)address;
+        break;
+    }
+    case 1:
+    {
+        u32 address = *(u32*)(self + 8) + index * 2;
+        if (address >= *(u32*)(self + 4) && address < *(u32*)(self + 12))
+            return *(u16*)address;
+        break;
+    }
+    }
+    return 0;
+}
+
+void func_001818C8(u8* self, s32 value)
+{
+    switch (*(s32*)self)
+    {
+    case 0:
+        *(s32*)(self + 8) += value;
+        break;
+    case 1:
+        *(s32*)(self + 8) += value * 2;
+        break;
+    }
+}
