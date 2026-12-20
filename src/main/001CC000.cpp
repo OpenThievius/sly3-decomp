@@ -182,3 +182,23 @@ s32 func_001CF3B8(const u8* a, const u8* b) {
     }
     return diff;
 }
+
+s32 func_001CEAA0(s32 value)
+{
+    s32 result;
+    switch (value) {
+    case 0:
+        result = 33;
+        break;
+    case 1:
+        result = 34;
+        break;
+    default:
+        result = 31;
+        break;
+    case -1:
+        result = 32;
+        break;
+    }
+    return result;
+}
