@@ -220,7 +220,24 @@ void func_001D3810(void) {
 }
 
 
+#ifdef SLY3_PAL
+extern u8 pal_D_004712B0[], pal_D_00375D10[], pal_D_004BD8E8[];
+extern u8 pal_D_0046A3B0[], pal_D_00389688[];
+extern void pal_func_001D1F98(u16*, u8*);
+extern int func_00271700(u16*);
+void func_001D1BF0(u8* output)
+{
+    if (func_0021DD30(pal_D_004712B0))
+        return;
+    u8* source = func_001CFDF8(pal_D_00375D10) ? pal_D_004BD8E8 : pal_D_0046A3B0;
+    u16* buffer = (u16*)pal_D_00389688;
+    if (!func_00271700(buffer))
+        pal_func_001D1F98(buffer, source);
+    func_00271730(output, buffer);
+}
+#else
 void func_001D1BF0(u8* a0) { if (func_0021DD30(D_0046FC30)) return; u8* s = func_001CFDF8(D_00375290) ? D_004BC268 : D_00468D30; u8* base = (u8*)&D_00475480; void* v = func_0025E198(s); void* w = func_00222410(v); void* r = func_00150630(base, w); func_00271730(a0, r); func_00271828(a0, D_00323DB0); u8* fmt = D_00323DB8; void* r2 = func_0025E6D0(s); u8 buf[0x20]; func_00271448(buf, fmt, r2); func_00271828(a0, buf); }
+#endif
 void* func_001D2080(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x6A5; *(void**)(s+0xC)=&D_0035C830; func_0021EBA8(s); return s; }
 void* func_001D24D0(Packed64* a, void* src) { Packed64 local = *a; void* p = func_001D2470(&local); if (p) func_001D2898(p, src, *(u32*)a); return p; }
 void* func_001D2608(Packed64* a, void* src) { Packed64 local = *a; void* p = func_001D25B0(&local); if (p) func_001D2898(p, src, *(u32*)a); return p; }

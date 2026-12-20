@@ -67,7 +67,11 @@ void* func_001D6980(u8* a, s32 b);
 void func_001D5E88(s32 p0);
 void func_001D6608(u8* s, f32 x);
 s32 func_001D47C0(void) {
+    #ifdef SLY3_PAL
+    return func_001D45B0() == 0x55;
+#else
     return func_001D45B0() == 0x57;
+#endif
 }
 
 void func_001D47E8(void) {

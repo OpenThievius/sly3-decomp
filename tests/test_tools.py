@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import check  # noqa: E402
@@ -16,6 +17,30 @@ import todo  # noqa: E402
 import c_layout  # noqa: E402
 import rodata  # noqa: E402
 import versions  # noqa: E402
+import inventory  # noqa: E402
+
+
+class PalMappingTest(unittest.TestCase):
+    def test_manual_pairs_replace_automatic_pairs(self):
+        us1 = ("func_00000010", 0x10, 4, "code", "a")
+        us2 = ("func_00000020", 0x20, 4, "code", "b")
+        eu1 = ("func_00000030", 0x30, 4, "code", "c")
+        eu2 = ("func_00000040", 0x40, 4, "code", "d")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config/eu/map_overrides.tsv"
+            path.parent.mkdir(parents=True)
+            path.write_text("eu_address\tus_address\n00000040\t00000010\n")
+            with patch.object(inventory, "ROOT", Path(tmp)), \
+                    patch.object(inventory, "read_functions", return_value=[us1, us2]):
+                pairs = inventory.apply_overrides([(eu1, us1, "order"), (eu2, us2, "order")])
+        self.assertEqual(pairs, [(eu1, None, "none"), (eu2, us1, "manual")])
+
+    def test_pal_only_symbol_requires_explicit_address(self):
+        resolver = check.Resolver.__new__(check.Resolver)
+        resolver.key = "eu"
+        resolver.pal_symbols = {"pal_func_00000030": 0x30}
+        self.assertEqual(resolver.address("pal_func_00000030__Fv"), 0x30)
+        self.assertIsNone(resolver.address("pal_func_00000040"))
 
 BOOT = b"\x7fELF" + bytes(range(256)) * 20
 

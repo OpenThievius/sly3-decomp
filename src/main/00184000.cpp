@@ -124,7 +124,11 @@ void func_001848F8(void) {
 }
 
 void func_00184918(void) {
+    #ifdef SLY3_PAL
+    func_0011C2B8(4);
+#else
     func_0011C2B8(0);
+#endif
     func_0011C438(func_002A9288());
     func_001854C8(&D_0036C700, 0, 0);
     func_001C6EA8(&D_00370AF0);

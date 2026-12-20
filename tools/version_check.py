@@ -44,7 +44,10 @@ def defined_in_src():
     import todo
     out = {}
     for path in sorted((ROOT / "src").rglob("*.cpp")) if (ROOT / "src").exists() else []:
-        for m in todo.DEFINITION.finditer(path.read_text()):
+        source = path.read_text()
+        for m in todo.DEFINITION.finditer(source):
+            if m.group(0).startswith("static inline "):
+                continue  # Inlined helpers have no retail function of their own.
             out[m.group(1)] = path
     return out
 
@@ -73,7 +76,7 @@ def run():
     for path, funcs in sorted(by_file.items()):
         with tempfile.TemporaryDirectory(prefix="sly3-vc-") as tmp:
             obj_path = Path(tmp) / "unit.o"
-            cc.compile_file(path, obj_path)
+            cc.compile_file(path, obj_path, defines=("SLY3_PAL",))
             obj = elf.Elf(obj_path.read_bytes())
         for name in sorted(funcs):
             if name not in names:

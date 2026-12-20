@@ -208,7 +208,24 @@ void func_00194308(s32, s32, void* self) { func_001746C0(self); s32 buf[4]; func
 void func_00194380(s32, s32, void* self) { func_00182D60(self, D_002C8C20, D_002CC778); func_001746C0(self); s32 buf[4]; func_0027E420(self, 0xD, 0xB, 0xC, 0, buf); func_00292034((void*)buf[0], 0, 0x58); func_0027E260(self, D_003638); func_001748F8(self); }
 void func_00194408(s32, s32, void* self) { func_001746C0(self); s32 buf[4]; func_0027E420(self, 0xD, 0xB, 0xC, 0, buf); func_00292034((void*)buf[0], 0, 0x58); func_0027E260(self, D_003AD0); func_0027E2A8(self); func_001748F8(self); }
 void func_00194480(void* self, s32 a1, s32 a2) { func_001746C0(self); func_0027E290(self); func_0027E660(self, a1, a2, 0); func_0027E290(self); func_001748F8(self); }
-void func_001960F8(void) { func_00271B80(&D_0036E670); func_00196228(&D_0036DBE0, 0); func_00195A98(2, &D_0036E260, 1); func_00195A98(2, &D_0036E280, 0); func_00196050(0, 0); D_0036E690 = func_00271B20(0, 1); D_0036E694 = func_00271B20(0, 1); func_00293380(2, (void*)func_001953D0, 0); func_00293DF8(2); func_00293380(0, (void*)func_00195710, 0); func_00293DF8(0); *(volatile u32*)0x10003010 = 0; func_00183000(); }
+void func_001960F8(void)
+{
+    func_00271B80(&D_0036E670);
+    func_00196228(&D_0036DBE0, 0);
+    func_00195A98(2, &D_0036E260, 1);
+    func_00195A98(2, &D_0036E280, 0);
+#ifndef SLY3_PAL
+    func_00196050(0, 0);
+#endif
+    D_0036E690 = func_00271B20(0, 1);
+    D_0036E694 = func_00271B20(0, 1);
+    func_00293380(2, (void*)func_001953D0, 0);
+    func_00293DF8(2);
+    func_00293380(0, (void*)func_00195710, 0);
+    func_00293DF8(0);
+    *(volatile u32*)0x10003010 = 0;
+    func_00183000();
+}
 void func_00196A10(void) { A96 a[2]; func_00174480(&a[0]); func_00174538(&a[0], 2, &a[1]); func_00174708(&a[0], *(s32*)D_0036DCAC, &D_0036DCB0); func_001748B8(&a[0]); func_00196890(&a[1]); }
 void func_00196AA8(u8* self, s32 a1, s32 a2) { s32 v = a1; func_00292034(self, 0, 0x630); *(s32*)(self + 0x4) = v; *(s32*)(self + 0x0) = v; *(s32*)(self + 0x8) = a2; }
 void func_00196AF8(u8* self) { func_00196AA8(self, *(s32*)self, *(s32*)(self + 8)); }

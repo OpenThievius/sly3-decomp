@@ -408,7 +408,13 @@ extern void func_00271730(void*,s32);
 extern void func_00271828(void*,void*);
 extern s32 D_00475480;
 extern u8 D_00321730[], D_00321738[];
-void func_0017C950(void* p) { s32 v=func_00150630(&D_00475480,0x4F); func_00271730(p,v); func_00271828(p,D_00321730); func_00271828(p,D_00321738); }
+#ifdef SLY3_PAL
+#define SELECTION_ID_0017C950 0x4D
+#else
+#define SELECTION_ID_0017C950 0x4F
+#endif
+void func_0017C950(void* p) { s32 v=func_00150630(&D_00475480,SELECTION_ID_0017C950); func_00271730(p,v); func_00271828(p,D_00321730); func_00271828(p,D_00321738); }
+#undef SELECTION_ID_0017C950
 
 extern void func_00238980(void*);
 extern void func_00170360(void*);

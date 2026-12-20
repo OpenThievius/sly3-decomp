@@ -44,7 +44,11 @@ s32 func_00271928(s32 value)
 {
     s32 result = 0;
     s32 masked = value & 0xFFFF;
-    if (func_002718D8(masked) != 0 || masked == 0x2D) {
+    if (func_002718D8(masked) != 0 || masked == 0x2D
+#ifdef SLY3_PAL
+        || masked == 0x2F || masked == 0x3A || masked == 0x2026
+#endif
+    ) {
         result = 1;
     }
     return result;

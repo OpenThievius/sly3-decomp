@@ -83,9 +83,26 @@ void func_00221A58(void* self, s32 value)
     }
 }
 
+#ifdef SLY3_PAL
+extern u32 pal_D_004713C4, pal_D_00349E20;
+struct PalState_221AC0 { u8 pad[0x13954]; u32 field; };
+extern PalState_221AC0 pal_D_00375D10;
+extern s32 func_0011C330();
+s32 func_00221AC0(void)
+{
+    if (pal_D_004713C4)
+        return 0;
+    if (func_0011C330() < 2)
+        return 0;
+    if (pal_D_00375D10.field)
+        return 0;
+    return pal_D_00349E20 == 0xFFFFFFFF;
+}
+#else
 s32 func_00221AC0(void) {
     return 0;
 }
+#endif
 
 void func_00221BA0(void) {
     func_00221B40();
@@ -161,7 +178,13 @@ extern void func_00271730(void*,s32);
 extern void func_00271828(void*,void*);
 extern s32 D_00475480;
 extern u8 D_003261B8[], D_003261C0[];
-void func_002226F0(void* p) { s32 v=func_00150630(&D_00475480,0x4F); func_00271730(p,v); func_00271828(p,D_003261B8); func_00271828(p,D_003261C0); }
+#ifdef SLY3_PAL
+#define SELECTION_ID_002226F0 0x4D
+#else
+#define SELECTION_ID_002226F0 0x4F
+#endif
+void func_002226F0(void* p) { s32 v=func_00150630(&D_00475480,SELECTION_ID_002226F0); func_00271730(p,v); func_00271828(p,D_003261B8); func_00271828(p,D_003261C0); }
+#undef SELECTION_ID_002226F0
 
 extern void func_0021EB00(void*); extern void func_0021EBA8(void*); extern u8 D_00363CE0[];
 void* func_00221928(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x5BB; *(void**)(s+0xC)=D_00363CE0; func_0021EBA8(s); return s; }

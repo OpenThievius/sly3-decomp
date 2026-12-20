@@ -64,6 +64,15 @@ def load_symbols(key):
     return out
 
 
+def load_pal_symbols():
+    """Load PAL-only references used by regional C checks."""
+    path = ROOT / "config" / "eu" / "pal_symbols.tsv"
+    if not path.exists():
+        return {}
+    return {name: int(address, 16) for name, address in
+            (line.split("\t") for line in path.read_text().splitlines()[1:])}
+
+
 def base_name(sym):
     """func_0011A338__FP5Stacki -> func_0011A338; Push__5Stacki -> Push (a free function's base)."""
     return sym.split("__", 1)[0] if "__" in sym[1:] else sym
@@ -77,6 +86,7 @@ class Resolver:
         self.functions = load_functions("us")
         self.symbols = load_symbols("us")
         self.other_symbols = load_symbols(key) if key != "us" else {}
+        self.pal_symbols = load_pal_symbols() if key == "eu" else {}
         self.translation = translation(key) if key != "us" else None
 
     def us_address(self, sym):
@@ -95,6 +105,8 @@ class Resolver:
         return None
 
     def address(self, sym):
+        if self.key != "us" and sym.startswith("pal_"):
+            return self.pal_symbols.get(sym, self.pal_symbols.get(base_name(sym)))
         a = self.us_address(sym)
         if a is None or self.translation is None:
             return a
@@ -114,6 +126,7 @@ def translation(key):
     """US address -> the version's, for every function and every datum paired code refers to."""
     cache = ROOT / "build" / key / "translation.json"
     sources = [ROOT / "config" / key / "map.tsv", ROOT / "config" / key / "functions.tsv",
+               ROOT / "config" / key / "data_map.tsv",
                ROOT / "asm" / "us" / "text.s", ROOT / "asm" / key / "text.s"]
     if cache.exists() and all(cache.stat().st_mtime >= s.stat().st_mtime for s in sources if s.exists()):
         return {int(k): v for k, v in json.loads(cache.read_text()).items()}
@@ -128,6 +141,11 @@ def translation(key):
             for a, b in zip(bodies_us.get(us_name, []), bodies_v.get(eu_name, [])):
                 if a is not None and b is not None:
                     pairs.setdefault(a, b)
+    data_map = ROOT / "config" / key / "data_map.tsv"
+    if data_map.exists():
+        for line in data_map.read_text().splitlines()[1:]:
+            us_addr, version_addr = line.split("\t")[:2]
+            pairs[int(us_addr, 16)] = int(version_addr, 16)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(pairs))
     return pairs
@@ -478,7 +496,8 @@ def main(argv=None):
     with tempfile.TemporaryDirectory(prefix="sly3-check-") as tmp:
         out = Path(tmp) / "unit.o"
         try:
-            cc.compile_file(args.src, out, args.flags.split() if args.flags else None)
+            cc.compile_file(args.src, out, args.flags.split() if args.flags else None,
+                            defines=("SLY3_PAL",) if args.version == "eu" else ())
         except cc.CompileError as e:
             print("ERROR: does not compile:\n%s" % e)
             return 2

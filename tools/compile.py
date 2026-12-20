@@ -86,7 +86,7 @@ def tools():
     return run, cc1plus.parent / "cpp.exe", cc1plus, ee_as
 
 
-def compile_file(src, out, flags=None, keep_asm=None):
+def compile_file(src, out, flags=None, keep_asm=None, defines=()):
     """Compile `src` to the object `out`. Returns the cc1plus assembly text."""
     run, cpp, cc1plus, ee_as = tools()
     src = Path(src).resolve()
@@ -94,7 +94,7 @@ def compile_file(src, out, flags=None, keep_asm=None):
     with tempfile.TemporaryDirectory(prefix="sly3-cc-") as tmp:
         ii, s = Path(tmp) / "unit.ii", Path(tmp) / "unit.s"
         # The Windows tools get paths relative to the repository root, where they run.
-        for cmd in (run + [str(cpp)] + CPP_DEFINES + [os.path.relpath(src, ROOT), str(ii)],
+        for cmd in (run + [str(cpp)] + CPP_DEFINES + ["-D" + d for d in defines] + [os.path.relpath(src, ROOT), str(ii)],
                     run + [str(cc1plus), "-quiet"] + flags + LAYOUT_FLAGS + [str(ii), "-o", str(s)]):
             proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             if proc.returncode or (proc.stderr.strip() and not s.exists() and cmd[-1] == str(s)):

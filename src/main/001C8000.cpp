@@ -353,7 +353,11 @@ v2l_001C85A8 func_001C8590(void)
 
 struct Values_1CAFC8
 {
+#ifdef SLY3_PAL
+    u8 pad[0x214];
+#else
     u8 pad[0x20C];
+#endif
     s32 values[3];
 };
 
