@@ -482,3 +482,30 @@ void* func_00126F08(void* self, void* unused, Input_00126F08* input)
     func_0012BC20(local);
     return self;
 }
+
+extern void func_001269D8(void*, s32, s32, s32, s32);
+extern void* func_0012B3B0(void*, void*);
+struct Stack_00126E08 { u8 temporary[16]; u8 local[16]; };
+void* func_00126E08(void* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    Stack_00126E08 stack;
+    *(s16*)stack.temporary = -1;
+    func_001269D8(stack.local, 0x83, arg1, arg2, arg3);
+    func_0012B3B0(stack.temporary, stack.local);
+    func_0012BC20(stack.local);
+    func_0012AF00(self, stack.temporary);
+    func_0012BC20(stack.temporary);
+    return self;
+}
+
+void* func_00126E88(void* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    Stack_00126E08 stack;
+    *(s16*)stack.temporary = -1;
+    func_001269D8(stack.local, 0x84, arg1, arg2, arg3);
+    func_0012B3B0(stack.temporary, stack.local);
+    func_0012BC20(stack.local);
+    func_0012AF00(self, stack.temporary);
+    func_0012BC20(stack.temporary);
+    return self;
+}
