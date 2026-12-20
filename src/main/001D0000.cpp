@@ -504,3 +504,17 @@ void func_001D2720()
     D_00388C48 = D_00388C60[D_00388C5C--];
     func_00271C10(D_00388C50);
 }
+
+extern s32 func_0025E188();
+extern s32 func_0025E160(s32);
+extern s32 D_00345F00[];
+
+s32 func_001D2E70()
+{
+    u32 index = func_0025E188();
+    if (!index)
+        index = func_0025E160(func_0025E150());
+    if (index < 9)
+        return D_00345F00[index];
+    return -1;
+}
