@@ -505,3 +505,34 @@ void func_0023ACB0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+struct Node_00239A10 {
+    u8 pad0[0x14];
+    Node_00239A10* next;
+    u8 pad18[0x10];
+    s32 key;
+};
+
+struct List_00239A10 {
+    u8 pad0[0x58];
+    Node_00239A10* head;
+};
+
+extern void func_002BF218(void*, s32);
+
+Node_00239A10* func_00239A10(List_00239A10* self, s32 key)
+{
+    s32 scratch[4];
+    Node_00239A10* node = self->head;
+    if (node != 0) {
+        do {
+            if (node->key == key) {
+                func_002BF218(scratch, 2);
+                return node;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    func_002BF218(scratch, 2);
+    return 0;
+}
