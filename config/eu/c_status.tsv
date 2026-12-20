@@ -3181,6 +3181,9 @@ func_0023FD98	func_00240400	match
 func_0023FDA8	func_00240410	match
 func_0023FDC8	func_00240430	match
 func_0023FDE8	func_00240450	match
+func_0023FEC0	func_00240528	match
+func_0023FF30	func_00240598	match
+func_0023FFA0	func_00240608	match
 func_00240970	func_00240FD8	match
 func_002409E0	func_00241048	match
 func_00240A00	func_00241068	match
