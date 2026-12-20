@@ -236,3 +236,20 @@ u8* func_001C7ED8(u8* self)
     *(u8**)(self + 0x30) = entry;
     return entry;
 }
+
+struct CallbackTable_1C8168
+{
+    u8 pad[0x18];
+    s16 offset;
+    u8 pad2[2];
+    void (*call)(u8*, s32, s32, s32, s32, s32);
+};
+extern s32 func_001C80C0(u8*);
+void func_001C8168(u8* self)
+{
+    if (func_001C80C0(self))
+    {
+        CallbackTable_1C8168* table = *(CallbackTable_1C8168**)(self + 0xC);
+        table->call(self + table->offset, 1, 1, 0, 0, 0);
+    }
+}
