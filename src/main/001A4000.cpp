@@ -245,3 +245,10 @@ s32 func_001A7900(s32 required, s32 mask) {
     }
     return -1;
 }
+
+s32 func_001A7980(s32 required) {
+    f32 zero = 0.0f;
+    s32 first = func_001A7A80(D_0036E740, required, zero);
+    s32 second = func_001A7A80(D_0036E740 + 0x11C0, required, zero);
+    return first | second;
+}
