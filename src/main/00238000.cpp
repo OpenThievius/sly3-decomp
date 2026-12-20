@@ -536,3 +536,19 @@ Node_00239A10* func_00239A10(List_00239A10* self, s32 key)
     func_002BF218(scratch, 2);
     return 0;
 }
+
+char* func_0023B650(char* self)
+{
+    char* result = 0;
+    while (self != 0) {
+        result = self;
+        char* state = *(char**)(self + 0xD8);
+        if ((state != 0 && (*(s32*)(state + 0xC0) != 3 ||
+                            *(s32*)(state + 0xA0) != 3)) ||
+            (*(u64*)(self + 0x128) & 4) != 0) {
+            break;
+        }
+        self = *(char**)(self + 0x10);
+    }
+    return result;
+}
