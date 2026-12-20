@@ -3,9 +3,9 @@
 
 extern u32* D_0034A5F4;
 extern u8 D_0032A691[];
-extern s32 func_00292FD0(u32*, s32, s32, s32);
+extern u64 func_00292FD0(u32*, s32, s32, s32);
 
-s32 func_00293200(s32 p0, s32 p1, s32 p2)
+u64 func_00293200(s32 p0, s32 p1, s32 p2)
 {
     return func_00292FD0(D_0034A5F4, p0, p1, p2);
 }
