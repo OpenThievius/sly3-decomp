@@ -517,3 +517,35 @@ s32 func_00119128(ByteStream_118FF8* self)
     func_00118DA0(self, 1, &value);
     return value;
 }
+
+u32 func_00119048(ByteStream_118FF8* self)
+{
+    s32 length = self->length;
+    if (length >= 2)
+    {
+        u8* data = self->data;
+        u32 value = data[0] | (data[1] << 8);
+        self->data = data + 2;
+        self->length = length - 2;
+        return value;
+    }
+    u16 value;
+    func_00118DA0(self, 2, &value);
+    return value;
+}
+
+s32 func_00119178(ByteStream_118FF8* self)
+{
+    s32 length = self->length;
+    if (length >= 2)
+    {
+        u8* data = self->data;
+        s32 value = data[0] | (((s32)data[1] << 24) >> 16);
+        self->data = data + 2;
+        self->length = length - 2;
+        return value;
+    }
+    s16 value;
+    func_00118DA0(self, 2, &value);
+    return value;
+}
