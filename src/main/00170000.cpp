@@ -506,3 +506,17 @@ s32 func_00170C28(State_00170C28* self, s32 value)
             return 1;
     return 0;
 }
+
+s32 func_00170528(u8* self, s32 key)
+{
+    if (!key)
+        return 0;
+    s32 count = *(s32*)(self + 0xD8);
+    for (s32 i = 0; i < count; ++i)
+    {
+        s32 offset = i * 0x14 + 0xDC;
+        if (*(s32*)(self + offset) == key)
+            return (s32)(self + offset);
+    }
+    return 0;
+}
