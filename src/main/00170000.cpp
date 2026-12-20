@@ -615,3 +615,19 @@ void func_00171670(State_171670* self, s32 mode)
         func_00154B48(self->child, 0);
     }
 }
+
+extern u8 D_004BC230[];
+struct Global_171DD8 { u8 pad[0x4044]; u8* target; };
+extern Global_171DD8 D_00475480;
+
+extern s32 func_002852B0(void*);
+extern f32 func_0011EE68(void*, f32);
+void func_00171DD8(u8* self, f32 value)
+{
+    if (!func_002852B0(D_004BC230) && D_00475480.target)
+    {
+        f32 result = func_0011EE68(*(void**)(self + 0x14), value);
+        u8* target = D_00475480.target;
+        **(f32**)(target + 0xAC) = result;
+    }
+}
