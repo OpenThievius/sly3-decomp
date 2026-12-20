@@ -234,3 +234,57 @@ void func_0025C930(s32 previousFlag, void* stream) {
     D_0047A48C = previousFlag;
     D_0047A490 = second;
 }
+
+struct RecordRoot_4793C8 {
+    s32 active;
+    u8 pad[0x12C];
+    s32 table;
+    u8 pad134[0x1FC];
+    s32 indexed[9];
+    s32 other[1];
+};
+extern RecordRoot_4793C8 D_004793C8;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+void* func_0025E198(u8* key)
+{
+    if (D_004793C8.active) {
+        s32 local[4];
+        func_002BC010(local, D_004793C8.table, key);
+        void* result = (void*)local[1];
+        func_0012BC20(local);
+        return result;
+    }
+    return 0;
+}
+
+f32 func_0025E1F0(s32 index, void* key)
+{
+    if (D_004793C8.active) {
+        union {
+            s32 words[4];
+            f32 floats[4];
+        } local;
+        func_002BC010(local.words, D_004793C8.indexed[index], key);
+        f32 result = local.floats[1];
+        func_0012BC20(local.words);
+        return result;
+    }
+    return 0.0f;
+}
+
+void* func_0025E250(s32 index, void* key)
+{
+    if (D_004793C8.active) {
+        s32 table = D_004793C8.other[index];
+        if (table) {
+            s32 local[4];
+            func_002BC010(local, table, key);
+            void* result = (void*)local[1];
+            func_0012BC20(local);
+            return result;
+        }
+    }
+    return 0;
+}
