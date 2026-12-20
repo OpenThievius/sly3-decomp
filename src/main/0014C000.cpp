@@ -376,3 +376,22 @@ void func_0014EAF8(void* self)
     func_001A1EF8(self);
     func_0015DCD0(D_00475480, self, D_00320360.value, 0);
 }
+
+struct Entry_0014DBB8 { s32 key; u8 rest[40]; };
+struct Table_0014DBB8 {
+    u8 prefix[0x130];
+    s32 count;
+    Entry_0014DBB8* entries;
+    Entry_0014DBB8* current;
+};
+void func_0014DBB8(Table_0014DBB8* self, s32 key) {
+    s32 index = 0;
+    for (; index < self->count; ++index) {
+        Entry_0014DBB8* entry = self->entries + index;
+        if (key == entry->key) {
+            self->current = entry;
+            return;
+        }
+    }
+    self->current = self->entries;
+}
