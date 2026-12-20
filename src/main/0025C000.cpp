@@ -221,3 +221,16 @@ void* func_0025E870(Table_0025E870* self, s32 key) {
     }
     return D_004BB210;
 }
+
+extern s32 func_001191E0(void*);
+extern s32 D_0047A484;
+extern s32 D_0047A48C;
+extern s32 D_0047A490;
+void func_0025C930(s32 previousFlag, void* stream) {
+    s32 first = func_001191E0(stream);
+    s32 second = func_001191E0(stream);
+    D_0047A484 = first;
+    if (second != D_0047A490) previousFlag = 1;
+    D_0047A48C = previousFlag;
+    D_0047A490 = second;
+}
