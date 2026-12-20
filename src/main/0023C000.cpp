@@ -460,3 +460,36 @@ void* func_0023FB68(s32 key, s32 type)
     func_002BF218(scratch, 2);
     return 0;
 }
+
+extern void func_001507E0(void*, void*);
+
+void func_0023FA58(char* self, char* list)
+{
+    char* table = *(char**)(self + 0xC);
+    void (*update)(char*) = *(void (**)(char*))(table + 0x16C);
+    update(self + *(s16*)(table + 0x168));
+    char* node = *(char**)(list + 0x54);
+    while (node != *(char**)(list + 0x60)) {
+        if ((*(u64*)(node + 0x28) & 0x20000000000000UL) == 0) {
+            func_001507E0(node, self);
+        }
+        node = *(char**)(node + 0x24);
+    }
+}
+
+extern s32 func_0013B500(void*, s32);
+extern void func_002BE8D0(void*, s32);
+
+void func_0023C8F8(char* self)
+{
+    u32 scratch[4];
+    func_0023C878(self);
+    char* node = *(char**)(self + 0x54);
+    while (node != *(char**)(self + 0x60)) {
+        if (func_0013B500(node, 0x2F)) {
+            func_0023C8F8(node);
+        }
+        node = *(char**)(node + 0x24);
+    }
+    func_002BE8D0(scratch, 2);
+}
