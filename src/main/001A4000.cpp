@@ -229,3 +229,11 @@ void func_001A7840() {
     for (u32 i = 0; i < 2; ++i)
         func_001A7CE0(D_0036E740 + i * 0x11C0);
 }
+
+s32 func_001A7890(s32 required) {
+    for (s32 i = 0; i < 2; ++i) {
+        if (func_001A7A80(D_0036E740 + i * 0x11C0, required, 0.0f))
+            return i;
+    }
+    return -1;
+}
