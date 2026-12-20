@@ -1903,6 +1903,7 @@ func_00195168	func_00195360	match
 func_001953B0	func_001955A8	match
 func_00195688	func_00195880	match
 func_001960F8	func_001963B0	differs	the C is 216 bytes, retail's function 204
+func_001961D0	func_00196480	match
 func_00196228	func_001964D8	match
 func_00196260	func_00196510	match
 func_00196880	func_00196B20	match
