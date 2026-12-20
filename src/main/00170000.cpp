@@ -560,3 +560,26 @@ s32 func_00170BC8(void* self, void* object)
     s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(descriptor + 0x3C4);
     return callback((u8*)object + offset, self) != 0;
 }
+
+struct State_001717A8 { u8 pad[0x1A4]; s32 count; u8* items[1]; };
+extern void func_00171050(u8*);
+extern void func_00171090(u8*);
+void func_001717A8(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        func_00171050(self->items[i]);
+}
+void func_00171808(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        func_00171090(self->items[i]);
+}
+
+extern s32 func_001710E0(char*);
+s32 func_00171868(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        if (!func_001710E0((char*)self->items[i]))
+            return 0;
+    return 1;
+}
