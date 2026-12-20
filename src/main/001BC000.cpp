@@ -261,3 +261,22 @@ void func_001BEE28(State_1BEE28* p, s32 value)
 }
 
 void* func_001BFFB8(void* self, s32 kind) { if (kind == 3) return *(void**)(*(u8**)self + 0x13E0); return 0; }
+
+struct CallbackTable_1BE4A8
+{
+    u8 pad[0x2F8];
+    s16 offset;
+    u8 pad2[2];
+    void (*call)(u8*, s32, s32);
+};
+extern void func_0023EBF8(void*, s32);
+void func_001BE4A8(u8* self)
+{
+    u8* child = *(u8**)(self + 0x40);
+    if (child)
+    {
+        CallbackTable_1BE4A8* table = *(CallbackTable_1BE4A8**)(child + 0xC);
+        table->call(child + table->offset, 0x3F, 1);
+        func_0023EBF8(child, 0);
+    }
+}
