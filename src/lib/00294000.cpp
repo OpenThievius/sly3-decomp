@@ -143,3 +143,20 @@ s32 func_00295970(u8* self)
     *(s32*)(self + 0x24) = index + 1;
     return result;
 }
+
+u8* func_00295BC8(s32 key, u8* root)
+{
+    u8* group = *(u8**)(root + 0x28);
+    while (group)
+    {
+        u8* node = *(u8**)(group + 8);
+        while (node)
+        {
+            if (*(s32*)node == key)
+                return node;
+            node = *(u8**)(node + 0x38);
+        }
+        group = *(u8**)(group + 0x14);
+    }
+    return 0;
+}
