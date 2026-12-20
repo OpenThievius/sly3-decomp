@@ -36,7 +36,11 @@ Entry_1DAA00* func_001DAA00(Key_1DAA00* key)
         {
             found = false;
             if (key && other)
-                found = !((key->first ^ key->last) ^ (other->first ^ other->last));
+            {
+                u32 difference = key->first ^ key->last;
+                difference ^= other->last ^ other->first;
+                found = difference == 0;
+            }
         }
         ++i;
         if (found)
