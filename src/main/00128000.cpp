@@ -662,3 +662,120 @@ Init_0012B560* func_0012B400(Init_0012B560* self, Block_0012B560* source)
     self->entry->data = *source;
     return self;
 }
+
+Init_0012B560* func_0012AF38(Init_0012B560* self, Block_0012B560* source)
+{
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B560* func_0012B088(Init_0012B560* self, Block_0012B560* source)
+{
+    self->kind = 0x1A;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F58);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+typedef u64 Word_0012B0F0 __attribute__((aligned(4)));
+struct Data_0012B0F0 { Word_0012B0F0 value; };
+struct Entry_0012B0F0 { Data_0012B0F0 data; u32 count; };
+struct Init_0012B0F0 { u16 kind, pad; Entry_0012B0F0* entry; };
+extern u8 D_004D2F70[];
+extern u8 D_004D2F88[];
+Init_0012B0F0* func_0012B0F0(Init_0012B0F0* self, Data_0012B0F0* source)
+{
+    self->kind = 0x1B;
+    Entry_0012B0F0* entry = (Entry_0012B0F0*)func_0011E118(D_004D2F70);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+struct Data_0012B160 { Word_0012B0F0 value; u32 extra; };
+struct Entry_0012B160 { Data_0012B160 data; u32 count; };
+struct Init_0012B160 { u16 kind, pad; Entry_0012B160* entry; };
+Init_0012B160* func_0012B160(Init_0012B160* self, Data_0012B160* source)
+{
+    self->kind = 0x1C;
+    Entry_0012B160* entry = (Entry_0012B160*)func_0011E118(D_004D2F88);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B0F0* func_0012B5D0(Init_0012B0F0* self, Data_0012B0F0* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1B;
+    Entry_0012B0F0* entry = (Entry_0012B0F0*)func_0011E118(D_004D2F70);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+typedef long long Quad_0012B008 __attribute__((vector_size(16)));
+struct Data_0012B008 { Quad_0012B008 parts[4]; };
+struct Entry_0012B008 { Data_0012B008 data; u32 count; };
+struct Init_0012B008 { u16 kind, pad; Entry_0012B008* entry; };
+extern u8 D_004D2F40[];
+Init_0012B008* func_0012B008(Init_0012B008* self, Data_0012B008* source)
+{
+    self->kind = 0x19;
+    Entry_0012B008* entry = (Entry_0012B008*)func_0011E118(D_004D2F40);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B560* func_0012B470(Init_0012B560* self, Quad_0012B008 value)
+{
+    func_0012BC20(self);
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    *(Quad_0012B008*)&self->entry->data = value;
+    return self;
+}
+
+Init_0012B008* func_0012B4D8(Init_0012B008* self, Data_0012B008* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x19;
+    Entry_0012B008* entry = (Entry_0012B008*)func_0011E118(D_004D2F40);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B160* func_0012B648(Init_0012B160* self, Data_0012B160* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1C;
+    Entry_0012B160* entry = (Entry_0012B160*)func_0011E118(D_004D2F88);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
