@@ -268,3 +268,25 @@ void func_0023DCF0(char* self)
         }
     }
 }
+
+extern s32 func_0011B0C0(s32*, s32);
+extern void func_001EDD18(char*, s32*);
+
+void func_0023C750(char* self, char* owner)
+{
+    char* state = *(char**)(*(char**)(self + 0xD8) + 0xDC);
+    char* previous = *(char**)(state + 0x10);
+    if (previous != owner) {
+        if (previous != 0 && func_0011B0C0((s32*)(previous + 0x108), (s32)state) != 0)
+            func_0011B028((s32*)(previous + 0x108), state);
+        if (owner != 0) {
+            if (func_0011B0C0((s32*)(owner + 0x108), (s32)state) != 0) {
+                *(char**)(state + 0x10) = owner;
+                return;
+            }
+            func_0011AF60(owner + 0x108, state);
+            func_001EDD18(owner, (s32*)(state + 0x20));
+        }
+        *(char**)(state + 0x10) = owner;
+    }
+}
