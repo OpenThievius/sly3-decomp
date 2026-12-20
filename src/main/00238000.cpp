@@ -577,3 +577,51 @@ void func_0023BA40(char* self)
         ++index;
     }
 }
+
+extern s32 D_00475480;
+extern void func_0013CD10(void*, void*);
+
+void func_0023B6A0(char* self)
+{
+    if (*(char**)(self + 0xDC) == 0) {
+        char* parent = func_0023B650(self);
+        if (*(char**)(parent + 0xDC) == 0) {
+            char* table = *(char**)(parent + 0xC);
+            char* (*create)(char*) = *(char* (**)(char*))(table + 0x1CC);
+            *(char**)(parent + 0xDC) = create(parent + *(s16*)(table + 0x1C8));
+            func_0013CD10(&D_00475480, parent);
+        }
+        *(char**)(self + 0xDC) = *(char**)(parent + 0xDC);
+    }
+}
+
+extern s32 func_0011B0C0(s32*, s32);
+extern void func_0011AF60(void*, void*);
+extern void func_0023C840(u8*);
+extern void func_0023E228(char*);
+
+typedef u32 StateRow_23B720 __attribute__((mode(TI)));
+
+void func_0023B720(char* self, char* node)
+{
+    func_0023B6A0(self);
+    if (func_0011B0C0((s32*)(*(char**)(self + 0xDC) + 0x34), (s32)node) == 0) {
+        func_0011AF60(*(char**)(self + 0xDC) + 0x34, node);
+        s32 invalid = -1;
+        char* source = *(char**)node;
+        *(StateRow_23B720*)(node + 0x30) = *(StateRow_23B720*)(source + 0x40);
+        *(StateRow_23B720*)(node + 0x40) = *(StateRow_23B720*)(source + 0x50);
+        *(StateRow_23B720*)(node + 0x50) = *(StateRow_23B720*)(source + 0x60);
+        *(StateRow_23B720*)(node + 0x60) = *(StateRow_23B720*)(source + 0x70);
+        s32 version = *(s32*)(source + 0xA4);
+        *(s32*)(node + 0xBC) = invalid;
+        *(s32*)(node + 0xB8) = version;
+        func_0023C840((u8*)node);
+        *(s32*)(node + 0xC0) = invalid;
+        char* table = *(char**)(self + 0xC);
+        s32 (*ready)(char*) = *(s32 (**)(char*))(table + 0x214);
+        if (ready(self + *(s16*)(table + 0x210)) == 0) {
+            func_0023E228(self);
+        }
+    }
+}
