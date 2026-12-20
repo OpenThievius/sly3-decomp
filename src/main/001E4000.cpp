@@ -276,3 +276,35 @@ s32 func_001EC688(u8* self, s32 a1, s32 a2, u8* state) {
     func_0022DB08(state);
     return 1;
 }
+
+extern void* func_001D25B0(void*);
+
+void func_001E5B00(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x140);
+    if (count < 32) {
+        *(s32*)(self + 0x13C) = count;
+        *(s32*)(self + 0x140) = count + 1;
+        s32* entry = (s32*)(*(u8**)(self + 0x144) + count * 16);
+        entry[0] = value;
+        entry[1] = 1;
+        s32 request[2];
+        request[1] = 16;
+        request[0] = 512;
+        entry[3] = (s32)func_001D25B0(request);
+    }
+}
+
+void func_001E5B68(u8* self)
+{
+    *(s32*)(self + 0x13C) = -1;
+    s32* entry = (s32*)(*(u8**)(self + 0x144) - 16);
+    entry[0] = -1;
+    entry[1] = 1;
+    if (!entry[3]) {
+        s32 request[2];
+        request[0] = 512;
+        request[1] = 16;
+        entry[3] = (s32)func_001D25B0(request);
+    }
+}
