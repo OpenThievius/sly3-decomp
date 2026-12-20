@@ -549,3 +549,14 @@ void func_001702A0(u8* self, s32 key)
         func_00291F38(entry, entry + 1, (end - entry) * sizeof(*entry));
     }
 }
+
+extern s32 func_0013B500(void*, s32);
+s32 func_00170BC8(void* self, void* object)
+{
+    if (!func_0013B500(object, 0x33))
+        return 0;
+    u8* descriptor = *(u8**)((u8*)object + 0x0C);
+    s32 offset = *(s16*)(descriptor + 0x3C0);
+    s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(descriptor + 0x3C4);
+    return callback((u8*)object + offset, self) != 0;
+}
