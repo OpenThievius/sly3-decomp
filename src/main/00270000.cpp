@@ -271,3 +271,42 @@ u16* func_00271828(u16* dst, const u8* src)
     *out = 0;
     return dst;
 }
+
+extern void func_0025A1A0(void*, s32, s32);
+extern s32 func_00271008(void*, void*, void*);
+extern void func_0025A288(void*, s32);
+
+s32 func_00271328(void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A1A0(context, -1, 0);
+    s32 result = func_00271008(context, format, args);
+    func_0025A288(context, 2);
+    return result;
+}
+
+extern void func_0025A210(void*, void*, s32, s32);
+
+s32 func_002713D0(u8* dst, void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A210(context, dst, 0, 0);
+    s32 length = func_00271008(context, format, args);
+    dst[length] = 0;
+    func_0025A288(context, 2);
+    return length;
+}
+
+s32 func_00271388(void* format, ...)
+{
+    // The EE argument save area contains seven remaining 64-bit slots.
+    char* args = (char*)__builtin_next_arg(format) - 7 * sizeof(u64);
+    return func_00271328(format, args);
+}
+
+s32 func_00271448(u8* dst, u8* format, ...)
+{
+    // Six 64-bit argument slots follow the two named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
+    return func_002713D0(dst, format, args);
+}
