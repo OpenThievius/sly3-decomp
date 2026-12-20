@@ -272,3 +272,19 @@ s32 func_001530F8(void* self)
     }
     return -1;
 }
+
+struct Entry_00150630 { s32 key; void* value; };
+struct Table_00150630 {
+    u8 prefix[0x4E54];
+    s32 count;
+    Entry_00150630* entries;
+};
+extern u8 D_004BB210[];
+void* func_00150630(Table_00150630* self, s32 key) {
+    if (key == -1) return D_004BB210;
+    for (s32 i = 0; i < self->count; ++i) {
+        Entry_00150630* entry = (Entry_00150630*)((u32)(i * 8) + (u32)self->entries);
+        if (entry->key == key) return entry->value;
+    }
+    return D_004BB210;
+}
