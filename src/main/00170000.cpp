@@ -702,3 +702,26 @@ void func_00172AE8(State_172AE8* self, s32 id)
         break;
     }
 }
+
+struct Entry_1734E0 { u8 pad[0x1108]; void* handle; };
+extern Entry_1734E0** D_00344050[];
+extern s32 D_00344068;
+void func_001734E0()
+{
+    for (s32 i = 0; i < D_00344068; ++i)
+    {
+        Entry_1734E0* entry = *D_00344050[i];
+        if (entry && entry->handle)
+            func_00172D10(entry->handle, -1);
+    }
+}
+
+struct Child_173950 { u8 pad[0x50]; f32 duration; };
+struct State_173950 { u8 pad[0x14]; Child_173950* child; u8 pad18[0x34]; f32 time; };
+extern void func_001739A8(State_173950*);
+void func_00173950(State_173950* self)
+{
+    f32 duration = self->child->duration;
+    if (duration >= 0.0f && self->time + duration < D_0036BB98)
+        func_001739A8(self);
+}
