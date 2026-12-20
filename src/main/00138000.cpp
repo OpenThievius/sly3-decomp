@@ -533,3 +533,14 @@ void func_0013B7A8(s32 object, s32 arg1, Quad_0013B7A8 value)
     func_0012BC20(local);
     func_0012BC20((s32*)scratch);
 }
+
+s32 func_00139A40(s32 value)
+{
+    if ((value & 3) == 0) value |= 3;
+    if ((value & 0xC) == 0) value |= 0xC;
+    if ((value & 0xF0) == 0) value |= 0xF0;
+    if ((value & 0x1F00) == 0) value |= 0x1F00;
+    if ((value & 0x30000) == 0) value |= 0x30000;
+    if ((value & 0x300000) == 0) value |= 0x300000;
+    return value;
+}
