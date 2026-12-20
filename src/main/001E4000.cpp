@@ -151,7 +151,7 @@ s32 func_001E5FF8(void) {
     return func_001E5FC8() == 0;
 }
 
-s32 func_001E6018(char* self)
+s32 func_001E6018(char* self, s32 label)
 {
     if (func_001E5FC8() == 0) {
         return 0;
@@ -307,4 +307,17 @@ void func_001E5B68(u8* self)
         request[1] = 16;
         entry[3] = (s32)func_001D25B0(request);
     }
+}
+
+extern u8 D_00324BB0[];
+
+void* func_001E5F60(s32 self, s32 value)
+{
+    s32 owner = func_001E6018((char*)self, (s32)D_00324BB0);
+    if (!owner) return 0;
+    s32 count = *(s32*)(owner + 8);
+    if (count >= 64) return 0;
+    s32* entry = (s32*)(*(s32*)(owner + 12) + (*(s32*)(owner + 8))++ * 8);
+    entry[0] = value;
+    return entry;
 }
