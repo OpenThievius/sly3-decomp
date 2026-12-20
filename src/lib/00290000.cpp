@@ -30,3 +30,19 @@ s32 func_00292480(s32 self)
     s64 result = func_00293200(self, 0, 10);
     return result;
 }
+
+s32 func_00292F50(char* left, char* right)
+{
+    while (*left)
+    {
+        s32 a = (s32)func_00293238((u8*)(s32)*left);
+        s32 b = (s32)func_00293238((u8*)(s32)*right);
+        if (a != b)
+            break;
+        ++left;
+        ++right;
+    }
+    s32 a = (s32)func_00293238((u8*)(u32)(u8)*left);
+    s32 b = (s32)func_00293238((u8*)(u32)(u8)*right);
+    return a - b;
+}
