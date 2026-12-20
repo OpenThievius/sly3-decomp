@@ -4,7 +4,7 @@
 s32 func_00297948();
 s32 func_00294438(s32);
 s32 func_002944E8(s32);
-s32 func_00295970();
+s32 func_00295970(u8*);
 s32 func_00293AB0(s32);
 s32 func_002995A0(s32, s32);
 s32 func_00299648();
@@ -37,12 +37,12 @@ void func_00295950(char* self)
 s32 func_002959A0(void* p, s32 value)
 {
     if (value < 0) {
-        return func_00295970();
+        return func_00295970((u8*)p);
     }
     if (value < *(s32*)((char*)p + 0x20)) {
         return *(s32*)((char*)p + 0x1C) + (value << 6);
     }
-    return func_00295970();
+    return func_00295970((u8*)p);
 }
 
 void func_002979C0(void) {
@@ -134,4 +134,12 @@ s32 func_002967D0(void)
     func_00296778();
     func_002936E0(D_0034A6A4);
     return 0;
+}
+
+s32 func_00295970(u8* self)
+{
+    s32 index = *(s32*)(self + 0x24) % *(s32*)(self + 0x18);
+    s32 result = *(s32*)(self + 0x14) + index * 64;
+    *(s32*)(self + 0x24) = index + 1;
+    return result;
 }
