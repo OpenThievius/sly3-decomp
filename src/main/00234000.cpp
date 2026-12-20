@@ -158,3 +158,15 @@ Entry_00235E60* func_00235E60(s32 key) {
     }
     return 0;
 }
+
+struct RangeEntry_00235D78 { u8 prefix[8]; u32 value; u8 suffix[8]; };
+extern RangeEntry_00235D78 D_0046FF48[];
+void func_00235D78(s32 first, s32 count, u32 length, u32 start, u32 replacement) {
+    s32 end = first + count;
+    u32 limit = start + length;
+    for (s32 i = first; i < end; ++i) {
+        RangeEntry_00235D78* entry = D_0046FF48 + i;
+        u32 value = entry->value;
+        if (value >= start && value < limit) entry->value = replacement + (value - start);
+    }
+}
