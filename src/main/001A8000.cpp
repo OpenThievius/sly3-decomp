@@ -298,3 +298,24 @@ void func_001A9F88(s32 arg0, s32 arg1) {
         }
     }
 }
+
+struct Node_001A91E0 {
+    u8 pad0[0xD4];
+    Node_001A91E0* next;
+    u8 padD8[0x14C - 0xD8];
+    s32 priority;
+};
+
+extern void func_0011AFC0(Node_001A91E0**, Node_001A91E0*, Node_001A91E0*);
+
+void func_001A91E0(u8* self, Node_001A91E0* node)
+{
+    Node_001A91E0* current = *(Node_001A91E0**)(self + 0x1194);
+    if (current && current->priority >= node->priority) {
+        current = current->next;
+        while (current && current->priority >= node->priority) {
+            current = current->next;
+        }
+    }
+    func_0011AFC0((Node_001A91E0**)(self + 0x1194), current, node);
+}
