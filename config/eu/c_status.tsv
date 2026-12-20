@@ -3489,7 +3489,10 @@ func_00271328	func_002719B0	match
 func_00271388	func_00271A10	match
 func_002713D0	func_00271A58	match
 func_00271448	func_00271AD0	match
+func_00271490	func_00271B18	match
+func_00271530	func_00271BB8	match
 func_00271570	func_00271BF8	match
+func_002715B0	func_00271C38	match
 func_00271628	func_00271CB0	match
 func_00271670	func_00271CF8	match
 func_00271730	func_00271DB8	match
