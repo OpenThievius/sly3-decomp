@@ -4317,7 +4317,7 @@ eu_address	us_address	how
 001D1F98	-	none
 001D2038	001D1BF0	manual
 001D20D0	-	none
-001D2268	-	none
+001D2268	001D1E60	manual
 001D2300	-	none
 001D2440	001D2080	fingerprint
 001D2488	001D20C8	fingerprint

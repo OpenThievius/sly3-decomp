@@ -59,6 +59,7 @@ extern void func_00271448(u8*, u8*, u8*, u8*);
 extern void func_00271448(u8*, u8*, s32, s32, s32);
 extern u8 D_0046FC30[];
 extern u8 D_00323DB0[];
+extern u8 D_00323DC8[];
 extern u8 D_00323DB8[];
 extern s32 func_0021DD30(u8*);
 extern void* func_0025E198(u8*);
@@ -361,6 +362,86 @@ void func_001D1708(s32* self)
     }
     if (self)
         self[7] |= 2;
+}
+
+extern s32 func_001D0D78(void*);
+extern void func_002717E0(u8*, const u8*);
+extern void func_00271780(u8*, void*);
+extern u8 D_00323D80[];
+extern u8 D_00323D88[];
+extern u8 D_00323D98[];
+extern u8 D_00323DA0[];
+
+void func_001D1AB0(u8* output)
+{
+#ifdef SLY3_PAL
+    const s32 first = 0x45, second = 0x43, third = 0x44;
+#else
+    const s32 first = 0x47, second = 0x45, third = 0x46;
+#endif
+    s32 state = func_001D0D78(&D_003751D0);
+    if (state == 1)
+    {
+        func_002717E0(output, D_00323D80);
+        func_00271780(output, (void*)func_00150630(&D_00475480, first));
+    }
+    else if (state > 0)
+    {
+        if (state >= 4) return;
+        func_002717E0(output, D_00323D88);
+        func_00271780(output, (void*)func_00150630(&D_00475480, second));
+        func_00271828(output, D_00323D98);
+        func_00271780(output, (void*)func_00150630(&D_00475480, third));
+        func_00271828(output, D_00323DA0);
+    }
+}
+
+void func_001D1E60(u8* output)
+{
+    s32 state = func_001D45B0(&D_0046F550);
+#ifdef SLY3_PAL
+    const s32 selected = 0x23, end = 0x2A, first = 0x28, label = 0x4D;
+#else
+    const s32 selected = 0x25, end = 0x2C, first = 0x2A, label = 0x4F;
+#endif
+    if (state != selected)
+    {
+        if (state < selected) return;
+        if (state >= end) return;
+        if (state < first) return;
+    }
+    func_00271730(output, (void*)func_00150630(&D_00475480, label));
+    func_00271828(output, D_00323DB0);
+    func_00271828(output, D_00323DC8);
+}
+
+extern void func_00262450(void*, s32);
+struct SelectionRow_1D19D0
+{
+    u32 unused[2];
+    void* object;
+    u32 reserved[2];
+    s32 id;
+    u32 tail;
+};
+
+extern u8 D_0046F570[];
+
+void func_001D19D0(s32* self)
+{
+    if (D_003751D0.state != 1)
+    {
+        func_001D3A90((S_001D3918*)&D_0046F550);
+        return;
+    }
+    if (!func_001D4658(&D_0046F550))
+        return;
+    s32 index = *((s32*)&D_0046F550 + 14);
+    SelectionRow_1D19D0* row = (SelectionRow_1D19D0*)D_0046F570 + index;
+    if (row->id == self[2])
+        func_00262450(row->object, self[2] + 0x699);
+    else
+        func_00262450(row->object, self[2] + 0x696);
 }
 
 extern void func_001CFB40(s32, s32, u8*);
