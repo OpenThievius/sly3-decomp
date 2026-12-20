@@ -272,3 +272,15 @@ Init_00245A30* func_00245A30(Init_00245A30* self, void* value)
     func_00245320(self, 1, 1);
     return self;
 }
+
+typedef long long Quad_002449C8 __attribute__((vector_size(16)));
+extern Quad_002449C8 func_00244740(u8*);
+void func_002449C8(u8* self, s32 unused1, s32 unused2, u32* out) {
+    if (!*(u32*)(self + 0xD8)) {
+        out[2] = 0;
+        out[1] = 0;
+        out[0] = 0;
+    } else {
+        *(Quad_002449C8*)out = func_00244740(self);
+    }
+}
