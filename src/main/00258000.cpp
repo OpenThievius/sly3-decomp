@@ -378,3 +378,11 @@ void* func_0025A210(void* context, void* dst, s32 capacity, s32 size)
     }
     return context;
 }
+
+extern void func_00137588(s32, s32, s32, void*, f32, f32);
+
+void func_002595D8(u8* self)
+{
+    if (!func_00259628(self))
+        func_00137588(0, 0, 0, self + 0x24, 0.0f, 1.0f);
+}
