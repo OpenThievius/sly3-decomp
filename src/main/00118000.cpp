@@ -483,3 +483,37 @@ void func_00118160(u8* self)
     *(s32*)(self + 8) = 0;
     *(s32*)(self + 4) = 0;
 }
+
+struct ByteStream_118FF8 { u8 pad[4]; u8* data; s32 length; };
+
+s32 func_00118FF8(ByteStream_118FF8* self)
+{
+    s32 length = self->length;
+    if (length > 0)
+    {
+        u8* data = self->data;
+        u8 value = *data;
+        self->data = data + 1;
+        self->length = length - 1;
+        return value;
+    }
+    u8 value;
+    func_00118DA0(self, 1, &value);
+    return value;
+}
+
+s32 func_00119128(ByteStream_118FF8* self)
+{
+    s32 length = self->length;
+    if (length > 0)
+    {
+        u8* data = self->data;
+        s8 value = *(s8*)data;
+        self->data = data + 1;
+        self->length = length - 1;
+        return value;
+    }
+    s8 value;
+    func_00118DA0(self, 1, &value);
+    return value;
+}
