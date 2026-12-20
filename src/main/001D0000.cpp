@@ -266,8 +266,6 @@ s32 func_001D09C8(s32, s32, s32, s32);
 s32 func_001D0860(s32*, s32, s32, s32);
 s32 func_001D08C8(s32, s32);
 
-extern void func_0021D010(s32, s32);
-extern void func_001CF578(s32);
 
 s32 func_001D0508(s32 self, s32 value)
 {
@@ -281,6 +279,44 @@ s32 func_001D0508(s32 self, s32 value)
         return 0;
     }
     return func_001D09C8(self, (s32)scratch, value, 0x6808);
+}
+
+extern void func_00292034(void*, s32, s32);
+s32 func_001D0A68(s32, s32, s32, s32);
+
+s32 func_001D0588(s32 self, s32 buffer)
+{
+    u8 scratch[0x50];
+    func_00292034((void*)buffer, 0, 0x6864);
+    func_001CFB40(self, buffer, scratch);
+    s32 status = func_001D0058(self, (s32)scratch, buffer + 0x6808);
+    if (status != 0)
+        return status;
+    if ((*(u32*)(buffer + 0x6850) & 0xD4) != 4)
+        return 0x14;
+    if (*(s32*)(buffer + 0x684C) != 0x6808)
+        return 0x1C;
+    return func_001D0A68(self, (s32)scratch, buffer, 0x6808);
+}
+
+extern s32 func_002A2B68(s32, s32, s32*, s32*, s32*);
+s32 func_001D0760(s32* self, s32* output)
+{
+    s32* registry = (s32*)((u8*)self + 0x13960);
+    s32 result = func_002A2B68(self[0], self[1], self + 6, self + 7, self + 8);
+    s32 status = func_001CEFC8((s32)registry, result, 1, 0);
+    switch (status)
+    {
+    case 9:
+        status = 0;
+        break;
+    case 10:
+        status = 12;
+        break;
+    }
+    if (status == 0) *output = self[7] << 10;
+    else *output = 0;
+    return status;
 }
 
 extern void* func_002A2610(void*, s32, s32);
