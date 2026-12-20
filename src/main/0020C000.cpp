@@ -150,3 +150,21 @@ void func_0020F820(u8* p) { s32 v=func_001F43F0(p); func_001F43D0(p,v); *(s32*)(
 struct __attribute__((aligned(16))) Quad { s32 x[4]; };
 
 void func_0020D7A0(u8* p) { *(Quad*)(p+0x80)=*(Quad*)(p+0x70); u8* obj=*(u8**)(p+0xF0); u8* t=*(u8**)(obj+0xC); typedef void*(*Fn)(void*); void* r=(*(Fn*)(t+0x124))(obj+*(s16*)(t+0x120)); *(Quad*)(p+0x70)=*(Quad*)((u8*)r+0x30); }
+
+extern u8 D_00479A2C[];
+extern void func_0011E1F0(void*, void*);
+extern void func_0020BD70(void*);
+
+struct Collection_0020E580 {
+    u8 pad[0xF8];
+    s32 count;
+    void* items[1];
+};
+
+void func_0020E580(Collection_0020E580* self)
+{
+    for (s32 i = 0; i < self->count; ++i) {
+        func_0011E1F0(D_00479A2C, self->items[i]);
+    }
+    func_0020BD70(self);
+}
