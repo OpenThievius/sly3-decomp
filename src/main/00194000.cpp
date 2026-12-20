@@ -252,3 +252,26 @@ void func_00196228(void* self, s32 value)
     void* table = func_001961D0(self, value);
     func_00196298(self, table);
 }
+
+struct CallbackTable_197A10
+{
+    u8 pad[0x80];
+    s16 offset;
+    u8 pad2[2];
+    void (*call)(u8*);
+};
+extern void func_00238AB8(char*);
+void func_00197A10(u8* self, s32 value)
+{
+    s32* current = (s32*)(self + 0x38);
+    if (value == *current)
+        return;
+    *current = value;
+    if (value)
+    {
+        CallbackTable_197A10* table = *(CallbackTable_197A10**)(self + 0xC);
+        table->call(self + table->offset);
+    }
+    else
+        func_00238AB8((char*)self);
+}
