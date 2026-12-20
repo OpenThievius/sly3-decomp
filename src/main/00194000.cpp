@@ -302,3 +302,18 @@ void func_001973B8(u8* self, s32 first, s32 second, s32 third,
     *(s32*)(record + 0x10) = fourth;
     *(s32*)(record + 0x14) = !flag;
 }
+
+extern s32 D_00475480;
+extern s32 func_0017E1B8(s32*, s32, s32, s32);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_001FBEC0(u8*);
+s32 func_00197B98(u8* self, s32 key)
+{
+    s32 state = *(s32*)(self + 0x34);
+    s32 mode = 5;
+    if (state) mode = 4;
+    s32 result = func_0017E1B8(&D_00475480, mode, key, state);
+    if (result && func_0013B500((void*)result, 8))
+        result = func_001FBEC0((u8*)result);
+    return result;
+}
