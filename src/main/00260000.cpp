@@ -200,3 +200,13 @@ void func_00262B00(Table_00262B00* self, s32 key, s32 value) {
         if (entry->active == 1 && entry->key == key) entry->value = value;
     }
 }
+
+extern void func_00262280(void*, s32);
+extern void func_00262450(void*, s32);
+void func_00262B60(void* self, s32 value, s32* slot) {
+    s32 old = *slot;
+    if (value == old) return;
+    if (old != -1) func_00262280(self, old);
+    *slot = value;
+    if (value != -1) func_00262450(self, value);
+}
