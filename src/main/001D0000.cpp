@@ -316,6 +316,56 @@ void func_001D0BD0(u8* self)
         func_001D0C08(self, *(s32*)(self + 0x50));
 }
 
+void func_001D0C08(void* object, s32 mode)
+{
+    u8* self = (u8*)object;
+    if (*(s32*)(self + 0x50) != mode)
+    {
+        *(s32*)(self + 0x50) = mode;
+        *(f32*)(self + 0x54) = D_0036BBD8;
+    }
+    if (!func_0021DD30(self))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        void (*callback)(u8*, s32) = *(void (**)(u8*, s32))(table + 0x54);
+        callback(self + *(s16*)(table + 0x50), 0);
+    }
+    u8* child = *(u8**)(self + 0x34);
+    if (child)
+    {
+        u8* table = *(u8**)(child + 0xC);
+        void (*callback)(u8*) = *(void (**)(u8*))(table + 0x1C4);
+        callback(child + *(s16*)(table + 0x1C0));
+    }
+}
+
+extern s32 D_0046FC80;
+
+void func_001D0C88(void* object)
+{
+    u8* self = (u8*)object;
+    if (*(s32*)(self + 0x50) != -1)
+    {
+        *(s32*)(self + 0x50) = -1;
+        *(f32*)(self + 0x54) = D_0036BBD8;
+    }
+    if (func_0021DD30(self))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        void (*callback)(u8*) = *(void (**)(u8*))(table + 0x5C);
+        callback(self + *(s16*)(table + 0x58));
+    }
+    u8* child = *(u8**)(self + 0x34);
+    if (child)
+    {
+        u8* table = *(u8**)(child + 0xC);
+        void (*callback)(u8*) = *(void (**)(u8*))(table + 0x1B4);
+        callback(child + *(s16*)(table + 0x1B0));
+    }
+    D_0046FC80 = 0;
+}
+
+
 void func_001D20C8(void* self) {
     void* node = *(void**)((u8*)self + 0x34);
     if (node != 0) {
