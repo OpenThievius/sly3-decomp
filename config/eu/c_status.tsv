@@ -2066,6 +2066,7 @@ func_001A77F0	func_001A7A90	match
 func_001A7840	func_001A7AE0	match
 func_001A7890	func_001A7B30	match
 func_001A7900	func_001A7BA0	match
+func_001A7980	func_001A7C20	match
 func_001A7A80	func_001A7D20	match
 func_001A7AE0	func_001A7D80	match
 func_001A7B20	func_001A7DC0	match
