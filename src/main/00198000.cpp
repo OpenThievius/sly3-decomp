@@ -393,3 +393,16 @@ void func_0019B2C8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+typedef unsigned int Quad_00198A20 __attribute__((mode(TI)));
+
+void func_00198A20(s32 self, Quad_00198A20 value)
+{
+    s32 count = *(s32*)(self + 0x88);
+    if (count < 16) {
+        s32 address = count << 4;
+        s32 data = *(s32*)(self + 0x8C);
+        *(s32*)(self + 0x88) = count + 1;
+        *(Quad_00198A20*)(address + data) = value;
+    }
+}
