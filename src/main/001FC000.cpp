@@ -260,3 +260,33 @@ s32 func_001FC8D0(Object_001FC8D0* self) {
 
 extern void func_001F65F0(void*);
 void func_001F9130(u8* p) { func_001F65F0(p); *(f32*)(p+0x18C)=450.0f; *(f32*)(p+0x154)=0.75f; *(f32*)(p+0x1A0)=50.0f; *(f32*)(p+0x1A4)=150.0f; }
+
+struct __attribute__((packed)) State_001FD400
+{
+    u64 first;
+    u64 second;
+    u64 third;
+    u32 count __attribute__((aligned(4)));
+};
+
+extern State_001FD400 D_003255E8;
+extern State_001FD400 D_00325608;
+extern void func_001FD250(void*, State_001FD400*);
+
+void func_001FD400(void* self)
+{
+    State_001FD400 value = D_003255E8;
+    func_001FD250(self, &value);
+}
+
+struct __attribute__((packed)) Word_001FD460
+{
+    u64 value;
+};
+
+void func_001FD460(void* self, Word_001FD460* first)
+{
+    State_001FD400 value = D_00325608;
+    *(Word_001FD460*)((u8*)&value + 4) = *first;
+    func_001FD250(self, &value);
+}
