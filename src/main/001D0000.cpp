@@ -554,3 +554,26 @@ void func_001D23F8()
     func_00271B80(D_00388C50);
     D_004D3000 = 0x1234ABCD;
 }
+
+struct State_1D0D30 { u8 pad[0x58]; s32 mode; f32 time; };
+struct Global_1D0D30 { u8 pad[0x13950]; s32 value; };
+
+void func_001D0D30(State_1D0D30* self, s32 mode)
+{
+    if (mode != self->mode)
+    {
+        if (mode < 4)
+        {
+            if (mode < 2)
+                self->mode = mode;
+            else
+            {
+                ((Global_1D0D30*)D_00375290)->value = 0;
+                self->mode = mode;
+            }
+        }
+        else
+            self->mode = mode;
+        self->time = D_0036BBD8;
+    }
+}
