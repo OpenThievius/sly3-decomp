@@ -520,3 +520,18 @@ s32 func_00170528(u8* self, s32 key)
     }
     return 0;
 }
+
+void func_00170360(void* self)
+{
+    s32 count = *(s32*)((u8*)self + 0xD8);
+    if (count > 0)
+    {
+        s32 i = 0;
+        do
+        {
+            func_00170410(self, (u8*)self + (count * 0x14 + 0xDC), 0);
+            ++i;
+            count = *(s32*)((u8*)self + 0xD8);
+        } while (i < count);
+    }
+}
