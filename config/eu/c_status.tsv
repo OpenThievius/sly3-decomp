@@ -2746,6 +2746,7 @@ func_0021E6B8	func_0021EB18	match
 func_0021E6E8	func_0021EB48	match
 func_0021E930	func_0021ED90	match
 func_0021E968	func_0021EDC8	match
+func_0021EB00	func_0021EF60	match
 func_0021EB48	func_0021EFA8	match
 func_0021EB88	func_0021EFE8	match
 func_0021EBA8	func_0021F008	match
@@ -2771,7 +2772,7 @@ func_00221AC0	func_00221F20	differs
 func_00221BA0	func_00222060	match
 func_00222120	func_002225E0	match
 func_00222488	func_00222948	match
-func_002226F0	func_00222BB0	differs
+func_002226F0	func_00222BB0	error	a reference to D_003261B8, which has no address in this version
 func_00222750	func_00222C10	match
 func_002227C8	func_00222C88	match
 func_00222800	func_00222CC0	match
@@ -2995,6 +2996,7 @@ func_00244ED0	func_00245538	match
 func_00245130	func_00245798	match
 func_00245960	func_00245FC8	match
 func_002459F8	func_00246060	match
+func_00245A30	func_00246098	match
 func_00245A88	func_002460F0	match
 func_00245DA0	func_00246408	match
 func_00245DC0	func_00246428	match
