@@ -22,7 +22,7 @@ A function's disassembly is in `asm/us/text.s`, at its `nonmatching func_XXXXXXX
 ## 1. Coordinate
 
 Before you start, and before you hand work to agents: read the pinned
-[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/1) issue, make sure
+[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/14) issue, make sure
 you have exactly one comment there, and reserve what you will work on in it (AGENTS.md,
 "Coordinating work"). At most 500 unfinished functions per contributor, all agents included.
 
