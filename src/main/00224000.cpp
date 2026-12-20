@@ -327,3 +327,29 @@ s32 func_002262F0(State_2262F0* self)
     if (*type==0x15) return node->value;
     return 0;
 }
+
+struct Node_00226348 {
+    u8 pad0[0x2C];
+    u8* record;
+    u8 pad30[0x10C - 0x30];
+    Node_00226348* next;
+};
+
+extern void func_002BF118(void*, s32);
+
+Node_00226348* func_00226348(u8* self, s32 key, Node_00226348* skip)
+{
+    s32 scratch[4];
+    Node_00226348* node = *(Node_00226348**)(self + 0x48);
+    if (node != 0) {
+        do {
+            if (node != skip && *(s32*)(node->record + 4) == key) {
+                func_002BF118(scratch, 2);
+                return node;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    func_002BF118(scratch, 2);
+    return 0;
+}
