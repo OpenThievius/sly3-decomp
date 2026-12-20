@@ -422,3 +422,41 @@ void func_0023EC98(char* self, s32 value)
         }
     }
 }
+
+extern s32 D_00479994;
+extern void func_002BBEC8(void*, s32);
+
+void* func_0023FAE8(s32 key, s32 type)
+{
+    u32 scratch[4];
+    char* node = *(char**)&D_00479994;
+    while (node != 0) {
+        if (*(s32*)(node + 0x18) == key &&
+            (type == -1 || *(s32*)(*(char**)(node + 0x14) + 0x18) == type)) {
+            func_002BBEC8(scratch, 2);
+            return node;
+        }
+        node = *(char**)(node + 0x24);
+    }
+    func_002BBEC8(scratch, 2);
+    return 0;
+}
+
+extern s32 D_00479A08;
+extern void func_002BF218(void*, s32);
+
+void* func_0023FB68(s32 key, s32 type)
+{
+    u32 scratch[4];
+    char* node = *(char**)&D_00479A08;
+    while (node != 0) {
+        if (*(s32*)(node + 0x28) == key &&
+            (type == -1 || *(s32*)(*(char**)(node + 0x24) + 0x18) == type)) {
+            func_002BF218(scratch, 2);
+            return node;
+        }
+        node = *(char**)(node + 0x1C);
+    }
+    func_002BF218(scratch, 2);
+    return 0;
+}
