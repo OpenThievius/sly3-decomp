@@ -92,9 +92,17 @@ void func_001DC530(s32 arg0, s32 arg1) {
     s32 temp_v0_6;
 
     if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+#ifdef SLY3_PAL
+        *(s32*)D_00389AB0 = 13;
+#else
         *(s32*)D_00389AB0 = 2;
+#endif
         *(u8**)(D_00389AB0 + 4) = D_00345FC0;
+#ifdef SLY3_PAL
+        *(s32*)(D_00389AB0 + 8) = 0x9C0;
+#else
         *(s32*)(D_00389AB0 + 8) = 0x180;
+#endif
         *(u8**)(D_00389AB0 + 12) = D_00389D10;
         func_002BE7B0((s32)D_00389AC0);
         temp_v0 = D_0036AE78 + 1;
