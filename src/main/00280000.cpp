@@ -340,3 +340,19 @@ s32 func_00280DC8(void* extra, u8* input)
     s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(object + 0x264);
     return callback(target + offset, extra);
 }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+typedef unsigned int Quad_281930 __attribute__((mode(TI)));
+struct Entry_281930 { s32 value; u8 pad[12]; Quad_281930 data; };
+struct Queue_281930 { u8 pad[0x174]; s32 count; Entry_281930* entries; };
+void func_00281930(Queue_281930* self, s32 value, Quad_281930 data)
+{
+    s32 count = self->count;
+    if (count < 256)
+    {
+        self->entries[count].value = value;
+        self->entries[self->count].data = data;
+        self->count++;
+    }
+}
