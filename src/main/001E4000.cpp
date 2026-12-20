@@ -321,3 +321,12 @@ void* func_001E5F60(s32 self, s32 value)
     entry[0] = value;
     return entry;
 }
+
+extern u8 D_00324BA8[];
+
+void func_001E5BC8(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x13C) == -1) return;
+    s32 entry = func_001E6018((char*)self, (s32)D_00324BA8);
+    if (entry && value) *(s32*)(entry + 4) = value;
+}
