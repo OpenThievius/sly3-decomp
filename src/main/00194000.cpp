@@ -275,3 +275,20 @@ void func_00197A10(u8* self, s32 value)
     else
         func_00238AB8((char*)self);
 }
+
+extern void func_002389A0();
+extern s32 func_00197A60(u8*);
+void func_001979B8(u8* self)
+{
+    func_002389A0();
+    if (*(s32*)(self + 0x38))
+    {
+        do
+        {
+            if (func_00197A60(self))
+                break;
+            s32 current = *(s32*)(self + 0x38);
+            func_00197A10(self, *(s32*)(current + 0x1C));
+        } while (*(s32*)(self + 0x38));
+    }
+}
