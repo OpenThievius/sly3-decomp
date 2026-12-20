@@ -10,11 +10,10 @@ s32 func_00293200(s32 p0, s32 p1, s32 p2)
     return func_00292FD0(D_0034A5F4, p0, p1, p2);
 }
 
-void* func_00293238(u8* self)
+s32 func_00293238(s32 value)
 {
-    u8* flag = self + (s32)D_0032A691;
-    s32 bit = *flag & 1;
-    return bit == 0 ? (void*)self : (void*)(self + 0x20);
+    s32 bit = D_0032A691[value] & 1;
+    return bit == 0 ? value : value + 0x20;
 }
 
 s32 func_00292F20(void)
@@ -35,14 +34,14 @@ s32 func_00292F50(char* left, char* right)
 {
     while (*left)
     {
-        s32 a = (s32)func_00293238((u8*)(s32)*left);
-        s32 b = (s32)func_00293238((u8*)(s32)*right);
+        s32 a = func_00293238(*left);
+        s32 b = func_00293238(*right);
         if (a != b)
             break;
         ++left;
         ++right;
     }
-    s32 a = (s32)func_00293238((u8*)(u32)(u8)*left);
-    s32 b = (s32)func_00293238((u8*)(u32)(u8)*right);
+    s32 a = func_00293238((u8)*left);
+    s32 b = func_00293238((u8)*right);
     return a - b;
 }
