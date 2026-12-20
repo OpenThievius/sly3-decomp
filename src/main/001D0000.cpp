@@ -518,3 +518,24 @@ s32 func_001D2E70()
         return D_00345F00[index];
     return -1;
 }
+
+struct State_1D2C90
+{
+    u8 pad0[0x38];
+    s32 depth;
+};
+
+extern s32 func_00261050(s32, s32);
+extern void func_00261070(s32, s32);
+
+void func_001D2C90(State_1D2C90* self)
+{
+    while (self->depth > 0)
+    {
+        s32 entry = *(s32*)((u8*)self + self->depth * 0x1C + 0x28);
+        func_00261050(entry, 1);
+        func_00261070(entry, 1);
+        --self->depth;
+    }
+    func_001D2ED0(self, 0);
+}
