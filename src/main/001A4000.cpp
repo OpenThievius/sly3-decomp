@@ -252,3 +252,30 @@ s32 func_001A7980(s32 required) {
     s32 second = func_001A7A80(D_0036E740 + 0x11C0, required, zero);
     return first | second;
 }
+
+extern void func_002A1300(s32);
+extern void func_001A7C68(void*, s32, s32, s32);
+extern void func_00164518(void*);
+extern u8 D_0036BB88[];
+void func_001A7740()
+{
+    func_002A1300(0);
+    func_001A7C68(D_0036E740, 0, 0, 0);
+    func_001A7C68(D_0036E740 + 0x11C0, 1, 1, 0);
+    func_00164518(D_0036BB88);
+}
+
+extern void func_001A8780(void*, s32, s32);
+extern void func_002A1680(s32, s32, void*);
+extern void func_0011AF38(void*, s32);
+extern void func_001A7CE0(void*);
+void func_001A7C68(u8* self, s32 a, s32 b, s32 c)
+{
+    *(s32*)(self + 0x1040) = a;
+    func_001A8780(self, 1, 0);
+    *(s32*)(self + 0x1044) = b;
+    *(s32*)(self + 0x1048) = c;
+    func_002A1680(b, c, self + 0x40);
+    func_0011AF38(self + 0x1194, 0xD4);
+    func_001A7CE0(self);
+}
