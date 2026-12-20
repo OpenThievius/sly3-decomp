@@ -125,3 +125,19 @@ void func_00288050(u8* p) { func_00287F48(p); u8* t=*(u8**)(p+0xC); s32 delta=*(
 
 struct __attribute__((aligned(16))) Quad_28A558 {s32 x[4];}; extern Quad_28A558 D_00317530;
 void func_0028A558(void* p){u8* r=(u8*)func_0028A480(p,0,2); *(Quad_28A558*)(r+0x20)=D_00317530;}
+
+struct Entry_0028A788
+{
+    u8 pad0[0x10];
+    s32 flag;
+    u8 pad14[0xC];
+    Quad_28A558 value;
+};
+
+void func_0028A788(u8* self)
+{
+    func_00289678(self);
+    Entry_0028A788* entry = (Entry_0028A788*)func_0028A480(self, 0, 2);
+    entry->value = D_00317530;
+    entry->flag = 0;
+}

@@ -226,3 +226,13 @@ void func_001C7A00(u8* self, s32 arg1, s32 arg2)
 }
 
 void func_001C7E88(u8* p) { u8* q=*(u8**)(p+0xC); void (*fn)(void*)=*(void (**)(void*))(q+0x4C); fn(p+*(s16*)(q+0x48)); }
+
+extern s32 func_0025D5A8(char*);
+
+u8* func_001C7ED8(u8* self)
+{
+    u8* entry = (u8*)func_0025D5A8((char*)&D_00475480);
+    *(void**)(entry + 8) = *(void**)(self + 0x30);
+    *(u8**)(self + 0x30) = entry;
+    return entry;
+}

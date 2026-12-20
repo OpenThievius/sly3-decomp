@@ -260,3 +260,21 @@ s32 func_0022D028(u8* self)
     if (*(s32*)(self + 0x1470) != 1) return -1;
     return 1;
 }
+
+extern void func_00152448(s32);
+extern s32 func_001C8970(void*, s32, s32*, s32);
+extern s32 D_00349460[];
+
+s32 func_0022C260(u8* self)
+{
+    func_00152448((s32)self);
+    func_001C8970(self, 0x2B, D_00349460, 0);
+    s32* current = (s32*)(self + 0x15EC);
+    s32 value = *current;
+    if (!value)
+    {
+        value = *(s32*)(self + 0x1134);
+        *current = value;
+    }
+    return value;
+}
