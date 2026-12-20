@@ -237,3 +237,11 @@ s32 func_001A7890(s32 required) {
     }
     return -1;
 }
+
+s32 func_001A7900(s32 required, s32 mask) {
+    for (s32 i = 0; i < 2; ++i) {
+        if (func_001A7AE0(D_0036E740 + i * 0x11C0, required, mask))
+            return i;
+    }
+    return -1;
+}
