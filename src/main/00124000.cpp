@@ -509,3 +509,32 @@ void* func_00126E88(void* self, s32 arg1, s32 arg2, s32 arg3)
     func_0012BC20(stack.temporary);
     return self;
 }
+
+extern s32 func_0012BDD8(void*, s32);
+extern Quad_00124E10 func_001C94E8(void*, s32, Quad_00124E10);
+extern void func_001C9708(void*, void*, s32, void*);
+void* func_00126F68(void* self, void* unused, Input_00126F08* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    func_0012BDD8(local, 0x18);
+    Quad_00124E10* destination = *(Quad_00124E10**)(local + 4);
+    *destination = func_001C94E8(input->object, input->index, *input->value);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+struct Result_00126FD8 { Quad_00124E10 parts[4]; };
+struct Input_00126FD8 { u32 pad; void* object; u32 pad8; s32 index; u32 pad10; void* value; };
+void* func_00126FD8(void* self, void* unused, Input_00126FD8* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    Quad_00124E10 result[4];
+    func_0012BDD8(local, 0x19);
+    void* destination = *(void**)(local + 4);
+    func_001C9708(result, input->object, input->index, input->value);
+    *(Result_00126FD8*)destination = *(Result_00126FD8*)result;
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
