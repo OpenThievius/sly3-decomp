@@ -148,3 +148,13 @@ void* func_00234780(u8* dest, u8* src)
 
 extern u8 D_0036DBEC[];
 u32 func_00234500(void) { return (*(u32*)D_0036DBEC & 3)==0; }
+
+struct Entry_00235E60 { s32 key; u8 rest[40]; };
+Entry_00235E60* func_00235E60(s32 key) {
+    if (key == -1) return 0;
+    for (s32 i = 0; i < D_0046FF38; ++i) {
+        Entry_00235E60* entry = (Entry_00235E60*)((u32)D_0046FF3C + (u32)(i * 44));
+        if (entry->key == key) return entry;
+    }
+    return 0;
+}
