@@ -161,7 +161,7 @@ s32 func_001D23E0(void) {
     return D_00388C48 - D_00388C44;
 }
 
-void func_001D2468(void) {
+void func_001D2468(s32 size) {
 
 }
 
@@ -440,4 +440,14 @@ void func_001D2AC8(s32 arg0, s32 arg1) {
             func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
         }
     }
+}
+
+void* func_001D25B0(void* request)
+{
+    s32* fields = (s32*)request;
+    if (!fields[0]) return 0;
+    func_001D2468(fields[0]);
+    s32 address = (D_00388C48 - fields[0]) & -fields[1];
+    D_00388C48 = address;
+    return (void*)address;
 }
