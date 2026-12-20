@@ -2392,10 +2392,16 @@ func_001CFB40	func_001CFEE0	match
 func_001CFDE8	func_001D0188	match
 func_001CFDF8	func_001D0198	match
 func_001D0058	func_001D03F8	match
+func_001D0508	func_001D08A8	match
 func_001D0630	func_001D09D0	match
+func_001D0808	func_001D0BA8	match
+func_001D0860	func_001D0C00	match
 func_001D08C8	func_001D0C68	match
 func_001D0918	func_001D0CB8	match
 func_001D0970	func_001D0D10	match
+func_001D09C8	func_001D0D68	match
+func_001D0A68	func_001D0E08	match
+func_001D0B08	func_001D0EA8	match
 func_001D0B60	func_001D0F00	match
 func_001D0BB0	func_001D0F50	match
 func_001D0BD0	func_001D0F70	match
