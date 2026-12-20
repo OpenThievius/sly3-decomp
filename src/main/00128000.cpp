@@ -791,3 +791,20 @@ void* func_0012BAE8(u8* self, u8* source)
     }
     return self;
 }
+
+extern void func_001296F0(void*, void*, void*);
+void* func_001290B0(void* self, u8* list, void* context)
+{
+    Stack_00128610 stack;
+    stack.type = -1;
+    u8* node = *(u8**)(list + 0x18);
+    do {
+        func_001296F0(stack.local, node, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+        node = *(u8**)(node + 0xC);
+    } while (node != 0);
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
