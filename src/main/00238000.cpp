@@ -552,3 +552,28 @@ char* func_0023B650(char* self)
     }
     return result;
 }
+
+extern void func_0023B720(char*, char*);
+extern void func_0023B7E8(char*, char*);
+
+void func_0023B9C8(char* self)
+{
+    char* base = self;
+    s32 index = 0;
+    while (index < *(s32*)(base + 0xD0)) {
+        char* node = *(char**)(base + 0xD4) + index * 0xD0;
+        if ((*(u64*)(node + 0x18) & 0x80000UL) == 0) func_0023B720(self, node);
+        ++index;
+    }
+}
+
+void func_0023BA40(char* self)
+{
+    char* base = self;
+    s32 index = 0;
+    while (index < *(s32*)(base + 0xD0)) {
+        char* node = *(char**)(base + 0xD4) + index * 0xD0;
+        if ((*(u64*)(node + 0x18) & 0x80000UL) == 0) func_0023B7E8(self, node);
+        ++index;
+    }
+}
