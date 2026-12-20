@@ -253,3 +253,22 @@ s32 func_00246EE0(void* self, s32 value)
 {
     return (value - *(s32*)((u8*)self + 0xFC)) >> 2;
 }
+
+struct Init_00245A30
+{
+    u8 pad0[0xC];
+    u8* table;
+    u8 pad10[0x50];
+    void* value;
+};
+
+extern u8 D_00365CC0[];
+
+Init_00245A30* func_00245A30(Init_00245A30* self, void* value)
+{
+    func_00244BC8((u8*)self);
+    self->value = value;
+    self->table = D_00365CC0;
+    func_00245320(self, 1, 1);
+    return self;
+}

@@ -240,3 +240,23 @@ void func_0021EBA8(u8* self)
     *(f32*)(self + 0x3C) = D_0036BBD8;
     func_0021ED28(self, -1, -1);
 }
+
+struct Init_0021EB00
+{
+    u8 pad0[0xC];
+    u8* table;
+    u8 pad10[0x20];
+    s32 index;
+};
+
+extern u8 D_00363EE0[];
+extern void func_0021DCD8(void*);
+
+Init_0021EB00* func_0021EB00(Init_0021EB00* self)
+{
+    func_0021DCD8(self);
+    self->index = -1;
+    self->table = D_00363EE0;
+    func_0021EBA8((u8*)self);
+    return self;
+}
