@@ -2393,7 +2393,9 @@ func_001CFDE8	func_001D0188	match
 func_001CFDF8	func_001D0198	match
 func_001D0058	func_001D03F8	match
 func_001D0508	func_001D08A8	match
+func_001D0588	func_001D0928	match
 func_001D0630	func_001D09D0	match
+func_001D0760	func_001D0B00	match
 func_001D0808	func_001D0BA8	match
 func_001D0860	func_001D0C00	match
 func_001D08C8	func_001D0C68	match
