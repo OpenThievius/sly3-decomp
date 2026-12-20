@@ -354,3 +354,15 @@ void func_00271BB8(s32* self)
         ++self[0];
     }
 }
+
+void func_00271978(u8* text)
+{
+    extern u8 D_0032A691[];
+    while (*text) {
+        int value = *text;
+        int upper = value - 32;
+        if (!(D_0032A691[value] & 2))
+            upper = value;
+        *text++ = upper;
+    }
+}
