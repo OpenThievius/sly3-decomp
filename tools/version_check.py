@@ -61,12 +61,24 @@ def eu_names():
     return out
 
 
+def difference_note(note, us_size, eu_size, pairing):
+    """Include regional inventory sizes when a differing pair has changed size."""
+    parts = [note] if note else []
+    if us_size != eu_size:
+        parts.append("US %d bytes, PAL %d bytes; pairing %s" % (us_size, eu_size, pairing))
+    return ", ".join(parts)
+
+
 def run():
     import check
     import compile as cc
     import elf
     defined = defined_in_src()
     names = eu_names()
+    import inventory
+    us_sizes = {r[0]: r[2] for r in inventory.read_functions("us")}
+    regional_sizes = {us: (us_sizes[us], int(size), how)
+                      for _, _, size, us, _, how in inventory.read_map("eu") if us != "-"}
     resolver = check.Resolver("eu")
     image = check.retail_image("eu")
     rows = {}
@@ -88,7 +100,10 @@ def run():
                 rows[name] = (names[name], "error", str(e).strip("'\""))
                 continue
             status = {"EXACT": "match", "DIFFER": "differs"}.get(r["status"], "error")
-            rows[name] = (names[name], status, r.get("note", ""))
+            note = r.get("note", "")
+            if status == "differs":
+                note = difference_note(note, *regional_sizes[name])
+            rows[name] = (names[name], status, note)
     text = HEADER + "\n" + "".join(
         "%s\t%s\t%s%s\n" % (n, rows[n][0], rows[n][1], ("\t" + rows[n][2]) if rows[n][2] else "")
         for n in sorted(rows)

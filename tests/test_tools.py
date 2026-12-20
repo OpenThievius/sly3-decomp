@@ -18,6 +18,16 @@ import c_layout  # noqa: E402
 import rodata  # noqa: E402
 import versions  # noqa: E402
 import inventory  # noqa: E402
+import version_check  # noqa: E402
+
+
+class RegionalDifferenceNoteTest(unittest.TestCase):
+    def test_size_changes_preserve_existing_note(self):
+        self.assertEqual(version_check.difference_note("rodata", 8, 152, "order-size"),
+                         "rodata, US 8 bytes, PAL 152 bytes; pairing order-size")
+
+    def test_equal_sizes_do_not_add_noise(self):
+        self.assertEqual(version_check.difference_note("", 16, 16, "fingerprint"), "")
 
 
 class PalMappingTest(unittest.TestCase):
