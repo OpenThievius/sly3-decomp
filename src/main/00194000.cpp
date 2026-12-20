@@ -317,3 +317,17 @@ s32 func_00197B98(u8* self, s32 key)
         result = func_001FBEC0((u8*)result);
     return result;
 }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+extern char D_00345060[], D_00345070[], D_00345080[];
+void* func_001961D0(void* unused, s32 value)
+{
+    switch (value)
+    {
+    case 0: return D_00345060;
+    case 1: return D_00345080;
+    case 2: return D_00345070;
+    default: return D_00345060;
+    }
+}
