@@ -211,3 +211,10 @@ s32 func_001A7A80(Object_001A7A80* p)
     p->table->second((u8*)p+p->table->secondOffset,r);
     return r;
 }
+
+extern u8 D_0036E740[];
+extern void func_001A7D80(void*);
+void func_001A77A0() {
+    for (u32 i = 0; i < 2; ++i)
+        func_001A7D80(D_0036E740 + i * 0x11C0);
+}
