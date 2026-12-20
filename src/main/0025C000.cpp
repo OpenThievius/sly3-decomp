@@ -210,3 +210,14 @@ extern u8 D_0047989C[];
 s32 func_0025E150() { return *(s32*)D_0047989C; }
 
 s32 func_0025CE90(void* self, u8* item) { s32 r = 0; if (!(*(u64*)(item + 0x18) & 0x10000)) { u8* p = *(u8**)(*(u8**)(item + 4) + 0xDC); if (!(*(u64*)(p + 0x70) & 4)) r = p != self; } return r; }
+
+struct Entry_0025E870 { s32 key; void* value; };
+struct Table_0025E870 { s32 count; Entry_0025E870* entries; };
+extern u8 D_004BB210[];
+void* func_0025E870(Table_0025E870* self, s32 key) {
+    for (s32 i = 0; i < self->count; ++i) {
+        Entry_0025E870* entry = (Entry_0025E870*)((u32)self->entries + (u32)(i * 8));
+        if (key == entry->key && entry->value) return entry->value;
+    }
+    return D_004BB210;
+}
