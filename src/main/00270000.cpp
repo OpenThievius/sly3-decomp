@@ -259,3 +259,15 @@ s32 func_00271570(u8* self, s32 first, s32 second)
     ((u16*)self)[index] = 0;
     return index;
 }
+
+extern u16 D_00349D88[];
+
+u16* func_00271828(u16* dst, const u8* src)
+{
+    u16* out = dst + func_00271700(dst);
+    while (*src) {
+        *out++ = D_00349D88[*src++];
+    }
+    *out = 0;
+    return dst;
+}
