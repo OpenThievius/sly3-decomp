@@ -319,3 +319,33 @@ void func_001A91E0(u8* self, Node_001A91E0* node)
     }
     func_0011AFC0((Node_001A91E0**)(self + 0x1194), current, node);
 }
+
+extern s32 D_00468D30;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+s32 func_001A9318(u8* self, s32 index)
+{
+    s32* field = (s32*)(self + index * 4 + 0x1148);
+    if (*field) {
+        s32 local[4];
+        func_002BC010(local, *field, &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        if (result) return 1;
+    }
+    return 0;
+}
+
+s32 func_001A9370(u8* self, s32 index)
+{
+    s32* field = (s32*)(self + index * 4 + 0x1164);
+    if (*field) {
+        s32 local[4];
+        func_002BC010(local, *field, &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        if (result) return 1;
+    }
+    return 0;
+}
