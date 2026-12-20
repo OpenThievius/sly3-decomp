@@ -486,3 +486,23 @@ Group_172A90* func_00172A90(State_172A90* self,s32 id)
     }
     return 0;
 }
+
+struct State_00170C28
+{
+    u8 pad0[0x380];
+    s32 count1;
+    s32 values1[8];
+    s32 count2;
+    s32 values2[8];
+};
+
+s32 func_00170C28(State_00170C28* self, s32 value)
+{
+    for (s32 i = 0; i < self->count1; ++i)
+        if (value == self->values1[i])
+            return 1;
+    for (s32 i = 0; i < self->count2; ++i)
+        if (value == self->values2[i])
+            return 1;
+    return 0;
+}
