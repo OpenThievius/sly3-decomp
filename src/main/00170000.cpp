@@ -680,3 +680,25 @@ void func_00172C30(State_172BA8* self, s32 id)
         self->node = node;
     }
 }
+
+struct Node_172AE8 { u8 pad[0xE0]; s32 id; };
+struct State_172AE8 { u8 pad[0x48]; s32 mode; void* handle; Node_172AE8* current; Node_172AE8* pending; };
+extern s32 func_001C8610(void*);
+void func_00172AE8(State_172AE8* self, s32 id)
+{
+    func_00172C30((State_172BA8*)self, id);
+    Node_172AE8* node = (Node_172AE8*)func_00172A90((void*)self, id);
+    switch (self->mode)
+    {
+    case 0: self->pending = node; break;
+    case 1: func_00172E60((S_00172E60*)self, node); break;
+    case -1:
+        if (self->current != node)
+        {
+            self->pending = node;
+            if (func_001C8610(self->handle)) func_00173280(self, 0);
+            else func_00172E60((S_00172E60*)self, node);
+        }
+        break;
+    }
+}
