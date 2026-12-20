@@ -160,3 +160,13 @@ u8* func_00295BC8(s32 key, u8* root)
     }
     return 0;
 }
+
+s32 func_00296108(s32* state)
+{
+    s32 object = state[0];
+    if (object == 0 || state[1] != *(s32*)(object + 0x18) ||
+        (*(u32*)(object + 0x10) & 1) == 0) {
+        return 0;
+    }
+    return 1;
+}
