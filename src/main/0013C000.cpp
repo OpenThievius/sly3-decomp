@@ -312,3 +312,54 @@ u8* func_0013C5B8(u8* pool, u8* list, u8* owner)
     *(u8**)(list + 0x64) = entry;
     return entry;
 }
+
+struct Node_0013C608
+{
+    u32 field0;
+    Node_0013C608* next;
+    u32 field8;
+    void* key;
+};
+
+Node_0013C608* func_0013C608(void* unused, u8* list, u8* owner)
+{
+    Node_0013C608** link = (Node_0013C608**)(list + 0x64);
+    Node_0013C608* node = *link;
+    void* key = *(void**)(owner + 0x60);
+    while (node)
+    {
+        if (node->key == key)
+        {
+            *link = node->next;
+            break;
+        }
+        link = &node->next;
+        node = *link;
+    }
+    return node;
+}
+
+struct Callback_0013C780
+{
+    u8 pad0[0x1B0];
+    s16 offset;
+    u16 pad1B2;
+    void (*invoke)(void*);
+};
+
+struct Node_0013C780
+{
+    u8 pad0[0x60];
+    void* object;
+};
+
+void func_0013C780(u8* self)
+{
+    Node_0013C780* node = *(Node_0013C780**)(self + 0x44C4);
+    while (node)
+    {
+        Callback_0013C780* callback = *(Callback_0013C780**)((u8*)node->object + 0xC);
+        callback->invoke((u8*)node->object + callback->offset);
+        node = *(Node_0013C780**)(self + 0x44C4);
+    }
+}
