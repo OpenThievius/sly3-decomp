@@ -14,7 +14,7 @@ extern Pair_0011C2E0 D_00341EE0[];
 void func_0011C2E0(s32*, s32*);
 s32 func_0011C560(s32, s32);
 s32 func_0011D968(s32, s32, s32, s32);
-s32 func_0011DD48(s32, s32, s32, s32);
+void func_0011DD48(s32, s32, f32*, f32*);
 s32 func_0011DFA8(s32, s32);
 s32 func_0011E260(s32, s32);
 s32 func_00292F20();
@@ -63,7 +63,7 @@ void func_0011C6D0(s32 arg0, s32 arg1) {
 }
 
 s32 func_0011D628(s32 arg0, s32 arg1) {
-    func_0011DD48(4, 4, arg1, arg0);
+    func_0011DD48(4, 4, (f32*)arg1, (f32*)arg0);
     return arg0;
 }
 
@@ -232,3 +232,10 @@ f32 func_0011EAD0(Vec3_0011EAD0* source, Vec3_0011EAD0* destination,
 }
 
 void func_0011F288(const f32* s,u8 a,u8* d) { d[0]=(u8)(s[0]*255.0f+0.5f); d[1]=(u8)(s[1]*255.0f+0.5f); d[2]=(u8)(s[2]*255.0f+0.5f); d[3]=a; }
+
+void func_0011DD48(s32 stride, s32 n, f32* src, f32* dst)
+{
+    for (s32 row=0; row<n; ++row)
+        for (s32 col=0; col<n; ++col)
+            dst[row + col*stride] = src[row*stride + col];
+}
