@@ -376,3 +376,13 @@ void func_0023C878(char* self)
         }
     }
 }
+
+
+Vector_0023D480 func_0023ED38(char* self)
+{
+    char* item = *(char**)(self + 0xD8);
+    if (item == 0) {
+        return *(Vector_0023D480*)&D_00317560;
+    }
+    return *(Vector_0023D480*)(item + 0x80);
+}
