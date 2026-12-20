@@ -451,3 +451,11 @@ s32 func_00169150(State_169150* self, s32 value)
     }
     return 0;
 }
+
+typedef long long Quad_00168330 __attribute__((vector_size(16)));
+extern void func_00168358(u8*, s32, Quad_00168330);
+void func_00168330(u8* self, Quad_00168330 value)
+{
+    *(Quad_00168330*)(self + 0x430) = value;
+    func_00168358(self, *(s32*)(self + 0x420), value);
+}
