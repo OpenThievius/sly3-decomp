@@ -372,3 +372,19 @@ void func_00283278(s32 self, s32 a, s32 b, s32 c, s32 d, s32 e, f32 value)
         *(s32*)(address + 20) = e;
     }
 }
+
+extern s32 D_00468D30;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+s32 func_002835D0(u8* self)
+{
+    s32 local[4];
+    if (*(s32*)(self + 0xB0)) {
+        func_002BC010(local, (s32)(self + 0xB0), &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        return result;
+    }
+    return 0;
+}
