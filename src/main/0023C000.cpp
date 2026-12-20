@@ -493,3 +493,20 @@ void func_0023C8F8(char* self)
     }
     func_002BE8D0(scratch, 2);
 }
+
+char* func_0023FBE8(char* self, s32 type)
+{
+    for (s32 index = 0; index < *(s32*)(self + 0x40); ++index) {
+        char* region = *(char**)(self + 0x44) + index * 0x100;
+        if (type == -1 || type == *(s32*)(region + 0x9C)) {
+            char* node = *(char**)(region + 0x90);
+            while (node != 0) {
+                if (*(s32*)node == 2) {
+                    return node;
+                }
+                node = *(char**)(node + 0x10);
+            }
+        }
+    }
+    return 0;
+}
