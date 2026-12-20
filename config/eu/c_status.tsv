@@ -2533,7 +2533,7 @@ func_001DA858	func_001DAC18	match
 func_001DA860	func_001DAC20	match
 func_001DA8A8	func_001DAC68	match
 func_001DA9E0	func_001DADA0	match
-func_001DAA00	func_001DADC0	differs
+func_001DAA00	func_001DADC0	differs	US 8 bytes, PAL 152 bytes; pairing order-size
 func_001DAC88	func_001DB100	match
 func_001DB1B0	func_001DB628	match
 func_001DB218	func_001DB690	match
