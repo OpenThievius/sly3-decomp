@@ -310,3 +310,32 @@ s32 func_00271448(u8* dst, u8* format, ...)
     char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
     return func_002713D0(dst, format, args);
 }
+
+s32 func_00271490(u8* dst, u32 capacity, void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A210(context, dst, capacity, 0);
+    s32 length = func_00271008(context, format, args);
+    if ((u32)length >= capacity) {
+        length = -1;
+        dst[capacity - 1] = 0;
+    } else {
+        dst[length] = 0;
+    }
+    func_0025A288(context, 2);
+    return length;
+}
+
+s32 func_00271530(u8* dst, u32 capacity, void* format, ...)
+{
+    // Five 64-bit argument slots follow the three named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 5 * sizeof(u64);
+    return func_00271490(dst, capacity, format, args);
+}
+
+s32 func_002715B0(u8* dst, void* format, ...)
+{
+    // Six 64-bit argument slots follow the two named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
+    return func_00271570(dst, (s32)format, (s32)args);
+}
