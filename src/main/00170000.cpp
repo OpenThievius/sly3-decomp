@@ -662,3 +662,21 @@ void func_00172BA8(State_172BA8* self, s32 id)
     }
     self->node = 0;
 }
+
+extern void func_0016F2B0(void*, s32);
+extern void func_00258A10(void*, void*);
+void func_00172C30(State_172BA8* self, s32 id)
+{
+    if (id == -1) return;
+    Node_172BA8* node = (Node_172BA8*)func_00172A90((void*)self, id);
+    if (node && node != self->node)
+    {
+        if (self->node) func_00172BA8(self, self->node->id);
+        if (node && self->child)
+        {
+            func_0016F2B0(self->child, node->id);
+            func_00258A10((u8*)node + 0x30, self->child + 0x50);
+        }
+        self->node = node;
+    }
+}
