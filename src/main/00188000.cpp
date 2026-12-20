@@ -330,3 +330,23 @@ s32 func_00189008(Items_189008* self)
     } while (result && i < count);
     return result;
 }
+
+extern s32 D_00468D30;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+s32 func_00188A38(u8* self)
+{
+    s32 value = *(s32*)(self + 0x44);
+    if (value == -1) {
+        s32* field = (s32*)(self + 0xE0);
+        if (*field) {
+            s32 local[4];
+            func_002BC010(local, (s32)field, &D_00468D30);
+            s32 result = local[1];
+            func_0012BC20(local);
+            return result;
+        }
+    }
+    return value >= 2;
+}
