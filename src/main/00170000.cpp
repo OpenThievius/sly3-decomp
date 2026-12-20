@@ -725,3 +725,18 @@ void func_00173950(State_173950* self)
     if (duration >= 0.0f && self->time + duration < D_0036BB98)
         func_001739A8(self);
 }
+
+struct State_173280 { u8 pad[0x48]; s32 mode; u8* handle; void* current; void* pending; };
+extern void func_001B7268(u8*, s32, s32, s32, f32);
+void func_00173280(void* ptr, s32 mode)
+{
+    State_173280* self = (State_173280*)ptr;
+    if (mode == self->mode) return;
+    self->mode = mode;
+    switch (mode)
+    {
+    case 0: func_001B7268(self->handle + 0x320, 0x10, 0, 0, 1.0f); break;
+    case 1: func_00172E60((S_00172E60*)self, self->pending); break;
+    case -1: self->pending = 0; break;
+    }
+}
