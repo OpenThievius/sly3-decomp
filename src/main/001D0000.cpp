@@ -41,7 +41,16 @@ extern void func_00271448(u8*, u8*, u8*, u8*, s32);
 extern void func_00271448(u8*, u8*, s32, s32);
 extern u8 D_00468D30[];
 extern void func_00271448(u8*, u8*, void*);
-extern u8 D_00375290[];
+struct ResourceState_75290
+{
+    u8 pad[8];
+    s32 state;
+    u8 reserved[0x13950 - 12];
+    s32 current;
+    u32 unused;
+    s32 next;
+};
+extern ResourceState_75290 D_00375290;
 extern u8 D_004BC268[];
 extern s32 func_001CFDF8(u8*);
 extern void* func_0025E6D0(u8*);
@@ -236,7 +245,7 @@ void func_001D1BF0(u8* output)
     func_00271730(output, buffer);
 }
 #else
-void func_001D1BF0(u8* a0) { if (func_0021DD30(D_0046FC30)) return; u8* s = func_001CFDF8(D_00375290) ? D_004BC268 : D_00468D30; u8* base = (u8*)&D_00475480; void* v = func_0025E198(s); void* w = func_00222410(v); void* r = func_00150630(base, w); func_00271730(a0, r); func_00271828(a0, D_00323DB0); u8* fmt = D_00323DB8; void* r2 = func_0025E6D0(s); u8 buf[0x20]; func_00271448(buf, fmt, r2); func_00271828(a0, buf); }
+void func_001D1BF0(u8* a0) { if (func_0021DD30(D_0046FC30)) return; u8* s = func_001CFDF8((u8*)&D_00375290) ? D_004BC268 : D_00468D30; u8* base = (u8*)&D_00475480; void* v = func_0025E198(s); void* w = func_00222410(v); void* r = func_00150630(base, w); func_00271730(a0, r); func_00271828(a0, D_00323DB0); u8* fmt = D_00323DB8; void* r2 = func_0025E6D0(s); u8 buf[0x20]; func_00271448(buf, fmt, r2); func_00271828(a0, buf); }
 #endif
 void* func_001D2080(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x6A5; *(void**)(s+0xC)=&D_0035C830; func_0021EBA8(s); return s; }
 void* func_001D24D0(Packed64* a, void* src) { Packed64 local = *a; void* p = func_001D2470(&local); if (p) func_001D2898(p, src, *(u32*)a); return p; }
@@ -261,6 +270,99 @@ s32 func_001D0058(s32 a0, s32 a1, s32 a2)
 
 extern void func_001D0BD0(void*);
 extern u8 D_0035C8B0[];
+struct ResourceState_751D0
+{
+    u8 pad[0x58];
+    s32 state;
+    s32 unused;
+    s32 mode;
+};
+extern ResourceState_751D0 D_003751D0;
+extern s32 D_00479630;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+extern void func_001CFD80(void*);
+void func_001D0C08(void*, s32);
+
+extern s32 D_004794EC;
+extern void func_0021D010(s32, s32);
+extern void func_0018AB08(void*);
+void func_001D1648(void);
+
+struct ResourceResult_1D1568 { s32 tag; f32 value; s32 extra[2]; };
+
+void func_001D1568(s32* self)
+{
+    if (D_00375290.state == 6 && D_003751D0.state == 1)
+    {
+        u8* slot = (u8*)&D_00375290 + 0x24 + self[2] * 0x6864;
+        ResourceResult_1D1568 result;
+        func_002BC010(&result, D_004794EC, slot);
+        f32 value = result.value;
+        func_0012BC20(&result);
+        D_00375290.current = (s32)slot;
+        if (value == 0.0f)
+        {
+            func_0021D010((s32)slot, 1);
+            func_0018AB08((void*)D_00375290.current);
+            return;
+        }
+        func_0018AB08(slot);
+    }
+    if (self)
+        self[7] |= 2;
+}
+
+void func_001D1648(void)
+{
+    if (D_00375290.state == 6 && D_003751D0.state == 1)
+    {
+        D_003751D0.mode = 2;
+        D_00375290.current = D_00375290.next;
+        s32 scratch[4];
+        func_002BC010(scratch, D_00479630, D_00468D30);
+        s32 result = scratch[1];
+        func_0012BC20(scratch);
+#ifdef SLY3_PAL
+        const s32 complete = 0x2D;
+        const s32 retry = 0x24;
+#else
+        const s32 complete = 0x2F;
+        const s32 retry = 0x26;
+#endif
+        if (result == 0)
+            func_001D0C08(&D_003751D0, complete);
+        else
+        {
+            func_001D0C08(&D_003751D0, retry);
+            func_001CFD80(&D_00375290);
+        }
+    }
+}
+
+void func_001D1708(s32* self)
+{
+    if (D_00375290.state == 6 && D_003751D0.state == 1)
+    {
+        u8* slot = (u8*)&D_00375290 + 0x24 + self[2] * 0x6864;
+        ResourceResult_1D1568 result;
+        func_002BC010(&result, D_004794EC, slot);
+        f32 value = result.value;
+        func_0012BC20(&result);
+        D_00375290.next = (s32)slot;
+        if (value == 0.0f)
+            func_001D1648();
+        else
+#ifdef SLY3_PAL
+            func_001D0C08(&D_003751D0, 0x26);
+#else
+            func_001D0C08(&D_003751D0, 0x28);
+#endif
+    }
+    if (self)
+        self[7] |= 2;
+}
+
 extern void func_001CFB40(s32, s32, u8*);
 s32 func_001D09C8(s32, s32, s32, s32);
 s32 func_001D0860(s32*, s32, s32, s32);
@@ -733,7 +835,7 @@ void func_001D0D30(State_1D0D30* self, s32 mode)
                 self->mode = mode;
             else
             {
-                ((Global_1D0D30*)D_00375290)->value = 0;
+                ((Global_1D0D30*)&D_00375290)->value = 0;
                 self->mode = mode;
             }
         }
