@@ -779,3 +779,15 @@ Init_0012B160* func_0012B648(Init_0012B160* self, Data_0012B160* source)
     self->entry->data = *source;
     return self;
 }
+
+void* func_0012BAE8(u8* self, u8* source)
+{
+    if (*(s16*)source == 0x14) {
+        func_0012AF00(self, source);
+    } else {
+        f32 value = (f32)*(s32*)(source + 4);
+        *(s16*)self = 0x14;
+        *(f32*)(self + 4) = value;
+    }
+    return self;
+}
