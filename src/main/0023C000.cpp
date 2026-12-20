@@ -510,3 +510,28 @@ char* func_0023FBE8(char* self, s32 type)
     }
     return 0;
 }
+
+extern s32 func_0028EFD8(s32);
+extern Vector_0023D480 func_0028E990(s32, s32, Vector_0023D480);
+
+Vector_0023D480 func_0023D888(char* self)
+{
+    char* state = *(char**)(self + 0x48);
+    if (func_0028EFD8(*(s16*)(state + 0x98))) {
+        state = *(char**)(self + 0x48);
+        return func_0028E990(*(s32*)(state + 0xA0), *(s32*)(self + 0x50),
+                             *(Vector_0023D480*)(state + 0xB0));
+    }
+    return *(Vector_0023D480*)&D_00317560;
+}
+
+Vector_0023D480 func_0023D8E0(char* self)
+{
+    char* state = *(char**)(self + 0x4C);
+    if (func_0028EFD8(*(s16*)(state + 0x98))) {
+        state = *(char**)(self + 0x4C);
+        return func_0028E990(*(s32*)(state + 0xA0), *(s32*)(self + 0x50),
+                             *(Vector_0023D480*)(state + 0xB0));
+    }
+    return *(Vector_0023D480*)&D_00317560;
+}
