@@ -451,3 +451,36 @@ void* func_001D25B0(void* request)
     D_00388C48 = address;
     return (void*)address;
 }
+
+extern void func_00292034(void*, s32, u32);
+
+void* func_001D2670(Packed64* request)
+{
+    Packed64 local = *request;
+    void* result = func_001D25B0(&local);
+    if (result) func_00292034(result, 0, *(u32*)request);
+    return result;
+}
+
+extern s32 D_00388C44;
+
+void* func_001D2470(void* request)
+{
+    s32* fields = (s32*)request;
+    if (!fields[0]) return 0;
+    func_001D2468(fields[0]);
+    s32 alignment = fields[1];
+    s32 address = D_00388C44;
+    address += alignment - 1;
+    address &= -alignment;
+    D_00388C44 = address + fields[0];
+    return (void*)address;
+}
+
+void* func_001D2538(Packed64* request)
+{
+    Packed64 local = *request;
+    void* result = func_001D2470(&local);
+    if (result) func_00292034(result, 0, *(u32*)request);
+    return result;
+}
