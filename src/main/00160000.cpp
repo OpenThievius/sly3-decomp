@@ -440,3 +440,16 @@ void func_001636B0(void* self)
 }
 
 void func_00162108(u8* p) { *(s32*)(p+8)=-1; *(f32*)(p+0x24)=1.0f; *(f32*)(p+0x20)=0.5f; *(f32*)(p+0x18)=3000.0f; *(f32*)(p+0x1C)=4000.0f; }
+
+extern void func_00162698(void*, s32);
+extern s32 D_00370AC0;
+void func_00161C60(u8* self, s32 state) {
+    s32 old = *(s32*)(self + 0x18B0);
+    if (old == state) return;
+    if (old == 0x33) func_00162698(self + 0x1884, -1);
+    *(s32*)(self + 0x18B0) = state;
+    if (state == 0x33) {
+        *(s32*)(self + 0x1884) = D_00370AC0;
+        func_00162698(self + 0x1884, 0);
+    }
+}
