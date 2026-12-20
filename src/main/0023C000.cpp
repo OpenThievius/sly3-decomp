@@ -386,3 +386,39 @@ Vector_0023D480 func_0023ED38(char* self)
     }
     return *(Vector_0023D480*)(item + 0x80);
 }
+extern s32 func_0028F068(s32, s32, s32);
+extern void func_0023E9D0(void*, void*, s32, void*);
+extern void func_0023EA88(void*);
+extern void func_00241F00(void*, s32);
+
+void func_0023EBF8(char* self, s32 value)
+{
+    if (*(char**)(self + 0xD8) != 0) {
+        char* state = *(char**)(self + 0x48);
+        if (*(s32*)(state + 0x90) == 0 && *(s16*)(state + 0x98) != 2) {
+            func_0028F068((s32)self, (s32)state, 1);
+        }
+        char* item = *(char**)(self + 0xD8);
+        func_0023E9D0(self, state, value, item + 0xB0);
+        func_0023EA88(self);
+        if (*(s32*)(*(char**)(self + 0xD8) + 0xC0) != 3) {
+            func_00241F00(self, 0);
+        }
+    }
+}
+
+void func_0023EC98(char* self, s32 value)
+{
+    if (*(char**)(self + 0xD8) != 0) {
+        char* state = *(char**)(self + 0x4C);
+        if (*(s32*)(state + 0x90) == 0 && *(s16*)(state + 0x98) != 2) {
+            func_0028F068((s32)self, (s32)state, 1);
+        }
+        char* item = *(char**)(self + 0xD8);
+        func_0023E9D0(self, state, value, item + 0x90);
+        func_0023EA88(self);
+        if (*(s32*)(*(char**)(self + 0xD8) + 0xA0) != 3) {
+            func_00241F00(self, 0);
+        }
+    }
+}
