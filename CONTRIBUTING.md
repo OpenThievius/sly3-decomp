@@ -8,7 +8,7 @@ of the same maintainers, as sly1-decomp's does. The short version:
 1. **Set up** your own disc, the Python tools and the compiler ([README](README.md#quick-start),
    [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)).
 2. **Reserve** what you will work on in the pinned
-   [Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/1) issue.
+   [Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/14) issue.
 3. **Match** functions ([docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md)), or pick something
    from [docs/ROADMAP.md](docs/ROADMAP.md).
 4. **Check** with `python3 -m unittest discover -s tests` and `python3 tests/check_repository.py`,

@@ -69,7 +69,7 @@ Every tool takes `--version us|eu` where it makes sense, and reads its paths fro
 ## Coordinating work
 
 Matching work is coordinated in the pinned
-[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/1) issue, as in
+[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/14) issue, as in
 sly1-decomp. It is a noticeboard, not a task queue or a record of finished work: `master` is
 authoritative.
 

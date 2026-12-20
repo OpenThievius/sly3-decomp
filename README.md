@@ -92,7 +92,7 @@ For more detail:
 Contributions are warmly welcome: matching functions, researching the game's data formats, or improving the tools and documentation.
 
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) first: they hold the rules, above all that everything is derived from the retail executable and nothing proprietary enters the repository.
-- Reserve what you work on in the pinned **[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/1)** issue.
+- Reserve what you work on in the pinned **[Contributor coordination](https://github.com/OpenThievius/sly3-decomp/issues/14)** issue.
 - `python3 tools/todo.py --max-size 400` lists small functions to start with.
 - Before a commit, run `python3 -m unittest discover -s tests` and `python3 tests/check_repository.py`.
 - Join our **[Discord community](https://discord.gg/58HZCCvxHh)** to discuss progress, ask questions and collaborate.
