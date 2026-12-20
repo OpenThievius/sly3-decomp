@@ -339,3 +339,18 @@ s32 func_002715B0(u8* dst, void* format, ...)
     char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
     return func_00271570(dst, (s32)format, (s32)args);
 }
+
+extern s32 func_00293590(void*);
+extern void func_002936E0(s32);
+
+void func_00271BB8(s32* self)
+{
+    s32 generation = func_00293590(self);
+    if (generation != self[1]) {
+        func_002936E0(self[2]);
+        self[1] = generation;
+        self[0] = 1;
+    } else {
+        ++self[0];
+    }
+}
