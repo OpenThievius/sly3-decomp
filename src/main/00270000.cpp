@@ -247,3 +247,11 @@ u16* func_002717E0(u16* dst,const u8* src)
     *cursor=0;
     return dst;
 }
+
+extern s32 func_002710E8(u8*, s32, s32, s32);
+s32 func_00271570(u8* self, s32 first, s32 second)
+{
+    s32 index = func_002710E8(self, -1, first, second);
+    ((u16*)self)[index] = 0;
+    return index;
+}
