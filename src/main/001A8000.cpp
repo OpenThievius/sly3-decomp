@@ -211,3 +211,24 @@ void func_001A9960(u8* self, f32 value)
     u8* destination = self + 0x1C;
     *(f32*)(destination + offset) = now;
 }
+
+typedef long long Quad_001AA250 __attribute__((vector_size(16)));
+extern void func_00152448(void*);
+extern s32 func_001C8970(void*, s32, s32*, s32);
+extern s32 D_00345140;
+struct Segment_001AA250 {
+    union {
+        Quad_001AA250 quad;
+        struct { s32 a, b; f32 c; s32 d; } fields;
+    };
+};
+void func_001AA250(u8* self)
+{
+    func_00152448(self);
+    Segment_001AA250* segment = (Segment_001AA250*)(self + 0x250);
+    segment->fields.a = 0;
+    segment->fields.c = -75.0f;
+    segment->fields.b = 0;
+    ((Segment_001AA250*)(self + 0x260))->quad = segment->quad;
+    func_001C8970(self, 0x6A, &D_00345140, 0);
+}
