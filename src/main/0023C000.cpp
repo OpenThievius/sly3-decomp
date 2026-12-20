@@ -535,3 +535,31 @@ Vector_0023D480 func_0023D8E0(char* self)
     }
     return *(Vector_0023D480*)&D_00317560;
 }
+
+extern void func_0011D558(void*, void*, void*);
+extern void func_0023DF78(char*);
+
+void func_0023D028(char* self, void* value)
+{
+    Vector_0023D480 buffer[4];
+    char* destination = *(char**)(self + 0x44);
+    func_0011D558(buffer, value, destination);
+    *(Vector_0023D480*)(destination + 0x00) = buffer[0];
+    *(Vector_0023D480*)(destination + 0x10) = buffer[1];
+    *(Vector_0023D480*)(destination + 0x20) = buffer[2];
+    *(Vector_0023D480*)(destination + 0x30) = buffer[3];
+    char* registry = (char*)&D_00475480;
+    s32 generation = ++*(s32*)(registry + 0x44F4);
+    *(s32*)(*(char**)(self + 0x44) + 0xA4) = generation;
+    char* table = *(char**)(self + 0xC);
+    void (*update)(char*) = *(void (**)(char*))(table + 0xA4);
+    update(self + *(s16*)(table + 0xA0));
+    func_0023C8F8(self);
+    func_0023DF78(self);
+    if (*(char**)(self + 0x48) != 0) {
+        func_0028F260(self, *(void**)(self + 0x48));
+    }
+    if (*(char**)(self + 0x4C) != 0) {
+        func_0028F260(self, *(void**)(self + 0x4C));
+    }
+}
