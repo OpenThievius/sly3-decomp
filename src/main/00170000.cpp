@@ -740,3 +740,24 @@ void func_00173280(void* ptr, s32 mode)
     case -1: self->pending = 0; break;
     }
 }
+
+struct Event_173308 { State_001733C8* payload; u8 pad[4]; s32 kind; u8 padC[8]; s32 value; };
+struct Payload_173308 { u8 pad[0x14]; s32 value; };
+struct State_173308 { u8 pad[0x48]; s32 mode; };
+extern s32 func_001733C8(State_001733C8*);
+extern void func_00173280(void*, s32);
+void func_00173308(State_173308* self, s32 event, Event_173308* arg)
+{
+    if (event != 4) {
+        if (event == 10) {
+            Payload_173308* payload = (Payload_173308*)arg->payload;
+            if (payload->value == func_001733C8((State_001733C8*)self)) {
+                if (arg->kind == 0x757 && self->mode == 0)
+                    func_00173280(self, 1);
+            }
+        }
+    } else {
+        if (arg->value == func_001733C8((State_001733C8*)self))
+            func_00173280(self, -1);
+    }
+}
