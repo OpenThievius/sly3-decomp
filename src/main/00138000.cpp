@@ -544,3 +544,24 @@ s32 func_00139A40(s32 value)
     if ((value & 0x300000) == 0) value |= 0x300000;
     return value;
 }
+
+struct Node_0013BD00 { void* key; s32 references; Node_0013BD00* next; };
+struct Pool_0013BD00 { u32 pad[2]; Node_0013BD00* head; };
+extern u8 D_004798D0[];
+extern void* func_0011E118(u8*);
+void func_0013BD00(Pool_0013BD00* self, void* key)
+{
+    Node_0013BD00* node = self->head;
+    while (node != 0) {
+        if (node->key == key) {
+            node->references++;
+            return;
+        }
+        node = node->next;
+    }
+    node = (Node_0013BD00*)func_0011E118(D_004798D0);
+    node->key = key;
+    node->references = 1;
+    node->next = self->head;
+    self->head = node;
+}

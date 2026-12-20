@@ -808,3 +808,14 @@ void* func_001290B0(void* self, u8* list, void* context)
     func_0012BC20(&stack);
     return self;
 }
+
+Init_0012B560* func_0012AFA0(Init_0012B560* self, Quad_0012B008 value)
+{
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    *(Quad_0012B008*)&self->entry->data = value;
+    return self;
+}
