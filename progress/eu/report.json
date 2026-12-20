@@ -1,15 +1,15 @@
 {
  "measures": {
-  "fuzzy_match_percent": 14.130853379164952,
+  "fuzzy_match_percent": 14.14273673740199,
   "total_code": "1817668",
-  "matched_code": "256852",
-  "matched_code_percent": 14.130853379164952,
+  "matched_code": "257068",
+  "matched_code_percent": 14.14273673740199,
   "total_data": "700140",
   "matched_data": "0",
   "matched_data_percent": 0.0,
   "total_functions": 8918,
-  "matched_functions": 4166,
-  "matched_functions_percent": 46.7145099798161,
+  "matched_functions": 4168,
+  "matched_functions_percent": 46.7369365328549,
   "complete_code": "0",
   "complete_code_percent": 0.0,
   "complete_data": "0",
@@ -77680,22 +77680,23 @@
     "complete": false,
     "progress_categories": [
      "lib"
-    ]
+    ],
+    "source_path": "src/lib/002B0000.cpp"
    }
   },
   {
    "name": "lib/002B4000",
    "measures": {
-    "fuzzy_match_percent": 64.11582213029989,
+    "fuzzy_match_percent": 65.511892450879,
     "total_code": "15472",
-    "matched_code": "9920",
-    "matched_code_percent": 64.11582213029989,
+    "matched_code": "10136",
+    "matched_code_percent": 65.511892450879,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 203,
-    "matched_functions": 177,
-    "matched_functions_percent": 87.19211822660098,
+    "matched_functions": 179,
+    "matched_functions_percent": 88.17733990147784,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
@@ -77752,7 +77753,7 @@
     {
      "name": "func_002B4558",
      "size": "108",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "1168",
      "metadata": {
       "virtual_address": "2835800"
@@ -77788,7 +77789,7 @@
     {
      "name": "func_002B4918",
      "size": "108",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "2128",
      "metadata": {
       "virtual_address": "2836760"
@@ -83808,16 +83809,16 @@
    "id": "lib",
    "name": "Libraries",
    "measures": {
-    "fuzzy_match_percent": 13.787186581730047,
+    "fuzzy_match_percent": 13.90300924436437,
     "total_code": "186492",
-    "matched_code": "25712",
-    "matched_code_percent": 13.787186581730047,
+    "matched_code": "25928",
+    "matched_code_percent": 13.90300924436437,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 1298,
-    "matched_functions": 570,
-    "matched_functions_percent": 43.91371340523883,
+    "matched_functions": 572,
+    "matched_functions_percent": 44.067796610169495,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
