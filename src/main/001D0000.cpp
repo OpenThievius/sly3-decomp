@@ -539,3 +539,18 @@ void func_001D2C90(State_1D2C90* self)
     }
     func_001D2ED0(self, 0);
 }
+
+extern s32 D_00388C4C;
+extern u8 D_004F300F[];
+extern u32 D_004D3000;
+extern void func_00271B80(s32*);
+
+void func_001D23F8()
+{
+    s32 base = (s32)D_004F300F & -16;
+    D_00388C40 = D_00388C44 = base;
+    D_00388C48 = D_00388C4C = 0x2000000;
+    D_00388C5C = -1;
+    func_00271B80(D_00388C50);
+    D_004D3000 = 0x1234ABCD;
+}
