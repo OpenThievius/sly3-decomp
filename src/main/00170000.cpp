@@ -631,3 +631,34 @@ void func_00171DD8(u8* self, f32 value)
         **(f32**)(target + 0xAC) = result;
     }
 }
+
+struct Node_172BA8 { u8 pad[0xE0]; s32 id; };
+struct State_172BA8
+{
+    u8 pad[0x40];
+    u8* child;
+    u8 pad44[0xC];
+    void* current;
+    s32 pending;
+    Node_172BA8* node;
+};
+extern void func_00183668(s32);
+extern void func_002589D0(u8*);
+extern void func_0016F120(void*);
+void func_00172BA8(State_172BA8* self, s32 id)
+{
+    if (!self->node || id != self->node->id)
+        return;
+    if (self->current || self->pending)
+    {
+        func_00172E60((S_00172E60*)self, (void*)0);
+        self->pending = 0;
+    }
+    func_00183668(0);
+    if (self->child)
+    {
+        func_002589D0((u8*)self->node + 0x30);
+        func_0016F120(self->child);
+    }
+    self->node = 0;
+}
