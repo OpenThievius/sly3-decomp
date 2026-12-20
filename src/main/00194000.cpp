@@ -292,3 +292,13 @@ void func_001979B8(u8* self)
         } while (*(s32*)(self + 0x38));
     }
 }
+
+void func_001973B8(u8* self, s32 first, s32 second, s32 third,
+                   s32 fourth, s32 flag)
+{
+    u8* record = (u8*)func_00197628((s32)self, 6, first);
+    *(s32*)(record + 8) = second;
+    *(s32*)(record + 0xC) = third;
+    *(s32*)(record + 0x10) = fourth;
+    *(s32*)(record + 0x14) = !flag;
+}
