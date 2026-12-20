@@ -49,6 +49,7 @@ src/main/001C8000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00230000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00244000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00250000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/lib/002B0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/lib/002B4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/lib/002B8000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/lib/002BC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
