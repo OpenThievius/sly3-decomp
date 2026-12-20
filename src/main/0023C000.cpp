@@ -6,7 +6,7 @@ extern s32 D_00475480;
 s32 func_0018FE80(s32);
 s32 func_0018FF30(s32);
 s32 func_0011B028(s32 *, void *);
-s32 func_0023DCF0();
+void func_0023DCF0(char*);
 extern s32 D_00479950;
 void func_0023C4D0(void);
 
@@ -29,7 +29,7 @@ s32 func_0023CFB8(char* self)
 
 void func_0023DEA0(char *self)
 {
-    s32 target = func_0023DCF0();
+    func_0023DCF0(self);
     char *node = *(char **)(self + 0xDC);
     if (node != 0) {
         s64 flags = *(s64 *)(node + 0x70);
@@ -239,4 +239,32 @@ ValueEntry_0023FDE8* func_0023FDE8(Table_0023FDE8* self, s32 key) {
         if (entry->key == key) return self->values + i;
     }
     return 0;
+}
+
+extern void func_0028F260(void*, void*);
+
+void func_0023E228(char* self)
+{
+    if (*(void**)(self + 0xDC) == 0)
+        return;
+    char* table = *(char**)(self + 0xC);
+    typedef void (*Update)(void*, s32);
+    Update update = *(Update*)(table + 0x19C);
+    update(self + *(s16*)(table + 0x198), 4);
+    if (*(void**)(self + 0xD8) != 0) {
+        func_0028F260(self, *(void**)(self + 0x48));
+        func_0028F260(self, *(void**)(self + 0x4C));
+    }
+}
+
+void func_0023DCF0(char* self)
+{
+    char* state = *(char**)(self + 0xDC);
+    if (state != 0) {
+        u64 flags = *(u64*)(state + 0x70);
+        if ((flags & 1UL) == 1UL) {
+            *(u64*)(state + 0x70) = flags & ~(u64)1;
+            func_0011B028((s32*)D_00479944, *(void**)(self + 0xDC));
+        }
+    }
 }
