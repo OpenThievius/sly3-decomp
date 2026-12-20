@@ -84,3 +84,4 @@ src/main/001B0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00260000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00270000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00120000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00254000.cpp	-Os -G0 -fno-exceptions -fno-rtti

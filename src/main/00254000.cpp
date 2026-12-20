@@ -382,3 +382,20 @@ struct __attribute__((packed)) Tail_257E98 { u64 x; };
 struct State_257E98 { u8 pad[0x16F0]; Q_257E98 a,b,c; Tail_257E98 d; };
 void func_00257E98(State_257E98* self, Q_257E98 a, Q_257E98 b, Q_257E98 c, const Tail_257E98* d)
 { self->a = a; self->b = b; self->c = c; self->d = *d; }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+struct SearchList_2562D8 { u8 pad[0x28]; s32 count; s32 values[32]; };
+int func_002562D8(int* raw, int value)
+{
+    SearchList_2562D8* self = (SearchList_2562D8*)raw;
+    s32 count = self->count;
+    s32 i = 0;
+    while (i < count)
+    {
+        if (value == self->values[i])
+            return i;
+        i++;
+    }
+    return -1;
+}
