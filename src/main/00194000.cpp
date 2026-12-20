@@ -243,3 +243,12 @@ void func_00195688(void)
 
 struct __attribute__((aligned(16))) Quad_195168 {s32 x[4];}; extern Quad_195168 D_00317560; extern void func_0027E2E8(void*,void*);
 void func_00195168(u8* p,void* arg,f32 v){*(Quad_195168*)(p+0x90)=D_00317560; *(f32*)(p+0x9C)=v; func_0027E2E8(arg,p+0x90);}
+
+extern void* func_001961D0(void*, s32);
+extern void func_00196298(void*, void*);
+void func_00196228(void* self, s32 value)
+{
+    *(s32*)self = value;
+    void* table = func_001961D0(self, value);
+    func_00196298(self, table);
+}
