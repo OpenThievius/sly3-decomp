@@ -156,3 +156,26 @@ void func_00253AA8(u8* self)
     if (*(u64*)(self + 0x28) & (1UL << 59))
         func_00253AE0(self);
 }
+
+struct __attribute__((packed)) Copy_002533C0
+{
+    u64 first;
+    u64 second;
+};
+
+extern void func_00253190(Copy_002533C0*);
+
+void func_002533C0(void* self)
+{
+    Copy_002533C0 value = *(Copy_002533C0*)((u8*)self + 0x2F4);
+    func_00253190(&value);
+}
+
+extern void func_001F18D0(void*);
+
+void func_00252DE0(void* self, Copy_002533C0* source)
+{
+    Copy_002533C0 value = *source;
+    *(Copy_002533C0*)((u8*)self + 0x2F4) = value;
+    func_001F18D0(self);
+}
