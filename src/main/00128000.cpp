@@ -614,3 +614,51 @@ void* func_0012AF00(void* destination, void* source)
     func_0012BB38(dst);
     return dst;
 }
+
+struct __attribute__((aligned(16))) Block_0012B560
+{
+    u64 first;
+    u64 second;
+};
+
+struct Entry_0012B560
+{
+    Block_0012B560 data;
+    u32 count;
+};
+
+struct Init_0012B560
+{
+    u16 kind;
+    u16 pad2;
+    Entry_0012B560* entry;
+};
+
+extern u8 D_004D2F58[];
+extern void* func_0011E118(u8*);
+
+Init_0012B560* func_0012B560(Init_0012B560* self, Block_0012B560* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1A;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F58);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+extern u8 D_004D2F28[];
+
+Init_0012B560* func_0012B400(Init_0012B560* self, Block_0012B560* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
