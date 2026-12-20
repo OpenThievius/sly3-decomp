@@ -416,6 +416,19 @@ def aligned_shapes(ours, retail, minimum=8):
             yield x * 4, y * 4, length
 
 
+def aligned_words(ours, retail, minimum=3):
+    """Find identical instruction words even when scheduling shifts their offsets."""
+    def words(code):
+        return [code[i:i + 4] for i in range(0, len(code) - 3, 4)]
+
+    if minimum < 1:
+        raise ValueError("minimum must be positive")
+    matcher = difflib.SequenceMatcher(None, words(ours), words(retail), autojunk=False)
+    for x, y, length in matcher.get_matching_blocks():
+        if length >= minimum:
+            yield x * 4, y * 4, length
+
+
 def disassembly_window(result, ours_offset, retail_offset, count):
     """Select independent instruction windows from the two disassemblies."""
     if min(ours_offset, retail_offset) < 0 or ours_offset % 4 or retail_offset % 4 or count < 1:
@@ -487,6 +500,8 @@ def main(argv=None):
                         help="compare stack accesses relative to the incoming stack pointer")
     parser.add_argument("--align", action="store_true",
                         help="show long runs of similar instruction shapes at shifted offsets")
+    parser.add_argument("--word-align", action="store_true",
+                        help="show runs of identical instruction words at shifted offsets")
     parser.add_argument("--window", nargs=3, type=lambda s: int(s, 0), metavar=("OURS", "RETAIL", "COUNT"),
                         help="compare independent word-aligned byte offsets for COUNT instructions")
     args = parser.parse_args(argv)
@@ -527,6 +542,10 @@ def main(argv=None):
         if args.align and "ours" in r and r["status"] != "ERROR":
             print("  opcode-shape runs (minimum 8 instructions; operands ignored):")
             for ours, retail, length in aligned_shapes(r["ours"], r["retail"]):
+                print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
+        if args.word_align and "ours" in r and r["status"] != "ERROR":
+            print("  identical word runs (minimum 3 instructions):")
+            for ours, retail, length in aligned_words(r["ours"], r["retail"]):
                 print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
         if args.entry_stack and "ours" in r and r["status"] != "ERROR":
             a = entry_stack_profile(r["ours"])

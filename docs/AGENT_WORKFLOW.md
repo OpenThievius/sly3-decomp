@@ -273,6 +273,12 @@ these runs are navigation hints and may be coincidental.
 Frequent shapes are retained to find repetitive sequences. Alignment
 can take quadratic time on large, repetitive inputs.
 
+Use `--word-align --summary` to find runs of at least three identical
+instruction words, including operands, at different offsets. This can
+help locate a scheduling shift. Branch encodings may differ after a
+shift, and repeated words can align coincidentally. The listing does
+not change the byte-for-byte match result.
+
 Use `--window OURS RETAIL COUNT` to inspect independent byte offsets
 after locating a run with `--align`. Offsets must be word aligned.
 For example, `--window 0x20 0x24 12` shows twelve instructions from each
