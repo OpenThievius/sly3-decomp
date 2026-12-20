@@ -458,3 +458,27 @@ void* func_001276B8(void* self, void*, Input_1276B8* input)
     func_0012BC20(local);
     return self;
 }
+
+typedef long long Quad_00124E10 __attribute__((vector_size(16)));
+extern Quad_00124E10 func_0011D3C0(s32);
+extern void* func_0012AFA0(void*, Quad_00124E10);
+extern Quad_00124E10 func_001C9428(void*, s32, Quad_00124E10);
+void* func_00124E10(void* self, void* unused, S4* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    func_0012AFA0(local, func_0011D3C0(input->p));
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+struct Input_00126F08 { u32 pad; void* object; u32 pad8; s32 index; u32 pad10; Quad_00124E10* value; };
+void* func_00126F08(void* self, void* unused, Input_00126F08* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    Quad_00124E10 value = func_001C9428(input->object, input->index, *input->value);
+    func_0012AFA0(local, value);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}

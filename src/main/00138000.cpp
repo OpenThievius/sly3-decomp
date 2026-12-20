@@ -510,3 +510,26 @@ void func_00138DA0(u8* self)
     else
         func_0012F288(self);
 }
+
+void func_0013B590(s32 object, s32 arg1, s32 arg2)
+{
+    u8 storage[0x20];
+    s32* local = (s32*)(storage + 0x10);
+    *(s16*)storage = 0x15;
+    *(s32*)(storage + 4) = arg2 != 0;
+    func_0024AD00(local, object, arg1, (s32*)storage);
+    func_0012BC20(local);
+    func_0012BC20((s32*)storage);
+}
+
+typedef long long Quad_0013B7A8 __attribute__((vector_size(16)));
+extern void* func_0012AFA0(void*, Quad_0013B7A8);
+void func_0013B7A8(s32 object, s32 arg1, Quad_0013B7A8 value)
+{
+    u8 scratch[0x10] __attribute__((aligned(16)));
+    s32 local[4];
+    func_0012AFA0(scratch, value);
+    func_0024AD00(local, object, arg1, (s32*)scratch);
+    func_0012BC20(local);
+    func_0012BC20((s32*)scratch);
+}
