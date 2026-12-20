@@ -395,3 +395,18 @@ void func_0014DBB8(Table_0014DBB8* self, s32 key) {
     }
     self->current = self->entries;
 }
+
+struct Stream_0014F278 { u32 pad; u8* base; u32 pad8; u32 position; s32 remaining; };
+extern void func_00291E8C(void*, void*, s32);
+s32 func_0014F278(Stream_0014F278* self, s32 length, void* output)
+{
+    u8* base = self->base;
+    u32 position = self->position;
+    s32 count = self->remaining;
+    if (length < count)
+        count = length;
+    func_00291E8C(output, base + position, count);
+    self->position += count;
+    self->remaining -= count;
+    return count;
+}
