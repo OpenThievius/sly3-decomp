@@ -3250,8 +3250,11 @@ func_00241DC0	func_00242428	match
 func_00241DD8	func_00242440	match
 func_00241DF0	func_00242458	match
 func_00241FC0	func_00242628	match
+func_00242390	func_002429F8	match
 func_002423B8	func_00242A20	match
+func_002423F8	func_00242A60	match
 func_00242420	func_00242A88	match
+func_00242460	func_00242AC8	match
 func_00242488	func_00242AF0	match
 func_002424C8	func_00242B30	match
 func_002429A8	func_00243010	match
