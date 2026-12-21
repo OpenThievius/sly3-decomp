@@ -484,3 +484,37 @@ f32 func_0011EDB8(f32 value, f32 period)
     if (result < 0.0f) result += period;
     return result;
 }
+
+struct Pool_0011E118
+{
+    s32 stride;
+    s32 capacity;
+    s32 alignment;
+    u8* head;
+    s32 count;
+    u8* base;
+};
+struct Request_0011E118 { s32 size; s32 alignment; };
+extern void* func_001D2470(void*);
+extern void func_00292034(void*, s32, s32);
+void* func_0011E118(void* pointer)
+{
+    Pool_0011E118* self = (Pool_0011E118*)pointer;
+    if (!self->head) {
+        Request_0011E118 request;
+        request.size = self->capacity * self->stride;
+        request.alignment = self->alignment;
+        u8* base = (u8*)func_001D2470(&request);
+        s32 i = 1;
+        for (; i < self->capacity; ++i)
+            *(u8**)(base + (i - 1) * self->stride) = base + i * self->stride;
+        *(u8**)(base + (i - 1) * self->stride) = 0;
+        self->head = base;
+        self->base = base;
+    }
+    u8* result = self->head;
+    self->head = *(u8**)result;
+    func_00292034(result, 0, self->stride);
+    ++self->count;
+    return result;
+}
