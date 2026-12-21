@@ -38,6 +38,21 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tdaddu\t$4,$sp,$0\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n")
 
 
+    def test_gnu_conversion_encoding_mode(self):
+        source = "\tcvt.w.s\t$f0,$f1\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set mips2\n\tcvt.w.s\t$f0,$f1\n"
+                         "\t.set pop\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n")
+
+
+    def test_gnu_conversion_move_and_store(self):
+        source = "\tcvt.w.s\t$f0,$f0\n\tmfc1\t$2,$f0\n\t#nop\n\tsh\t$2,0($4)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set mips2\n\t.set noreorder\n"
+                         "\tcvt.w.s\t$f0,$f0\n\tmfc1\t$2,$f0\n\t#nop\n"
+                         "\tsh\t$2,0($4)\n\t.set pop\n")
+
+
 class RegionalDifferenceNoteTest(unittest.TestCase):
     def test_size_changes_preserve_existing_note(self):
         self.assertEqual(version_check.difference_note("rodata", 8, 152, "order-size"),

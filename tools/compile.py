@@ -85,9 +85,21 @@ def assembler_flags(flags):
 
 
 def gnu_assembly(text):
-    """Use the SN assembler's 64-bit move expansion with GNU as."""
-    return re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
+    """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
+    text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
                   r"\1daddu\t\2,\3,$0", text)
+    # SN accepts cvt.w.s for the R5900. GNU as requires a MIPS ISA
+    # that exposes the same encoding. Keep an immediately consumed move
+    # and store together to avoid GNU as inserting a coprocessor delay nop.
+    pattern = (r"(?m)^([ \t]*cvt\.w\.s[ \t]+[^\n]+)"
+               r"(\n[ \t]*mfc1[ \t]+[^\n]+(?:\n[ \t]*#[^\n]*)*"
+               r"\n[ \t]*(?:sb|sh|sw)[ \t]+[^\n]+)?")
+
+    def conversion(match):
+        mode = "\t.set noreorder\n" if match.group(2) else ""
+        return "\t.set push\n\t.set mips2\n" + mode + match.group(0) + "\n\t.set pop"
+
+    return re.sub(pattern, conversion, text)
 
 
 def tools():
