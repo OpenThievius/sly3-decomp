@@ -305,3 +305,15 @@ void func_001DA8A8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+s32 func_001D8FD8(void* self)
+{
+    u8* p = (u8*)self;
+    s32 result = 0;
+    if (*(s32*)(p + 0x3c) == 0) {
+        result = 1;
+        if (!(*(f32*)(p + 0xd0) < 0.0f))
+            result = 0;
+    }
+    return result;
+}
