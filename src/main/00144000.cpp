@@ -270,3 +270,23 @@ void func_00147178(u8* self)
     }
     *(s32*)(self + 0x340) = 0;
 }
+
+void func_00145E40(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x314)) {
+        u8* object = *(u8**)((u32)self + (i << 2) + 0x318);
+        if (object) {
+            if (*(s32*)(self + 0x410) != 0) {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x40);
+                (*(void (**)(void*))(table + 0x44))(object + offset);
+            } else {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x48);
+                (*(void (**)(void*))(table + 0x4c))(object + offset);
+            }
+        }
+        ++i;
+    }
+}
