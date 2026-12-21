@@ -429,3 +429,55 @@ void func_001DA6F0(void* self, s32 index)
     *(s32*)(*(u8**)(p + 0x10) + 0x10fc) = direction;
     func_001DA630(self, 0);
 }
+
+extern void func_00238AE8(void*);
+extern u8* func_00238690(void*, s32);
+extern f32 D_0036BB98;
+void func_001DA630(void* self, s32 index)
+{
+    u8* p = (u8*)self;
+    if (index != *(s32*)(p + 0x30)) {
+        func_00238AE8(p + 0x18);
+        *(s32*)(p + 0x30) = index;
+        *(f32*)(p + 0x34) = D_0036BB98;
+        if (index != 0) {
+            if (index != 1) return;
+            u8* entry = func_00238690(*(u8**)(p + 0x10) + 0x29c, 0xc9);
+            *(s32*)(entry + 0x3c) = 2;
+            u8* table = *(u8**)(entry + 0xc);
+            typedef void (*Callback)(void*);
+            (*(Callback*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+        } else {
+            u8* entry = func_00238690(*(u8**)(p + 0x10) + 0x29c, 0xc9);
+            *(s32*)(entry + 0x3c) = 0xe;
+            u8* table = *(u8**)(entry + 0xc);
+            typedef void (*Callback)(void*);
+            (*(Callback*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+        }
+    }
+}
+
+void func_001DA2C8(void* self, s32 index)
+{
+    u8* p = (u8*)self;
+    if (index != *(s32*)(p + 0x30)) {
+        func_00238AE8(p + 0x18);
+        *(s32*)(p + 0x30) = index;
+        *(f32*)(p + 0x34) = D_0036BB98;
+        if (index != 0) {
+            if (index != 1) return;
+            u8* entry = func_00238690(*(u8**)(p + 0x10) + 0x29c, 0xc9);
+            *(s32*)(entry + 0x3c) = 2;
+            u8* table = *(u8**)(entry + 0xc);
+            typedef void (*Callback)(void*);
+            (*(Callback*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+            *(s32*)(p + 0x3c) = 0;
+        } else {
+            u8* entry = func_00238690(*(u8**)(p + 0x10) + 0x29c, 0xc9);
+            *(s32*)(entry + 0x3c) = 0xe;
+            u8* table = *(u8**)(entry + 0xc);
+            typedef void (*Callback)(void*);
+            (*(Callback*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+        }
+    }
+}
