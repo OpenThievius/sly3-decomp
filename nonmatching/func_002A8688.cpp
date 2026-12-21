@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: the high-word shift and mask load are scheduled in reverse order.
+// Near miss: the constant load precedes the high-word extraction here.
 #include "common.h"
 
-u32 func_002A8688(u64 value)
+u32 func_002A8688(u64 bits)
 {
-    u32 high = (u32)(value >> 32);
-    return ((high & 0x7FFFFFFF) + 0x80100000) >> 31;
+    u32 high = (u32)((s64)bits >> 32) & 0x7FFFFFFF;
+    return (high + 0x80100000U) >> 31;
 }
