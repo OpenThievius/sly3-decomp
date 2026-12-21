@@ -1139,3 +1139,31 @@ void func_00119968(void* stream, void* output_pointer, void* allocator_pointer)
     }
     func_00118DA0(stream, length * 2, data);
 }
+
+struct List_0011B028 { void* head; void* tail; s32 offset; };
+struct Link_0011B028 { void* next; void* prev; };
+struct Iterator_0011B028 { u32 pad; void* current; u32 pad8; Iterator_0011B028* next; };
+extern Iterator_0011B028* D_0036AE94;
+void func_0011B028(void* list_pointer, void* node)
+{
+    List_0011B028* list = (List_0011B028*)list_pointer;
+    Link_0011B028* link = (Link_0011B028*)((u8*)node + list->offset);
+    for (Iterator_0011B028* it = D_0036AE94; it; it = it->next) {
+        if (it->current == link) {
+            if (link->prev)
+                it->current = (u8*)link->prev + list->offset;
+            else
+                it->current = list;
+        }
+    }
+    if (link->prev)
+        *(void**)((u8*)link->prev + list->offset) = link->next;
+    else
+        list->head = link->next;
+    if (link->next)
+        *(void**)((u8*)link->next + list->offset + 4) = link->prev;
+    else
+        list->tail = link->prev;
+    link->next = 0;
+    link->prev = 0;
+}
