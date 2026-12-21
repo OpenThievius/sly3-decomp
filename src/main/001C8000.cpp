@@ -389,3 +389,10 @@ void func_001C8FB0(WriteObject_001C8FB0* p,ReadObject_001C8FB0* arg)
     void* r=arg->table->first((u8*)arg+arg->table->offset,buf);
     p->table->second((u8*)p+p->table->offset,r,buf);
 }
+
+void func_001CAF70(u8* p, s32 x, s32 y, s32 z)
+{
+    *(f32*)(p + 0x1E4) = ((f32)x + (f32)x) * 0.03141593f;
+    *(f32*)(p + 0x1E8) = ((f32)y + (f32)y) * 0.03141593f;
+    *(f32*)(p + 0x1EC) = ((f32)z + (f32)z) * 0.03141593f;
+}
