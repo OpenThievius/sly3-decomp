@@ -468,3 +468,11 @@ void func_0011F230(const u8* in, f32* out)
     out[1] = (f32)in[1] * (1.0f / 255.0f);
     out[2] = (f32)in[2] * (1.0f / 255.0f);
 }
+
+f32 func_0011EE68(f32 value, f32* bounds)
+{
+    f32 low = *bounds;
+    if (value < low) return low;
+    if (bounds[1] < value) return bounds[1];
+    return value;
+}
