@@ -234,3 +234,11 @@ u32 func_00233668(u8* p)
         return *(u32*)(p + 0x160);
     return *(u32*)(p + 0x15C);
 }
+
+extern f32 func_0011EDB8(f32, f32);
+
+f32 func_00237EC8(u8* self)
+{
+    return func_0011EDB8(D_0036BB98 * *(f32*)(self + 0x50),
+                         6.2831855f) * 0.15915494f;
+}

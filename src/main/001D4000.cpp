@@ -420,3 +420,15 @@ void func_001D7590(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern u8 D_0036E740[];
+extern s32 D_0046F568, D_003899E8;
+extern u32 D_00345F90[];
+extern s32 func_001A9260(void*);
+
+void func_001D5178(u32* out)
+{
+    s32 index = func_001A9260(D_0036E740 + D_0046F568 * 0x11c0);
+    D_003899E8 = index;
+    *out = D_00345F90[index];
+}
