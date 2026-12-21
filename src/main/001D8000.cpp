@@ -380,3 +380,22 @@ s32 func_001D96F8(void* self)
         return 0;
     return 1;
 }
+
+extern void func_001EF5B0(u8*);
+extern s32 func_001EF5A0(void*);
+struct Quad_1D8B40 { u32 words[4]; } __attribute__((aligned(16)));
+void func_001D8B40(void* pointer, u8* value)
+{
+    u8* self = (u8*)pointer;
+    u8* previous = *(u8**)(self + 0x30);
+    if (previous != 0)
+        func_001EF5B0(previous);
+    *(u8**)(self + 0x30) = value;
+    if (value != 0) {
+        func_001EF5A0(value);
+        u8* object = *(u8**)(self + 0x30);
+        *(s32*)(self + 0x34) = 0;
+        u32 offset = *(u32*)(object + 0x30) * 0x10;
+        *(Quad_1D8B40*)(self + 0x90) = *(Quad_1D8B40*)(object + 0x30 + offset);
+    }
+}
