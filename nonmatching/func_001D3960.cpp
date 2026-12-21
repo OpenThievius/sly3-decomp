@@ -46,4 +46,3 @@ void func_001D3960(u8* self, s32 count, u8* table, s32 selector, s32 extra)
         --*(s32*)(self + 0x38);
     }
 }
-
