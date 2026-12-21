@@ -210,3 +210,17 @@ void func_00262B60(void* self, s32 value, s32* slot) {
     *slot = value;
     if (value != -1) func_00262450(self, value);
 }
+
+s32 func_00263028(u64 unused, u16* p, s32 value)
+{
+    if (value == -1) return 0;
+    s32 i = 0;
+    while (i < *p)
+    {
+        s32 offset = i * 20;
+        ++i;
+        if (value == *(s32*)(*(s32*)(p + 2) + offset + 16))
+            return 1;
+    }
+    return 0;
+}
