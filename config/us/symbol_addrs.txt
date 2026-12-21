@@ -14,3 +14,7 @@ D_00000100 = 0x00000100; // absolute:True
 D_00321730 = 0x00321730;
 D_00321738 = 0x00321738;
 D_00479630 = 0x00479630;
+
+// Separate the preceding epilogue from the accessor entry.
+D_002B58D0 = 0x002B58D0; // type:label
+func_002B58D8 = 0x002B58D8; // type:func

@@ -1004,3 +1004,8 @@ void* func_002B4298(void* self)
     if (!D_004793C4) func_002B41C8(self, D_0036AE28);
     return self;
 }
+
+u32 func_002B58D8(u8* base)
+{
+    return *(u32*)(*(u32*)(base + 0x20) + 0x134);
+}
