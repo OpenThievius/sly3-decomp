@@ -170,3 +170,8 @@ void func_0019E1A0(Object_0019E1A0* p)
     *(s32*)((u8*)p+0x1F8)=0;
     p->table->call((u8*)p+p->table->offset,6,0,0,0,0);
 }
+
+void func_0019DDF8(f32 value, void* object)
+{
+    *(f32*)((u8*)object + 0x3F4) = value * 5.0f;
+}
