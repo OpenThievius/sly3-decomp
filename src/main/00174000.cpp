@@ -611,3 +611,25 @@ void func_00177330(s32 arg0, s32 arg1) {
         }
     }
 }
+
+s32 func_00174C58(s32* a, s32* b)
+{
+    f32 x = *(f32*)(*a + 4);
+    f32 y = *(f32*)(*b + 4);
+    if (y < x)
+        return -1;
+    if (x < y)
+        return 1;
+    return (*a - *b) >> 4;
+}
+
+s32 func_00174CA0(s32* a, s32* b)
+{
+    f32 x = *(f32*)(*a + 4);
+    f32 y = *(f32*)(*b + 4);
+    if (y < x)
+        return 1;
+    if (x < y)
+        return -1;
+    return (*b - *a) >> 4;
+}
