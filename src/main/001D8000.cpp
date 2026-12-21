@@ -481,3 +481,15 @@ void func_001DA2C8(void* self, s32 index)
         }
     }
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern s32 func_00238980();
+extern void func_001D9EF0(void*, s32, v2l);
+extern s32 func_00252FC0(s32, s32);
+void func_001D9D10(void* self)
+{
+    func_00238980();
+    func_001D9EF0(self, -1, D_00317560);
+    func_00252FC0(*(s32*)((u8*)self + 0x10), 0x3e);
+}
