@@ -362,3 +362,21 @@ void func_001DA7D8(void* self)
     Callback call = *(Callback*)(table + 0x44);
     call(entry + *(s16*)(table + 0x40));
 }
+
+extern f32 func_0022DFB0(void*);
+extern f32 func_0022DFD8(void*);
+s32 func_001D96F8(void* self)
+{
+    u8* p = (u8*)self;
+    u8* object = *(u8**)(p + 0x30);
+    if (*(s32*)(object + 0xd4) != 0)
+        return 0;
+    f32 value;
+    if (*(s32*)(p + 0x34) != 0)
+        value = func_0022DFD8(object);
+    else
+        value = func_0022DFB0(object);
+    if (10.0f < __builtin_fabsf(*(f32*)(p + 0x38) - value))
+        return 0;
+    return 1;
+}
