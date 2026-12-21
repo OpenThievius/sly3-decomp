@@ -87,3 +87,12 @@ void func_002051F0(u8* self) {
         func_002BBCD8(p, 0);
     }
 }
+
+s32 func_00205A38(u8* p)
+{
+    s32 count = 0;
+    for (u32 i = 0; i < 4; ++i)
+        if (*(u32*)(p + 0x194 + i * 0x60))
+            ++count;
+    return count;
+}

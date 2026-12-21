@@ -68,3 +68,15 @@ s32 func_00267938(u8* self)
     }
     return 0;
 }
+
+s32 func_00267270(u8* p)
+{
+    s32 index = 0;
+    while (index < *(u16*)(p + 2))
+    {
+        if (*(s16*)(*(u8**)(p + 8) + index * 0x18 + 8) < 0)
+            return index;
+        ++index;
+    }
+    return 0;
+}
