@@ -128,16 +128,16 @@ void func_0029CF60(void)
 }
 
 
-extern void func_0029BFB8(void*);
+extern u64 func_0029BFB8(void*);
 struct Args_0029CBF0 { u32 first; u32 second; u32 third; u32 pad; u64 fourth; };
-void func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
+u64 func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
 {
     Args_0029CBF0 args;
     args.first = first;
     args.second = second;
     args.third = third;
     args.fourth = fourth;
-    func_0029BFB8(&args);
+    return func_0029BFB8(&args);
 }
 
 void func_0029CC78(void*);
