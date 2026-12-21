@@ -332,3 +332,33 @@ void func_001DB308(s32* self)
         func_001DAC88(self + 0x1c);
     }
 }
+
+extern s32 func_001D9A88(void*, s32);
+extern s32 func_00238A38(void*);
+void func_001D9940(void* pointer)
+{
+    u8* self = (u8*)pointer;
+    u8* object = *(u8**)(self + 0x30);
+    s32 index = *(s32*)(self + 0x34) + 1;
+    *(s32*)(self + 0x34) = index;
+    if (index < *(s32*)(object + 0x40)) {
+        func_001D9A88(self, -1);
+        func_001D9A88(self, 0);
+    } else {
+        func_001D9A88(self, -1);
+        func_00238A38(self);
+    }
+}
+
+extern s32 func_00238978();
+extern u8* func_00238690(void*, s32);
+void func_001DA7D8(void* self)
+{
+    func_00238978();
+    u8* entry = func_00238690(*(u8**)((u8*)self + 0x10) + 0x29c, 0xc9);
+    *(s32*)(entry + 0x3c) = 2;
+    u8* table = *(u8**)(entry + 0xc);
+    typedef void (*Callback)(void*);
+    Callback call = *(Callback*)(table + 0x44);
+    call(entry + *(s16*)(table + 0x40));
+}
