@@ -234,3 +234,16 @@ void func_002506C8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern f32 D_0036BB98;
+bool func_002503C8(f32 value, void* self)
+{
+    char* p = (char*)self;
+    bool result = false;
+    if (value < D_0036BB98 - *(f32*)(p + 0x21c)) {
+        char* table = *(char**)(p + 0xc);
+        typedef s32 (*Call)(void*);
+        result = (*(Call*)(table + 0x214))(p + *(s16*)(table + 0x210)) == 0;
+    }
+    return result;
+}
