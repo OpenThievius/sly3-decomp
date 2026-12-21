@@ -396,3 +396,15 @@ void func_001CAF70(u8* p, s32 x, s32 y, s32 z)
     *(f32*)(p + 0x1E8) = ((f32)y + (f32)y) * 0.03141593f;
     *(f32*)(p + 0x1EC) = ((f32)z + (f32)z) * 0.03141593f;
 }
+
+typedef long long Vec4_1C8548 __attribute__((vector_size(16)));
+Vec4_1C8548 func_001C8548(s32 index)
+{
+    f32 components[4] __attribute__((aligned(16)));
+    components[3] = 0.0f;
+    components[2] = 0.0f;
+    components[1] = 0.0f;
+    components[0] = 0.0f;
+    components[index] = 1.0f;
+    return *(Vec4_1C8548*)components;
+}
