@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// PAL near miss. The indexed lookup is closer, but the loop layout,
-// register allocation and comparison scheduling still differ.
+// PAL near miss. Comparing the two XOR values gives a longer matching
+// instruction run, but the loop layout and scheduling still differ.
 #include "common.h"
 
 extern u32 pal_D_0036BBA0;
@@ -37,9 +37,9 @@ Entry_1DAA00* func_001DAA00(Key_1DAA00* key)
             found = false;
             if (key && other)
             {
-                u32 difference = key->first ^ key->last;
-                difference ^= other->last ^ other->first;
-                found = difference == 0;
+                u32 key_value = key->first ^ key->last;
+                u32 other_value = other->first ^ other->last;
+                found = key_value == other_value;
             }
         }
         ++i;
