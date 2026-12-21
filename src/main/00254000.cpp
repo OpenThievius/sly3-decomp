@@ -415,3 +415,20 @@ u32 func_00257CB0(u8* p)
         *(s32*)(p + 0x9C) = 0;
     return value;
 }
+
+u32 func_00254F80(u32* p)
+{
+    s32 mode = p[0];
+    switch (mode)
+    {
+    case 0:
+    case 2:
+        return p[2];
+    case 1:
+        return *(u32*)(p[2] + 0x30);
+    case 3:
+        return *(u32*)(p[2] + 0x24);
+    default:
+        return 0;
+    }
+}

@@ -161,3 +161,19 @@ s32 func_0017AEB8(Entries_0017AE78* self)
     }
     return 0;
 }
+
+void func_0017AF50(s32* p)
+{
+    s32 index = p[20] + 1;
+    while (index < p[18])
+    {
+        s32 address = p[19];
+        s32 offset = index * 12;
+        if (*(u32*)(address + offset + 8))
+        {
+            p[20] = index;
+            break;
+        }
+        ++index;
+    }
+}
