@@ -132,3 +132,14 @@ s32 func_00214320(u8* self, s32 a1) { if (*(s32*)(self + 0x1B0) == 5 && D_0036BB
 void func_00214820(s32 p0, s32 p1) { func_001F3D48(); *(f32*)((u8*)(p1) + 0x54) = *(f32*)((u8*)(p0) + 0x220); }
 
 void func_00214950(u8* a, s32 v) { u32 n = *(u32*)(a+0x51C); if (n < 0x4) { *(s32*)(a + (n<<2) + 0x520) = v; *(u32*)(a+0x51C) = n + 1; } }
+
+
+u8* func_002151A0(u8* self, s32 value)
+{
+    u8* result = 0;
+    for (s32 index = 0; index < *(s32*)(self + 0x1d8); ++index) {
+        u8* entry = *(u8**)(self + 0x1d4) + index * 0x2c;
+        if (*(s32*)entry == value) result = entry;
+    }
+    return result;
+}
