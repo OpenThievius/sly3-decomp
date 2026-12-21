@@ -8,6 +8,10 @@
 # them with objdiff and uploads them. They hold names, addresses and sizes: no
 # retail bytes. Adapted from OpenRAC's rac1-decomp.
 #
+# ByteMatch ingests successful push runs on the default branch. Manual
+# workflow_dispatch runs validate artifacts but do not update ByteMatch history.
+# See https://bytematch.dev/docs/getting-started for ingestion settings.
+#
 # The repository is registered once by hand on https://bytematch.dev (sign in
 # with GitHub, Manage, Add project); this workflow alone does not add it.
 name: Progress report
