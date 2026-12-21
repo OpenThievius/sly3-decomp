@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// PAL near miss. Comparing the two XOR values gives a longer matching
-// instruction run, but the loop layout and scheduling still differ.
+// PAL near miss. With -O2 the candidate differs in 26 of 38 words.
+// Adding -fno-schedule-insns2 reduces that to 24 of 38, but the
+// 001D8000 source window then loses existing US matches. Keep this
+// candidate unlinked until one flag set works for the whole window.
 #include "common.h"
 
 extern u32 pal_D_0036BBA0;
