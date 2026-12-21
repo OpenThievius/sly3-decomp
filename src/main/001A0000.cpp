@@ -598,3 +598,15 @@ void func_001A3558(void* self, u32 unused, f32* output)
     *(Quad*)output = *(Quad*)(value + 0x30);
     output[2] += -150.0f;
 }
+
+void func_001A0740(void* self, unsigned int unused, void* output)
+{
+    if (!output) return;
+    char* p = (char*)self;
+    typedef char* (*Getter)(void*);
+    char* value = (*(Getter*)(*(char**)(p + 0x24) + 0x34))(p + *(short*)(*(char**)(p + 0x24) + 0x30));
+    char* table = *(char**)(value + 0xc);
+    value = (*(Getter*)(table + 0x124))(value + *(short*)(table + 0x120));
+    typedef long long Quad __attribute__((vector_size(16)));
+    *(Quad*)output = *(Quad*)(value + 0x30);
+}
