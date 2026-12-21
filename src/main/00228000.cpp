@@ -98,3 +98,17 @@ void func_0022BF08(u8* self, void* argument)
     if (result)
         *(void**)(self + 0x34) = result;
 }
+
+void func_0022B770(void* self)
+{
+    u8* bytes = (u8*)self;
+    s32 object = *(s32*)(bytes + 0x6c);
+    if (object)
+    {
+        s32 nested = *(s32*)(object + 0xc);
+        s32 offset = *(s16*)(nested + 0x1b0);
+        s32 callback = *(s32*)(nested + 0x1b4);
+        ((void (*)(void*))callback)((void*)(object + offset));
+        *(s32*)(bytes + 0x6c) = 0;
+    }
+}

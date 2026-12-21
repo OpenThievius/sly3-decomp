@@ -90,3 +90,4 @@ src/main/00254000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00204000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001E8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0
 src/main/00214000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/00228000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
