@@ -19,6 +19,23 @@ import rodata  # noqa: E402
 import versions  # noqa: E402
 import inventory  # noqa: E402
 import version_check  # noqa: E402
+import compile as compiler  # noqa: E402
+
+
+class AssemblerOptionsTest(unittest.TestCase):
+    def test_file_options_select_gnu_assembler(self):
+        flags, assembler = compiler.assembler_flags(
+            ["-Os", "-G0", "--assembler=gnu", "-Wa,-O1"])
+        self.assertEqual(flags, ["-Os", "-G0"])
+        self.assertEqual(assembler, ["-O1"])
+        self.assertEqual(compiler.assembler_flags(["-O2"]), (["-O2"], None))
+        with self.assertRaises(compiler.CompileError):
+            compiler.assembler_flags(["-Wa,-O1"])
+
+    def test_gnu_move_expansion(self):
+        source = "\tmove\t$4,$sp\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\tdaddu\t$4,$sp,$0\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n")
 
 
 class RegionalDifferenceNoteTest(unittest.TestCase):
