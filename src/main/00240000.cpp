@@ -368,3 +368,21 @@ f32 func_00242460(u8* p)
 {
     return (f32)*(u16*)(*(u8**)(p + 0x24) + 0xAC) * 0.001f;
 }
+
+void func_00241A38(u8* self, s32 value)
+{
+    if (value == -1) {
+        *(s32*)(self + 0xa4) = 0;
+        return;
+    }
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x9c)) {
+        s32* entries = *(s32**)(self + 0xa0);
+        if (value == entries[i]) {
+            *(s32*)(self + 0xa4) = -(i + 3);
+            return;
+        }
+        ++i;
+    }
+    *(s32*)(self + 0xa4) = 0;
+}
