@@ -53,6 +53,11 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tsh\t$2,0($4)\n\t.set pop\n")
 
 
+    def test_gnu_break_code_field(self):
+        self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
+                         "\tbreak\t0,7\n\t# break 7\n")
+
+
 class RegionalDifferenceNoteTest(unittest.TestCase):
     def test_size_changes_preserve_existing_note(self):
         self.assertEqual(version_check.difference_note("rodata", 8, 152, "order-size"),

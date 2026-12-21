@@ -99,7 +99,11 @@ def gnu_assembly(text):
         mode = "\t.set noreorder\n" if match.group(2) else ""
         return "\t.set push\n\t.set mips2\n" + mode + match.group(0) + "\n\t.set pop"
 
-    return re.sub(pattern, conversion, text)
+    text = re.sub(pattern, conversion, text)
+    # SN puts the single break code in the low ten bits. GNU as puts a
+    # single operand in the high field, so spell both fields explicitly.
+    return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",
+                  r"\1break\t0,\2", text)
 
 
 def tools():
