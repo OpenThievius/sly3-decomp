@@ -2541,6 +2541,7 @@ func_001D9940	func_001D9D00	match
 func_001D99B0	func_001D9D70	match
 func_001D9CA8	func_001DA068	match
 func_001D9CE0	func_001DA0A0	match
+func_001D9D10	func_001DA0D0	match
 func_001DA100	func_001DA4C0	match
 func_001DA138	func_001DA4F8	match
 func_001DA168	func_001DA528	match
