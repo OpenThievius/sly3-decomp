@@ -96,3 +96,21 @@ s32 func_00205A38(u8* p)
             ++count;
     return count;
 }
+
+extern f32 D_00325780;
+
+u8* func_00205840(void*, u8* list)
+{
+    u8* node = *(u8**)(list + 4);
+    u8* result = 0;
+    f32 best = D_00325780;
+    while (node) {
+        f32 value = *(f32*)(node + 0x90);
+        if (best < value) {
+            result = node;
+            best = value;
+        }
+        node = *(u8**)(node + 0xac);
+    }
+    return result;
+}

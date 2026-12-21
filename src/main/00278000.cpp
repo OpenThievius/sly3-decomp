@@ -264,3 +264,21 @@ void func_00279190(State_279190* self, s32 value, s32 other)
         self->count = index + 1;
     }
 }
+
+extern f32 D_003293A0;
+
+u8* func_0027AD80(void*, u8* list)
+{
+    u8* node = *(u8**)(list + 4);
+    u8* result = 0;
+    f32 best = D_003293A0;
+    while (node) {
+        f32 value = *(f32*)(node + 0x90);
+        if (best < value) {
+            result = node;
+            best = value;
+        }
+        node = *(u8**)(node + 0xac);
+    }
+    return result;
+}
