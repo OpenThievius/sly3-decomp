@@ -143,3 +143,12 @@ u8* func_002151A0(u8* self, s32 value)
     }
     return result;
 }
+
+extern f32 D_0036BB9C, D_00325EA8[];
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+
+void func_00216318(u8* self)
+{
+    func_0011E598(*(f32*)(self + 0x224), D_00325EA8[1],
+                  D_0036BB9C, D_00325EA8, 0);
+}
