@@ -1106,3 +1106,36 @@ void func_00119790(void* stream, void* output_pointer, void* allocator_pointer, 
     data[length] = 0;
     *output = data;
 }
+
+void func_00119868(void* stream, void* output_pointer, void* allocator_pointer, s32 flags)
+{
+    void** output = (void**)output_pointer;
+    Allocator_00119790* allocator = (Allocator_00119790*)allocator_pointer;
+    u32 length = func_00119048((ByteStream_118FF8*)stream);
+    if (!length) {
+        *output = 0;
+        return;
+    }
+    Table_00119790* table = (Table_00119790*)allocator->table;
+    u16* data = (u16*)table->allocate((u8*)allocator + table->offset, (length + 1) * 2, flags);
+    func_00118DA0(stream, length * 2, data);
+    data[length] = 0;
+    *output = data;
+}
+struct StringResult_00119968 { u32 length; void* data; };
+void func_00119968(void* stream, void* output_pointer, void* allocator_pointer)
+{
+    StringResult_00119968* output = (StringResult_00119968*)output_pointer;
+    Allocator_00119790* allocator = (Allocator_00119790*)allocator_pointer;
+    u32 length = func_00119048((ByteStream_118FF8*)stream);
+    void* data = 0;
+    if (allocator) {
+        Table_00119790* table = (Table_00119790*)allocator->table;
+        data = table->allocate((u8*)allocator + table->offset, length * 2, 0x37);
+    }
+    if (output) {
+        output->length = length;
+        output->data = data;
+    }
+    func_00118DA0(stream, length * 2, data);
+}
