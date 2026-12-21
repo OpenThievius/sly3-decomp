@@ -1079,3 +1079,30 @@ void func_0011BDF8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+struct ByteStream_118FF8;
+extern u32 func_00119048(ByteStream_118FF8*);
+extern void func_00118DA0(void*, s32, void*);
+struct Allocator_00119790 { void* table; };
+struct Table_00119790
+{
+    u8 pad[8];
+    s16 offset;
+    u8 pad2[2];
+    void* (*allocate)(void*, s32, s32);
+};
+void func_00119790(void* stream, void* output_pointer, void* allocator_pointer, s32 flags)
+{
+    void** output = (void**)output_pointer;
+    Allocator_00119790* allocator = (Allocator_00119790*)allocator_pointer;
+    u32 length = func_00119048((ByteStream_118FF8*)stream);
+    if (!length) {
+        *output = 0;
+        return;
+    }
+    Table_00119790* table = (Table_00119790*)allocator->table;
+    u8* data = (u8*)table->allocate((u8*)allocator + table->offset, length + 1, flags);
+    func_00118DA0(stream, length, data);
+    data[length] = 0;
+    *output = data;
+}
