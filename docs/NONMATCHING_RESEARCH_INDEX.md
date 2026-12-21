@@ -4,6 +4,81 @@ The remaining drafts were reviewed with the destination compiler flags and archi
 
 Tracked drafts remain in `nonmatching/`. Local draft recovery location on the maintainer’s machine is `~/.local/share/sly3-research/desktop-2026-12-18.tar.gz (member directory sly3-nonmatching-archive-2026-12-17/)`. The archived directory contains a SHA-256 manifest. Restore a draft locally when resuming work.
 
+## Draft #16 retained candidates
+
+These 59 unlinked candidates are preserved in `nonmatching/` for future
+matching work. The notes below summarize the observations recorded in
+each file. They describe the flags used at the time of the attempt and
+may need rechecking if the compiler configuration changes.
+
+None of these candidates counts toward linked progress. Two candidates
+match individually with GNU assembler `-O0` but still need compatible
+flags for their entire source window. Use `tools/check.py` for individual
+US and PAL checks, then verify the full builds before moving a candidate
+into `src/`.
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0011AF08`](../nonmatching/func_0011AF08.cpp) | the loop contains one extra delay instruction. |
+| [`func_0011AF60`](../nonmatching/func_0011AF60.cpp) | the branch layout and register allocation differ. |
+| [`func_0011AF90`](../nonmatching/func_0011AF90.cpp) | the branch layout and register allocation differ. |
+| [`func_0011D8A8`](../nonmatching/func_0011D8A8.cpp) | the four input floats use different saved registers and two stores are scheduled in a different order. |
+| [`func_001225C8`](../nonmatching/func_001225C8.cpp) | the second conditional branch is branch-likely in this C. |
+| [`func_00122688`](../nonmatching/func_00122688.cpp) | the second conditional branch is branch-likely in this C. |
+| [`func_00127510`](../nonmatching/func_00127510.cpp) | the mask traversal has an extra scheduled nop in the loop. |
+| [`func_00127560`](../nonmatching/func_00127560.cpp) | the mask traversal has an extra scheduled nop in the loop. |
+| [`func_00156368`](../nonmatching/func_00156368.cpp) | retail has a nop between the constant load and subtraction. |
+| [`func_00180980`](../nonmatching/func_00180980.cpp) | clamp branches and the second saved float are scheduled differently. |
+| [`func_001809E0`](../nonmatching/func_001809E0.cpp) | the clamp uses a different branch and register schedule. |
+| [`func_0019AEF8`](../nonmatching/func_0019AEF8.cpp) | The conditional return and byte masking schedule differently. |
+| [`func_0019B940`](../nonmatching/func_0019B940.cpp) | The loop branch has an extra alignment instruction. |
+| [`func_001BADC0`](../nonmatching/func_001BADC0.cpp) | Exact individually in US and PAL with GNU assembler -O0. The source window also contains 1BBC00, which requires different delay scheduling. Keep this unlinked until the whole window matches with one flag set. |
+| [`func_001C2018`](../nonmatching/func_001C2018.cpp) | the loop has an extra alignment nop and a repeated constant load. |
+| [`func_001D0410`](../nonmatching/func_001D0410.cpp) | The formatting call arguments are scheduled differently. |
+| [`func_001D0478`](../nonmatching/func_001D0478.cpp) | The formatting call arguments are scheduled differently. |
+| [`func_001D3960`](../nonmatching/func_001D3960.cpp) | saved registers and callback loop scheduling differ. |
+| [`func_001E66D8`](../nonmatching/func_001E66D8.cpp) | the remainder adjustment and final comparison use different registers and branches. |
+| [`func_00237D48`](../nonmatching/func_00237D48.cpp) | floating-point register allocation and the final branch schedule differ with the source window's GNU assembler flags. |
+| [`func_0023B7E8`](../nonmatching/func_0023B7E8.cpp) | two loads use a different temporary register. |
+| [`func_0023CBE0`](../nonmatching/func_0023CBE0.cpp) | the first state pointer uses a different temporary register. |
+| [`func_0023CFC8`](../nonmatching/func_0023CFC8.cpp) | Exact in US and PAL with GNU assembler -O0. The source window also contains 23C468, which requires different floating-point scheduling. Keep this unlinked until one flag set works for the whole window. |
+| [`func_00245100`](../nonmatching/func_00245100.cpp) | the floating-point add uses a different register and spacing. |
+| [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
+| [`func_00256BB0`](../nonmatching/func_00256BB0.cpp) | the compiled code lacks the nop after the float constant load. |
+| [`func_00259638`](../nonmatching/func_00259638.cpp) | the final division differs by a load delay instruction. |
+| [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
+| [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |
+| [`func_00283340`](../nonmatching/func_00283340.cpp) | the final predicate branch and boolean result are scheduled differently. |
+| [`func_00291E8C`](../nonmatching/func_00291E8C.cpp) | aligned quadword copy and tail loops are scheduled differently. |
+| [`func_002954A0`](../nonmatching/func_002954A0.cpp) | two instructions are scheduled in the opposite order. |
+| [`func_002981D8`](../nonmatching/func_002981D8.cpp) | the initial loop branch and comparison scheduling differ. |
+| [`func_002983B8`](../nonmatching/func_002983B8.cpp) | loop scheduling moves the destination increment into the branch delay slot. |
+| [`func_00298518`](../nonmatching/func_00298518.cpp) | loop scheduling moves the destination increment into the branch delay slot. |
+| [`func_002985A0`](../nonmatching/func_002985A0.cpp) | the destination increment and loop branch still differ in scheduling. |
+| [`func_00299298`](../nonmatching/func_00299298.cpp) | register allocation and the final store differ. |
+| [`func_00299C28`](../nonmatching/func_00299C28.cpp) | two argument moves precede the stack adjustment in retail. |
+| [`func_00299C68`](../nonmatching/func_00299C68.cpp) | two argument moves precede the stack adjustment in retail. |
+| [`func_00299EB8`](../nonmatching/func_00299EB8.cpp) | the loop increment occupies the branch delay slot in this build. |
+| [`func_0029C9B0`](../nonmatching/func_0029C9B0.cpp) | the saved register uses a different stack layout. |
+| [`func_0029CF10`](../nonmatching/func_0029CF10.cpp) | the float store and argument move exchange delay-slot positions. |
+| [`func_0029CF88`](../nonmatching/func_0029CF88.cpp) | stack saves use different widths and offsets. |
+| [`func_0029CFC0`](../nonmatching/func_0029CFC0.cpp) | the saved register uses a quadword and the stack slots differ. |
+| [`func_0029D090`](../nonmatching/func_0029D090.cpp) | the stack layout and saved register widths differ. |
+| [`func_0029E2C0`](../nonmatching/func_0029E2C0.cpp) | initial branch and loop placement differ. |
+| [`func_0029FA00`](../nonmatching/func_0029FA00.cpp) | the pointer increment occupies the branch delay slot here. |
+| [`func_002A3408`](../nonmatching/func_002A3408.cpp) | the entry moves and stack adjustment are scheduled differently. |
+| [`func_002A34F0`](../nonmatching/func_002A34F0.cpp) | an extra move shifts the floating-point bit operations. |
+| [`func_002A35F8`](../nonmatching/func_002A35F8.cpp) | prologue instruction order differs. |
+| [`func_002A36E8`](../nonmatching/func_002A36E8.cpp) | prologue scheduling and sign argument setup differ. |
+| [`func_002A7808`](../nonmatching/func_002A7808.cpp) | prologue and branch layout differ. |
+| [`func_002A82B0`](../nonmatching/func_002A82B0.cpp) | prologue allocation and branch offsets differ. |
+| [`func_002A8650`](../nonmatching/func_002A8650.cpp) | packed word operations are scheduled differently. |
+| [`func_002A8688`](../nonmatching/func_002A8688.cpp) | the constant load precedes the high-word extraction here. |
+| [`func_002A9160`](../nonmatching/func_002A9160.cpp) | packed word operations are scheduled differently. |
+| [`func_002A91A8`](../nonmatching/func_002A91A8.cpp) | float bit transfers and mask registers are scheduled differently. |
+| [`func_002A9248`](../nonmatching/func_002A9248.cpp) | the saved register width and stack slots differ. |
+| [`func_002BF698`](../nonmatching/func_002BF698.cpp) | the inner loop's branch and counter increment are scheduled differently. |
+
 ## Useful nonmatching — further work (96)
 
 - `func_00100CF8` — Near miss: callback context setup and local cleanup scheduling differ from retail.
