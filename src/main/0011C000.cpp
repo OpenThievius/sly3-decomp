@@ -518,3 +518,12 @@ void* func_0011E118(void* pointer)
     ++self->count;
     return result;
 }
+
+extern f32 func_0011E3B8(f32);
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+f32 func_0011E840(f32 first, f32 second, f32 rate, f32* settings, f32* output)
+{
+    f32 difference = func_0011E3B8(second - first);
+    f32 step = func_0011E598(0.0f, difference, rate, settings, output);
+    return func_0011E3B8(first + step);
+}
