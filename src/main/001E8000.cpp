@@ -355,3 +355,9 @@ s32 func_001EA478(u8* self)
         return 0x2000;
     return func_00155B88(self);
 }
+s32 func_001EB750(f32 value)
+{
+    if (0.01f < value) return 0;
+    if (value < -0.01f) return 1;
+    return 2;
+}
