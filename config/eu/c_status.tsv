@@ -2109,6 +2109,7 @@ func_001A06E8	func_001A0988	match
 func_001A0708	func_001A09A8	match
 func_001A0730	func_001A09D0	match
 func_001A0738	func_001A09D8	match
+func_001A0740	func_001A09E0	match
 func_001A0830	func_001A0AD0	match
 func_001A0948	func_001A0BE8	match
 func_001A0950	func_001A0BF0	match
