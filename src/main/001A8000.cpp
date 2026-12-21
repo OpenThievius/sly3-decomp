@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 s32 func_0011B028(s32);
-s32 func_001A9F88(s32, s32);
+void func_001A9F88(s32, s32);
 s32 func_00210C08(void *);
 s32 func_001A97B8();
 s32 func_001A9630(s32 *, s32);
@@ -198,4 +198,154 @@ s32 func_001A9478(void* unused, s32 mode)
     if (mode != 0)
         value += D_00370A80;
     return value > 0;
+}
+
+extern f32 D_0036BB98;
+void func_001A9960(u8* self, f32 value)
+{
+    *(f32*)(self + 8) = value;
+    s32 offset = 0;
+    f32 now = D_0036BB98;
+    if (value > 0.0f)
+        offset = 4;
+    u8* destination = self + 0x1C;
+    *(f32*)(destination + offset) = now;
+}
+
+typedef long long Quad_001AA250 __attribute__((vector_size(16)));
+extern void func_00152448(void*);
+extern s32 func_001C8970(void*, s32, s32*, s32);
+extern s32 D_00345140;
+struct Segment_001AA250 {
+    union {
+        Quad_001AA250 quad;
+        struct { s32 a, b; f32 c; s32 d; } fields;
+    };
+};
+void func_001AA250(u8* self)
+{
+    func_00152448(self);
+    Segment_001AA250* segment = (Segment_001AA250*)(self + 0x250);
+    segment->fields.a = 0;
+    segment->fields.c = -75.0f;
+    segment->fields.b = 0;
+    ((Segment_001AA250*)(self + 0x260))->quad = segment->quad;
+    func_001C8970(self, 0x6A, &D_00345140, 0);
+}
+
+extern u8 D_0036E6D0[];
+extern void* func_002B8948(u8*);
+extern void* func_002BE4A8(u8*);
+extern s32 D_0036AE78;
+extern s32 D_0036AE7C;
+extern s32 D_0036AE80;
+extern s32 D_0036AE84;
+extern s32 D_0036AE88;
+extern s32 D_0036AE8C;
+extern s32 D_004D2AD8;
+extern s32 D_004D2BB0;
+extern s32 D_004D2C88;
+extern s32 D_004D2D60;
+extern s32 D_004D2E38;
+extern s32 D_004D2F10;
+extern s32* func_0011E100(s32*, s32, s32, s32);
+void func_001A9F88(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        func_002B8948((u8*)&D_0036E6D0);
+        u8* p = (u8*)&D_0036E740;
+        s32 index = 1;
+        do {
+            func_002BE4A8(p);
+            --index;
+            p += 0x11C0;
+        } while (index != -1);
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
+}
+
+struct Node_001A91E0 {
+    u8 pad0[0xD4];
+    Node_001A91E0* next;
+    u8 padD8[0x14C - 0xD8];
+    s32 priority;
+};
+
+extern void func_0011AFC0(Node_001A91E0**, Node_001A91E0*, Node_001A91E0*);
+
+void func_001A91E0(u8* self, Node_001A91E0* node)
+{
+    Node_001A91E0* current = *(Node_001A91E0**)(self + 0x1194);
+    if (current && current->priority >= node->priority) {
+        current = current->next;
+        while (current && current->priority >= node->priority) {
+            current = current->next;
+        }
+    }
+    func_0011AFC0((Node_001A91E0**)(self + 0x1194), current, node);
+}
+
+extern s32 D_00468D30;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+s32 func_001A9318(u8* self, s32 index)
+{
+    s32* field = (s32*)(self + index * 4 + 0x1148);
+    if (*field) {
+        s32 local[4];
+        func_002BC010(local, *field, &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        if (result) return 1;
+    }
+    return 0;
+}
+
+s32 func_001A9370(u8* self, s32 index)
+{
+    s32* field = (s32*)(self + index * 4 + 0x1164);
+    if (*field) {
+        s32 local[4];
+        func_002BC010(local, *field, &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        if (result) return 1;
+    }
+    return 0;
 }

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import check  # noqa: E402
@@ -16,6 +17,77 @@ import todo  # noqa: E402
 import c_layout  # noqa: E402
 import rodata  # noqa: E402
 import versions  # noqa: E402
+import inventory  # noqa: E402
+import version_check  # noqa: E402
+import compile as compiler  # noqa: E402
+
+
+class AssemblerOptionsTest(unittest.TestCase):
+    def test_file_options_select_gnu_assembler(self):
+        flags, assembler = compiler.assembler_flags(
+            ["-Os", "-G0", "--assembler=gnu", "-Wa,-O1"])
+        self.assertEqual(flags, ["-Os", "-G0"])
+        self.assertEqual(assembler, ["-O1"])
+        self.assertEqual(compiler.assembler_flags(["-O2"]), (["-O2"], None))
+        with self.assertRaises(compiler.CompileError):
+            compiler.assembler_flags(["-Wa,-O1"])
+
+    def test_gnu_move_expansion(self):
+        source = "\tmove\t$4,$sp\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\tdaddu\t$4,$sp,$0\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n")
+
+
+    def test_gnu_conversion_encoding_mode(self):
+        source = "\tcvt.w.s\t$f0,$f1\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set mips2\n\tcvt.w.s\t$f0,$f1\n"
+                         "\t.set pop\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n")
+
+
+    def test_gnu_conversion_move_and_store(self):
+        source = "\tcvt.w.s\t$f0,$f0\n\tmfc1\t$2,$f0\n\t#nop\n\tsh\t$2,0($4)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set mips2\n\t.set noreorder\n"
+                         "\tcvt.w.s\t$f0,$f0\n\tmfc1\t$2,$f0\n\t#nop\n"
+                         "\tsh\t$2,0($4)\n\t.set pop\n")
+
+
+    def test_gnu_break_code_field(self):
+        self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
+                         "\tbreak\t0,7\n\t# break 7\n")
+
+
+class RegionalDifferenceNoteTest(unittest.TestCase):
+    def test_size_changes_preserve_existing_note(self):
+        self.assertEqual(version_check.difference_note("rodata", 8, 152, "order-size"),
+                         "rodata, US 8 bytes, PAL 152 bytes; pairing order-size")
+
+    def test_equal_sizes_do_not_add_noise(self):
+        self.assertEqual(version_check.difference_note("", 16, 16, "fingerprint"), "")
+
+
+class PalMappingTest(unittest.TestCase):
+    def test_manual_pairs_replace_automatic_pairs(self):
+        us1 = ("func_00000010", 0x10, 4, "code", "a")
+        us2 = ("func_00000020", 0x20, 4, "code", "b")
+        eu1 = ("func_00000030", 0x30, 4, "code", "c")
+        eu2 = ("func_00000040", 0x40, 4, "code", "d")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config/eu/map_overrides.tsv"
+            path.parent.mkdir(parents=True)
+            path.write_text("eu_address\tus_address\n00000040\t00000010\n")
+            with patch.object(inventory, "ROOT", Path(tmp)), \
+                    patch.object(inventory, "read_functions", return_value=[us1, us2]):
+                pairs = inventory.apply_overrides([(eu1, us1, "order"), (eu2, us2, "order")])
+        self.assertEqual(pairs, [(eu1, None, "none"), (eu2, us1, "manual")])
+
+    def test_pal_only_symbol_requires_explicit_address(self):
+        resolver = check.Resolver.__new__(check.Resolver)
+        resolver.key = "eu"
+        resolver.pal_symbols = {"pal_func_00000030": 0x30}
+        self.assertEqual(resolver.address("pal_func_00000030__Fv"), 0x30)
+        self.assertIsNone(resolver.address("pal_func_00000040"))
 
 BOOT = b"\x7fELF" + bytes(range(256)) * 20
 
@@ -171,6 +243,14 @@ class ProprietaryTest(unittest.TestCase):
 
 
 class BlockerTest(unittest.TestCase):
+    def test_return_delay_stack_restore_is_a_fragment(self):
+        tags = todo.tags_of(["jr $ra", "addiu $sp, $sp, 0x20"], "code")
+        self.assertIn("fragment", tags)
+        tags = todo.tags_of(["jr $ra", "lw $v0, 0($a0)"], "code")
+        self.assertNotIn("fragment", tags)
+        tags = todo.tags_of(["jr $ra", "addiu $sp, $sp, -0x20"], "code")
+        self.assertNotIn("fragment", tags)
+
     def test_permanent_blockers_come_first(self):
         self.assertEqual(todo.blocker({"vu", "rodata", "jtbl"}), "vu")
         self.assertEqual(todo.blocker({"system", "rodata"}), "system")
@@ -347,6 +427,29 @@ class WordDistanceTests(unittest.TestCase):
         code = b"".join(w.to_bytes(4, "little") for w in words)
         shifted = bytes.fromhex("00000008") + code
         self.assertIn((0, 4, 10), list(check.aligned_shapes(code, shifted)))
+
+    def test_word_alignment_requires_equal_operands(self):
+        code = b"".join(w.to_bytes(4, "little") for w in (0x24020001, 0x24030002, 0x24040003))
+        shifted = bytes.fromhex("00000000") + code
+        self.assertEqual(list(check.aligned_words(code, shifted)), [(0, 4, 3)])
+        changed = code[:4] + (0x24030009).to_bytes(4, "little") + code[8:]
+        self.assertEqual(list(check.aligned_words(code, changed)), [])
+
+    def test_word_alignment_ignores_partial_words(self):
+        self.assertEqual(list(check.aligned_words(b"abcdx", b"abcdy", 1)), [(0, 0, 1)])
+        with self.assertRaises(ValueError):
+            list(check.aligned_words(b"", b"", 0))
+
+    def test_reordered_words_finds_local_permutations(self):
+        words = [n.to_bytes(4, "little") for n in range(8)]
+        ours = b"".join(words)
+        retail = b"".join(words[i] for i in (0, 3, 4, 1, 2, 5, 7, 6))
+        self.assertEqual(list(check.reordered_words(ours, retail)), [(4, 4), (24, 2)])
+        self.assertEqual(list(check.reordered_words(ours, retail, 3)), [(24, 2)])
+        self.assertEqual(list(check.reordered_words(ours, ours)), [])
+        self.assertEqual(list(check.reordered_words(ours, b"xxxx" + ours[4:])), [])
+        with self.assertRaises(ValueError):
+            list(check.reordered_words(ours, retail, 1))
 
     def test_alignment_finds_shifted_repetitive_shapes(self):
         words = [op << 26 for op in (9, 0x23, 0x2B, 4, 0x0F)] * 100

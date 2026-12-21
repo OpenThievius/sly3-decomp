@@ -44,7 +44,10 @@ def defined_in_src():
     import todo
     out = {}
     for path in sorted((ROOT / "src").rglob("*.cpp")) if (ROOT / "src").exists() else []:
-        for m in todo.DEFINITION.finditer(path.read_text()):
+        source = path.read_text()
+        for m in todo.DEFINITION.finditer(source):
+            if m.group(0).startswith("static inline "):
+                continue  # Inlined helpers have no retail function of their own.
             out[m.group(1)] = path
     return out
 
@@ -58,12 +61,24 @@ def eu_names():
     return out
 
 
+def difference_note(note, us_size, eu_size, pairing):
+    """Include regional inventory sizes when a differing pair has changed size."""
+    parts = [note] if note else []
+    if us_size != eu_size:
+        parts.append("US %d bytes, PAL %d bytes; pairing %s" % (us_size, eu_size, pairing))
+    return ", ".join(parts)
+
+
 def run():
     import check
     import compile as cc
     import elf
     defined = defined_in_src()
     names = eu_names()
+    import inventory
+    us_sizes = {r[0]: r[2] for r in inventory.read_functions("us")}
+    regional_sizes = {us: (us_sizes[us], int(size), how)
+                      for _, _, size, us, _, how in inventory.read_map("eu") if us != "-"}
     resolver = check.Resolver("eu")
     image = check.retail_image("eu")
     rows = {}
@@ -73,7 +88,7 @@ def run():
     for path, funcs in sorted(by_file.items()):
         with tempfile.TemporaryDirectory(prefix="sly3-vc-") as tmp:
             obj_path = Path(tmp) / "unit.o"
-            cc.compile_file(path, obj_path)
+            cc.compile_file(path, obj_path, defines=("SLY3_PAL",))
             obj = elf.Elf(obj_path.read_bytes())
         for name in sorted(funcs):
             if name not in names:
@@ -85,7 +100,10 @@ def run():
                 rows[name] = (names[name], "error", str(e).strip("'\""))
                 continue
             status = {"EXACT": "match", "DIFFER": "differs"}.get(r["status"], "error")
-            rows[name] = (names[name], status, r.get("note", ""))
+            note = r.get("note", "")
+            if status == "differs":
+                note = difference_note(note, *regional_sizes[name])
+            rows[name] = (names[name], status, note)
     text = HEADER + "\n" + "".join(
         "%s\t%s\t%s%s\n" % (n, rows[n][0], rows[n][1], ("\t" + rows[n][2]) if rows[n][2] else "")
         for n in sorted(rows)

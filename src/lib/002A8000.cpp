@@ -11,6 +11,26 @@ s32 func_002A86E0(void* p)
 	return func_0029C9B0(a, a) ? 0 : 0;
 }
 
+extern void func_00293750(u32*);
+extern s32 func_002A9248(void);
+extern u8 D_0034DFB4;
+
+u32 func_002A9288(void)
+{
+    u32 config[4], result;
+    func_00293750(config);
+    if (func_002A9248()) {
+        result = D_0034DFB4;
+    } else {
+        func_00293750(config);
+        if (((config[0] >> 13) & 7) == 0)
+            result = (config[0] >> 4) & 1;
+        else
+            result = (config[0] >> 16) & 31;
+    }
+    return result;
+}
+
 s32 func_002A9F58(void) {
     return 1;
 }

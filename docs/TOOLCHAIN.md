@@ -61,8 +61,16 @@ from the same mirror) are where this build was found.
 1. `lib/gcc-lib/ee/2.95.3/cpp.exe` preprocesses the file, with `include/`.
 2. `cc1plus.exe` compiles it with the file's flags, plus `-ffunction-sections`
    (so the build can place each function at its address).
-3. `ee/bin/as.exe` assembles it with `-G0 -O2`, as the compiler driver would.
+3. `ee/bin/as.exe` assembles it with the file's `-G` and `-O` flags, as
+   the compiler driver would. A file can instead select GNU MIPS as with
+   `--assembler=gnu` and pass assembler options through `-Wa,` in
+   `config/cflags.tsv`. This applies to the whole source file.
 4. GNU `objcopy` rewrites the object so modern `ld` accepts its symbol table.
+
+GNU as handles some floating-point delays differently from SN's assembler.
+For GNU assembly, `tools/compile.py` expands the compiler's `move`
+pseudoinstruction to `daddu` with zero, matching SN's 64-bit expansion.
+Both assemblers are checked against retail bytes through the same build.
 
 The disassembly is assembled with GNU binutils for mips (`mips-linux-gnu-as`,
 `-march=r5900 -mabi=eabi -G0`), and everything is linked with

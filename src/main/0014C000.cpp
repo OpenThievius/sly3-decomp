@@ -353,3 +353,60 @@ void func_0014E9B0(u8* self)
     *(s32*)(self + 0x190) = value;
     *(s32*)(base + 0x4E50) = value + 1;
 }
+
+struct __attribute__((packed)) Argument_0014EAB0
+{
+    u64 value;
+};
+
+extern Argument_0014EAB0 D_00320360;
+extern u8 D_00475480[];
+extern void func_001A1ED0(void*);
+extern void func_001A1EF8(void*);
+extern void func_0015DCD0(u8*, void*, u64, s32);
+
+void func_0014EAB0(void* self)
+{
+    func_001A1ED0(self);
+    func_0015DCD0(D_00475480, self, D_00320360.value, 0);
+}
+
+void func_0014EAF8(void* self)
+{
+    func_001A1EF8(self);
+    func_0015DCD0(D_00475480, self, D_00320360.value, 0);
+}
+
+struct Entry_0014DBB8 { s32 key; u8 rest[40]; };
+struct Table_0014DBB8 {
+    u8 prefix[0x130];
+    s32 count;
+    Entry_0014DBB8* entries;
+    Entry_0014DBB8* current;
+};
+void func_0014DBB8(Table_0014DBB8* self, s32 key) {
+    s32 index = 0;
+    for (; index < self->count; ++index) {
+        Entry_0014DBB8* entry = self->entries + index;
+        if (key == entry->key) {
+            self->current = entry;
+            return;
+        }
+    }
+    self->current = self->entries;
+}
+
+struct Stream_0014F278 { u32 pad; u8* base; u32 pad8; u32 position; s32 remaining; };
+extern void func_00291E8C(void*, void*, s32);
+s32 func_0014F278(Stream_0014F278* self, s32 length, void* output)
+{
+    u8* base = self->base;
+    u32 position = self->position;
+    s32 count = self->remaining;
+    if (length < count)
+        count = length;
+    func_00291E8C(output, base + position, count);
+    self->position += count;
+    self->remaining -= count;
+    return count;
+}

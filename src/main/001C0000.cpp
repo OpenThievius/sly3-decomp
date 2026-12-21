@@ -343,3 +343,28 @@ void func_001C5DA8(State_1C5DA8* self, Item_1C5DA8* item)
     item->index = -1;
     self->dirty = 1;
 }
+
+struct __attribute__((packed)) Argument_001C3BE0
+{
+    u64 value;
+};
+
+extern Argument_001C3BE0 D_00323688;
+extern void func_001C21F0(void*, s32);
+extern void func_001C2E58(void*, u64);
+
+void func_001C3BE0(void* self)
+{
+    func_001C21F0(self, 6);
+    func_001C2E58(self, D_00323688.value);
+}
+
+void func_001C2058(u8* self)
+{
+    u8* record = self + 0x2C;
+    for (s32 count = 13; count >= 0; --count)
+    {
+        func_001C2138(self, record);
+        record += 0x10;
+    }
+}

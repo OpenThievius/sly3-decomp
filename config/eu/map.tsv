@@ -3352,7 +3352,7 @@ eu_address	us_address	how
 001929A0	001929B0	fingerprint
 00192BA0	00192BB0	fingerprint
 00192FC8	00192FD8	fingerprint
-00193628	-	none
+00193628	00193638	manual
 00193658	-	none
 001937B0	-	none
 00193C68	-	none
@@ -4315,9 +4315,9 @@ eu_address	us_address	how
 001D1E58	001D1AB0	order
 001D1F40	001D1B98	fingerprint
 001D1F98	-	none
-001D2038	-	none
+001D2038	001D1BF0	manual
 001D20D0	-	none
-001D2268	-	none
+001D2268	001D1E60	manual
 001D2300	-	none
 001D2440	001D2080	fingerprint
 001D2488	001D20C8	fingerprint
@@ -8329,6 +8329,7 @@ eu_address	us_address	how
 002B5EE0	002B5860	fingerprint
 002B5F18	002B5898	fingerprint
 002B5F50	002B58D0	fingerprint
+002B5F58	002B58D8	fingerprint
 002B5F68	002B58E8	fingerprint
 002B5FA0	002B5920	fingerprint
 002B5FD8	002B5958	fingerprint

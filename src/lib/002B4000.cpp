@@ -993,3 +993,19 @@ void* func_002B5638(void* self)
     for (s32 i = 5; i != -1; --i, p += 0x20) func_002B8750(p);
     return self;
 }
+
+extern u8 D_0036AE28[];
+extern void* func_002B41C8(void*, void*);
+
+void* func_002B4298(void* self)
+{
+    *(s32*)self = 0;
+    *(u32*)((u8*)self + 4) = (*(u32*)((u8*)self + 4) & 0x7FFFFFFF) | ((u32)D_0036B138 << 31);
+    if (!D_004793C4) func_002B41C8(self, D_0036AE28);
+    return self;
+}
+
+u32 func_002B58D8(u8* base)
+{
+    return *(u32*)(*(u32*)(base + 0x20) + 0x134);
+}

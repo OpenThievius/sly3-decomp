@@ -353,7 +353,11 @@ v2l_001C85A8 func_001C8590(void)
 
 struct Values_1CAFC8
 {
+#ifdef SLY3_PAL
+    u8 pad[0x214];
+#else
     u8 pad[0x20C];
+#endif
     s32 values[3];
 };
 
@@ -384,4 +388,23 @@ void func_001C8FB0(WriteObject_001C8FB0* p,ReadObject_001C8FB0* arg)
     u32 buf[16];
     void* r=arg->table->first((u8*)arg+arg->table->offset,buf);
     p->table->second((u8*)p+p->table->offset,r,buf);
+}
+
+void func_001CAF70(u8* p, s32 x, s32 y, s32 z)
+{
+    *(f32*)(p + 0x1E4) = ((f32)x + (f32)x) * 0.03141593f;
+    *(f32*)(p + 0x1E8) = ((f32)y + (f32)y) * 0.03141593f;
+    *(f32*)(p + 0x1EC) = ((f32)z + (f32)z) * 0.03141593f;
+}
+
+typedef long long Vec4_1C8548 __attribute__((vector_size(16)));
+Vec4_1C8548 func_001C8548(s32 index)
+{
+    f32 components[4] __attribute__((aligned(16)));
+    components[3] = 0.0f;
+    components[2] = 0.0f;
+    components[1] = 0.0f;
+    components[0] = 0.0f;
+    components[index] = 1.0f;
+    return *(Vec4_1C8548*)components;
 }

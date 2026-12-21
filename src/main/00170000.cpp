@@ -32,18 +32,18 @@ struct State_001733C8
     s32 mode;
     Child_001733C8* child;
 };
-s32 func_00170C98(s32, s32);
+void func_00170C98(s32, s32);
 s32 func_00170F60(s32, s32);
 s32 func_001FC968();
 s32 func_00171538(s32, s32);
 s32 func_00173778(s32, s32, s32, s32*);
 s32 func_001F3C80();
-s32 func_001718D8(s32, s32);
+void func_001718D8(s32, s32);
 f32 func_00171C98();
 s32 func_00171DD8(s32, f32);
-s32 func_00172328(s32, s32);
-s32 func_00172480(s32, s32);
-s32 func_001735B8(s32, s32);
+void func_00172328(s32, s32);
+void func_00172480(s32, s32);
+void func_001735B8(s32, s32);
 s32 func_0011B0C0(s32 *, s32);
 extern s32 D_00479C04;
 s32 func_0011AF60(s32 *, s32);
@@ -485,4 +485,502 @@ Group_172A90* func_00172A90(State_172A90* self,s32 id)
         if (group->id==id) return group;
     }
     return 0;
+}
+
+struct State_00170C28
+{
+    u8 pad0[0x380];
+    s32 count1;
+    s32 values1[8];
+    s32 count2;
+    s32 values2[8];
+};
+
+s32 func_00170C28(State_00170C28* self, s32 value)
+{
+    for (s32 i = 0; i < self->count1; ++i)
+        if (value == self->values1[i])
+            return 1;
+    for (s32 i = 0; i < self->count2; ++i)
+        if (value == self->values2[i])
+            return 1;
+    return 0;
+}
+
+s32 func_00170528(u8* self, s32 key)
+{
+    if (!key)
+        return 0;
+    s32 count = *(s32*)(self + 0xD8);
+    for (s32 i = 0; i < count; ++i)
+    {
+        s32 offset = i * 0x14 + 0xDC;
+        if (*(s32*)(self + offset) == key)
+            return (s32)(self + offset);
+    }
+    return 0;
+}
+
+void func_00170360(void* self)
+{
+    s32 count = *(s32*)((u8*)self + 0xD8);
+    if (count > 0)
+    {
+        s32 i = 0;
+        do
+        {
+            func_00170410(self, (u8*)self + (count * 0x14 + 0xDC), 0);
+            ++i;
+            count = *(s32*)((u8*)self + 0xD8);
+        } while (i < count);
+    }
+}
+
+struct Entry_001702A0 { u8 bytes[0x14]; };
+extern void func_00291F38(void*, void*, s32);
+void func_001702A0(u8* self, s32 key)
+{
+    Entry_001702A0* entry = (Entry_001702A0*)func_00170528(self, key);
+    if (entry)
+    {
+        func_00170410(self, entry, 0);
+        s32 count = --*(s32*)(self + 0xD8);
+        Entry_001702A0* end = (Entry_001702A0*)(self + 0xDC + count * 0x14);
+        func_00291F38(entry, entry + 1, (end - entry) * sizeof(*entry));
+    }
+}
+
+extern s32 func_0013B500(void*, s32);
+s32 func_00170BC8(void* self, void* object)
+{
+    if (!func_0013B500(object, 0x33))
+        return 0;
+    u8* descriptor = *(u8**)((u8*)object + 0x0C);
+    s32 offset = *(s16*)(descriptor + 0x3C0);
+    s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(descriptor + 0x3C4);
+    return callback((u8*)object + offset, self) != 0;
+}
+
+struct State_001717A8 { u8 pad[0x1A4]; s32 count; u8* items[1]; };
+extern void func_00171050(u8*);
+extern void func_00171090(u8*);
+void func_001717A8(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        func_00171050(self->items[i]);
+}
+void func_00171808(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        func_00171090(self->items[i]);
+}
+
+extern s32 func_001710E0(char*);
+s32 func_00171868(State_001717A8* self)
+{
+    for (s32 i = 0; i < self->count; ++i)
+        if (!func_001710E0((char*)self->items[i]))
+            return 0;
+    return 1;
+}
+
+struct Item_171670 { u8 pad[0x148]; s32 value; };
+struct State_171670
+{
+    u8 pad[0x198];
+    s32 mode;
+    f32 time;
+    u8* child;
+    s32 count;
+    Item_171670* items[7];
+    s32 index;
+};
+extern f32 D_0036BB98;
+extern void func_00154B48(u8*, s32);
+void func_00171670(State_171670* self, s32 mode)
+{
+    if (self->mode == mode)
+        return;
+    if (self->mode == 2)
+    {
+        func_00154B48(self->child, self->items[self->index]->value);
+        self->mode = mode;
+    }
+    else
+        self->mode = mode;
+    self->time = D_0036BB98;
+    if (mode == -1)
+    {
+        self->index = -1;
+        func_00154B48(self->child, 0);
+    }
+}
+
+extern u8 D_004BC230[];
+struct Global_171DD8 { u8 pad[0x4044]; u8* target; };
+extern Global_171DD8 D_00475480;
+
+extern s32 func_002852B0(void*);
+extern f32 func_0011EE68(void*, f32);
+void func_00171DD8(u8* self, f32 value)
+{
+    if (!func_002852B0(D_004BC230) && D_00475480.target)
+    {
+        f32 result = func_0011EE68(*(void**)(self + 0x14), value);
+        u8* target = D_00475480.target;
+        **(f32**)(target + 0xAC) = result;
+    }
+}
+
+struct Node_172BA8 { u8 pad[0xE0]; s32 id; };
+struct State_172BA8
+{
+    u8 pad[0x40];
+    u8* child;
+    u8 pad44[0xC];
+    void* current;
+    s32 pending;
+    Node_172BA8* node;
+};
+extern void func_00183668(s32);
+extern void func_002589D0(u8*);
+extern void func_0016F120(void*);
+void func_00172BA8(State_172BA8* self, s32 id)
+{
+    if (!self->node || id != self->node->id)
+        return;
+    if (self->current || self->pending)
+    {
+        func_00172E60((S_00172E60*)self, (void*)0);
+        self->pending = 0;
+    }
+    func_00183668(0);
+    if (self->child)
+    {
+        func_002589D0((u8*)self->node + 0x30);
+        func_0016F120(self->child);
+    }
+    self->node = 0;
+}
+
+extern void func_0016F2B0(void*, s32);
+extern void func_00258A10(void*, void*);
+void func_00172C30(State_172BA8* self, s32 id)
+{
+    if (id == -1) return;
+    Node_172BA8* node = (Node_172BA8*)func_00172A90((void*)self, id);
+    if (node && node != self->node)
+    {
+        if (self->node) func_00172BA8(self, self->node->id);
+        if (node && self->child)
+        {
+            func_0016F2B0(self->child, node->id);
+            func_00258A10((u8*)node + 0x30, self->child + 0x50);
+        }
+        self->node = node;
+    }
+}
+
+struct Node_172AE8 { u8 pad[0xE0]; s32 id; };
+struct State_172AE8 { u8 pad[0x48]; s32 mode; void* handle; Node_172AE8* current; Node_172AE8* pending; };
+extern s32 func_001C8610(void*);
+void func_00172AE8(State_172AE8* self, s32 id)
+{
+    func_00172C30((State_172BA8*)self, id);
+    Node_172AE8* node = (Node_172AE8*)func_00172A90((void*)self, id);
+    switch (self->mode)
+    {
+    case 0: self->pending = node; break;
+    case 1: func_00172E60((S_00172E60*)self, node); break;
+    case -1:
+        if (self->current != node)
+        {
+            self->pending = node;
+            if (func_001C8610(self->handle)) func_00173280(self, 0);
+            else func_00172E60((S_00172E60*)self, node);
+        }
+        break;
+    }
+}
+
+struct Entry_1734E0 { u8 pad[0x1108]; void* handle; };
+extern Entry_1734E0** D_00344050[];
+extern s32 D_00344068;
+void func_001734E0()
+{
+    for (s32 i = 0; i < D_00344068; ++i)
+    {
+        Entry_1734E0* entry = *D_00344050[i];
+        if (entry && entry->handle)
+            func_00172D10(entry->handle, -1);
+    }
+}
+
+struct Child_173950 { u8 pad[0x50]; f32 duration; };
+struct State_173950 { u8 pad[0x14]; Child_173950* child; u8 pad18[0x34]; f32 time; };
+extern void func_001739A8(State_173950*);
+void func_00173950(State_173950* self)
+{
+    f32 duration = self->child->duration;
+    if (duration >= 0.0f && self->time + duration < D_0036BB98)
+        func_001739A8(self);
+}
+
+struct State_173280 { u8 pad[0x48]; s32 mode; u8* handle; void* current; void* pending; };
+extern void func_001B7268(u8*, s32, s32, s32, f32);
+void func_00173280(void* ptr, s32 mode)
+{
+    State_173280* self = (State_173280*)ptr;
+    if (mode == self->mode) return;
+    self->mode = mode;
+    switch (mode)
+    {
+    case 0: func_001B7268(self->handle + 0x320, 0x10, 0, 0, 1.0f); break;
+    case 1: func_00172E60((S_00172E60*)self, self->pending); break;
+    case -1: self->pending = 0; break;
+    }
+}
+
+struct Event_173308 { State_001733C8* payload; u8 pad[4]; s32 kind; u8 padC[8]; s32 value; };
+struct Payload_173308 { u8 pad[0x14]; s32 value; };
+struct State_173308 { u8 pad[0x48]; s32 mode; };
+extern s32 func_001733C8(State_001733C8*);
+extern void func_00173280(void*, s32);
+void func_00173308(State_173308* self, s32 event, Event_173308* arg)
+{
+    if (event != 4) {
+        if (event == 10) {
+            Payload_173308* payload = (Payload_173308*)arg->payload;
+            if (payload->value == func_001733C8((State_001733C8*)self)) {
+                if (arg->kind == 0x757 && self->mode == 0)
+                    func_00173280(self, 1);
+            }
+        }
+    } else {
+        if (arg->value == func_001733C8((State_001733C8*)self))
+            func_00173280(self, -1);
+    }
+}
+
+extern s32 D_0036AE78;
+extern s32 D_0036AE7C;
+extern s32 D_0036AE80;
+extern s32 D_0036AE84;
+extern s32 D_0036AE88;
+extern s32 D_0036AE8C;
+extern s32 D_004D2AD8;
+extern s32 D_004D2BB0;
+extern s32 D_004D2C88;
+extern s32 D_004D2D60;
+extern s32 D_004D2E38;
+extern s32 D_004D2F10;
+extern s32* func_0011E100(s32*, s32, s32, s32);
+void func_00170C98(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
+}
+
+void func_001718D8(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
+}
+
+void func_00172328(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
+}
+
+void func_00172480(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
+}
+
+void func_001735B8(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
 }

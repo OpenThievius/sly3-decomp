@@ -8,5 +8,9 @@ void func_00193638(s32 value, Src_00193638* src, Rec_00193638** cursor)
 {
     Rec_00193638* record = (*cursor)++;
     record->first = value;
+    #ifdef SLY3_PAL
+    record->second = ((src->end - src->start) >> 4) + 0x28;
+#else
     record->second = ((src->end - src->start) >> 4) + 0x24;
+#endif
 }

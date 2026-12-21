@@ -225,3 +225,68 @@ void func_00146EA8(Table_146EA8* p, s32 a, s32 b)
         e->active = 1;
     }
 }
+
+void func_00147038(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x314)) {
+        u8* object = *(u8**)((u32)self + (i << 2) + 0x318);
+        if (object) {
+            u8* table = *(u8**)(object + 0xc);
+            s16 offset = *(s16*)(table + 0x48);
+            (*(void (**)(void*))(table + 0x4c))(object + offset);
+        }
+        ++i;
+    }
+    *(s32*)(self + 0x314) = 0;
+}
+
+void func_001470D8(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x32c)) {
+        u8* object = *(u8**)((u32)self + (i << 2) + 0x330);
+        if (object) {
+            u8* table = *(u8**)(object + 0xc);
+            s16 offset = *(s16*)(table + 0x48);
+            (*(void (**)(void*))(table + 0x4c))(object + offset);
+        }
+        ++i;
+    }
+    *(s32*)(self + 0x32c) = 0;
+}
+
+void func_00147178(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x340)) {
+        u8* object = *(u8**)((u32)self + (i << 2) + 0x344);
+        if (object) {
+            u8* table = *(u8**)(object + 0xc);
+            s16 offset = *(s16*)(table + 0x48);
+            (*(void (**)(void*))(table + 0x4c))(object + offset);
+        }
+        ++i;
+    }
+    *(s32*)(self + 0x340) = 0;
+}
+
+void func_00145E40(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x314)) {
+        u8* object = *(u8**)((u32)self + (i << 2) + 0x318);
+        if (object) {
+            if (*(s32*)(self + 0x410) != 0) {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x40);
+                (*(void (**)(void*))(table + 0x44))(object + offset);
+            } else {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x48);
+                (*(void (**)(void*))(table + 0x4c))(object + offset);
+            }
+        }
+        ++i;
+    }
+}

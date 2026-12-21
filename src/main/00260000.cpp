@@ -179,3 +179,48 @@ void* func_00260220(u8* p) { func_002606A0(p); *(void**)(p+0xC)=D_0034EB20; *(s3
 
 extern void func_0011AD70(void*);
 void func_00260CC8(u8* p){*(s32*)(p+0xEC)=0;*(s32*)(p+0x40)=0;*(s32*)(p+0x44)=0;*(s16*)(p+0x70)=0;*(s32*)(p+0x74)=0;func_0011AD70(p+0xF4);u8* q=*(u8**)(p+0xB0); *(s32*)(q+0x44)=0; *(s32*)(q+0x48)=0;}
+
+struct Entry_00262B00 {
+    u32 field0;
+    s32 active;
+    u32 field8;
+    s32 key;
+    u8 rest[20];
+    s32 value;
+    u8 tail[8];
+};
+struct Table_00262B00 {
+    u8 prefix[0x40];
+    s32 count;
+    Entry_00262B00* entries;
+};
+void func_00262B00(Table_00262B00* self, s32 key, s32 value) {
+    for (s32 i = 1; i <= self->count; ++i) {
+        Entry_00262B00* entry = (Entry_00262B00*)((u32)self->entries + (u32)(i * 48));
+        if (entry->active == 1 && entry->key == key) entry->value = value;
+    }
+}
+
+extern void func_00262280(void*, s32);
+extern void func_00262450(void*, s32);
+void func_00262B60(void* self, s32 value, s32* slot) {
+    s32 old = *slot;
+    if (value == old) return;
+    if (old != -1) func_00262280(self, old);
+    *slot = value;
+    if (value != -1) func_00262450(self, value);
+}
+
+s32 func_00263028(u64 unused, u16* p, s32 value)
+{
+    if (value == -1) return 0;
+    s32 i = 0;
+    while (i < *p)
+    {
+        s32 offset = i * 20;
+        ++i;
+        if (value == *(s32*)(*(s32*)(p + 2) + offset + 16))
+            return 1;
+    }
+    return 0;
+}

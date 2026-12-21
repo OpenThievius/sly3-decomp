@@ -338,3 +338,18 @@ void func_001EEA00(State_1EEA00* self, Q_1EEA00 value)
         dst->value = value;
     }
 }
+
+extern void func_00292034(void*, s32, s32);
+
+void func_001EDD18(char* self, s32* output)
+{
+    func_00292034(output, 0, 0x40);
+    s32 value = *(s32*)(self + 0xF0) - 2;
+    output[10] = value;
+    output[9] = value;
+    value = *(s32*)(self + 0xF0);
+    output[8] = -1;
+    value -= 2;
+    output[12] = value;
+    output[11] = value;
+}

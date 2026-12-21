@@ -347,3 +347,17 @@ s32 func_001EA070(u8* s) { s32 r = func_001530F8(s); if (r == -1) return *(s32*)
 void* func_001EA0B8() { return &D_00324D48; }
 void func_001EA9B8(s32 a0) { *(s32*)(a0 + 0x16EC) = 0; switch (*(s32*)(a0 + 0x16A8)) { case 0: case 1: if (*(s32*)(a0 + 0x16E4) > 0) func_001EA4B0(a0, 2); break; } }
 void func_001EB030(s32 a0) { *(s32*)(a0 + 0x16A8) = 4; func_001EA4B0(a0, -1); }
+
+extern s32 func_00155B88(u8*);
+s32 func_001EA478(u8* self)
+{
+    if (*(s32*)(self + 0x16A8) != -1)
+        return 0x2000;
+    return func_00155B88(self);
+}
+s32 func_001EB750(f32 value)
+{
+    if (0.01f < value) return 0;
+    if (value < -0.01f) return 1;
+    return 2;
+}

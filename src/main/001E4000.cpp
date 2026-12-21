@@ -151,7 +151,7 @@ s32 func_001E5FF8(void) {
     return func_001E5FC8() == 0;
 }
 
-s32 func_001E6018(char* self)
+s32 func_001E6018(char* self, s32 label)
 {
     if (func_001E5FC8() == 0) {
         return 0;
@@ -275,4 +275,71 @@ s32 func_001EC688(u8* self, s32 a1, s32 a2, u8* state) {
     *(s32*)(state + 0xD8) = result;
     func_0022DB08(state);
     return 1;
+}
+
+extern void* func_001D25B0(void*);
+
+void func_001E5B00(u8* self, s32 value)
+{
+    s32 count = *(s32*)(self + 0x140);
+    if (count < 32) {
+        *(s32*)(self + 0x13C) = count;
+        *(s32*)(self + 0x140) = count + 1;
+        s32* entry = (s32*)(*(u8**)(self + 0x144) + count * 16);
+        entry[0] = value;
+        entry[1] = 1;
+        s32 request[2];
+        request[1] = 16;
+        request[0] = 512;
+        entry[3] = (s32)func_001D25B0(request);
+    }
+}
+
+void func_001E5B68(u8* self)
+{
+    *(s32*)(self + 0x13C) = -1;
+    s32* entry = (s32*)(*(u8**)(self + 0x144) - 16);
+    entry[0] = -1;
+    entry[1] = 1;
+    if (!entry[3]) {
+        s32 request[2];
+        request[0] = 512;
+        request[1] = 16;
+        entry[3] = (s32)func_001D25B0(request);
+    }
+}
+
+extern u8 D_00324BB0[];
+
+void* func_001E5F60(s32 self, s32 value)
+{
+    s32 owner = func_001E6018((char*)self, (s32)D_00324BB0);
+    if (!owner) return 0;
+    s32 count = *(s32*)(owner + 8);
+    if (count >= 64) return 0;
+    s32* entry = (s32*)(*(s32*)(owner + 12) + (*(s32*)(owner + 8))++ * 8);
+    entry[0] = value;
+    return entry;
+}
+
+extern u8 D_00324BA8[];
+
+void func_001E5BC8(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x13C) == -1) return;
+    s32 entry = func_001E6018((char*)self, (s32)D_00324BA8);
+    if (entry && value) *(s32*)(entry + 4) = value;
+}
+
+extern s32 func_001E4FC8(void*, s32, s32);
+extern void func_001E5070(void*, s32, s32);
+
+bool func_001E4EE8(void* self, u8* values)
+{
+    s32 result = func_001E4FC8(self, *(s32*)(values + 0x50),
+                             *(s32*)(values + 0x14));
+    if (!result)
+        return false;
+    func_001E5070(self, *(s32*)(values + 0x14), *(s32*)(values + 0x20));
+    return true;
 }

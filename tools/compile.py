@@ -15,6 +15,7 @@ can place each function at its address (tools/build.py).
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -66,6 +67,45 @@ def flags_for(path):
     return default
 
 
+def assembler_flags(flags):
+    """Separate driver options from compiler options. GNU as is opt-in per file."""
+    compiler = []
+    assembler = []
+    gnu = False
+    for flag in flags:
+        if flag == "--assembler=gnu":
+            gnu = True
+        elif flag.startswith("-Wa,"):
+            assembler.extend(flag[4:].split(","))
+        else:
+            compiler.append(flag)
+    if assembler and not gnu:
+        raise CompileError("-Wa options require --assembler=gnu")
+    return compiler, assembler if gnu else None
+
+
+def gnu_assembly(text):
+    """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
+    text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
+                  r"\1daddu\t\2,\3,$0", text)
+    # SN accepts cvt.w.s for the R5900. GNU as requires a MIPS ISA
+    # that exposes the same encoding. Keep an immediately consumed move
+    # and store together to avoid GNU as inserting a coprocessor delay nop.
+    pattern = (r"(?m)^([ \t]*cvt\.w\.s[ \t]+[^\n]+)"
+               r"(\n[ \t]*mfc1[ \t]+[^\n]+(?:\n[ \t]*#[^\n]*)*"
+               r"\n[ \t]*(?:sb|sh|sw)[ \t]+[^\n]+)?")
+
+    def conversion(match):
+        mode = "\t.set noreorder\n" if match.group(2) else ""
+        return "\t.set push\n\t.set mips2\n" + mode + match.group(0) + "\n\t.set pop"
+
+    text = re.sub(pattern, conversion, text)
+    # SN puts the single break code in the low ten bits. GNU as puts a
+    # single operand in the high field, so spell both fields explicitly.
+    return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",
+                  r"\1break\t0,\2", text)
+
+
 def tools():
     root = toolchain.toolchain_dir()
     if root is None:
@@ -86,15 +126,16 @@ def tools():
     return run, cc1plus.parent / "cpp.exe", cc1plus, ee_as
 
 
-def compile_file(src, out, flags=None, keep_asm=None):
+def compile_file(src, out, flags=None, keep_asm=None, defines=()):
     """Compile `src` to the object `out`. Returns the cc1plus assembly text."""
     run, cpp, cc1plus, ee_as = tools()
     src = Path(src).resolve()
     flags = flags if flags is not None else flags_for(src)
+    flags, gnu_flags = assembler_flags(flags)
     with tempfile.TemporaryDirectory(prefix="sly3-cc-") as tmp:
         ii, s = Path(tmp) / "unit.ii", Path(tmp) / "unit.s"
         # The Windows tools get paths relative to the repository root, where they run.
-        for cmd in (run + [str(cpp)] + CPP_DEFINES + [os.path.relpath(src, ROOT), str(ii)],
+        for cmd in (run + [str(cpp)] + CPP_DEFINES + ["-D" + d for d in defines] + [os.path.relpath(src, ROOT), str(ii)],
                     run + [str(cc1plus), "-quiet"] + flags + LAYOUT_FLAGS + [str(ii), "-o", str(s)]):
             proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             if proc.returncode or (proc.stderr.strip() and not s.exists() and cmd[-1] == str(s)):
@@ -103,7 +144,18 @@ def compile_file(src, out, flags=None, keep_asm=None):
         if keep_asm:
             Path(keep_asm).write_text(asm)
         as_flags = [f for f in flags if f.startswith(("-G", "-O"))] + os.environ.get("SLY3_ASFLAGS", "").split()
-        proc = subprocess.run(run + [str(ee_as)] + as_flags + [str(s), "-o", str(Path(tmp) / "unit.o")],
+        if gnu_flags is not None:
+            assembler = shutil.which(os.environ.get("MIPS_PREFIX", "mips-linux-gnu-") + "as")
+            if assembler is None:
+                raise CompileError("GNU MIPS assembler not found")
+            s = Path(tmp) / "gnu.s"
+            s.write_text(gnu_assembly(asm))
+            command = [assembler, "-march=r5900", "-mabi=eabi", "-EL"] + [
+                f for f in as_flags if f.startswith("-G")
+            ] + gnu_flags
+        else:
+            command = run + [str(ee_as)] + as_flags
+        proc = subprocess.run(command + [str(s), "-o", str(Path(tmp) / "unit.o")],
                               cwd=ROOT, capture_output=True, text=True)
         if not proc.returncode:
             # ee-as (1999) leaves local symbols after the symbol table's sh_info, which modern ld

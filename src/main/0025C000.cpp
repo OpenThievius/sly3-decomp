@@ -210,3 +210,81 @@ extern u8 D_0047989C[];
 s32 func_0025E150() { return *(s32*)D_0047989C; }
 
 s32 func_0025CE90(void* self, u8* item) { s32 r = 0; if (!(*(u64*)(item + 0x18) & 0x10000)) { u8* p = *(u8**)(*(u8**)(item + 4) + 0xDC); if (!(*(u64*)(p + 0x70) & 4)) r = p != self; } return r; }
+
+struct Entry_0025E870 { s32 key; void* value; };
+struct Table_0025E870 { s32 count; Entry_0025E870* entries; };
+extern u8 D_004BB210[];
+void* func_0025E870(Table_0025E870* self, s32 key) {
+    for (s32 i = 0; i < self->count; ++i) {
+        Entry_0025E870* entry = (Entry_0025E870*)((u32)self->entries + (u32)(i * 8));
+        if (key == entry->key && entry->value) return entry->value;
+    }
+    return D_004BB210;
+}
+
+extern s32 func_001191E0(void*);
+extern s32 D_0047A484;
+extern s32 D_0047A48C;
+extern s32 D_0047A490;
+void func_0025C930(s32 previousFlag, void* stream) {
+    s32 first = func_001191E0(stream);
+    s32 second = func_001191E0(stream);
+    D_0047A484 = first;
+    if (second != D_0047A490) previousFlag = 1;
+    D_0047A48C = previousFlag;
+    D_0047A490 = second;
+}
+
+struct RecordRoot_4793C8 {
+    s32 active;
+    u8 pad[0x12C];
+    s32 table;
+    u8 pad134[0x1FC];
+    s32 indexed[9];
+    s32 other[1];
+};
+extern RecordRoot_4793C8 D_004793C8;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+void* func_0025E198(u8* key)
+{
+    if (D_004793C8.active) {
+        s32 local[4];
+        func_002BC010(local, D_004793C8.table, key);
+        void* result = (void*)local[1];
+        func_0012BC20(local);
+        return result;
+    }
+    return 0;
+}
+
+f32 func_0025E1F0(s32 index, void* key)
+{
+    if (D_004793C8.active) {
+        union {
+            s32 words[4];
+            f32 floats[4];
+        } local;
+        func_002BC010(local.words, D_004793C8.indexed[index], key);
+        f32 result = local.floats[1];
+        func_0012BC20(local.words);
+        return result;
+    }
+    return 0.0f;
+}
+
+void* func_0025E250(s32 index, void* key)
+{
+    if (D_004793C8.active) {
+        s32 table = D_004793C8.other[index];
+        if (table) {
+            s32 local[4];
+            func_002BC010(local, table, key);
+            void* result = (void*)local[1];
+            func_0012BC20(local);
+            return result;
+        }
+    }
+    return 0;
+}

@@ -459,3 +459,19 @@ void func_00165570(State_165570* self)
     } while (index < 10);
     self->selected = self->values[8];
 }
+
+void func_00167960(float value, void* self)
+{
+    char* p = (char*)self;
+    float previous = *(float*)(p + 0x118);
+    float delta = __builtin_fabsf(value - previous);
+    bool changed = 0.0001f < delta;
+    *(float*)(p + 0x118) = value;
+    *(float*)(p + 0x11c) = value;
+    *(u32*)(p + 0x120) = 0;
+    if (changed) {
+        char* table = *(char**)(p + 0xc);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x1bc))(p + *(short*)(table + 0x1b8));
+    }
+}

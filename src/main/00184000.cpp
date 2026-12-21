@@ -124,7 +124,11 @@ void func_001848F8(void) {
 }
 
 void func_00184918(void) {
+    #ifdef SLY3_PAL
+    func_0011C2B8(4);
+#else
     func_0011C2B8(0);
+#endif
     func_0011C438(func_002A9288());
     func_001854C8(&D_0036C700, 0, 0);
     func_001C6EA8(&D_00370AF0);
@@ -419,3 +423,11 @@ s32 func_00187D00(State_187D00* self)
 
 extern void func_00261030(void*);
 void func_001853D8(u8* p) { u8* obj=*(u8**)(p+0x42E4); if(!obj) return; u8* table=*(u8**)(obj+12); s32 delta=*(s16*)(table+448); void (*fn)(void*)=*(void(**)(void*))(table+452); fn(obj+delta); func_00261030(obj); }
+
+extern void func_00289070(void*, s32, s32, s32, s32);
+void func_001855F0(u8* unused, s32 kind) {
+    if (kind != 12) return;
+    u8* global = (u8*)&D_00475480;
+    if (!*(s32*)(global + 0x4044))
+        func_00289070(global, 0, *(s32*)(global + 0x4428), 0, 0x36B);
+}

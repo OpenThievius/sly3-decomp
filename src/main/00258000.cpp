@@ -332,3 +332,57 @@ void func_00258F90(u8* self)
     call(self + *(s16*)(table + 0x48));
     func_00258FD0(self);
 }
+
+extern void* func_001D25B0(void*);
+
+void* func_0025A1A0(void* context, s32 value, s32 capacity)
+{
+    s32* self = (s32*)context;
+    self[3] = value;
+    self[0] = 0;
+    self[1] = 0;
+    self[2] = 0;
+    self[4] = 0;
+    self[6] = 0;
+    if (capacity) {
+        s32 request[2];
+        self[5] = capacity;
+        request[0] = capacity;
+        request[1] = 16;
+        self[7] = (s32)func_001D25B0(request);
+    } else {
+        self[5] = 1024;
+        self[7] = (s32)((u8*)self + 32);
+    }
+    return context;
+}
+
+void* func_0025A210(void* context, void* dst, s32 capacity, s32 size)
+{
+    s32* self = (s32*)context;
+    self[0] = (s32)dst;
+    self[1] = capacity;
+    self[3] = -1;
+    self[2] = 0;
+    self[4] = 0;
+    self[6] = 0;
+    if (size) {
+        s32 request[2];
+        self[5] = size;
+        request[0] = size;
+        request[1] = 16;
+        self[7] = (s32)func_001D25B0(request);
+    } else {
+        self[5] = 1024;
+        self[7] = (s32)((u8*)self + 32);
+    }
+    return context;
+}
+
+extern void func_00137588(s32, s32, s32, void*, f32, f32);
+
+void func_002595D8(u8* self)
+{
+    if (!func_00259628(self))
+        func_00137588(0, 0, 0, self + 0x24, 0.0f, 1.0f);
+}

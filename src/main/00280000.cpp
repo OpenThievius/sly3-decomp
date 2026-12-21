@@ -40,7 +40,7 @@ extern f32 func_0011ED10(f32);
 extern void* func_0017E1B8(void*, s32, s32, u8*);
 extern void func_001C7DC8(void*);
 extern void func_0011AD80(void*, u8*);
-extern void func_00283278(s32, s32, s32, s32, s32, s32);
+extern void func_00283278(s32, s32, s32, s32, s32, s32, f32);
 extern void func_00280270(s32, s32);
 extern void func_002B8670(void*);
 extern u8 D_00350960[];
@@ -285,9 +285,9 @@ void func_00283790(void* p)
 void func_00280298(s32 p0) { func_00280270(p0, 0x1A8); }
 void func_002802B8(s32 p0) { func_00280270(p0, 0x1A9); }
 void func_00283228(u8* a) { func_001C7DC8(a); void* p = func_0017E1B8((u8*)&D_00475480, 5, *(s32*)(a+0x48), 0); if (p != 0) func_0011AD80((u8*)p+0x8C, a); }
-void func_002832C0(s32 p0, s32 p1, s32 p2, s32 p3) { func_00283278(p0, p1, -0x1, -0x1, p2, p3); }
-void func_002832E8(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { func_00283278(p0, p1, p2, -0x1, p3, p4); }
-void func_00283310(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4) { func_00283278(p0, p1, -0x1, p2, p3, p4); }
+void func_002832C0(s32 p0, s32 p1, s32 p2, s32 p3, f32 value) { func_00283278(p0, p1, -0x1, -0x1, p2, p3, value); }
+void func_002832E8(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, f32 value) { func_00283278(p0, p1, p2, -0x1, p3, p4, value); }
+void func_00283310(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, f32 value) { func_00283278(p0, p1, -0x1, p2, p3, p4, value); }
 void func_00283620(State_283620* a0, u8* a1, f32 f) { if (a0->xA0 != 0.0f) { s32 n = (s32)(f * 1000.0f + 0.5f); func_00271448(a1, D_003295C0, n); } else if (a0->x9C != 0.0f) { f32 g = a0->x9C; f32 h = (1.0f - f) * g; f32 r1 = func_002A4188(h, 3600.0f); s32 n1 = (s32)(r1 * 0.01666666753590107f); f32 r2 = func_002A4188(h, 60.0f); s32 n2 = (s32)r2; f32 r3 = func_0011ED10(h); s32 n3 = (s32)((h - r3) * 100.0f); func_00271448(a1, D_003295C8, n1, n2, n3); } }
 u8* func_00283740(u8* a) { func_002B8670(a); *(s32*)(a+0x10) = -1; *(void**)(a+0xC) = &D_00350960; *(s32*)(a+0x34) = -1; *(s32*)(a+0x7CC8) = -1; *(s32*)(a+0x7CCC) = -1; *(s32*)(a+0x7CD0) = -1; return a; }
 
@@ -339,4 +339,63 @@ s32 func_00280DC8(void* extra, u8* input)
     s16 offset = *(s16*)(object + 0x260);
     s32 (*callback)(void*, void*) = *(s32 (**)(void*, void*))(object + 0x264);
     return callback(target + offset, extra);
+}
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+typedef unsigned int Quad_281930 __attribute__((mode(TI)));
+struct Entry_281930 { s32 value; u8 pad[12]; Quad_281930 data; };
+struct Queue_281930 { u8 pad[0x174]; s32 count; Entry_281930* entries; };
+void func_00281930(Queue_281930* self, s32 value, Quad_281930 data)
+{
+    s32 count = self->count;
+    if (count < 256)
+    {
+        self->entries[count].value = value;
+        self->entries[self->count].data = data;
+        self->count++;
+    }
+}
+
+void func_00283278(s32 self, s32 a, s32 b, s32 c, s32 d, s32 e, f32 value)
+{
+    s32 count = *(s32*)(self + 0xB8);
+    if (count < 64) {
+        s32 address = *(s32*)(self + 0xBC);
+        *(s32*)(self + 0xB8) = count + 1;
+        address += count * 24;
+        *(s32*)(address + 8) = a;
+        *(s32*)(address + 12) = b;
+        *(s32*)(address + 16) = c;
+        *(s32*)address = d;
+        *(f32*)(address + 4) = value;
+        *(s32*)(address + 20) = e;
+    }
+}
+
+extern s32 D_00468D30;
+extern void func_002BC010(void*, s32, void*);
+extern void func_0012BC20(void*);
+
+s32 func_002835D0(u8* self)
+{
+    s32 local[4];
+    if (*(s32*)(self + 0xB0)) {
+        func_002BC010(local, (s32)(self + 0xB0), &D_00468D30);
+        s32 result = local[1];
+        func_0012BC20(local);
+        return result;
+    }
+    return 0;
+}
+
+extern f32 D_00341FF0[];
+extern f32 func_0011EE68(f32, f32*);
+
+void func_00283500(f32 value, u8* self)
+{
+    *(u32*)(self + 0x78) = 0;
+    *(u32*)(self + 0x7C) = 0;
+    *(f32*)(self + 0xA0) = value;
+    *(f32*)(self + 0x84) = func_0011EE68(value * 0.001f, D_00341FF0);
 }

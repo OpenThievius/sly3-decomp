@@ -60,6 +60,10 @@ chore(progress): regenerate the reports
 ## Pull requests
 
 - One topic per pull request, titled like a commit summary.
+- Keep one active draft for each matching effort. Push subsequent verified
+  batches to its branch and update the draft description and standing comment.
+  Do not open a new pull request for each function or batch. Start a new draft
+  after the previous one is merged or closed.
 - Say what you verified and how: the commands and their results.
 - Never include generated or disc-derived files.
 

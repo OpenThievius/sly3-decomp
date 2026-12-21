@@ -119,6 +119,30 @@ def pair(eu, us):
     return result
 
 
+def apply_overrides(pairs):
+    """Apply individually verified regional function pairs after automatic alignment."""
+    path = ROOT / "config" / "eu" / "map_overrides.tsv"
+    if not path.exists():
+        return pairs
+    overrides = {}
+    for line in path.read_text().splitlines()[1:]:
+        eu_addr, us_addr = line.split("\t")[:2]
+        overrides[int(eu_addr, 16)] = int(us_addr, 16)
+    if len(set(overrides.values())) != len(overrides):
+        raise ValueError("duplicate US address in PAL map overrides")
+    eu_rows = {e[1]: e for e, _, _ in pairs}
+    us_rows = {u[1]: u for _, u, _ in pairs if u}
+    # Unpaired US rows do not occur in pairs, so load their inventory as well.
+    us_rows.update({r[1]: r for r in read_functions("us")})
+    for e, u in overrides.items():
+        if e not in eu_rows or u not in us_rows:
+            raise ValueError("PAL map override refers to an unknown function")
+    used = set(overrides.values())
+    return [(e, us_rows[overrides[e[1]]], "manual") if e[1] in overrides
+            else (e, None, "none") if u and u[1] in used else (e, u, how)
+            for e, u, how in pairs]
+
+
 def write_map(pairs):
     path = ROOT / "config" / "eu" / "map.tsv"
     lines = ["eu_address\tus_address\thow"]
@@ -160,7 +184,7 @@ def main(argv=None):
             continue
         outputs = [write_functions(key, functions_from_asm(key))]
         if key == "eu":
-            outputs.append(write_map(pair(functions_from_asm("eu"), functions_from_asm("us"))))
+            outputs.append(write_map(apply_overrides(pair(functions_from_asm("eu"), functions_from_asm("us")))))
         for path, text in outputs:
             if args.check:
                 if not path.exists() or path.read_text() != text:

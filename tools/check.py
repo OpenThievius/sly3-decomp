@@ -64,6 +64,15 @@ def load_symbols(key):
     return out
 
 
+def load_pal_symbols():
+    """Load PAL-only references used by regional C checks."""
+    path = ROOT / "config" / "eu" / "pal_symbols.tsv"
+    if not path.exists():
+        return {}
+    return {name: int(address, 16) for name, address in
+            (line.split("\t") for line in path.read_text().splitlines()[1:])}
+
+
 def base_name(sym):
     """func_0011A338__FP5Stacki -> func_0011A338; Push__5Stacki -> Push (a free function's base)."""
     return sym.split("__", 1)[0] if "__" in sym[1:] else sym
@@ -77,6 +86,7 @@ class Resolver:
         self.functions = load_functions("us")
         self.symbols = load_symbols("us")
         self.other_symbols = load_symbols(key) if key != "us" else {}
+        self.pal_symbols = load_pal_symbols() if key == "eu" else {}
         self.translation = translation(key) if key != "us" else None
 
     def us_address(self, sym):
@@ -95,6 +105,8 @@ class Resolver:
         return None
 
     def address(self, sym):
+        if self.key != "us" and sym.startswith("pal_"):
+            return self.pal_symbols.get(sym, self.pal_symbols.get(base_name(sym)))
         a = self.us_address(sym)
         if a is None or self.translation is None:
             return a
@@ -114,6 +126,7 @@ def translation(key):
     """US address -> the version's, for every function and every datum paired code refers to."""
     cache = ROOT / "build" / key / "translation.json"
     sources = [ROOT / "config" / key / "map.tsv", ROOT / "config" / key / "functions.tsv",
+               ROOT / "config" / key / "data_map.tsv",
                ROOT / "asm" / "us" / "text.s", ROOT / "asm" / key / "text.s"]
     if cache.exists() and all(cache.stat().st_mtime >= s.stat().st_mtime for s in sources if s.exists()):
         return {int(k): v for k, v in json.loads(cache.read_text()).items()}
@@ -128,6 +141,11 @@ def translation(key):
             for a, b in zip(bodies_us.get(us_name, []), bodies_v.get(eu_name, [])):
                 if a is not None and b is not None:
                     pairs.setdefault(a, b)
+    data_map = ROOT / "config" / key / "data_map.tsv"
+    if data_map.exists():
+        for line in data_map.read_text().splitlines()[1:]:
+            us_addr, version_addr = line.split("\t")[:2]
+            pairs[int(us_addr, 16)] = int(version_addr, 16)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(pairs))
     return pairs
@@ -398,6 +416,47 @@ def aligned_shapes(ours, retail, minimum=8):
             yield x * 4, y * 4, length
 
 
+def aligned_words(ours, retail, minimum=3):
+    """Find identical instruction words even when scheduling shifts their offsets."""
+    def words(code):
+        return [code[i:i + 4] for i in range(0, len(code) - 3, 4)]
+
+    if minimum < 1:
+        raise ValueError("minimum must be positive")
+    matcher = difflib.SequenceMatcher(None, words(ours), words(retail), autojunk=False)
+    for x, y, length in matcher.get_matching_blocks():
+        if length >= minimum:
+            yield x * 4, y * 4, length
+
+
+def reordered_words(ours, retail, maximum=8):
+    """Find short, equally positioned runs containing the same words in a new order.
+
+    This is a diagnostic only. Equal word collections do not imply that
+    instructions can safely be reordered or that the function matches.
+    """
+    from collections import Counter
+
+    if maximum < 2:
+        raise ValueError("maximum must be at least two words")
+    a = [ours[i:i + 4] for i in range(0, len(ours) - 3, 4)]
+    b = [retail[i:i + 4] for i in range(0, len(retail) - 3, 4)]
+    start, end = 0, min(len(a), len(b))
+    while start < end:
+        if a[start] == b[start]:
+            start += 1
+            continue
+        for length in range(2, min(maximum, end - start) + 1):
+            if a[start + length - 1] == b[start + length - 1]:
+                continue
+            if Counter(a[start:start + length]) == Counter(b[start:start + length]):
+                yield start * 4, length
+                start += length
+                break
+        else:
+            start += 1
+
+
 def disassembly_window(result, ours_offset, retail_offset, count):
     """Select independent instruction windows from the two disassemblies."""
     if min(ours_offset, retail_offset) < 0 or ours_offset % 4 or retail_offset % 4 or count < 1:
@@ -469,6 +528,10 @@ def main(argv=None):
                         help="compare stack accesses relative to the incoming stack pointer")
     parser.add_argument("--align", action="store_true",
                         help="show long runs of similar instruction shapes at shifted offsets")
+    parser.add_argument("--word-align", action="store_true",
+                        help="show runs of identical instruction words at shifted offsets")
+    parser.add_argument("--reordered", action="store_true",
+                        help="report short runs with identical words in a different order")
     parser.add_argument("--window", nargs=3, type=lambda s: int(s, 0), metavar=("OURS", "RETAIL", "COUNT"),
                         help="compare independent word-aligned byte offsets for COUNT instructions")
     args = parser.parse_args(argv)
@@ -478,7 +541,8 @@ def main(argv=None):
     with tempfile.TemporaryDirectory(prefix="sly3-check-") as tmp:
         out = Path(tmp) / "unit.o"
         try:
-            cc.compile_file(args.src, out, args.flags.split() if args.flags else None)
+            cc.compile_file(args.src, out, args.flags.split() if args.flags else None,
+                            defines=("SLY3_PAL",) if args.version == "eu" else ())
         except cc.CompileError as e:
             print("ERROR: does not compile:\n%s" % e)
             return 2
@@ -509,6 +573,14 @@ def main(argv=None):
             print("  opcode-shape runs (minimum 8 instructions; operands ignored):")
             for ours, retail, length in aligned_shapes(r["ours"], r["retail"]):
                 print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
+        if args.word_align and "ours" in r and r["status"] != "ERROR":
+            print("  identical word runs (minimum 3 instructions):")
+            for ours, retail, length in aligned_words(r["ours"], r["retail"]):
+                print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
+        if args.reordered and "ours" in r and r["status"] != "ERROR":
+            print("  reordered word runs (diagnostic only):")
+            for offset, length in reordered_words(r["ours"], r["retail"]):
+                print("    +0x%X: %d instructions" % (offset, length))
         if args.entry_stack and "ours" in r and r["status"] != "ERROR":
             a = entry_stack_profile(r["ours"])
             b = entry_stack_profile(r["retail"])

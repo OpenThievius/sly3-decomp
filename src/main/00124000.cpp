@@ -20,7 +20,7 @@ s32 func_0011D830(s32, s32, s32);
 s32 func_0012AF38(void *, s32);
 s32 func_0012B008(void *, s32);
 s32 func_0021F5D0(s32, s32);
-s32 func_00127730(s32, s32);
+void func_00127730(s32, s32);
 s32 func_0011E100(s32 *, s32, s32, s32);
 extern s32 D_0036AE78;
 extern s32 D_0036AE7C;
@@ -457,4 +457,126 @@ void* func_001276B8(void* self, void*, Input_1276B8* input)
     func_0012AF00(self, local);
     func_0012BC20(local);
     return self;
+}
+
+typedef long long Quad_00124E10 __attribute__((vector_size(16)));
+extern Quad_00124E10 func_0011D3C0(s32);
+extern void* func_0012AFA0(void*, Quad_00124E10);
+extern Quad_00124E10 func_001C9428(void*, s32, Quad_00124E10);
+void* func_00124E10(void* self, void* unused, S4* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    func_0012AFA0(local, func_0011D3C0(input->p));
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+struct Input_00126F08 { u32 pad; void* object; u32 pad8; s32 index; u32 pad10; Quad_00124E10* value; };
+void* func_00126F08(void* self, void* unused, Input_00126F08* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    Quad_00124E10 value = func_001C9428(input->object, input->index, *input->value);
+    func_0012AFA0(local, value);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+extern void func_001269D8(void*, s32, s32, s32, s32);
+extern void* func_0012B3B0(void*, void*);
+struct Stack_00126E08 { u8 temporary[16]; u8 local[16]; };
+void* func_00126E08(void* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    Stack_00126E08 stack;
+    *(s16*)stack.temporary = -1;
+    func_001269D8(stack.local, 0x83, arg1, arg2, arg3);
+    func_0012B3B0(stack.temporary, stack.local);
+    func_0012BC20(stack.local);
+    func_0012AF00(self, stack.temporary);
+    func_0012BC20(stack.temporary);
+    return self;
+}
+
+void* func_00126E88(void* self, s32 arg1, s32 arg2, s32 arg3)
+{
+    Stack_00126E08 stack;
+    *(s16*)stack.temporary = -1;
+    func_001269D8(stack.local, 0x84, arg1, arg2, arg3);
+    func_0012B3B0(stack.temporary, stack.local);
+    func_0012BC20(stack.local);
+    func_0012AF00(self, stack.temporary);
+    func_0012BC20(stack.temporary);
+    return self;
+}
+
+extern s32 func_0012BDD8(void*, s32);
+extern Quad_00124E10 func_001C94E8(void*, s32, Quad_00124E10);
+extern void func_001C9708(void*, void*, s32, void*);
+void* func_00126F68(void* self, void* unused, Input_00126F08* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    func_0012BDD8(local, 0x18);
+    Quad_00124E10* destination = *(Quad_00124E10**)(local + 4);
+    *destination = func_001C94E8(input->object, input->index, *input->value);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+struct Result_00126FD8 { Quad_00124E10 parts[4]; };
+struct Input_00126FD8 { u32 pad; void* object; u32 pad8; s32 index; u32 pad10; void* value; };
+void* func_00126FD8(void* self, void* unused, Input_00126FD8* input)
+{
+    u8 local[16] __attribute__((aligned(16)));
+    Quad_00124E10 result[4];
+    func_0012BDD8(local, 0x19);
+    void* destination = *(void**)(local + 4);
+    func_001C9708(result, input->object, input->index, input->value);
+    *(Result_00126FD8*)destination = *(Result_00126FD8*)result;
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
+
+void func_00127730(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+    }
 }

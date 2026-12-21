@@ -44,7 +44,11 @@ s32 func_00271928(s32 value)
 {
     s32 result = 0;
     s32 masked = value & 0xFFFF;
-    if (func_002718D8(masked) != 0 || masked == 0x2D) {
+    if (func_002718D8(masked) != 0 || masked == 0x2D
+#ifdef SLY3_PAL
+        || masked == 0x2F || masked == 0x3A || masked == 0x2026
+#endif
+    ) {
         result = 1;
     }
     return result;
@@ -246,4 +250,119 @@ u16* func_002717E0(u16* dst,const u8* src)
     } while(*src);
     *cursor=0;
     return dst;
+}
+
+extern s32 func_002710E8(u8*, s32, s32, s32);
+s32 func_00271570(u8* self, s32 first, s32 second)
+{
+    s32 index = func_002710E8(self, -1, first, second);
+    ((u16*)self)[index] = 0;
+    return index;
+}
+
+extern u16 D_00349D88[];
+
+u16* func_00271828(u16* dst, const u8* src)
+{
+    u16* out = dst + func_00271700(dst);
+    while (*src) {
+        *out++ = D_00349D88[*src++];
+    }
+    *out = 0;
+    return dst;
+}
+
+extern void func_0025A1A0(void*, s32, s32);
+extern s32 func_00271008(void*, void*, void*);
+extern void func_0025A288(void*, s32);
+
+s32 func_00271328(void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A1A0(context, -1, 0);
+    s32 result = func_00271008(context, format, args);
+    func_0025A288(context, 2);
+    return result;
+}
+
+extern void func_0025A210(void*, void*, s32, s32);
+
+s32 func_002713D0(u8* dst, void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A210(context, dst, 0, 0);
+    s32 length = func_00271008(context, format, args);
+    dst[length] = 0;
+    func_0025A288(context, 2);
+    return length;
+}
+
+s32 func_00271388(void* format, ...)
+{
+    // The EE argument save area contains seven remaining 64-bit slots.
+    char* args = (char*)__builtin_next_arg(format) - 7 * sizeof(u64);
+    return func_00271328(format, args);
+}
+
+s32 func_00271448(u8* dst, u8* format, ...)
+{
+    // Six 64-bit argument slots follow the two named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
+    return func_002713D0(dst, format, args);
+}
+
+s32 func_00271490(u8* dst, u32 capacity, void* format, void* args)
+{
+    u8 context[0x420];
+    func_0025A210(context, dst, capacity, 0);
+    s32 length = func_00271008(context, format, args);
+    if ((u32)length >= capacity) {
+        length = -1;
+        dst[capacity - 1] = 0;
+    } else {
+        dst[length] = 0;
+    }
+    func_0025A288(context, 2);
+    return length;
+}
+
+s32 func_00271530(u8* dst, u32 capacity, void* format, ...)
+{
+    // Five 64-bit argument slots follow the three named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 5 * sizeof(u64);
+    return func_00271490(dst, capacity, format, args);
+}
+
+s32 func_002715B0(u8* dst, void* format, ...)
+{
+    // Six 64-bit argument slots follow the two named arguments.
+    char* args = (char*)__builtin_next_arg(format) - 6 * sizeof(u64);
+    return func_00271570(dst, (s32)format, (s32)args);
+}
+
+extern s32 func_00293590(void*);
+extern void func_002936E0(s32);
+
+void func_00271BB8(s32* self)
+{
+    s32 generation = func_00293590(self);
+    if (generation != self[1]) {
+        func_002936E0(self[2]);
+        self[1] = generation;
+        self[0] = 1;
+    } else {
+        ++self[0];
+    }
+}
+
+void func_00271978(u8* text)
+{
+    extern u8 D_0032A691[];
+    while (*text) {
+        int value = *text;
+        int upper = value - 32;
+        if (!(D_0032A691[value] & 2))
+            upper = value;
+        *text++ = upper;
+    }
 }

@@ -122,3 +122,58 @@ void func_00179E10(u8* p)
     typedef void(*Fn)(void*,void*);
     (*(Fn*)(t+0x1BC))(p+*(s16*)(t+0x1B8),buf);
 }
+
+struct Entry_0017AE78 {
+    s32 field0;
+    s32 field4;
+    s32 state;
+};
+
+struct Entries_0017AE78 {
+    u8 pad[0x48];
+    s32 count;
+    Entry_0017AE78* entries;
+    s32 index;
+};
+
+s32 func_0017AE78(Entries_0017AE78* self)
+{
+    s32 index = self->index - 1;
+    while (index >= 0) {
+        s32 address = (s32)self->entries;
+        address += index * 12;
+        if (*(s32*)(address + 8))
+            return 1;
+        --index;
+    }
+    return 0;
+}
+
+s32 func_0017AEB8(Entries_0017AE78* self)
+{
+    s32 index = self->index + 1;
+    while (index < self->count) {
+        s32 address = (s32)self->entries;
+        address += index * 12;
+        if (*(s32*)(address + 8))
+            return 1;
+        ++index;
+    }
+    return 0;
+}
+
+void func_0017AF50(s32* p)
+{
+    s32 index = p[20] + 1;
+    while (index < p[18])
+    {
+        s32 address = p[19];
+        s32 offset = index * 12;
+        if (*(u32*)(address + offset + 8))
+        {
+            p[20] = index;
+            break;
+        }
+        ++index;
+    }
+}

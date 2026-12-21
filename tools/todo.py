@@ -133,6 +133,11 @@ def tags_of(lines, kind):
     first = next((line.split() for line in lines if line.split()), [])
     if len(first) >= 4 and first[:3] == ["addiu", "$sp,", "$sp,"] and not first[3].startswith("-"):
         tags.add("fragment")  # a positive stack adjustment first: the end of the function before
+    instructions = [line.split() for line in lines if line.split()]
+    if len(instructions) >= 2 and instructions[0] == ["jr", "$ra"]:
+        delay = instructions[1]
+        if len(delay) == 4 and delay[:3] == ["addiu", "$sp,", "$sp,"] and not delay[3].startswith("-"):
+            tags.add("fragment")  # the previous function restores its stack in the delay slot
     for line in lines:
         if line.startswith("jlabel"):
             tags.add("jtbl")

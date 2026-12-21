@@ -93,8 +93,16 @@ function:
      `extern u8 D_00479B50[];`. Never define a variable.
 3. `python3 tools/check.py your.cpp func_00147FA8` until it prints `EXACT`. Read the `*` lines:
    they are the instructions that differ.
-4. Then `python3 tools/check.py your.cpp func_00147FA8 --version eu`. PAL usually has the same
-   code; `DIFFER` there is worth a note, not a reason to change working US C.
+4. Then `python3 tools/check.py your.cpp func_00147FA8 --version eu`. PAL checks define
+   `SLY3_PAL` during preprocessing. Use it for verified regional differences while keeping
+   the US implementation intact. The PAL executable is still built from assembly.
+
+The inventory pairs functions automatically. Put individually verified exceptions in
+`config/eu/map_overrides.tsv` and regenerate the inventory. Record verified data address
+translations in `config/eu/data_map.tsv` when automatic operand pairing is insufficient.
+PAL-only references use `pal_` names listed in `config/eu/pal_symbols.tsv`. Verify
+these addresses against both retail versions before adding them. Inlined helpers do not
+have standalone rows in the PAL C status report.
 
 ### What usually moves the bytes
 
@@ -264,6 +272,12 @@ shapes, including runs shifted in the draft. Operands are ignored, so
 these runs are navigation hints and may be coincidental.
 Frequent shapes are retained to find repetitive sequences. Alignment
 can take quadratic time on large, repetitive inputs.
+
+Use `--word-align --summary` to find runs of at least three identical
+instruction words, including operands, at different offsets. This can
+help locate a scheduling shift. Branch encodings may differ after a
+shift, and repeated words can align coincidentally. The listing does
+not change the byte-for-byte match result.
 
 Use `--window OURS RETAIL COUNT` to inspect independent byte offsets
 after locating a run with `--align`. Offsets must be word aligned.

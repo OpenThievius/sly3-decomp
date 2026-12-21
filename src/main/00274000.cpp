@@ -195,3 +195,8 @@ void func_00274680(void* self, f32 value) {
 s32 func_00274668(u8* p) { return *(s32*)(*(u8**)(p+0x114)+0x0); }
 
 s32 func_00277588(u8* p) { s32 n=*(s32*)(p+0x130); if(n>0 && (n<3 || n==6)) return 1; return 0; }
+
+s32 func_00277674()
+{
+    return 1;
+}

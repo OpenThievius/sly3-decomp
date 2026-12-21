@@ -382,3 +382,53 @@ struct __attribute__((packed)) Tail_257E98 { u64 x; };
 struct State_257E98 { u8 pad[0x16F0]; Q_257E98 a,b,c; Tail_257E98 d; };
 void func_00257E98(State_257E98* self, Q_257E98 a, Q_257E98 b, Q_257E98 c, const Tail_257E98* d)
 { self->a = a; self->b = b; self->c = c; self->d = *d; }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+struct SearchList_2562D8 { u8 pad[0x28]; s32 count; s32 values[32]; };
+int func_002562D8(int* raw, int value)
+{
+    SearchList_2562D8* self = (SearchList_2562D8*)raw;
+    s32 count = self->count;
+    s32 i = 0;
+    while (i < count)
+    {
+        if (value == self->values[i])
+            return i;
+        i++;
+    }
+    return -1;
+}
+
+u32 func_00257CB0(u8* p)
+{
+    s32 size = *(s32*)(p + 0x18);
+    if (!size)
+        return 0;
+    s32 index = *(s32*)(p + 0x9C);
+    s32 address = (s32)p;
+    s32 offset = index * 4;
+    u32 value = *(u32*)(address + offset + 0x1C);
+    ++index;
+    *(s32*)(p + 0x9C) = index;
+    if (size <= index)
+        *(s32*)(p + 0x9C) = 0;
+    return value;
+}
+
+u32 func_00254F80(u32* p)
+{
+    s32 mode = p[0];
+    switch (mode)
+    {
+    case 0:
+    case 2:
+        return p[2];
+    case 1:
+        return *(u32*)(p[2] + 0x30);
+    case 3:
+        return *(u32*)(p[2] + 0x24);
+    default:
+        return 0;
+    }
+}

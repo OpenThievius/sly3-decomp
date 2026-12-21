@@ -128,16 +128,16 @@ void func_0029CF60(void)
 }
 
 
-extern void func_0029BFB8(void*);
+extern u64 func_0029BFB8(void*);
 struct Args_0029CBF0 { u32 first; u32 second; u32 third; u32 pad; u64 fourth; };
-void func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
+u64 func_0029CBF0(u32 first, u32 second, u32 third, u64 fourth)
 {
     Args_0029CBF0 args;
     args.first = first;
     args.second = second;
     args.third = third;
     args.fourth = fourth;
-    func_0029BFB8(&args);
+    return func_0029BFB8(&args);
 }
 
 void func_0029CC78(void*);
@@ -149,4 +149,36 @@ void func_0029CEE0(s32 a0, s32 a1, s32 a2, s32 a3)
     args[2] = a2;
     args[3] = a3;
     func_0029CC78(args);
+}
+
+extern s32 func_0029D090();
+
+void func_0029D068()
+{
+    s32 (*initialize)() = func_0029D090;
+    D_0034BCDC = initialize;
+    initialize();
+}
+
+void func_0029E308(s32* entry, s32* list, u32* low, u32* high)
+{
+    u32 min = *low;
+    u32 max = *high;
+    while (*entry)
+    {
+        if (entry[1] && entry[2])
+        {
+            s32 index = list[1];
+            ((s32**)list[0])[index] = entry;
+            list[1] = index + 1;
+            u32 start = entry[2];
+            if (start < min)
+                min = start;
+            if (max < start + entry[3])
+                max = start + entry[3];
+        }
+        entry = (s32*)((u8*)entry + *entry + 4);
+    }
+    *low = min;
+    *high = max;
 }

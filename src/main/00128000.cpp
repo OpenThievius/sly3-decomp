@@ -614,3 +614,281 @@ void* func_0012AF00(void* destination, void* source)
     func_0012BB38(dst);
     return dst;
 }
+
+struct __attribute__((aligned(16))) Block_0012B560
+{
+    u64 first;
+    u64 second;
+};
+
+struct Entry_0012B560
+{
+    Block_0012B560 data;
+    u32 count;
+};
+
+struct Init_0012B560
+{
+    u16 kind;
+    u16 pad2;
+    Entry_0012B560* entry;
+};
+
+extern u8 D_004D2F58[];
+extern void* func_0011E118(u8*);
+
+Init_0012B560* func_0012B560(Init_0012B560* self, Block_0012B560* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1A;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F58);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+extern u8 D_004D2F28[];
+
+Init_0012B560* func_0012B400(Init_0012B560* self, Block_0012B560* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B560* func_0012AF38(Init_0012B560* self, Block_0012B560* source)
+{
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B560* func_0012B088(Init_0012B560* self, Block_0012B560* source)
+{
+    self->kind = 0x1A;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F58);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+typedef u64 Word_0012B0F0 __attribute__((aligned(4)));
+struct Data_0012B0F0 { Word_0012B0F0 value; };
+struct Entry_0012B0F0 { Data_0012B0F0 data; u32 count; };
+struct Init_0012B0F0 { u16 kind, pad; Entry_0012B0F0* entry; };
+extern u8 D_004D2F70[];
+extern u8 D_004D2F88[];
+Init_0012B0F0* func_0012B0F0(Init_0012B0F0* self, Data_0012B0F0* source)
+{
+    self->kind = 0x1B;
+    Entry_0012B0F0* entry = (Entry_0012B0F0*)func_0011E118(D_004D2F70);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+struct Data_0012B160 { Word_0012B0F0 value; u32 extra; };
+struct Entry_0012B160 { Data_0012B160 data; u32 count; };
+struct Init_0012B160 { u16 kind, pad; Entry_0012B160* entry; };
+Init_0012B160* func_0012B160(Init_0012B160* self, Data_0012B160* source)
+{
+    self->kind = 0x1C;
+    Entry_0012B160* entry = (Entry_0012B160*)func_0011E118(D_004D2F88);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B0F0* func_0012B5D0(Init_0012B0F0* self, Data_0012B0F0* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1B;
+    Entry_0012B0F0* entry = (Entry_0012B0F0*)func_0011E118(D_004D2F70);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+typedef long long Quad_0012B008 __attribute__((vector_size(16)));
+struct Data_0012B008 { Quad_0012B008 parts[4]; };
+struct Entry_0012B008 { Data_0012B008 data; u32 count; };
+struct Init_0012B008 { u16 kind, pad; Entry_0012B008* entry; };
+extern u8 D_004D2F40[];
+Init_0012B008* func_0012B008(Init_0012B008* self, Data_0012B008* source)
+{
+    self->kind = 0x19;
+    Entry_0012B008* entry = (Entry_0012B008*)func_0011E118(D_004D2F40);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B560* func_0012B470(Init_0012B560* self, Quad_0012B008 value)
+{
+    func_0012BC20(self);
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    *(Quad_0012B008*)&self->entry->data = value;
+    return self;
+}
+
+Init_0012B008* func_0012B4D8(Init_0012B008* self, Data_0012B008* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x19;
+    Entry_0012B008* entry = (Entry_0012B008*)func_0011E118(D_004D2F40);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+Init_0012B160* func_0012B648(Init_0012B160* self, Data_0012B160* source)
+{
+    func_0012BC20(self);
+    self->kind = 0x1C;
+    Entry_0012B160* entry = (Entry_0012B160*)func_0011E118(D_004D2F88);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    self->entry->data = *source;
+    return self;
+}
+
+void* func_0012BAE8(u8* self, u8* source)
+{
+    if (*(s16*)source == 0x14) {
+        func_0012AF00(self, source);
+    } else {
+        f32 value = (f32)*(s32*)(source + 4);
+        *(s16*)self = 0x14;
+        *(f32*)(self + 4) = value;
+    }
+    return self;
+}
+
+extern void func_001296F0(void*, void*, void*);
+void* func_001290B0(void* self, u8* list, void* context)
+{
+    Stack_00128610 stack;
+    stack.type = -1;
+    u8* node = *(u8**)(list + 0x18);
+    do {
+        func_001296F0(stack.local, node, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+        node = *(u8**)(node + 0xC);
+    } while (node != 0);
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
+
+Init_0012B560* func_0012AFA0(Init_0012B560* self, Quad_0012B008 value)
+{
+    self->kind = 0x18;
+    Entry_0012B560* entry = (Entry_0012B560*)func_0011E118(D_004D2F28);
+    entry->count = 0;
+    self->entry = entry;
+    entry->count++;
+    *(Quad_0012B008*)&self->entry->data = value;
+    return self;
+}
+
+extern s32 D_0036AE98;
+extern s32 D_0036AE9C;
+extern s32 D_0036AEA0;
+extern s32 D_0036AEA4;
+extern s32 D_0036AEA8;
+
+void func_0012BED0(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        temp_v0 = D_0036AE78 + 1;
+        D_0036AE78 = temp_v0;
+        if (temp_v0 == 1) {
+            func_0011E100((s32*)&D_004D2AD8, 0x10, 0x800, 0x10);
+        }
+        temp_v0_2 = D_0036AE7C + 1;
+        D_0036AE7C = temp_v0_2;
+        if (temp_v0_2 == 1) {
+            func_0011E100((s32*)&D_004D2BB0, 0x18, 0x400, 0x10);
+        }
+        temp_v0_3 = D_0036AE80 + 1;
+        D_0036AE80 = temp_v0_3;
+        if (temp_v0_3 == 1) {
+            func_0011E100((s32*)&D_004D2C88, 0x18, 0x100, 0x10);
+        }
+        temp_v0_4 = D_0036AE84 + 1;
+        D_0036AE84 = temp_v0_4;
+        if (temp_v0_4 == 1) {
+            func_0011E100((s32*)&D_004D2D60, 0x1C, 0x400, 0x10);
+        }
+        temp_v0_5 = D_0036AE88 + 1;
+        D_0036AE88 = temp_v0_5;
+        if (temp_v0_5 == 1) {
+            func_0011E100((s32*)&D_004D2E38, 0xC, 0x100, 0x10);
+        }
+        temp_v0_6 = D_0036AE8C + 1;
+        D_0036AE8C = temp_v0_6;
+        if (temp_v0_6 == 1) {
+            func_0011E100((s32*)&D_004D2F10, 0x18, 0x100, 0x10);
+        }
+        s32 count_98 = D_0036AE98 + 1;
+        D_0036AE98 = count_98;
+        if (count_98 == 1) {
+            func_0011E100((s32*)&D_004D2F28, 0x20, 0x100, 0x10);
+        }
+        s32 count_9C = D_0036AE9C + 1;
+        D_0036AE9C = count_9C;
+        if (count_9C == 1) {
+            func_0011E100((s32*)&D_004D2F40, 0x50, 0x100, 0x10);
+        }
+        s32 count_A0 = D_0036AEA0 + 1;
+        D_0036AEA0 = count_A0;
+        if (count_A0 == 1) {
+            func_0011E100((s32*)&D_004D2F58, 0x20, 0x40, 0x10);
+        }
+        s32 count_A4 = D_0036AEA4 + 1;
+        D_0036AEA4 = count_A4;
+        if (count_A4 == 1) {
+            func_0011E100((s32*)&D_004D2F70, 0xC, 0x40, 0x10);
+        }
+        s32 count_A8 = D_0036AEA8 + 1;
+        D_0036AEA8 = count_A8;
+        if (count_A8 == 1) {
+            func_0011E100((s32*)&D_004D2F88, 0x10, 0x20, 0x10);
+        }
+    }
+}

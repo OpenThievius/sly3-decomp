@@ -73,3 +73,22 @@ void func_001E2358(void* self)
     *(s32*)((u8*)self + 0x18F0) = D_0036B250;
     func_001DE690((s32)self, 0x10);
 }
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+int func_001E0B10(const u8* self)
+{
+    s32 value = *(const s32*)(self + 0x1520);
+    if (value < 0)
+        goto no;
+    if (value < 2)
+        goto yes;
+    if (value >= 12)
+        goto no;
+    if (value < 10)
+        goto no;
+yes:
+    return 1;
+no:
+    return 0;
+}
