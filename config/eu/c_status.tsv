@@ -2374,6 +2374,7 @@ func_001C9A98	func_001C9D38	match
 func_001C9BD0	func_001C9E70	match
 func_001CA030	func_001CA2D8	match	rodata
 func_001CAF30	func_001CB280	match
+func_001CAF70	func_001CB2C0	match
 func_001CAFC8	func_001CB318	match
 func_001CB080	func_001CB3D0	match
 func_001CB1B8	func_001CB508	match
