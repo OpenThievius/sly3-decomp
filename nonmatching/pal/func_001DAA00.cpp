@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// PAL near miss. With -O2 the candidate differs in 26 of 38 words.
-// Adding -fno-schedule-insns2 reduces that to 24 of 38, but the
-// 001D8000 source window then loses existing US matches. Keep this
-// candidate unlinked until one flag set works for the whole window.
+// PAL near miss. With the 001D8000 source window flags, 28 of 38 words
+// differ. The previous candidate differed in 30 words with those flags.
+// Keep this candidate unlinked until the whole window can match.
 #include "common.h"
 
 extern u32 pal_D_0036BBA0;
@@ -23,6 +22,15 @@ struct Entry_1DAA00
 
 extern Entry_1DAA00 pal_D_00346940[];
 
+static inline bool equal_keys(Key_1DAA00* a, Key_1DAA00* b)
+{
+    if (a == b)
+        return true;
+    if (!a || !b)
+        return false;
+    return (a->first ^ a->last) == (b->first ^ b->last);
+}
+
 Entry_1DAA00* func_001DAA00(Key_1DAA00* key)
 {
     if (pal_D_0036BBA0 < 2)
@@ -33,17 +41,7 @@ Entry_1DAA00* func_001DAA00(Key_1DAA00* key)
     {
         entry = &pal_D_00346940[i];
         Key_1DAA00* other = entry->key;
-        bool found = true;
-        if (key != other)
-        {
-            found = false;
-            if (key && other)
-            {
-                u32 key_value = key->first ^ key->last;
-                u32 other_value = other->first ^ other->last;
-                found = key_value == other_value;
-            }
-        }
+        bool found = equal_keys(key, other);
         ++i;
         if (found)
             break;
