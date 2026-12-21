@@ -225,3 +225,12 @@ void func_00236D58(s32 arg0, s32 arg1) {
         }
     }
 }
+
+u32 func_00233668(u8* p)
+{
+    if (*(s32*)(p + 0x174) < *(s32*)(p + 0x170))
+        return *(u32*)(p + 0x164);
+    if (0.0f < *(f32*)(p + 0x17C))
+        return *(u32*)(p + 0x160);
+    return *(u32*)(p + 0x15C);
+}
