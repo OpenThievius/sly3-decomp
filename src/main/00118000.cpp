@@ -1167,3 +1167,20 @@ void func_0011B028(void* list_pointer, void* node)
     link->next = 0;
     link->prev = 0;
 }
+
+extern u8 D_0031F0D0[];
+extern u8 D_0032A691[];
+
+u32 func_0011BF50(const u8* text)
+{
+    if (!text) text = D_0031F0D0;
+    u32 hash = 0;
+    while (*text) {
+        u32 ch = *text;
+        u32 folded = ch - 32;
+        ++text;
+        if (!(D_0032A691[ch] & 2)) folded = ch;
+        hash = hash * 33 + folded;
+    }
+    return hash;
+}
