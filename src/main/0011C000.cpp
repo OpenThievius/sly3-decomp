@@ -461,3 +461,10 @@ void func_0011FC10(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_0011F230(const u8* in, f32* out)
+{
+    out[0] = (f32)in[0] * (1.0f / 255.0f);
+    out[1] = (f32)in[1] * (1.0f / 255.0f);
+    out[2] = (f32)in[2] * (1.0f / 255.0f);
+}
