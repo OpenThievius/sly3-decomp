@@ -18,12 +18,14 @@ void* func_00291E8C(void* destination, const void* source, u32 count)
                 out += 32;
                 count -= 32;
             } while (count > 31);
-        if (count > 7) {
-            do {
-                *(u64*)out = *(const u64*)in;
-                out += 8; in += 8; count -= 8;
-            } while (count > 7);
-        }
+            if (count > 7) {
+                do {
+                    *(u64*)out = *(const u64*)in;
+                    out += 8;
+                    in += 8;
+                    count -= 8;
+                } while (count > 7);
+            }
         }
     }
     while (count--) *out++ = *in++;
