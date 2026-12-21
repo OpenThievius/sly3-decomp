@@ -243,6 +243,14 @@ class ProprietaryTest(unittest.TestCase):
 
 
 class BlockerTest(unittest.TestCase):
+    def test_return_delay_stack_restore_is_a_fragment(self):
+        tags = todo.tags_of(["jr $ra", "addiu $sp, $sp, 0x20"], "code")
+        self.assertIn("fragment", tags)
+        tags = todo.tags_of(["jr $ra", "lw $v0, 0($a0)"], "code")
+        self.assertNotIn("fragment", tags)
+        tags = todo.tags_of(["jr $ra", "addiu $sp, $sp, -0x20"], "code")
+        self.assertNotIn("fragment", tags)
+
     def test_permanent_blockers_come_first(self):
         self.assertEqual(todo.blocker({"vu", "rodata", "jtbl"}), "vu")
         self.assertEqual(todo.blocker({"system", "rodata"}), "system")
