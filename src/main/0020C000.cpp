@@ -168,3 +168,14 @@ void func_0020E580(Collection_0020E580* self)
     }
     func_0020BD70(self);
 }
+
+extern f32 D_0036BB98;
+void func_0020C170(void* self)
+{
+    char* p = (char*)self;
+    if (*(f32*)(p + 0x18) < D_0036BB98 - *(f32*)(p + 0x14)) {
+        char* table = *(char**)(p + 0xe8);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x34))(p + *(s16*)(table + 0x30));
+    }
+}
