@@ -468,3 +468,33 @@ void func_00131410(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_001313B8(f32 a, u8* self, u32 key, s32 x, s32 y)
+{
+    s32 count = *(s32*)(self + 0xDC);
+    if (count < 8)
+    {
+        u8* entry = *(u8**)(self + 0xE0) + count * 16;
+        *(s32*)(self + 0xDC) = count + 1;
+        *(u32*)entry = key;
+        *(f32*)(entry + 4) = (f32)x;
+        *(f32*)(entry + 8) = (f32)y;
+        *(f32*)(entry + 12) = a;
+    }
+}
+
+void func_00131358(f32 a, f32 b, f32 c, u8* self, u32 key, s32 x, s32 y)
+{
+    s32 count = *(s32*)(self + 0xD0);
+    if (count < 8)
+    {
+        u8* entry = *(u8**)(self + 0xD4) + count * 24;
+        *(s32*)(self + 0xD0) = count + 1;
+        *(u32*)entry = key;
+        *(f32*)(entry + 4) = (f32)x;
+        *(f32*)(entry + 8) = (f32)y;
+        *(f32*)(entry + 12) = a;
+        *(f32*)(entry + 16) = b;
+        *(f32*)(entry + 20) = c;
+    }
+}

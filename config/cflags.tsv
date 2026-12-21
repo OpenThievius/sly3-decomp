@@ -16,7 +16,7 @@ src/main/00114000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00118000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0011C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0012C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/00130000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00130000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00134000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00168000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0016C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
