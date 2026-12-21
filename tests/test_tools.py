@@ -432,6 +432,17 @@ class WordDistanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(check.aligned_words(b"", b"", 0))
 
+    def test_reordered_words_finds_local_permutations(self):
+        words = [n.to_bytes(4, "little") for n in range(8)]
+        ours = b"".join(words)
+        retail = b"".join(words[i] for i in (0, 3, 4, 1, 2, 5, 7, 6))
+        self.assertEqual(list(check.reordered_words(ours, retail)), [(4, 4), (24, 2)])
+        self.assertEqual(list(check.reordered_words(ours, retail, 3)), [(24, 2)])
+        self.assertEqual(list(check.reordered_words(ours, ours)), [])
+        self.assertEqual(list(check.reordered_words(ours, b"xxxx" + ours[4:])), [])
+        with self.assertRaises(ValueError):
+            list(check.reordered_words(ours, retail, 1))
+
     def test_alignment_finds_shifted_repetitive_shapes(self):
         words = [op << 26 for op in (9, 0x23, 0x2B, 4, 0x0F)] * 100
         code = b"".join(w.to_bytes(4, "little") for w in words)

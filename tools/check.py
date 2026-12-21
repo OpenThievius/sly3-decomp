@@ -429,6 +429,34 @@ def aligned_words(ours, retail, minimum=3):
             yield x * 4, y * 4, length
 
 
+def reordered_words(ours, retail, maximum=8):
+    """Find short, equally positioned runs containing the same words in a new order.
+
+    This is a diagnostic only. Equal word collections do not imply that
+    instructions can safely be reordered or that the function matches.
+    """
+    from collections import Counter
+
+    if maximum < 2:
+        raise ValueError("maximum must be at least two words")
+    a = [ours[i:i + 4] for i in range(0, len(ours) - 3, 4)]
+    b = [retail[i:i + 4] for i in range(0, len(retail) - 3, 4)]
+    start, end = 0, min(len(a), len(b))
+    while start < end:
+        if a[start] == b[start]:
+            start += 1
+            continue
+        for length in range(2, min(maximum, end - start) + 1):
+            if a[start + length - 1] == b[start + length - 1]:
+                continue
+            if Counter(a[start:start + length]) == Counter(b[start:start + length]):
+                yield start * 4, length
+                start += length
+                break
+        else:
+            start += 1
+
+
 def disassembly_window(result, ours_offset, retail_offset, count):
     """Select independent instruction windows from the two disassemblies."""
     if min(ours_offset, retail_offset) < 0 or ours_offset % 4 or retail_offset % 4 or count < 1:
@@ -502,6 +530,8 @@ def main(argv=None):
                         help="show long runs of similar instruction shapes at shifted offsets")
     parser.add_argument("--word-align", action="store_true",
                         help="show runs of identical instruction words at shifted offsets")
+    parser.add_argument("--reordered", action="store_true",
+                        help="report short runs with identical words in a different order")
     parser.add_argument("--window", nargs=3, type=lambda s: int(s, 0), metavar=("OURS", "RETAIL", "COUNT"),
                         help="compare independent word-aligned byte offsets for COUNT instructions")
     args = parser.parse_args(argv)
@@ -547,6 +577,10 @@ def main(argv=None):
             print("  identical word runs (minimum 3 instructions):")
             for ours, retail, length in aligned_words(r["ours"], r["retail"]):
                 print("    ours +0x%X retail +0x%X: %d instructions" % (ours, retail, length))
+        if args.reordered and "ours" in r and r["status"] != "ERROR":
+            print("  reordered word runs (diagnostic only):")
+            for offset, length in reordered_words(r["ours"], r["retail"]):
+                print("    +0x%X: %d instructions" % (offset, length))
         if args.entry_stack and "ours" in r and r["status"] != "ERROR":
             a = entry_stack_profile(r["ours"])
             b = entry_stack_profile(r["retail"])
