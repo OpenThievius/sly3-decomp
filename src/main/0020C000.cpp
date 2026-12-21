@@ -179,3 +179,14 @@ void func_0020C170(void* self)
         (*(Call*)(table + 0x34))(p + *(s16*)(table + 0x30));
     }
 }
+
+extern f32 D_0036BB98;
+extern void func_0020D3A0(void*);
+extern void func_0020C170(void*);
+void func_0020D6B8(void* self)
+{
+    char* p = (char*)self;
+    if (*(f32*)(p + 0x14) <= D_0036BB98 && *(int*)(p + 0x104))
+        func_0020D3A0(self);
+    func_0020C170(self);
+}
