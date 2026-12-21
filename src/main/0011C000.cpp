@@ -476,3 +476,11 @@ f32 func_0011EE68(f32 value, f32* bounds)
     if (bounds[1] < value) return bounds[1];
     return value;
 }
+
+extern f32 func_002A4188(f32, f32);
+f32 func_0011EDB8(f32 value, f32 period)
+{
+    f32 result = func_002A4188(value, period);
+    if (result < 0.0f) result += period;
+    return result;
+}
