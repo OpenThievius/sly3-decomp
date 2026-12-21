@@ -587,3 +587,14 @@ void func_001A35B0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_001A3558(void* self, u32 unused, f32* output)
+{
+    u8* p = (u8*)self;
+    u8* table = *(u8**)(p + 0xc);
+    typedef u8* (*Getter)(void*);
+    u8* value = (*(Getter*)(table + 0x124))(p + *(s16*)(table + 0x120));
+    typedef long long Quad __attribute__((vector_size(16)));
+    *(Quad*)output = *(Quad*)(value + 0x30);
+    output[2] += -150.0f;
+}
