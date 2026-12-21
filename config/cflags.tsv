@@ -69,7 +69,7 @@ src/main/001E0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001F8000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00220000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00224000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/00240000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00240000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0014C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001BC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00268000.cpp	-Os -G0 -fno-exceptions -fno-rtti

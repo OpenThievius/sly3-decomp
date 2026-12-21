@@ -353,3 +353,18 @@ s32 func_00240E10(u8* self, s32 mask)
     }
     return result;
 }
+
+f32 func_00242390(u8* p)
+{
+    return (f32)*(u16*)(*(u8**)(p + 0x24) + 0xAC) * 0.001f;
+}
+
+f32 func_002423F8(u8* p)
+{
+    return (f32)*(u16*)(*(u8**)(p + 0x24) + 0xAE) * 0.001f;
+}
+
+f32 func_00242460(u8* p)
+{
+    return (f32)*(u16*)(*(u8**)(p + 0x24) + 0xAC) * 0.001f;
+}
