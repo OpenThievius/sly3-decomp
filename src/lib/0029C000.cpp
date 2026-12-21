@@ -159,3 +159,26 @@ void func_0029D068()
     D_0034BCDC = initialize;
     initialize();
 }
+
+void func_0029E308(s32* entry, s32* list, u32* low, u32* high)
+{
+    u32 min = *low;
+    u32 max = *high;
+    while (*entry)
+    {
+        if (entry[1] && entry[2])
+        {
+            s32 index = list[1];
+            ((s32**)list[0])[index] = entry;
+            list[1] = index + 1;
+            u32 start = entry[2];
+            if (start < min)
+                min = start;
+            if (max < start + entry[3])
+                max = start + entry[3];
+        }
+        entry = (s32*)((u8*)entry + *entry + 4);
+    }
+    *low = min;
+    *high = max;
+}
