@@ -238,3 +238,16 @@ void func_0021BEA0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_0021AB48(u8* self, u32* entry)
+{
+    u8* object = (u8*)*entry;
+    u8* table = *(u8**)(object + 0xc);
+    s32 offset = *(s16*)(table + 0x48);
+    void (*release)(void*) = *(void (**)(void*))(table + 0x4c);
+    release(object + offset);
+    *entry = 0;
+    *(u32*)(entry[2] + 8) = 0;
+    entry[2] = 0;
+    --*(s32*)(self + 0x48);
+}
