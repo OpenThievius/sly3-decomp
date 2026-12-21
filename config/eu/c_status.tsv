@@ -2544,10 +2544,12 @@ func_001D9CE0	func_001DA0A0	match
 func_001DA100	func_001DA4C0	match
 func_001DA138	func_001DA4F8	match
 func_001DA168	func_001DA528	match
+func_001DA388	func_001DA748	match
 func_001DA400	func_001DA7C0	match
 func_001DA438	func_001DA7F8	match
 func_001DA480	func_001DA840	match
 func_001DA4B0	func_001DA870	match
+func_001DA6F0	func_001DAAB0	match
 func_001DA768	func_001DAB28	match
 func_001DA7A0	func_001DAB60	match
 func_001DA7A8	func_001DAB68	match
