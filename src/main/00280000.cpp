@@ -388,3 +388,14 @@ s32 func_002835D0(u8* self)
     }
     return 0;
 }
+
+extern f32 D_00341FF0[];
+extern f32 func_0011EE68(f32, f32*);
+
+void func_00283500(f32 value, u8* self)
+{
+    *(u32*)(self + 0x78) = 0;
+    *(u32*)(self + 0x7C) = 0;
+    *(f32*)(self + 0xA0) = value;
+    *(f32*)(self + 0x84) = func_0011EE68(value * 0.001f, D_00341FF0);
+}
