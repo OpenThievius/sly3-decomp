@@ -399,3 +399,33 @@ void func_001D8B40(void* pointer, u8* value)
         *(Quad_1D8B40*)(self + 0x90) = *(Quad_1D8B40*)(object + 0x30 + offset);
     }
 }
+
+extern void func_001DA2C8(void*, s32);
+void func_001DA388(void* self, s32 index)
+{
+    u8* p = (u8*)self;
+    u8* object = *(u8**)(p + 0x10);
+    void* node = *(void**)(object + 0x10f4);
+    if (index != 0)
+        *(f32*)(p + 0x38) = func_0022DFD8(node);
+    else
+        *(f32*)(p + 0x38) = func_0022DFB0(node);
+    s32 direction = *(f32*)(*(u8**)(p + 0x10) + 0x10f8) < *(f32*)(p + 0x38);
+    *(s32*)(*(u8**)(p + 0x10) + 0x10fc) = direction;
+    func_001DA2C8(self, 0);
+}
+
+extern void func_001DA630(void*, s32);
+void func_001DA6F0(void* self, s32 index)
+{
+    u8* p = (u8*)self;
+    u8* object = *(u8**)(p + 0x10);
+    void* node = *(void**)(object + 0x10f4);
+    if (index != 0)
+        *(f32*)(p + 0x3c) = func_0022DFD8(node);
+    else
+        *(f32*)(p + 0x3c) = func_0022DFB0(node);
+    s32 direction = *(f32*)(*(u8**)(p + 0x10) + 0x10f8) < *(f32*)(p + 0x3c);
+    *(s32*)(*(u8**)(p + 0x10) + 0x10fc) = direction;
+    func_001DA630(self, 0);
+}
