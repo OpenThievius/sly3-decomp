@@ -317,3 +317,18 @@ s32 func_001D8FD8(void* self)
     }
     return result;
 }
+
+extern void func_00291B88(void);
+extern void func_0014EF78(void*);
+extern void func_001DAC88(void*);
+void func_001DB308(s32* self)
+{
+    if (*self != 0) {
+        func_00291B88();
+        *self = 1;
+        self[1] = -1;
+        func_0014EF78(self + 0xc);
+        func_0014EF78(self + 0x14);
+        func_001DAC88(self + 0x1c);
+    }
+}
