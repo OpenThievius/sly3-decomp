@@ -399,3 +399,19 @@ int func_002562D8(int* raw, int value)
     }
     return -1;
 }
+
+u32 func_00257CB0(u8* p)
+{
+    s32 size = *(s32*)(p + 0x18);
+    if (!size)
+        return 0;
+    s32 index = *(s32*)(p + 0x9C);
+    s32 address = (s32)p;
+    s32 offset = index * 4;
+    u32 value = *(u32*)(address + offset + 0x1C);
+    ++index;
+    *(s32*)(p + 0x9C) = index;
+    if (size <= index)
+        *(s32*)(p + 0x9C) = 0;
+    return value;
+}
