@@ -445,3 +445,15 @@ void func_0016FAE8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+s32 func_00170580(void*,s32,s32);
+void func_00170410(void*,void*,s32);
+void func_0016FCF8(u8* self)
+{
+    for (s32 i=0; i < *(s32*)(self+0xD8); ++i)
+    {
+        u8* entry = self+0xDC+i*0x14;
+        s32 result = func_00170580(self,*(s32*)entry,*(s32*)(entry+8));
+        func_00170410(self,entry,result);
+    }
+}

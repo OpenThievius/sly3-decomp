@@ -425,3 +425,15 @@ void func_001C99F0(u8* self)
     func_0013BDE0(self);
     if (self) func_002BE578(self,3);
 }
+
+typedef void (*Callback_1C93)(void*,s32);
+void func_001C93A8(u8* self)
+{
+    if (*(u64*)(self+0x28) & 0x0800000000000000ULL)
+    {
+        u8* table = *(u8**)(self+0xC);
+        ((Callback_1C93)*(u32*)(table+0xF4))(self+*(s16*)(table+0xF0),0);
+        table = *(u8**)(self+0xC);
+        ((Callback_1C93)*(u32*)(table+0xEC))(self+*(s16*)(table+0xE8),0);
+    }
+}
