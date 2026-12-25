@@ -2,7 +2,7 @@
 #include "common.h"
 s32 func_0021EB88();
 void func_00220E58(s32);
-s32 func_00221B40();
+void func_00221B40(u8*);
 s32 func_00150630(s32 *, s32);
 s32 func_00222410(s32);
 s32 func_0025E188();
@@ -88,7 +88,7 @@ extern u32 pal_D_004713C4, pal_D_00349E20;
 struct PalState_221AC0 { u8 pad[0x13954]; u32 field; };
 extern PalState_221AC0 pal_D_00375D10;
 extern s32 func_0011C330();
-s32 func_00221AC0(void)
+s32 func_00221AC0(u8*)
 {
     if (pal_D_004713C4)
         return 0;
@@ -99,13 +99,13 @@ s32 func_00221AC0(void)
     return pal_D_00349E20 == 0xFFFFFFFF;
 }
 #else
-s32 func_00221AC0(void) {
+s32 func_00221AC0(u8*) {
     return 0;
 }
 #endif
 
-void func_00221BA0(void) {
-    func_00221B40();
+void func_00221BA0(u8* self) {
+    func_00221B40(self);
 }
 
 void func_00222120(void* p, s32 v)
@@ -278,4 +278,62 @@ void func_00221BC0(u8* self)
     D_003493A0 = value;
     func_0011C268(value);
     func_00289070((s32)&D_00475480, 0, 0x1A8, 2, -1);
+}
+
+typedef void (*Call_00221970)(u8*);
+
+void func_00221970(u8* self)
+{
+    if (*(u8**)(self + 0x34))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call_00221970*)(table + 0x54))(self + *(s16*)(table + 0x50));
+        u8* other = *(u8**)(self + 0x34);
+        table = *(u8**)(other + 0xC);
+        (*(Call_00221970*)(table + 0x1C4))(other + *(s16*)(table + 0x1C0));
+    }
+}
+
+void func_002219C8(u8* self)
+{
+    if (*(u8**)(self + 0x34))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call_00221970*)(table + 0x5C))(self + *(s16*)(table + 0x58));
+        u8* other = *(u8**)(self + 0x34);
+        table = *(u8**)(other + 0xC);
+        (*(Call_00221970*)(table + 0x1B4))(other + *(s16*)(table + 0x1B0));
+    }
+}
+
+void func_00221B40(u8* self)
+{
+    *(s32*)(self + 0x50) = 0;
+    if (*(u8**)(self + 0x34))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call_00221970*)(table + 0x5C))(self + *(s16*)(table + 0x58));
+        u8* other = *(u8**)(self + 0x34);
+        table = *(u8**)(other + 0xC);
+        (*(Call_00221970*)(table + 0x1B4))(other + *(s16*)(table + 0x1B0));
+    }
+}
+
+extern void func_00221FA8(u8*);
+typedef void (*Call_00221AC8)(u8*);
+
+void func_00221AC8(u8* self)
+{
+    *(s32*)(self + 0x54) = 1;
+    *(s32*)(self + 0x50) = 0;
+    if (*(u8**)(self + 0x34))
+    {
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call_00221AC8*)(table + 0x54))(self + *(s16*)(table + 0x50));
+        u8* other = *(u8**)(self + 0x34);
+        table = *(u8**)(other + 0xC);
+        (*(Call_00221AC8*)(table + 0x1C4))(other + *(s16*)(table + 0x1C0));
+        if (func_00221AC0(self))
+            func_00221FA8(self);
+    }
 }
