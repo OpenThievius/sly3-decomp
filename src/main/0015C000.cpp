@@ -477,3 +477,16 @@ void func_0015E078(s32 arg0, s32 arg1) {
         }
     }
 }
+
+struct __attribute__((packed)) FlagValue_15 { u64 value; };
+extern FlagValue_15 D_00320868;
+void func_0015DD68(void*, s32, u8*, u64, s32);
+
+void func_0015CFD8(u8* self)
+{
+    if (*(u64*)(self + 0x28) & 0x1000000000000000ULL)
+    {
+        func_0015DD68(&D_00475480, 3, self, D_00320868.value, 0);
+        func_0011AF60((u8*)&D_00475480 + 0x473C, self);
+    }
+}

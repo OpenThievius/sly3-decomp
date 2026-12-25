@@ -525,3 +525,21 @@ s32 func_001327F0(u8* self, s32 code, u8* data)
 fallback:
     return func_00131850(self, code, data);
 }
+
+void func_001C85C0(void*);
+void func_00244CA8(void*,f32);
+void func_002BBCD8(void*,s32);
+void func_001312C8(u8* self)
+{
+    func_001C85C0(self);
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i)
+    {
+        u8** slots = *(u8***)(self + 0xD8);
+        u8** slot = (u8**)((u32)(i * 4) + (u32)slots);
+        if (slot && *slot)
+        {
+            func_00244CA8(*slot, 0.0f);
+            func_002BBCD8(slot, 0);
+        }
+    }
+}
