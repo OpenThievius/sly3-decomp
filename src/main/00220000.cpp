@@ -453,3 +453,23 @@ void func_00222D38(u8* self)
         (*(Call*)(t+0x1c4))(q+*(s16*)(t+0x1c0));
     }
 }
+
+extern s32 D_0046F850;
+#ifdef SLY3_PAL
+#define STATE_ID_00220BF0 0x12e
+#else
+#define STATE_ID_00220BF0 0x133
+#endif
+
+void func_00220BF0(s32 self) {
+ s32 flag=D_0046F850;
+ s32 id;
+ switch (flag) {
+ case -1: id=STATE_ID_00220BF0; break;
+ case 0: id=STATE_ID_00220BF0+1; break;
+ case 1: id=STATE_ID_00220BF0+2; break;
+ default: return;
+ }
+ func_00271730(self,func_00150630(&D_00475480,id));
+}
+#undef STATE_ID_00220BF0
