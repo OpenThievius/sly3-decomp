@@ -447,3 +447,18 @@ void func_00213F68(u8* self)
         func_002BBCD8(slot,0);
     }
 }
+
+void func_00292034(void*,s32,s32);
+s32 func_00210DE0(void*);
+void func_002A1E68(void*,s32,void*);
+void func_00210D78(u8* self,s32 a,s32 b)
+{
+    if (func_00210DE0(self))
+    {
+        u8 temp[6];
+        func_00292034(temp,0,6);
+        temp[0] = a;
+        temp[1] = b;
+        func_002A1E68(*(void**)self,*(s32*)(self+4),temp);
+    }
+}
