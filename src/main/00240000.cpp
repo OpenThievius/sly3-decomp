@@ -437,3 +437,20 @@ u8* func_00241E10(u8* self,s32 key,s32 kind)
     }
     return 0;
 }
+
+extern void func_002BAA50(void*,s32);
+extern void func_002BBF40(void*,s32);
+extern void func_0013BDE0(void*);
+extern void func_002BE578(void*,s32);
+extern void func_002BEAD8(void*,s32);
+extern void func_002BF240(void*,s32);
+void func_00240980(u8* self)
+{
+    s32 count=*(s32*)(self+0x10)-1;
+    *(s32*)(self+0x10)=count;
+    if (count>0) return;
+    func_002BAA50(self,0);
+    func_002BBF40(self+4,0);
+    func_0013BDE0(self);
+    if (self) func_002BF240(self,3);
+}
