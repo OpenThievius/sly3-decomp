@@ -288,3 +288,21 @@ f32 func_0022F5B0(u8* p)
     f32* values=*(f32**)(q+0x5c);
     return values[*(s32*)(p+0xd8)-1];
 }
+
+typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
+extern Quad_00250600 func_00250600(u8*);
+extern void func_001B7268(u8*,s32,s32,s32,f32);
+
+void func_0022D318(u8* self)
+{
+    if (*(u32*)(self+0x15e0)) {
+        *(Quad_00250600*)(self+0x240)=func_00250600(self);
+        func_001B7268(self+0x320,1,0,0,1.0f);
+    }
+}
+f32 func_0022F3F8(u8* self)
+{
+    f32 first=func_0022DFC0(self);
+    f32 second=func_0022DFA0(self);
+    return (first-second)/((f32)*(s32*)(self+0xd8)*10.0f);
+}
