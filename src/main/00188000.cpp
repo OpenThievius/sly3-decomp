@@ -350,3 +350,23 @@ s32 func_00188A38(u8* self)
     }
     return value >= 2;
 }
+
+void func_00238980(void*);
+void func_0018BB20(void*,s32);
+void func_0018BF48(void*,s32);
+void func_00252FC0(void*,s32);
+void* func_001FC118(void*);
+void func_001FC090(void*,void*);
+void func_0018B780(u8* self)
+{
+    func_00238980(self);
+    func_0018BB20(self,-1);
+    func_0018BF48(self,-1);
+    func_00252FC0(*(void**)(self+0x10),0x40);
+    if (*(s32*)(self+0x74))
+    {
+        void* result = func_001FC118(*(void**)(self+0x10));
+        func_001FC090(result,*(void**)(self+0x10));
+        *(s32*)(self+0x74) = 0;
+    }
+}

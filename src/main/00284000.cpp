@@ -225,3 +225,20 @@ void func_00285980(u8* self, s32 mode, u8* data)
         t->call(self + t->offset, *(s32*)(data + 8));
     }
 }
+
+void func_001F3BF8(void*);
+void* func_0017E1B8(void*,s32,s32,void*);
+void func_0023AAE8(void*,void*,s32,s32,void*);
+void func_0013BD00(void*,void*);
+void func_002855B8(u8* self)
+{
+    func_001F3BF8(self);
+    *(u8**)(*(u8**)(self+0x204)+0x164) = self;
+    func_0023ED58(self,D_00317560);
+    void* result = func_0017E1B8(&D_00475480,4,0x27D,self);
+    *(void**)(self+0x2D8) = result;
+    if (result)
+        func_0023AAE8(result,self,-1,0,self+0x2DC);
+    if (*(void**)(self+0x2E4))
+        func_0013BD00(*(void**)(self+0x2E4),self);
+}

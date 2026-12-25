@@ -197,3 +197,18 @@ void func_0019CE68(u8* self)
     if (*(s32*)(self+0x4c)) func_0028F068((s32)self,*(s32*)(self+0x4c),2);
     func_0019B968((s32)self,6,(s32)(self+0x250));
 }
+
+void func_001F3BF8(void*);
+void func_001F4670(void*,s32);
+void func_0028F068(void*,s32,s32);
+void func_0019BF70(void*);
+void func_0019B968(void*,s32,void*);
+void func_0019C048(u8* self)
+{
+    func_001F3BF8(self);
+    func_001F4670(self,1);
+    func_0028F068(self,*(s32*)(self+0x48),2);
+    func_0028F068(self,*(s32*)(self+0x4C),2);
+    func_0019BF70(self);
+    func_0019B968(self,7,self+0x1F8);
+}

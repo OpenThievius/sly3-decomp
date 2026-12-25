@@ -490,3 +490,23 @@ void func_0015CFD8(u8* self)
         func_0011AF60((u8*)&D_00475480 + 0x473C, self);
     }
 }
+
+extern s32 D_00344088;
+void func_001C8970(void*,s32,s32*,s32);
+void func_00250BD8(void*);
+void func_001F4670(void*,s32);
+void* func_00150690(s32,void*,s32,s32);
+void func_00162108(void*);
+void func_0015F490(u8* self)
+{
+    func_00250BD8(self);
+    func_001C8970(self,4,&D_00344088,0);
+    func_001F4670(self,1);
+    void* result = func_00150690(3,0,0x6FB,-1);
+    *(u8**)(self+0x1888) = self;
+    *(void**)(self+0x17D0) = result;
+    *(f32*)(self+0x18A4) = 0.5f;
+    *(f32*)(self+0x189C) = 3000.0f;
+    *(f32*)(self+0x18A0) = 4000.0f;
+    func_00162108(self+0x1884);
+}
