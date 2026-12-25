@@ -4,6 +4,16 @@ The remaining drafts were reviewed with the destination compiler flags and archi
 
 Tracked drafts remain in `nonmatching/`. Local draft recovery location on the maintainer’s machine is `~/.local/share/sly3-research/desktop-2026-12-18.tar.gz (member directory sly3-nonmatching-archive-2026-12-17/)`. The archived directory contains a SHA-256 manifest. Restore a draft locally when resuming work.
 
+## Draft #22 retained candidates
+
+These candidates remain unlinked and do not count toward progress. The
+word distances use the flags of `src/main/0027C000.cpp`.
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0027E2E8`](../nonmatching/func_0027E2E8.cpp) | Emits a header and four words. Cursor updates and loads are scheduled differently, with 16 of 26 words differing. |
+| [`func_0027E3A8`](../nonmatching/func_0027E3A8.cpp) | Preliminary header and size calculation. The compiler output differs in 28 of 30 words. Review the reconstruction before further scheduling work. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
@@ -278,7 +288,6 @@ into `src/`.
 - `func_00267270` — Near miss after three forms. Scans 24-byte records and returns the first index whose signed halfword at +8 is negative, or zero. The raw-pointer form uses pointer stepping; typed forms retain an index but compile longer than retail. The first typed trial had the wrong record size; corrected here to the observed 24-byte stride. No form matches retail's branch-likely loop.
 - `func_002746B0` — Unlinked attempt. Stack frame and register allocation differ.
 - `func_0027A610` — Unlinked attempt. Floating point comparison and branch scheduling differ.
-- `func_0027E2E8` — Unlinked attempt. Cursor updates and load scheduling differ.
 - `func_00281930` — Aligned by-value payload introduces a stack copy; retail receives a quadword in a2.
 - `func_00283F20` — No additional research note recorded.
 - `func_0028A7D0` — Near miss: searches up to count slots at +0x938 for the first empty entry, writes value there, and returns the associated record at +0x60 + index*0x80. GCC pointer-steps the slot address; retail recomputes index*4 each iteration.
