@@ -462,3 +462,16 @@ void func_00210D78(u8* self,s32 a,s32 b)
         func_002A1E68(*(void**)self,*(s32*)(self+4),temp);
     }
 }
+
+void func_00210ED8(void*, s32);
+void func_00210E58(u8* self, s32 value)
+{
+    s32 mode = 2;
+    func_00210ED8(self, value);
+    if (*(s32*)(self + 8) == mode)
+        func_00210C90(self, 3);
+    if (value)
+        *(s32*)(self + 0x1C) = mode;
+    else
+        *(s32*)(self + 0x1C) = 3;
+}
