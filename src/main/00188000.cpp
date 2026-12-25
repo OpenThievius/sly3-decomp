@@ -370,3 +370,15 @@ void func_0018B780(u8* self)
         *(s32*)(self+0x74) = 0;
     }
 }
+
+struct VirtualTable_189DA0 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00189DA0(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    if (func_001880F0(self)) {
+        local.ptr = &local;
+        VirtualTable_189DA0* table = *(VirtualTable_189DA0**)(self+0xC);
+        table->call(self+table->offset,0x1A,0,1,&local.ptr,0);
+    }
+}
