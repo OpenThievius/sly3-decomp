@@ -367,3 +367,23 @@ void func_00236FE0(u8* self, u8* values)
     }
     func_0011AD80(&D_00479DA4, (s32)self);
 }
+
+extern s32 D_00479DA4;
+extern s32 func_001D2898(s32, s32, s32);
+extern void func_0011AD70(void*);
+extern void func_0011AD68(s32*);
+extern void func_0011AD80(void*, s32);
+
+u8* func_00236F58(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Create)(u8*);
+    u8* first = (*(Create*)(table + 0x34))(self + *(s16*)(table + 0x30));
+    typedef u8* (*Next)();
+    u8* result = (*(Next*)(first + 0x10))();
+    func_001D2898((s32)result, (s32)self, *(s32*)(first + 0xC));
+    func_0011AD70(result + 0x38);
+    func_0011AD68((s32*)(result + 0x44));
+    func_0011AD80(&D_00479DA4, (s32)result);
+    return result;
+}
