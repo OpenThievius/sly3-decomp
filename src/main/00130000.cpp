@@ -498,3 +498,30 @@ void func_00131358(f32 a, f32 b, f32 c, u8* self, u32 key, s32 x, s32 y)
         *(f32*)(entry + 20) = c;
     }
 }
+
+s32 func_00254F80(u8*);
+s32 func_00132C58(u8*, s32);
+s32 func_001328B0(u8*);
+s32 func_00131850(u8*, s32, u8*);
+s32 func_001327F0(u8* self, s32 code, u8* data)
+{
+    if (code != 10)
+        goto fallback;
+    {
+        u8* object = *(u8**)(self + 0x40);
+        if (object == 0 || *(s32*)data != func_00254F80(object))
+            goto fallback;
+    }
+    switch (*(s32*)(data + 8))
+    {
+    case 0x3D:
+        if (*(s32*)(self + 0xD0) == 0)
+            func_00132C58(self, 1);
+        return 1;
+    case 0x4D:
+        func_001328B0(self);
+        return 1;
+    }
+fallback:
+    return func_00131850(self, code, data);
+}
