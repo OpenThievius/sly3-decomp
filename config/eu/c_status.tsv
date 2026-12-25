@@ -3059,6 +3059,8 @@ func_00222800	func_00222CC0	match
 func_00222840	func_00222D00	match
 func_00222868	func_00222D28	match
 func_00222CD8	func_00223198	match
+func_00222D38	func_002231F8	match
+func_00222DC8	func_00223288	match
 func_00222FF0	func_002234B0	match
 func_00223550	func_00223A10	match
 func_00223570	func_00223A30	match
