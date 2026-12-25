@@ -3744,7 +3744,10 @@ func_00261050	func_002616C0	match
 func_002614B0	func_00261B20	match
 func_00261508	func_00261B78	match
 func_00261BD0	func_00262240	match
+func_00262128	func_00262798	match
 func_00262188	func_002627F8	match
+func_00262708	func_00262D78	match
+func_00262848	func_00262EB8	match
 func_00262B00	func_00263170	match
 func_00262B60	func_002631D0	match
 func_00263028	func_00263698	match
