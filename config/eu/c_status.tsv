@@ -2358,6 +2358,8 @@ func_001C54F0	func_001C5790	match
 func_001C5510	func_001C57B0	match
 func_001C5530	func_001C57D0	match
 func_001C5550	func_001C57F0	match
+func_001C5580	func_001C5820	match
+func_001C55D8	func_001C5878	match
 func_001C5DA8	func_001C6048	match
 func_001C6D50	func_001C6FF0	match
 func_001C6E88	func_001C7128	match
