@@ -376,3 +376,14 @@ void func_0015ADA0(u8* self,u8* other)
     }
     func_0011AFC0(self+0x3DE8,*(void**)(self+0x3DF4),other);
 }
+
+void func_0015B6B0(u8* self,u8* other)
+{
+    if (func_0011B0C0(self+0x3E50,other))
+    {
+        if (*(void**)(self+0x3E5C) == other)
+            *(s32*)(self+0x3E5C) = *(s32*)(other+4);
+        func_0011B028(self+0x3E50,other);
+    }
+    func_0011AFC0(self+0x3E50,*(void**)(self+0x3E5C),other);
+}
