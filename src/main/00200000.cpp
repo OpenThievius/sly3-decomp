@@ -225,3 +225,13 @@ void func_00202C30(u8* self)
     func_0013BDE0(self);
     if (self) func_002BEAD8(self,3);
 }
+
+void func_001C7DC8(u8*);
+f32 func_0022F998(u8*);
+void func_00203638(u8* self)
+{
+    func_001C7DC8(self);
+    s32 same = *(f32*)(self + 0x1A8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
+}
