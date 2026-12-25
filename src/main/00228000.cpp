@@ -121,3 +121,19 @@ void func_0022B828(char* self)
         func_0022B580(self,*(s32*)p,*(s32*)(p+4),*(s32*)(p+8));
     }
 }
+
+extern s32 func_0013BD88(s32,void*);
+extern void func_00203030(void*);
+extern void func_0020BD70(void*);
+void func_0022B718(u8* self)
+{
+    if (*(u8**)(self+0x60)) {
+        func_0013BD88(*(s32*)(self+0x60),self);
+        u8* q=*(u8**)(self+0x60);
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Fn)(u8*);
+        ((Fn)*(void**)(t+0x14))(q+*(s16*)(t+0x10));
+        *(u32*)(self+0x60)=0;
+        *(u32*)(self+0x64)=0;
+    }
+}

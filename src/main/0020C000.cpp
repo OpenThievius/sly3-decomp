@@ -190,3 +190,19 @@ void func_0020D6B8(void* self)
         func_0020D3A0(self);
     func_0020C170(self);
 }
+
+extern s32 func_0013BD88(s32,void*);
+extern void func_00203030(void*);
+extern void func_0020BD70(void*);
+void func_0020E528(u8* self)
+{
+    if (*(u8**)(self+0xf8)) {
+        func_00203030(*(u8**)(self+0xf8));
+        u8* q=*(u8**)(self+0xf8);
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Fn)(u8*);
+        ((Fn)*(void**)(t+0x14))(q+*(s16*)(t+0x10));
+        *(u32*)(self+0xf8)=0;
+    }
+    func_0020BD70(self);
+}
