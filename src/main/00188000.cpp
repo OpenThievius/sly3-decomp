@@ -444,3 +444,25 @@ void func_00188928(u8* self)
     EventInitTable_188928* table = *(EventInitTable_188928**)(self+0xC);
     table->call(self+table->offset,0x17,0,0,0,0);
 }
+
+s32 func_0025E150();
+s32 func_00186200(s32, s32);
+s32 func_0018ADB0()
+{
+    u8* base = D_00475480;
+    if (*(s32*)(base + 0x4044)) {
+        s32 value = func_0025E150();
+        return func_00186200(*(s32*)(base + 0x4044), value) == 1;
+    }
+    return 0;
+}
+
+s32 func_002852B0(void*);
+s32 func_0018ADB0();
+s32 func_0018AE00()
+{
+    u8* base = D_004BC230;
+    if (func_002852B0(base) && *(s32*)(*(u8**)(base + 0x14) + 0x54))
+        return 1;
+    return func_0018ADB0();
+}
