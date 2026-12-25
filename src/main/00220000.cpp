@@ -337,3 +337,25 @@ void func_00221AC8(u8* self)
             func_00221FA8(self);
     }
 }
+
+extern u8 D_0046FAA0[];
+
+void func_00222630(u8* self, s32 index)
+{
+    u8* base = D_0046FAA0;
+    if (index < *(s32*)(base + 0x58))
+    {
+        u8* record = *(u8**)(base + index * 12 + 0x5C);
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(record + 0x60)));
+    }
+}
+
+void func_00222690(u8* self, s32 index)
+{
+    u8* base = D_0046FAA0;
+    if (index < *(s32*)(base + 0x58))
+    {
+        u8* record = *(u8**)(base + index * 12 + 0x5C);
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(record + 0x4C)));
+    }
+}
