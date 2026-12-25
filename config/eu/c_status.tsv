@@ -2849,6 +2849,7 @@ func_001FC0E0	func_001FC540	match
 func_001FC1A8	func_001FC608	match
 func_001FC1F0	func_001FC650	match
 func_001FC248	func_001FC6A8	match
+func_001FC768	func_001FCBC8	match
 func_001FC868	func_001FCCC8	match
 func_001FC8D0	func_001FCD30	match
 func_001FCB90	func_001FCFF0	match
