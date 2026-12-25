@@ -359,3 +359,16 @@ void func_00222690(u8* self, s32 index)
         func_00271730(self, func_00150630(&D_00475480, *(s32*)(record + 0x4C)));
     }
 }
+
+extern void func_0023F400(u8*);
+extern s32 func_001D24D0(s32*, s32);
+
+void func_002239B8(u8* self)
+{
+    func_0023F400(self);
+    s32 request[2];
+    s32 previous = *(s32*)(self + 0x17C);
+    request[0] = *(s32*)(self + 0x178) * 0x170;
+    request[1] = 0x10;
+    *(s32*)(self + 0x17C) = func_001D24D0(request, previous);
+}
