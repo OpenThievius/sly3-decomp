@@ -134,9 +134,9 @@ s32 func_00239E50(char* self)
 	return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x3C));
 }
 
-void func_00239E70(char* self)
+s32 func_00239E70(char* self)
 {
-    func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x34));
+    return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x34));
 }
 
 s32 func_0023A640(s32 arg0)

@@ -343,3 +343,17 @@ bool func_001E4EE8(void* self, u8* values)
     func_001E5070(self, *(s32*)(values + 0x14), *(s32*)(values + 0x20));
     return true;
 }
+
+s32 func_00138AC8(s32);
+void func_001E4900(u8*,s32);
+void func_001E49B8(u8* self)
+{
+    u8* current;
+    do {
+        current = *(u8**)(self + 0x1C64);
+        if (current) {
+            u8* p = *(u8**)(self + 0x113C);
+            if (!p || func_00138AC8((s32)p)) func_001E4900(self,0);
+        }
+    } while (*(u8**)(self + 0x1C64) != current);
+}

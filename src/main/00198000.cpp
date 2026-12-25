@@ -454,3 +454,19 @@ void func_00198250(u8* self, s32 a, s32 b, s32 c)
     u8* result = t->call(object + t->offset);
     func_001976B8(*(u8**)(self + 0x30), *(Quad_00198250*)(result + 0x30), a, b, c);
 }
+
+s32 func_00138AC8(s32);
+s32 func_00239E70(char*);
+s32 func_00239E50(char*);
+s32 func_0019BAA0(u8* self)
+{
+    u8* a = *(u8**)(self + 0x19C);
+    if (a) return func_00138AC8((s32)a);
+    u8* b = *(u8**)(self + 0x1A0);
+    s32 result = 1;
+    if (b) {
+        s32 first = func_00239E70((char*)b);
+        result = first == func_00239E50(*(char**)(self + 0x1A0));
+    }
+    return result;
+}
