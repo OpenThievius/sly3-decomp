@@ -451,3 +451,16 @@ void func_00209428(u8* self) {
 }
 
 void func_0020AE20(u8* p,s32 a,s32 b,s32 c) { *(s32*)(p+0x490)=a; *(s32*)(p+0x494)=b; *(s32*)(p+0x498)=c; u8* t=*(u8**)(p+12); typedef void(*Fn)(void*,s32,void*,void*,void*,void*); (*(Fn*)(t+0x1C))(p+*(s16*)(t+0x18),32,0,0,0,0); }
+
+typedef unsigned int Quad_20B410 __attribute__((mode(TI)));
+extern s32 D_004798E8;
+extern void func_0023DCF0(char*);
+void func_0020B410(u8* self)
+{
+    *(Quad_20B410*)(*(u8**)(self+0xdc))=*(Quad_20B410*)(self+0x140);
+    *(Quad_20B410*)(*(u8**)(self+0xdc)+0x10)=*(Quad_20B410*)(self+0x150);
+    *(Quad_20B410*)(*(u8**)(self+0xdc)+0x20)=*(Quad_20B410*)(self+0x160);
+    *(f32*)(*(u8**)(self+0xdc)+0x30)=*(f32*)(self+0x170);
+    D_004798E8=1;
+    func_0023DCF0((char*)self);
+}
