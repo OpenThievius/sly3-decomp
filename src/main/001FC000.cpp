@@ -415,3 +415,16 @@ void func_001FF098(u8* self)
     }
     func_0011B028((s32)(*(u8**)self+0x6c),self);
 }
+
+extern void func_0028FD70(void*);
+void func_001FEA08(u8* self)
+{
+    func_0028FD70(self);
+    s32 flags=*(s32*)(self+0x3c);
+    *(s32*)(self+0x110)=1;
+    *(f32*)(self+0x10c)=100.0f;
+    *(s32*)(self+0xd0)=-1;
+    *(s32*)(self+0x114)=0;
+    if ((flags^1)&1) *(s32*)flags |= 2;
+    else *(s32*)(self+0x3c)=flags|2;
+}
