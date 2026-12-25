@@ -3045,6 +3045,8 @@ func_00221BA0	func_00222060	match
 func_00221BC0	func_00222080	match
 func_00222120	func_002225E0	match
 func_00222488	func_00222948	match
+func_00222630	func_00222AF0	match
+func_00222690	func_00222B50	match
 func_002226F0	func_00222BB0	match
 func_00222750	func_00222C10	match
 func_002227C8	func_00222C88	match
