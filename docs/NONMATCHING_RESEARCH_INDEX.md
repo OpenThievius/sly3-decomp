@@ -15,6 +15,7 @@ word distances use the flags of `src/main/0027C000.cpp`.
 | [`func_0027E3A8`](../nonmatching/func_0027E3A8.cpp) | Preliminary header and size calculation. The compiler output differs in 28 of 30 words. Review the reconstruction before further scheduling work. |
 | [`func_00236EB0`](../nonmatching/func_00236EB0.cpp) | Factory and callback setup match except for register allocation in the indexed table address: 6 of 41 words differ. |
 | [`func_00237C40`](../nonmatching/func_00237C40.cpp) | Copies the state fields and initializes two scales. The constant stores trade places around the last field store: 2 of 24 words differ. |
+| [`func_0028A6E0`](../nonmatching/func_0028A6E0.cpp) | Pool initialization and list traversal are close; the loop branch layout still differs, with 10 of 42 words differing. |
 
 ## Draft #16 retained candidates
 
