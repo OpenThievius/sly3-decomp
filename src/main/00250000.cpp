@@ -315,3 +315,14 @@ void func_002538C8(u8* self)
     func_00253878(self,self+0xAE0);
     func_00253878(self,self+0xC80);
 }
+
+void func_00254FE0(void*);
+void func_002539E0(void*,void*);
+void func_00253A28(u8* self)
+{
+    for (s32 i=0; i < *(s32*)(self+0x4D0); ++i)
+        func_00254FE0(self+0x4E0+i*0x20);
+    func_002539E0(self,self+0xE20);
+    func_002539E0(self,self+0xAE0);
+    func_002539E0(self,self+0xC80);
+}
