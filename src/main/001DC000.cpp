@@ -152,3 +152,19 @@ void func_001DD520(u8* self)
     }
     func_001BE220(self+0xf60);
 }
+
+extern void func_001E47F0(void*,s32);
+extern void func_001E04E8(void*);
+extern void func_00152828(void*,void*);
+void func_001DCE40(u8* self,void* other)
+{
+    func_001E47F0(self,0);
+    func_001E04E8(self);
+    func_00152828(self,other);
+    u8* p=*(u8**)(self+0x1aec);
+    if (p) {
+        u8* table=*(u8**)(p+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table+0x4c))(p+*(s16*)(table+0x48));
+    }
+}
