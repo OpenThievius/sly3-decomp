@@ -628,3 +628,38 @@ void func_001A2338(u8* self)
     if (!(f&1)) *(s32*)f &= -0x41;
     else *(s32*)(r2+0x3c)=f & -0x41;
 }
+
+void func_0023AE08(void*);
+void func_001A0708(void*);
+void func_00240E58(void*,s32,s32);
+typedef u8* (*Callback_1A)(void*);
+void func_001A1730(u8* self)
+{
+    func_0023AE08(self);
+    func_001A0708(self+0x130);
+    u8* part = self+0x158;
+    u8* table = *(u8**)(part+0x14);
+    u8* result = ((Callback_1A)*(u32*)(table+0xC))(part+*(s16*)(table+8));
+    *(u64*)(result+0x28) |= 0x1000000000000000ULL;
+    *(s32*)(self+0x178) = 0;
+    *(f32*)(self+0x158) = 1250.0f;
+    *(f32*)(self+0x138) = 300.0f;
+    *(s32*)(self+0x188) = 1;
+    func_00240E58(self,0x03FFFFFF,2);
+    func_00240E58(self,0x00D88001,0);
+}
+
+void func_0023AE08(void*);
+void func_001A0708(void*);
+typedef u8* (*Callback_1A27)(void*);
+void func_001A2768(u8* self)
+{
+    func_0023AE08(self);
+    func_001A0708(self+0x130);
+    u8* part = self+0x158;
+    u8* table = *(u8**)(part+0x14);
+    u8* result = ((Callback_1A27)*(u32*)(table+0xC))(part+*(s16*)(table+8));
+    *(u64*)(result+0x28) |= 0x1000000000000000ULL;
+    *(f32*)(self+0x158) = 1250.0f;
+    *(s32*)(self+0x14C) = 0;
+}
