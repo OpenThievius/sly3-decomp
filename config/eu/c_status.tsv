@@ -4402,6 +4402,7 @@ func_002BC8B8	func_002BCF38	match
 func_002BC8C0	func_002BCF40	match
 func_002BC900	func_002BCF80	match
 func_002BCAA0	func_002BD120	match
+func_002BCAD8	func_002BD158	match
 func_002BCE00	func_002BD480	match
 func_002BCE48	func_002BD4C8	match
 func_002BCF10	func_002BD590	match
@@ -4412,6 +4413,7 @@ func_002BD098	func_002BD718	match
 func_002BD298	func_002BD918	match
 func_002BD388	func_002BDA08	match
 func_002BD510	func_002BDB90	match
+func_002BD548	func_002BDBC8	match
 func_002BD870	func_002BDEF0	match
 func_002BD8B8	func_002BDF38	match
 func_002BD980	func_002BE000	match
