@@ -290,3 +290,11 @@ s32 func_0024FC50(u8* self,u8* arg)
     u8* table=*(u8**)(object+0xc);
     return (*(Call_0024FC50*)(table+0x214))(object+*(s16*)(table+0x210));
 }
+
+typedef long long Quad_24E8E8 __attribute__((vector_size(16)));
+extern f32 func_001205C8(Quad_24E8E8);
+void func_0024E8E8(u8* self,Quad_24E8E8 value)
+{
+    f32 result=func_001205C8(value);
+    func_0024E878(self,result);
+}

@@ -861,3 +861,12 @@ s32 func_0027F990()
     }
     return result;
 }
+
+typedef long long Quad_27F258 __attribute__((vector_size(16)));
+extern Quad_27F258 func_001C9428(void*,void*,Quad_27F258);
+extern void func_0027F298(void*,Quad_27F258);
+void func_0027F258(void* self,Quad_27F258 value)
+{
+    Quad_27F258 result=func_001C9428(0,self,value);
+    func_0027F298(self,result);
+}
