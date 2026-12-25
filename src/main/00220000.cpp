@@ -473,3 +473,28 @@ void func_00220BF0(s32 self) {
  func_00271730(self,func_00150630(&D_00475480,id));
 }
 #undef STATE_ID_00220BF0
+
+struct State_00220AF0 { u8 pad[0x278]; s32 row; };
+extern State_00220AF0 D_0046F810;
+struct Entry_00349070 { u32 first; s32 key; u32 last; };
+extern Entry_00349070 D_00349070[];
+void func_00220AF0(s32 self,s32 index)
+{
+    s32 row=D_0046F810.row+index;
+    u32 id=*(u32*)((u8*)&D_0046F810+row*8+0x5c);
+    if (id<64) {
+        s32 key=D_00349070[id].key;
+        if (key!=-1) func_00271730(self,func_00150630(&D_00475480,key));
+    }
+}
+
+struct Entry_00343098 { u8 pad[0x1c]; s32 key; u8 tail[0x1c]; };
+extern Entry_00343098 D_00343098[];
+void func_002209E8(s32 self,s32 index)
+{
+    s32 row=D_0046F810.row+index;
+    u32 id=*(u32*)((u8*)&D_0046F810+row*8+0x5c);
+    s32 key=-1;
+    if (id<0x43) key=D_00343098[id].key;
+    if (key!=-1) func_00271730(self,func_00150630(&D_00475480,key));
+}
