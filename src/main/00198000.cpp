@@ -470,3 +470,15 @@ s32 func_0019BAA0(u8* self)
     }
     return result;
 }
+
+void func_00199118(void*, void*, s32, s32);
+void func_0019A030(u8* self)
+{
+    if (!*(u8**)(self + 0x50))
+        return;
+    for (s32 i = 0; i < *(s32*)(self + 0x4C); ++i) {
+        u8* entry = *(u8**)(self + 0x50) + i * 0x30;
+        if (*(u32*)entry)
+            func_00199118(self, entry, 0, 0);
+    }
+}
