@@ -178,3 +178,17 @@ s32 func_00291DD0(s32 value)
 {
     return value * 1524 / 741;
 }
+
+typedef long long Quad_002901E0 __attribute__((vector_size(16)));
+extern u8 D_0034A160[];
+void* func_002901E0(u8* p, u8* out)
+{
+    if (out) {
+        *(Quad_002901E0*)(out+0x00)=*(Quad_002901E0*)(p+0x50);
+        *(Quad_002901E0*)(out+0x10)=*(Quad_002901E0*)(p+0x60);
+        *(Quad_002901E0*)(out+0x20)=*(Quad_002901E0*)(p+0x70);
+        *(Quad_002901E0*)(out+0x30)=*(Quad_002901E0*)(p+0x80);
+    }
+    void* v=*(void**)(p+0x40);
+    return v ? v : D_0034A160;
+}

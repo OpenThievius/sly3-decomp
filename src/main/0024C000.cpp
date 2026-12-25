@@ -268,3 +268,15 @@ void func_0024E3A8(u8* p)
     f32 v=func_002A3EE8(r[1],r[0]);
     func_0024E878(p,v);
 }
+
+typedef long long Quad_0024E988 __attribute__((vector_size(16)));
+extern f32 func_0011D4F8(void*);
+void func_0024E988(u8* p, u8* src)
+{
+    if (!*(u32*)(p+0x1b4)) {
+        *(f32*)(p+0x1bc)=func_0011D4F8(src);
+        *(Quad_0024E988*)(p+0x1c0)=*(Quad_0024E988*)(src+0x00);
+        *(Quad_0024E988*)(p+0x1d0)=*(Quad_0024E988*)(src+0x10);
+        *(Quad_0024E988*)(p+0x1e0)=*(Quad_0024E988*)(src+0x20);
+    }
+}

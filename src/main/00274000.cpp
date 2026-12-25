@@ -212,3 +212,19 @@ void func_002775B8(u8* p)
         ((Fn)*(void**)(t+0x284))(p+*(s16*)(t+0x280),3);
     }
 }
+
+typedef long long Quad_00276F28 __attribute__((vector_size(16)));
+extern void func_001FC968(void*);
+void func_00276F28(u8* p)
+{
+    func_001FC968(p);
+    if (*(s32*)(p+0x40)>0) {
+        u8* q=*(u8**)(p+0x44);
+        if (!*(u32*)(q+0x94)) {
+            *(Quad_00276F28*)(p+0x190)=*(Quad_00276F28*)(q+0x00);
+            *(Quad_00276F28*)(p+0x1a0)=*(Quad_00276F28*)(q+0x10);
+            *(Quad_00276F28*)(p+0x1b0)=*(Quad_00276F28*)(q+0x20);
+            *(Quad_00276F28*)(p+0x1c0)=*(Quad_00276F28*)(q+0x30);
+        }
+    }
+}
