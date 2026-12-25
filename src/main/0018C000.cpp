@@ -186,3 +186,31 @@ void func_0018CDA0(Ctx_18CDA0* self, u32 a1, f32 f) { func_0018C878((u8*)self, 0
 u8* func_0018D138(u8* a) { *(s32*)(a+0x4C) = -1; return a; }
 
 void func_0018FF30(u8* p,s32 key) { for(s32 i=0;i<*(s32*)(p+0x38);++i) { u8* a=*(u8**)(p+0x40)+i*0x28; u8* b=*(u8**)(p+0x3C)+i*0x14; if(*(s32*)a==key) { *(s32*)(a+0x1C)=0; *(s32*)(a+0x10)=0; *(s32*)(b+8)=0; } } }
+
+void func_0018CB68(u8* self,f32 x,f32 y,f32 z)
+{
+    func_0018C878(self,1,2);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(f32*)p=x;
+    *(f32*)(p+4)=y;
+    *(f32*)(p+8)=z;
+}
+
+void func_0018CBD0(u8* self,s32 x,s32 y,s64 z)
+{
+    func_0018C878(self,1,5);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(s32*)p=x;
+    *(s32*)(p+4)=y;
+    *(s64*)(p+8)=z;
+}
+
+void func_0018CE18(u8* self,s32 x,s32 y)
+{
+    func_0018C878(self,0,3);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+8;
+    *(u64*)p=((u64)(s64)y<<16)|(u64)(s64)x;
+}

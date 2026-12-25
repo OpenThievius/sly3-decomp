@@ -33,6 +33,8 @@ word distances use each destination source window’s flags.
 
 | [`func_00279568`](../nonmatching/func_00279568.cpp) | Both regions differ by one word: the indexed address addition uses the reverse operand order. The remaining instructions match. |
 
+| [`func_001E1D88`](../nonmatching/func_001E1D88.cpp) | Both regions differ by one word: the indexed address addition uses the reverse operand order. The remaining instructions match. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
