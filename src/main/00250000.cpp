@@ -247,3 +247,28 @@ bool func_002503C8(f32 value, void* self)
     }
     return result;
 }
+
+void func_001F4278(u8*,s32,u8*);
+void func_0025A030(void*,s32);
+void func_00238610(u8*,s32,u8*);
+void func_00252440(u8* self,s32 mode,u8* data)
+{
+    func_001F4278(self,mode,data);
+    switch (mode) {
+    case 6:
+        if (*(u8**)(data + 4) == self) {
+            u8* p = *(u8**)data;
+            if (*(s32*)(p + 0x164) || *(s32*)(p + 0x168))
+                func_0025A030(*(u8**)(self + 0x4C4),(s32)p);
+        }
+        break;
+    case 7:
+        if (*(u8**)(data + 4) == self) {
+            u8* p = *(u8**)(self + 0x4C4);
+            if (*(u8**)data == *(u8**)(p + 0xC))
+                func_0025A030(p,0);
+        }
+        break;
+    }
+    func_00238610(self + 0x29C,mode,data);
+}
