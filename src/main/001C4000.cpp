@@ -491,3 +491,20 @@ void func_001C4F70(u8* self)
         fn(q+offset);
     }
 }
+
+void func_001C5580(u8* self,s32 value)
+{
+    if (value==*(s32*)(self+0x14c)) return;
+    func_001C5A40((s32)self);
+    *(s32*)(self+0x14c)=value;
+    if (value) *(s32*)(self+0x150)=0;
+    func_001C5A40((s32)self);
+}
+void func_001C55D8(u8* self,s32 value)
+{
+    if (value==*(s32*)(self+0x150)) return;
+    func_001C5A40((s32)self);
+    *(s32*)(self+0x150)=value;
+    if (value) *(s32*)(self+0x14c)=0;
+    func_001C5A40((s32)self);
+}
