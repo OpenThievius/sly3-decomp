@@ -394,3 +394,24 @@ void func_00189DF8(u8* self,s32 first,s32 second)
         table->call(self+table->offset,0x14,0,2,&payload,0);
     }
 }
+
+s32 func_001880F0(void*);
+s32 func_00185FD8(void*);
+void func_001854C8(s32*,s32,void*);
+extern s32 D_0036C700[];
+struct EventTable_188868 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00188868(u8* self,s32 value)
+{
+    s32* ptr = &value;
+    if (func_001880F0(self)) {
+        D_0036C700[2] = value;
+        func_001854C8(D_0036C700,0x2B,self);
+        EventTable_188868* table = *(EventTable_188868**)(self+0xC);
+        table->call(self+table->offset,0x15,0,1,&ptr,0);
+    }
+    if (*(u8**)(self+0x6C) && func_00185FD8(*(u8**)(self+0x6C))) {
+        u8* other = *(u8**)(self+0x6C);
+        EventTable_188868* table = *(EventTable_188868**)(other+0xC);
+        table->call(other+table->offset,0x15,0,1,&ptr,0);
+    }
+}
