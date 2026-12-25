@@ -288,3 +288,24 @@ void* func_0025E250(s32 index, void* key)
     }
     return 0;
 }
+
+typedef s32 (*Call_0025CEC8)(u8*);
+s32 func_0025CEC8(u8* self,u8* arg)
+{
+    if (!func_0025CE90(self,arg)) return 0;
+    u8* object=*(u8**)(arg+4);
+    u8* table=*(u8**)(object+0xc);
+    return (*(Call_0025CEC8*)(table+0x214))(object+*(s16*)(table+0x210));
+}
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BBCD8(u8*,s32);
+void func_0025DCA8(u8* unused,s32 key,s32 unused2,u8* self)
+{
+    u8* root=*(u8**)self;
+    if (root && (key==-1 || *(s32*)(root+0x60)==key))
+    {
+        func_00244CA8(root,0.0f);
+        func_002BBCD8(self,0);
+    }
+}

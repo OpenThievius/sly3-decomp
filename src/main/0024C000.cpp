@@ -280,3 +280,13 @@ void func_0024E988(u8* p, u8* src)
         *(Quad_0024E988*)(p+0x1e0)=*(Quad_0024E988*)(src+0x20);
     }
 }
+
+typedef s32 (*Call_0024FC50)(u8*);
+extern s32 func_0025CDD0(void*,void*);
+s32 func_0024FC50(u8* self,u8* arg)
+{
+    if (!func_0025CDD0(self,arg)) return 0;
+    u8* object=*(u8**)(arg+4);
+    u8* table=*(u8**)(object+0xc);
+    return (*(Call_0024FC50*)(table+0x214))(object+*(s16*)(table+0x210));
+}
