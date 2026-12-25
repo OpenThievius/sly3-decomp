@@ -19,7 +19,7 @@ s32 func_0023C580();
 s32 func_001FC968();
 s32 func_002248F0(s32);
 extern f32 D_0036BBD8;
-s32 func_00222CD8();
+void func_00222CD8(u8*);
 
 extern void func_00271448(u8*, u8*, s32);
 extern void func_00271448(u8*, u8*, u8*, u8*, s32);
@@ -123,7 +123,7 @@ void func_00222488(s32 arg0) {
 void func_00222868(void* self)
 {
     if (*(s32*)((char*)self + 0x40)) {
-        func_00222CD8();
+        func_00222CD8((u8*)self);
     }
 }
 
@@ -371,4 +371,27 @@ void func_002239B8(u8* self)
     request[0] = *(s32*)(self + 0x178) * 0x170;
     request[1] = 0x10;
     *(s32*)(self + 0x17C) = func_001D24D0(request, previous);
+}
+
+void func_00222CD8(u8* self)
+{
+    u8* first = self + 0x50;
+    u8* second = self + 0x60;
+    *(s32*)(self + 0x3C) = 0;
+    *(s32*)(self + 0x40) = 0;
+    *(s32*)(first + 8) = 0;
+    *(s32*)(first + 4) = 0;
+    *(s32*)first = 0;
+    *(s32*)(second + 8) = 0;
+    *(s32*)(second + 4) = 0;
+    *(s32*)(self + 0x34) = 0;
+    u8* other = *(u8**)(self + 0x30);
+    *(s32*)(self + 0x38) = 0;
+    *(s32*)second = 0;
+    if (other)
+    {
+        u8* table = *(u8**)(other + 0xC);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table + 0x1B4))(other + *(s16*)(table + 0x1B0));
+    }
 }

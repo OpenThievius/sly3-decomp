@@ -28,7 +28,7 @@ s32 func_00238970();
 s32 func_00157688(void *, s32);
 s32 func_00157950(s32);
 s32 func_002389A0();
-s32 func_00157800();
+s32 func_00157800(void*);
 s32 func_001F43C8(s32);
 s32 func_001F43D0(s32, s32);
 s32 func_001F4430(s32);
@@ -325,7 +325,7 @@ void func_00157648(char *self)
 
 s32 func_001577C0(char* self)
 {
-    if (func_00157800() == 0) return 0;
+    if (func_00157800(self) == 0) return 0;
     return func_00157950(*(s32*)(self + 0x18));
 }
 
