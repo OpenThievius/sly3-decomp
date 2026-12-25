@@ -648,3 +648,16 @@ void func_00238AE8(u8* self)
     func_00238770((State_00238770*)slot);
     *(u8**)self=0;
 }
+
+extern s32 func_0023A210(s32,s32,s32,s32,s32);
+extern void func_00239CE8(char*,s32);
+
+void func_00239DB8(char* self,s32 key)
+{
+    if (func_00239CC0((s32)self) || key==-1) return;
+    s32 index=func_00239A78(*(u8**)(self+0x24),key);
+    if (index==-1) return;
+    s32 value=!*(s32*)(self+0x30) ? *(s32*)(self+0x34) : *(s32*)(self+0x38);
+    if (func_0023A210(*(s32*)(self+0x24),*(s32*)(self+0x48),value,index,0))
+        func_00239CE8(self,key);
+}
