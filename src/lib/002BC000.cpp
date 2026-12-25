@@ -1127,3 +1127,15 @@ void* func_002BC1C8(u8* self,s32 a,s32 b,s32 c)
     func_002BC0A8(self,a,b,c);
     return self;
 }
+
+void func_002BFE68(u8* self,s32 flags)
+{
+    *(u8**)self=D_0036A878;
+    u8* p=*(u8**)(self+0x10);
+    if (p) {
+        u8* t=*(u8**)p;
+        typedef void (*Call)(u8*,s32);
+        (*(Call*)(t+0x24))(p+*(s16*)(t+0x20),*(s32*)(self+8));
+    }
+    if (flags&1) func_001D2818(self);
+}
