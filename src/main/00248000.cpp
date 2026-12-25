@@ -398,3 +398,12 @@ s32 func_002489A0(List_2489A0* self, s32 value)
     }
     return -1;
 }
+
+extern void func_001C7DC8(char*);
+bool func_00249418(char* self)
+{
+    func_001C7DC8(self);
+    bool same=*(float*)(self+0xf8)==1250.0f;
+    if (same) *(float*)(self+0xf8)=1250.0f;
+    return same;
+}
