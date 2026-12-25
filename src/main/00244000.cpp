@@ -391,7 +391,7 @@ void func_002453D8(void* ptr)
     }
 }
 
-extern void func_00245998(void);
+extern void func_00245998(s32, s64);
 extern void func_00291148(s32, s32, s32);
 extern void func_00244C70(void*);
 struct Table_00245E78 { u8 pad[8]; s16 off; u8 pad2[2]; void (*fn)(u8*); };
@@ -433,4 +433,14 @@ void func_00246AC8(void* ptr, s64 value)
     u8* t = *(u8**)(p+0xc);
     typedef void (*Fn)(u8*);
     ((Fn)*(void**)(t+0x14))(p+*(s16*)(t+0x10));
+}
+
+
+void func_00245998(s32 flag, s64 value)
+{
+    u8* p = (u8*)(s32)value;
+    if (!flag) func_00244CA8(p, 0.0f);
+    else func_00245320(p, 0x400, 0x400);
+    Dispatch_00245960* t = *(Dispatch_00245960**)(p+0xc);
+    t->method(p+t->offset);
 }
