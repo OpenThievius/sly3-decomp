@@ -496,3 +496,19 @@ void func_001FC868(u8* self,s32 value)
     table = *(Table_1FC868**)(self + 0xC);
     table->second(self + table->secondOffset,0x11,0,1,&local.ptr,0);
 }
+
+struct Table_1FC768 {
+    u8 pad0[0x18]; s16 secondOffset; u8 pad1[2]; void (*second)(u8*,s32,s32,s32,void*,s32);
+    u8 pad2[0x100-0x20]; s16 firstOffset; u8 pad3[2]; void (*first)(u8*);
+};
+s32 func_001FC768(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    Table_1FC768* table = *(Table_1FC768**)(self + 0xC);
+    table->first(self + table->firstOffset);
+    local.ptr = &local;
+    table = *(Table_1FC768**)(self + 0xC);
+    table->second(self + table->secondOffset,0x12,0,1,&local.ptr,0);
+    return 1;
+}
