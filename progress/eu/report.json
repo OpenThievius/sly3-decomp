@@ -1,15 +1,15 @@
 {
  "measures": {
-  "fuzzy_match_percent": 17.022508010281328,
+  "fuzzy_match_percent": 17.055517411358753,
   "total_code": "1817664",
-  "matched_code": "309412",
-  "matched_code_percent": 17.022508010281328,
+  "matched_code": "310012",
+  "matched_code_percent": 17.055517411358753,
   "total_data": "700140",
   "matched_data": "0",
   "matched_data_percent": 0.0,
   "total_functions": 8919,
-  "matched_functions": 4460,
-  "matched_functions_percent": 50.005606009642335,
+  "matched_functions": 4466,
+  "matched_functions_percent": 50.07287812535038,
   "complete_code": "0",
   "complete_code_percent": 0.0,
   "complete_data": "0",
@@ -59223,16 +59223,16 @@
   {
    "name": "game/00244000",
    "measures": {
-    "fuzzy_match_percent": 12.166542009473947,
+    "fuzzy_match_percent": 15.906257791074545,
     "total_code": "16044",
-    "matched_code": "1952",
-    "matched_code_percent": 12.166542009473947,
+    "matched_code": "2552",
+    "matched_code_percent": 15.906257791074545,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 88,
-    "matched_functions": 38,
-    "matched_functions_percent": 43.18181818181818,
+    "matched_functions": 44,
+    "matched_functions_percent": 50.0,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
@@ -59514,7 +59514,7 @@
     {
      "name": "func_00245988",
      "size": "80",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6304",
      "metadata": {
       "virtual_address": "2382216"
@@ -59523,7 +59523,7 @@
     {
      "name": "func_002459D8",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6384",
      "metadata": {
       "virtual_address": "2382296"
@@ -59532,7 +59532,7 @@
     {
      "name": "func_00245A40",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6488",
      "metadata": {
       "virtual_address": "2382400"
@@ -59649,7 +59649,7 @@
     {
      "name": "func_002464E0",
      "size": "104",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "9208",
      "metadata": {
       "virtual_address": "2385120"
@@ -59658,7 +59658,7 @@
     {
      "name": "func_00246548",
      "size": "120",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "9312",
      "metadata": {
       "virtual_address": "2385224"
@@ -59847,7 +59847,7 @@
     {
      "name": "func_00247130",
      "size": "96",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "12360",
      "metadata": {
       "virtual_address": "2388272"
@@ -83796,16 +83796,16 @@
    "id": "game",
    "name": "Game code",
    "measures": {
-    "fuzzy_match_percent": 17.328847408250244,
+    "fuzzy_match_percent": 17.365630686081698,
     "total_code": "1631176",
-    "matched_code": "282664",
-    "matched_code_percent": 17.328847408250244,
+    "matched_code": "283264",
+    "matched_code_percent": 17.365630686081698,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 7620,
-    "matched_functions": 3879,
-    "matched_functions_percent": 50.90551181102362,
+    "matched_functions": 3885,
+    "matched_functions_percent": 50.98425196850393,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
