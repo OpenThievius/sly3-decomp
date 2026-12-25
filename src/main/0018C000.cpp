@@ -249,3 +249,18 @@ void func_0018CCC0(u8* self,s64 x,s64 y)
     *(s64*)p=y;
     *(s64*)(p+8)=x;
 }
+
+extern void func_0018CA08(char*,s32,s32,s32);
+void func_0018C798(char* self)
+{
+    if (*(s32*)(self+0x1c)) {
+        char* table=*(char**)(self+0x18);
+        typedef void (*Call)(char*,s32);
+        (*(Call*)(table+0xc))(self+*(s16*)(table+8),1);
+    } else {
+        func_0018CA08(self,0,1,14);
+        char* table=*(char**)(self+0x18);
+        typedef void (*Call)(char*,s32);
+        (*(Call*)(table+0xc))(self+*(s16*)(table+8),1);
+    }
+}
