@@ -3811,9 +3811,11 @@ func_00289048	func_002896E8	match
 func_00289638	func_00289CD8	match
 func_00289658	func_00289CF8	match
 func_00289678	func_00289D18	match
+func_00289770	func_00289E10	match
 func_0028A470	func_0028AB10	match
 func_0028A558	func_0028ABF8	match
 func_0028A588	func_0028AC28	match
+func_0028A5A8	func_0028AC48	match
 func_0028A600	func_0028ACA0	match
 func_0028A620	func_0028ACC0	match
 func_0028A788	func_0028AE28	match
