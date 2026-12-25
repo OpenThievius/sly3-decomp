@@ -19,6 +19,7 @@ word distances use each destination source window’s flags.
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
 | [`func_00231948`](../nonmatching/func_00231948.cpp) | Allocation and constructor calls match; request constants and argument moves are scheduled differently: 5 of 21 words differ. |
 | [`func_0026D1E8`](../nonmatching/func_0026D1E8.cpp) | Vector copy matches; retail has a nop before the scalar addition, shifting the branch and return. |
+| [`func_002238B0`](../nonmatching/func_002238B0.cpp) | Tagged flag update matches the operations; GCC swaps v0 and v1 for the flag load and bit test (6 of 26 words). |
 
 ## Draft #16 retained candidates
 
