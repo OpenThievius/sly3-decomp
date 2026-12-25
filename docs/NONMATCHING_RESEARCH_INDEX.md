@@ -31,6 +31,8 @@ word distances use each destination source window’s flags.
 | [`func_0023B920`](../nonmatching/func_0023B920.cpp) | Clears the state flag and conditionally calls the update helper. GCC loads the flag byte into v1 and tests it directly; retail uses v0 and extends it before the low bit test. The branch and return offsets differ. No barrier was added. |
 
 
+| [`func_00279568`](../nonmatching/func_00279568.cpp) | Both regions differ by one word: the indexed address addition uses the reverse operand order. The remaining instructions match. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
