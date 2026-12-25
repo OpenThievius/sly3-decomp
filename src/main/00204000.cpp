@@ -123,3 +123,17 @@ void func_00206CD8(u8* self,void* other)
     for (u32 i=0;i<4;++i)
         func_0023DEF8(self,other,(self+i*0x60)+0x194);
 }
+
+extern void func_00244CA8(void*,f32);
+extern void func_002BBCD8(void*,s32);
+void func_00205198(u8* self)
+{
+    u8* slot=self+0x3e8;
+    if (slot) {
+        if (*(u8**)slot) {
+            func_00244CA8(*(u8**)slot,0.0f);
+            func_002BBCD8(slot,0);
+        }
+    }
+    *(u32*)(self+0x3f0)=0;
+}

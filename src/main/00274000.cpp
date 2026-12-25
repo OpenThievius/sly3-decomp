@@ -228,3 +228,17 @@ void func_00276F28(u8* p)
         }
     }
 }
+
+extern void func_0023BBE0(void*);
+void func_00276EC8(u8* self)
+{
+    func_0023BBE0(self);
+    if (*(s32*)(self+0x130)!=6) {
+        u8* table=*(u8**)(self+0xc);
+        typedef void (*Call1)(u8*,s32);
+        typedef void (*Call0)(u8*);
+        (*(Call1*)(table+0x284))(self+*(s16*)(table+0x280),-1);
+        table=*(u8**)(self+0xc);
+        (*(Call0*)(table+0x4c))(self+*(s16*)(table+0x48));
+    }
+}
