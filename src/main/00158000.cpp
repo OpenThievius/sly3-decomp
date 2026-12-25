@@ -323,3 +323,30 @@ void func_001592A8(u8* self)
     (*(Fn*)(table+0x364))(object+*(s16*)(table+0x360),4,*(s32*)(self+0x38),4,*(s32*)(self+0x38));
     *(u32*)(*(u8**)(self+0x10)+0x11b8)|=1;
 }
+
+void func_0015BFF8(u8*, s32);
+struct GetTable_0015BF28
+{
+    u8 pad[8];
+    s16 offset;
+    u8 padding[2];
+    u8* (*get)(u8*);
+};
+void func_0015BF90(u8* self)
+{
+    GetTable_0015BF28* table = *(GetTable_0015BF28**)(self + 0xEC);
+    u8* object = table->get(self + table->offset);
+    u8* t = *(u8**)(object + 0xC);
+    typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+    ((Call)*(u32*)(t + 0x1C))(object + *(s16*)(t + 0x18), 6, 0, 0, 0, 0);
+    func_0015BFF8(self, 0);
+}
+void func_0015BF28(u8* self)
+{
+    GetTable_0015BF28* table = *(GetTable_0015BF28**)(self + 0xEC);
+    u8* object = table->get(self + table->offset);
+    u8* t = *(u8**)(object + 0xC);
+    typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+    ((Call)*(u32*)(t + 0x1C))(object + *(s16*)(t + 0x18), 5, 0, 0, 0, 0);
+    func_0015BFF8(self, 1);
+}

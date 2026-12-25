@@ -11,6 +11,9 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001A0A78`](../nonmatching/func_001A0A78.cpp) | State initialization is reconstructed. GCC schedules the floating comparison immediately after mtc1; retail has an interlock nop. The remaining branch targets consequently differ. |
+| [`func_001A1048`](../nonmatching/func_001A1048.cpp) | State initialization is reconstructed. GCC schedules the floating comparison immediately after mtc1; retail has an interlock nop. The remaining branch targets consequently differ. |
+| [`func_001A1E58`](../nonmatching/func_001A1E58.cpp) | State initialization is reconstructed. GCC schedules the floating comparison immediately after mtc1; retail has an interlock nop. The remaining branch targets consequently differ. |
 | [`func_002534C0`](../nonmatching/func_002534C0.cpp) | Calls and stack frame match. GCC assigns the saved arguments and returned object to different saved registers; pointer and integer forms did not change allocation. |
 | [`func_00186E28`](../nonmatching/func_00186E28.cpp) | Global lookup and dispatch are reconstructed. GCC folds the +0x4044 load into the global address; retail loads the base first and uses the offset. Two symbol types did not change it. |
 | [`func_002385A8`](../nonmatching/func_002385A8.cpp) | Reverse callback traversal. GCC reduces the indexed access to a pointer loop and saves an extra register; retail retains the index. |

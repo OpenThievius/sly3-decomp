@@ -433,3 +433,26 @@ void* func_0024AC18(void* self,u8* p,s32 index,s32 arg)
     }
     return self;
 }
+
+s32 func_00249CF8(s32, s32);
+void func_00249D98(void*, u8*, s32);
+s32 func_0012C7D0(void*, s32, void*);
+void* func_0012AF00(void*, void*);
+void func_0012BC20(void*);
+void* func_0024AB90(void* self, u8* p, s32 index)
+{
+    if (index < 0x718)
+    {
+        s32 result = func_00249CF8((s32)p, index);
+        func_00249D98(self, p, result);
+    }
+    else
+    {
+        u8 local[0x10];
+        *(s16*)local = -1;
+        func_0012C7D0(*(void**)(p + 4), index, local);
+        func_0012AF00(self, local);
+        func_0012BC20(local);
+    }
+    return self;
+}
