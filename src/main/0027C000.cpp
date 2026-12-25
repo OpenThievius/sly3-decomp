@@ -696,3 +696,26 @@ void func_0027FA70(u8* p,void* arg)
     typedef void(*Fn)(void*,s32,void*,void*,void*,void*);
     (*(Fn*)(t+0x1C))(p+*(s16*)(t+0x18),5,0,0,0,0);
 }
+
+struct Ring_0027E1D8
+{
+    u8 pad0[0xC];
+    u32* cursor;
+};
+
+void func_0027E1D8(void* self, s32 target)
+{
+    Ring_0027E1D8* ring = (Ring_0027E1D8*)self;
+    u32 address = (u32)ring->cursor;
+    s32 index = (address & 0xC) >> 2;
+    u32* cursor = (u32*)address;
+    if (index != target)
+    {
+        do
+        {
+            *cursor++ = 0;
+            index = (index + 1) % 4;
+        } while (index != target);
+    }
+    ring->cursor = cursor;
+}
