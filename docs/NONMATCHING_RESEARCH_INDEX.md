@@ -18,6 +18,7 @@ word distances use the flags of `src/main/0027C000.cpp`.
 | [`func_0028A6E0`](../nonmatching/func_0028A6E0.cpp) | Pool initialization and list traversal are close; the loop branch layout still differs, with 10 of 42 words differing. |
 | [`func_00281178`](../nonmatching/func_00281178.cpp) | Frees a linked list. The loop differs by a nop after the call, shifting the branch and return; 9 of 19 words differ by position. |
 | [`func_002239B8`](../nonmatching/func_002239B8.cpp) | Allocates the state array. Size and alignment constants use different registers: 4 of 19 words differ. |
+| [`func_00222CD8`](../nonmatching/func_00222CD8.cpp) | Resets the state fields and calls the linked object. Two stores around the object load trade places: 2 of 24 words differ. |
 
 ## Draft #16 retained candidates
 
