@@ -353,3 +353,16 @@ Node_00226348* func_00226348(u8* self, s32 key, Node_00226348* skip)
     func_002BF118(scratch, 2);
     return 0;
 }
+
+void func_0013BEC0(u8*,s32,u8*);
+void func_00226500(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0(self,mode,data);
+    if (mode == 0xB && *(s32*)data == *(s32*)(self + 0x60))
+    {
+        u8* p = *(u8**)(self + 0x34);
+        p = *(u8**)(p + 8);
+        if (*(s32*)(data + 8) == *(s32*)(p + 8))
+            *(s32*)(self + 0x64) = 1;
+    }
+}
