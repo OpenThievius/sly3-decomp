@@ -461,3 +461,16 @@ void* func_0017C6C8(State_17C6C8* self)
     if (index >= item->count) return 0;
     return item->rows[index].value;
 }
+
+struct Registry_17CFC0 { u8 pad[0x4F68]; u8* current; };
+void* func_00222410(void*);
+void func_0017CFC0(u8* self)
+{
+    Registry_17CFC0* base = (Registry_17CFC0*)&D_00475480;
+    u8* p = base->current;
+    if (!p) return;
+    u32 index = *(u32*)(p + 0x124);
+    if (index >= 9) return;
+    void* value = func_00222410((void*)index);
+    func_00271730(self,func_00150630(base,(s32)value));
+}

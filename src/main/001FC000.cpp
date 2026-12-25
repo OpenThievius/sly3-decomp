@@ -481,3 +481,18 @@ void func_001FD390(u8* self, s32 value, f32 x, f32 y, f32 z, f32 w)
     *(f32*)((u8*)&local + 0x14) = w;
     func_001FD250(self, (const Entry_001FD250*)&local);
 }
+
+struct Table_1FC868 {
+    u8 pad0[0x18]; s16 secondOffset; u8 pad1[2]; void (*second)(u8*,s32,s32,s32,void*,s32);
+    u8 pad2[0xF8-0x20]; s16 firstOffset; u8 pad3[2]; void (*first)(u8*);
+};
+void func_001FC868(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    Table_1FC868* table = *(Table_1FC868**)(self + 0xC);
+    table->first(self + table->firstOffset);
+    local.ptr = &local;
+    table = *(Table_1FC868**)(self + 0xC);
+    table->second(self + table->secondOffset,0x11,0,1,&local.ptr,0);
+}

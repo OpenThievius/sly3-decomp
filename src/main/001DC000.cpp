@@ -181,3 +181,15 @@ void func_001DC6F8(u8* self)
         ++i;
     }
 }
+
+extern s32 D_00475480;
+s32 func_00138AC8(s32);
+s32 func_001A9478(void*,s32);
+void func_001E4A20(u8*,s32);
+void func_001DD858(u8* self)
+{
+    if (!*(s32*)(self + 0x1C9C)) return;
+    u8* p = *(u8**)(self + 0x1CA8);
+    if (!p || func_00138AC8((s32)p) || func_001A9478(&D_00475480,-1))
+        func_001E4A20(self,0);
+}
