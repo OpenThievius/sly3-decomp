@@ -14,7 +14,6 @@ word distances use each destination source window’s flags.
 | [`func_0027E2E8`](../nonmatching/func_0027E2E8.cpp) | Emits a header and four words. Cursor updates and loads are scheduled differently, with 16 of 26 words differing. |
 | [`func_0027E3A8`](../nonmatching/func_0027E3A8.cpp) | Preliminary header and size calculation. The compiler output differs in 28 of 30 words. Review the reconstruction before further scheduling work. |
 | [`func_00236EB0`](../nonmatching/func_00236EB0.cpp) | Factory and callback setup match except for register allocation in the indexed table address: 6 of 41 words differ. |
-| [`func_00237C40`](../nonmatching/func_00237C40.cpp) | Copies the state fields and initializes two scales. The constant stores trade places around the last field store: 2 of 24 words differ. |
 | [`func_0028A6E0`](../nonmatching/func_0028A6E0.cpp) | Pool initialization and list traversal are close; the loop branch layout still differs, with 10 of 42 words differing. |
 | [`func_00281178`](../nonmatching/func_00281178.cpp) | Frees a linked list. The loop differs by a nop after the call, shifting the branch and return; 9 of 19 words differ by position. |
 | [`func_002239B8`](../nonmatching/func_002239B8.cpp) | Allocates the state array. Size and alignment constants use different registers: 4 of 19 words differ. |
