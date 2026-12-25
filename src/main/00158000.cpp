@@ -350,3 +350,29 @@ void func_0015BF28(u8* self)
     ((Call)*(u32*)(t + 0x1C))(object + *(s16*)(t + 0x18), 5, 0, 0, 0, 0);
     func_0015BFF8(self, 1);
 }
+
+s32 func_0011B0C0(void*,void*);
+void func_0011B028(void*,void*);
+void func_0015AD18(u8* self,u8* other)
+{
+    if (func_0011B0C0(self+0x3DF8,other))
+        func_0011B028(self+0x3DF8,other);
+    if (func_0011B0C0(self+0x3DE8,other))
+    {
+        if (*(void**)(self+0x3DF4) == other)
+            *(s32*)(self+0x3DF4) = *(s32*)(other+4);
+        func_0011B028(self+0x3DE8,other);
+    }
+}
+
+void func_0011AFC0(void*,void*,void*);
+void func_0015ADA0(u8* self,u8* other)
+{
+    if (func_0011B0C0(self+0x3DE8,other))
+    {
+        if (*(void**)(self+0x3DF4) == other)
+            *(s32*)(self+0x3DF4) = *(s32*)(other+4);
+        func_0011B028(self+0x3DE8,other);
+    }
+    func_0011AFC0(self+0x3DE8,*(void**)(self+0x3DF4),other);
+}
