@@ -437,3 +437,31 @@ void func_00237C40(u8* self, u8* values)
     *(f32*)(self + 0x64) = 1.0f;
     *(f32*)(self + 0x60) = 1.0f;
 }
+
+void func_0011F230(const u8*, f32*);
+void func_0011F288(const f32*, u8, u8*);
+void func_002369D8(f32*);
+void func_00236A78(f32*);
+struct __attribute__((packed)) ColorNext { u32 value; };
+void func_00236908(u8* color)
+{
+    if ((*(s32*)D_0036DBEC >> 1) & 1)
+    {
+        f32 values[4];
+        ColorNext local = *(ColorNext*)color;
+        func_0011F230((u8*)&local, values);
+        func_002369D8(values);
+        func_0011F288(values, color[3], color);
+    }
+}
+void func_00236970(u8* color)
+{
+    if ((*(s32*)D_0036DBEC >> 1) & 1)
+    {
+        f32 values[4];
+        ColorNext local = *(ColorNext*)color;
+        func_0011F230((u8*)&local, values);
+        func_00236A78(values);
+        func_0011F288(values, color[3], color);
+    }
+}
