@@ -395,3 +395,19 @@ void func_00222CD8(u8* self)
         (*(Call*)(table + 0x1B4))(other + *(s16*)(table + 0x1B0));
     }
 }
+
+extern s32 func_0021DD30(u8*);
+extern void func_002236E8(u8*);
+void func_00222FF0(u8* self, s32 value, s32 arg, s32 state)
+{
+    if (func_0021DD30(self)) {
+        u8* table=*(u8**)(self+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table+0x5c))(self+*(s16*)(table+0x58));
+    }
+    *(s32*)(self+0x30)=value;
+    *(s32*)(self+0x34)=state;
+    u8* table=*(u8**)(self+0xc);
+    typedef void (*Call)(u8*,s32);
+    (*(Call*)(table+0x54))(self+*(s16*)(table+0x50),arg);
+}
