@@ -11,6 +11,7 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_002BB928`](../nonmatching/func_002BB928.cpp) | Global initialization calls match. Seven of 28 words differ after reordering stores; address registers and delay slots remain scheduled differently. Related initializers share this shape. |
 | [`func_001A5960`](../nonmatching/func_001A5960.cpp) | State loop: two of 25 words differ. GCC uses a normal branch and moves the loaded value in the delay slot; retail uses a likely branch and reloads the field. |
 | [`func_001A39E0`](../nonmatching/func_001A39E0.cpp) | State loop: two of 25 words differ. GCC uses a normal branch and moves the loaded value in the delay slot; retail uses a likely branch and reloads the field. |
 | [`func_00255A40`](../nonmatching/func_00255A40.cpp) | State dispatch: two of 22 words differ. GCC emits a likely branch and restores the saved register in its delay slot; retail uses a normal branch and computes the subobject address. |

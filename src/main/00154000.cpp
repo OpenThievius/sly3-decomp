@@ -587,3 +587,21 @@ s32 func_00157800(void* self)
         return 0;
     return 1;
 }
+
+typedef long long Quad_1578C8 __attribute__((vector_size(16)));
+extern void func_00238978(void*);
+extern u8* func_00238690(void*,s32);
+extern void func_00157970(void*,Quad_1578C8);
+void func_001578C8(u8* self)
+{
+    func_00238978(self);
+    u8* result=func_00238690(*(u8**)(self+0x10)+0x29c,0xef);
+    *(s32*)(result+0x38)=*(s32*)(self+0x30);
+    *(f32*)(result+0x44)=*(f32*)(self+0x34);
+    *(s32*)(result+0xbc)=*(s32*)(self+0x38);
+    *(f32*)(result+0xc0)=*(f32*)(self+0x3c);
+    *(s32*)(result+0xa0)=*(s32*)(self+0x50);
+    func_00157970(self,*(Quad_1578C8*)(self+0x40));
+    u8* table=*(u8**)(result+0xc);
+    (*(void (**)(void*))(table+0x44))(result+*(s16*)(table+0x40));
+}
