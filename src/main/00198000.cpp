@@ -416,3 +416,41 @@ void func_0019E1F8(u8* self)
     typedef void (*Fn)(void*,s32,void*,void*,void*,void*);
     (*(Fn*)(table+0x1c))(self+*(s16*)(table+0x18),5,0,0,0,0);
 }
+
+void func_0013BEC0();
+s32 func_0013B500(u8*, s32);
+void func_00199118(u8*, u8*, s32, s32);
+void func_00199F80(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0();
+    switch (mode)
+    {
+    case 1:
+    case 3:
+        {
+            s32 item = func_0013B500(data, 0x3A);
+            if (item != 0)
+            {
+                Entry_001990D0* result = func_001990D0((State_001990D0*)self, (s32)data);
+                func_00199118(self, (u8*)result, 2, 0);
+            }
+        }
+        break;
+    }
+}
+typedef long long Quad_00198250 __attribute__((vector_size(16)));
+struct Dispatch_00198250
+{
+    u8 pad[0x120];
+    s16 offset;
+    u8 padding[2];
+    u8* (*call)(u8*);
+};
+void func_001976B8(u8*, Quad_00198250, s32, s32, s32);
+void func_00198250(u8* self, s32 a, s32 b, s32 c)
+{
+    u8* object = *(u8**)(self + 0x10);
+    Dispatch_00198250* t = *(Dispatch_00198250**)(object + 0xC);
+    u8* result = t->call(object + t->offset);
+    func_001976B8(*(u8**)(self + 0x30), *(Quad_00198250*)(result + 0x30), a, b, c);
+}
