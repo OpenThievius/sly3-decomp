@@ -11,6 +11,7 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001D5EA8`](../nonmatching/func_001D5EA8.cpp) | Guarded callback: eight of 28 words differ. The comparison and saved register allocation still differ; four source forms gave the same result. |
 | [`func_0027E2E8`](../nonmatching/func_0027E2E8.cpp) | Emits a header and four words. Cursor updates and loads are scheduled differently, with 16 of 26 words differing. |
 | [`func_0027E3A8`](../nonmatching/func_0027E3A8.cpp) | Preliminary header and size calculation. The compiler output differs in 28 of 30 words. Review the reconstruction before further scheduling work. |
 | [`func_00236EB0`](../nonmatching/func_00236EB0.cpp) | Factory and callback setup match except for register allocation in the indexed table address: 6 of 41 words differ. |

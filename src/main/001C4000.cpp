@@ -476,3 +476,18 @@ void func_001C71E8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 D_004BC220;
+extern void func_0027ED18(u8*);
+void func_001C4F70(u8* self)
+{
+    if (*(u8**)self) {
+        func_0027ED18((u8*)&D_004BC220);
+        u8* q=*(u8**)self;
+        u8* t=*(u8**)(q+0xc);
+        s16 offset=*(s16*)(t+0x1c0);
+        typedef void (*Fn)(u8*);
+        Fn fn=*(Fn*)(t+0x1c4);
+        fn(q+offset);
+    }
+}
