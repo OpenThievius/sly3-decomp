@@ -465,3 +465,18 @@ void func_00236970(u8* color)
         func_0011F288(values, color[3], color);
     }
 }
+
+struct FlagTable_238888 { u8 pad[0x60]; s16 offset; u8 pad2[2]; s32 (*call)(void*); };
+struct FlagObject_238888 { u8 pad[0xC]; FlagTable_238888* table; };
+struct FlagList_238888 { s32 pad; s32 count; FlagObject_238888* entries[1]; };
+s32 func_00238888(FlagList_238888* self)
+{
+    for (s32 i = self->count - 1; i >= 0; --i) {
+        FlagObject_238888* object = self->entries[i];
+        FlagTable_238888* table = object->table;
+        s32 flags = table->call((u8*)object+table->offset);
+        if (!(flags & 0x1000))
+            return flags;
+    }
+    return 0x1000;
+}
