@@ -1475,10 +1475,13 @@ func_00157AA0	func_00157A98	match
 func_00157B28	func_00157B20	match
 func_00157B68	func_00157B60	match
 func_00158878	func_00158870	match
+func_001588A8	func_001588A0	match
 func_00158910	func_00158908	match
 func_00158D78	func_00158D70	match
+func_00158DA8	func_00158DA0	match
 func_00158E10	func_00158E08	match
 func_00159278	func_00159270	match
+func_001592A8	func_001592A0	match
 func_00159310	func_00159308	match
 func_00159DD0	func_00159DC8	match
 func_00159DF0	func_00159DE8	match
