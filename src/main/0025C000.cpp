@@ -309,3 +309,23 @@ void func_0025DCA8(u8* unused,s32 key,s32 unused2,u8* self)
         func_002BBCD8(self,0);
     }
 }
+
+s32 func_00165DC8(void*);
+typedef void (*Callback_25EA)(void*);
+void func_0025EA08(void*,u8* next,u8** slot)
+{
+    u8* old = *slot;
+    s32 notify = 0;
+    if (old && !func_00165DC8(old))
+    {
+        notify = 1;
+        u8* table = *(u8**)(old+0xC);
+        ((Callback_25EA)*(u32*)(table+0x1CC))(old+*(s16*)(table+0x1C8));
+    }
+    *slot = next;
+    if (next && notify)
+    {
+        u8* table = *(u8**)(next+0xC);
+        ((Callback_25EA)*(u32*)(table+0x1C4))(next+*(s16*)(table+0x1C0));
+    }
+}

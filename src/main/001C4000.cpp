@@ -508,3 +508,12 @@ void func_001C55D8(u8* self,s32 value)
     if (value) *(s32*)(self+0x14c)=0;
     func_001C5A40((s32)self);
 }
+
+extern s32 D_0047A208;
+void func_001C5A40(u8* self)
+{
+    if (!*(s32*)(self+0x150))
+        func_001C5250(&D_00475480);
+    if (!*(s32*)(self+0x14C) && *(s32*)(self+0xD0))
+        D_0047A208 = 1;
+}
