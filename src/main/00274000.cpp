@@ -200,3 +200,15 @@ s32 func_00277674()
 {
     return 1;
 }
+
+void func_002775B8(u8* p)
+{
+    typedef void (*Fn)(u8*,s32);
+    if (*(s32*)(p+0x13c)==10) {
+        u8* t = *(u8**)(p+0xc);
+        ((Fn)*(void**)(t+0x284))(p+*(s16*)(t+0x280),5);
+    } else {
+        u8* t = *(u8**)(p+0xc);
+        ((Fn)*(void**)(t+0x284))(p+*(s16*)(t+0x280),3);
+    }
+}

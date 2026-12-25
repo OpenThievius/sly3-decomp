@@ -387,3 +387,17 @@ void func_001FEDA0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+s32 func_001FE950(u8* p, s32 id)
+{
+    s32 n = *(s32*)(p+0xd0);
+    for (s32 i=0; i<n; ++i) {
+        u8* q = (*(u8***)(p+0xd4))[i];
+        if (*(s32*)(q+4)==id) {
+            u8* t = *(u8**)(q+0x18);
+            typedef s32 (*Fn)(u8*);
+            return ((Fn)*(void**)(t+0x24))(q+*(s16*)(t+0x20));
+        }
+    }
+    return 0;
+}
