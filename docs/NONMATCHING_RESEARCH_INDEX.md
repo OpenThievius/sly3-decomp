@@ -11,6 +11,7 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00249338`](../nonmatching/func_00249338.cpp) | The initial float store lacks the retail interlock nop, shifting the remainder of the function. Moving the store around the virtual lookup did not fix it. |
 | [`func_0028A698`](../nonmatching/func_0028A698.cpp) | Reciprocal lookup is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
 | [`func_0028A640`](../nonmatching/func_0028A640.cpp) | Reciprocal setter is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
 | [`func_00197420`](../nonmatching/func_00197420.cpp) | Record creation and field values match; the last word store and float store are in reverse order. Two of 25 words differ. |
