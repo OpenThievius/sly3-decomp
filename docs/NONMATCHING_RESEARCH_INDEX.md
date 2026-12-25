@@ -26,6 +26,8 @@ word distances use each destination source window’s flags.
 
 | [`func_00235E28`](../nonmatching/func_00235E28.cpp) | Global reset and initialization call match in intent; address registers and delay slot scheduling differ in 5 of 14 words. |
 
+| [`func_00155328`](../nonmatching/func_00155328.cpp) | Selected float inputs and offset match in intent; scheduling differs in 8 of 22 words on both versions. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
