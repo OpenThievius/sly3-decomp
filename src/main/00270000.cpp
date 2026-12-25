@@ -366,3 +366,22 @@ void func_00271978(u8* text)
         *text++ = upper;
     }
 }
+
+typedef long long Quad_00273BB0 __attribute__((vector_size(16)));
+struct __attribute__((packed)) Packed_00273BB0 { u64 value; };
+extern Quad_00273BB0 D_003290B0;
+extern u8 D_003290C0[];
+extern u8 D_0034A040[];
+void func_0028FD70(u8*);
+void func_001C9118(u8*, s32);
+void func_00273BB0(u8* self)
+{
+    func_0028FD70(self);
+    *(s32*)(self + 0x134) = -1;
+    *(Quad_00273BB0*)(self + 0x150) = D_003290B0;
+    *(Packed_00273BB0*)(self + 0x160) = *(Packed_00273BB0*)D_003290C0;
+    *(s32*)(self + 0x19C) = 0;
+    *(s32*)(self + 0x12C) = 7;
+    *(u8**)(self + 0x130) = D_0034A040;
+    func_001C9118(self, 1);
+}
