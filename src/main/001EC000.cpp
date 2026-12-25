@@ -390,3 +390,24 @@ Quad_001EE788 func_001EE788(u8* p, u32 arg)
     }
     return out;
 }
+
+typedef long long Quad_001EE7F8 __attribute__((vector_size(16)));
+extern f32 func_0022DFD8(void*);
+extern void func_0022E330(s32,s32,s32,f32);
+Quad_001EE7F8 func_001EE7F8(u8* p)
+{
+    Quad_001EE7F8 out;
+    if (*(u8**)p) {
+        f32 v=func_0022DFD8(*(u8**)p)*0.5f;
+        func_0022E330(*(s32*)p,(s32)&out,0,v);
+    } else {
+        u8* q=*(u8**)(p+4);
+        if (q) {
+            u8* t=*(u8**)(q+0xc);
+            typedef u8* (*Fn)(u8*);
+            u8* r=((Fn)*(void**)(t+0x124))(q+*(s16*)(t+0x120));
+            out=*(Quad_001EE7F8*)(r+0x30);
+        } else out=*(Quad_001EE7F8*)(p+0x10);
+    }
+    return out;
+}
