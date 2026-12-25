@@ -305,3 +305,15 @@ void func_00278D68(u8* self)
     *(s32*)(self + 0x274) = 0;
     *(s32*)(self + 0x25C) = 0;
 }
+
+typedef long long Quad_00279960 __attribute__((vector_size(16)));
+void func_00279960(s32 self,Quad_00279960 value)
+{
+    s32 count = *(s32*)(self+0x134);
+    if (count < *(s32*)(self+0x130)) {
+        s32 address = count << 4;
+        s32 data = *(s32*)(self+0x138);
+        *(s32*)(self+0x134) = count + 1;
+        *(Quad_00279960*)(address+data) = value;
+    }
+}

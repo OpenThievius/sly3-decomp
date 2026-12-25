@@ -224,7 +224,6 @@ into `src/`.
 - `func_002718A0` — Scans a zero-terminated u16 array for a target and returns its address, or null when absent. Target masking and loop body match. The return/zero exit is one instruction shorter than retail, shifting the branch targets by one word; while, early-return, and explicit goto forms converge on the same layout.
 - `func_00276E80` — Unlinked attempt. Branch and pointer reload scheduling differ.
 - `func_00277610` — Near miss: state mapping is 1 for 10 or 13, else 0. Three equivalent condition forms differ from retail's branch layout and include a dead `li v0,6` delay-slot operation the compiler does not preserve.
-- `func_00279960` — No additional research note recorded.
 - `func_00281178` — Unlinked attempt. Loop branch delay differs.
 - `func_00283278` — Three store order forms differ from retail instruction scheduling.
 - `func_00296108` — Near miss after three forms. Returns true when the first pointer is non-null, its +0x18 word equals self's +4 word, and its +0x10 low bit is set. The combined-condition form follows retail's branch order, but GCC duplicates false returns rather than using retail's shared false/true return blocks.
