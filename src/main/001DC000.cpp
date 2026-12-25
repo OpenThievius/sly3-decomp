@@ -168,3 +168,16 @@ void func_001DCE40(u8* self,void* other)
         (*(Call*)(table+0x4c))(p+*(s16*)(table+0x48));
     }
 }
+
+extern void func_0023C0B8(void*);
+void func_001DC6F8(u8* self)
+{
+    func_0023C0B8(self);
+    s32 i=0;
+    while (i<*(s32*)(self+0xd0)) {
+        u8* node=*(u8**)(self+0xd4)+i*0xd0;
+        u64* flags=(u64*)(node+0x18);
+        if (!(*flags&0x20000UL)) *flags|=0x40000UL;
+        ++i;
+    }
+}

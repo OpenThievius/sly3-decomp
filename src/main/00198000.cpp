@@ -406,3 +406,13 @@ void func_00198A20(s32 self, Quad_00198A20 value)
         *(Quad_00198A20*)(address + data) = value;
     }
 }
+
+extern s32 D_00475480;
+extern void func_0025D3F8(void*,s32,void*,void*,s32);
+void func_0019E1F8(u8* self)
+{
+    func_0025D3F8(&D_00475480,*(s32*)(self+0x230),self+0x234,self,1);
+    u8* table=*(u8**)(self+0xc);
+    typedef void (*Fn)(void*,s32,void*,void*,void*,void*);
+    (*(Fn*)(table+0x1c))(self+*(s16*)(table+0x18),5,0,0,0,0);
+}

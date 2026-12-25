@@ -11,6 +11,8 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001E9678`](../nonmatching/func_001E9678.cpp) | EXACT with the default assembler on US; the destination window uses GNU as `-O0`. Changing the window flags breaks the existing `func_001EB750` match in both versions. Preserve that match. |
+| [`func_00213390`](../nonmatching/func_00213390.cpp) | Calls and branches match; saved argument registers are swapped, differing in four of 21 words. Separate branch forms did not change allocation. |
 | [`func_001F9278`](../nonmatching/func_001F9278.cpp) | Float initializers and their loads are scheduled differently. Reordering stores reduced the difference to eight of 26 words. |
 | [`func_00249338`](../nonmatching/func_00249338.cpp) | The initial float store lacks the retail interlock nop, shifting the remainder of the function. Moving the store around the virtual lookup did not fix it. |
 | [`func_0028A698`](../nonmatching/func_0028A698.cpp) | Reciprocal lookup is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |

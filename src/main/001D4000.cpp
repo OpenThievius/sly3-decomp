@@ -432,3 +432,12 @@ void func_001D5178(u32* out)
     D_003899E8 = index;
     *out = D_00345F90[index];
 }
+
+extern void func_0014C0B8(void*,s32,s32);
+extern void func_0014CE20(void*);
+void func_001D6E78(u8* self,s32 mode,s32 value)
+{
+    func_0014C0B8(self,mode,value);
+    if (mode==1 && *(s32*)(self+0x1f0)==value)
+        func_0014CE20(self);
+}
