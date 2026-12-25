@@ -661,3 +661,14 @@ void func_00239DB8(char* self,s32 key)
     if (func_0023A210(*(s32*)(self+0x24),*(s32*)(self+0x48),value,index,0))
         func_00239CE8(self,key);
 }
+
+s32 func_00239B20(u8* self,u32 mask,s32 row,s32 col)
+{
+    u8* entry=(u8*)func_00239AD8(self,mask);
+    s32 result=0;
+    if (entry) {
+        s32 offset=row* *(s32*)(self+0x40)+col;
+        result=*(signed char*)(*(u8**)(entry+4)+offset);
+    }
+    return result;
+}
