@@ -24,6 +24,8 @@ word distances use each destination source window’s flags.
 
 | [`func_0022D370`](../nonmatching/func_0022D370.cpp) | Initializes state fields. Two of 29 words differ in both regions: constant load ordering. Nine source forms were tried. |
 
+| [`func_00235E28`](../nonmatching/func_00235E28.cpp) | Global reset and initialization call match in intent; address registers and delay slot scheduling differ in 5 of 14 words. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
