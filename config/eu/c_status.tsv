@@ -1497,6 +1497,8 @@ func_00159E50	func_00159E48	match
 func_0015A5D8	func_0015A5D0	match
 func_0015ABC0	func_0015ABB8	match
 func_0015ACF8	func_0015ACF0	match
+func_0015AD18	func_0015AD10	match
+func_0015ADA0	func_0015AD98	match
 func_0015AE18	func_0015AE10	match
 func_0015AF48	func_0015AF40	match
 func_0015B580	func_0015B578	match
