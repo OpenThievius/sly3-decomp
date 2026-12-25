@@ -20,6 +20,7 @@ word distances use each destination source window’s flags.
 | [`func_00231948`](../nonmatching/func_00231948.cpp) | Allocation and constructor calls match; request constants and argument moves are scheduled differently: 5 of 21 words differ. |
 | [`func_0026D1E8`](../nonmatching/func_0026D1E8.cpp) | Vector copy matches; retail has a nop before the scalar addition, shifting the branch and return. |
 | [`func_002238B0`](../nonmatching/func_002238B0.cpp) | Tagged flag update matches the operations; GCC swaps v0 and v1 for the flag load and bit test (6 of 26 words). |
+| [`func_0022D4E8`](../nonmatching/func_0022D4E8.cpp) | State checks match; the first comparison swaps v0 and v1 (3 of 20 words). |
 
 ## Draft #16 retained candidates
 
