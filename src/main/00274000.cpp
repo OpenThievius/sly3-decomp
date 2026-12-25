@@ -264,3 +264,16 @@ void func_00277188(u8* self, s32 mode, u8* data)
         }
     }
 }
+
+extern s32 D_00329150[];
+struct TypeNode_277510 { u8 pad[0x10]; TypeNode_277510* parent; };
+s32 func_00277510(void* unused,TypeNode_277510* node)
+{
+    while (node) {
+        for (u32 i=0; i<6; ++i)
+            if (func_0013B500(node,D_00329150[i]))
+                return 0;
+        node = node->parent;
+    }
+    return 1;
+}
