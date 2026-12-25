@@ -419,3 +419,17 @@ void func_0024B8E8()
     D_00349870=index;
     D_00475280[index].state=2;
 }
+
+extern s32 func_00249CF8(s32,s32);
+extern void func_0024A588(void*,s32,s32,s32);
+extern void func_0012C718(void*,s32,s32,s32);
+void* func_0024AC18(void* self,u8* p,s32 index,s32 arg)
+{
+    if (index<0x718) {
+        s32 result=func_00249CF8((s32)p,index);
+        func_0024A588(self,(s32)p,result,arg);
+    } else {
+        func_0012C718(self,*(s32*)(p+4),index,arg);
+    }
+    return self;
+}

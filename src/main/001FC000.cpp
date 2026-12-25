@@ -428,3 +428,18 @@ void func_001FEA08(u8* self)
     if ((flags^1)&1) *(s32*)flags |= 2;
     else *(s32*)(self+0x3c)=flags|2;
 }
+
+extern void func_001FCCE8(void*);
+extern s32 func_001D24D0(void*,s32);
+extern s32 D_00361490;
+extern s32 D_00347EF0;
+void* func_001FD758(u8* self)
+{
+    func_001FCCE8(self);
+    *(s32*)(self+0x18)=(s32)&D_00361490;
+    s32 request[2];
+    request[1]=0x10;
+    request[0]=0x30;
+    *(s32*)(self+0x1c)=func_001D24D0(request,(s32)&D_00347EF0);
+    return self;
+}

@@ -11,6 +11,10 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00255A40`](../nonmatching/func_00255A40.cpp) | State dispatch: two of 22 words differ. GCC emits a likely branch and restores the saved register in its delay slot; retail uses a normal branch and computes the subobject address. |
+| [`func_00255908`](../nonmatching/func_00255908.cpp) | State dispatch: two of 22 words differ. The first branch and its delay slot differ as in `func_00255A40`; three source forms did not change scheduling. |
+| [`func_0016F090`](../nonmatching/func_0016F090.cpp) | The entry update loop is reconstructed. Testing zero before the value one reduced the difference to 12 of 36 words; saved register allocation and the first branch target still differ. |
+| [`func_00276DF8`](../nonmatching/func_00276DF8.cpp) | Initialization and tagged pointer update match in intent. Four of 33 words differ: GCC schedules the argument setup before the initial stores. Reordering stores did not resolve it. |
 | [`func_001E9678`](../nonmatching/func_001E9678.cpp) | EXACT with the default assembler on US; the destination window uses GNU as `-O0`. Changing the window flags breaks the existing `func_001EB750` match in both versions. Preserve that match. |
 | [`func_00213390`](../nonmatching/func_00213390.cpp) | Calls and branches match; saved argument registers are swapped, differing in four of 21 words. Separate branch forms did not change allocation. |
 | [`func_001F9278`](../nonmatching/func_001F9278.cpp) | Float initializers and their loads are scheduled differently. Reordering stores reduced the difference to eight of 26 words. |
