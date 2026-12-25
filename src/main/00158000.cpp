@@ -290,3 +290,36 @@ void func_0015B580(void* self, void* item)
         func_0011B028(list, item);
     }
 }
+
+void func_001588A8(u8* self)
+{
+    func_00238978(self);
+    func_00158CE8(self,0);
+    u8* object=*(u8**)(self+0x10);
+    u8* table=*(u8**)(object+0xc);
+    typedef void (*Fn)(void*,s32,s32,s32,s32);
+    (*(Fn*)(table+0x364))(object+*(s16*)(table+0x360),4,*(s32*)(self+0x38),4,*(s32*)(self+0x38));
+    *(u32*)(*(u8**)(self+0x10)+0x11b8)|=1;
+}
+
+void func_00158DA8(u8* self)
+{
+    func_00238978(self);
+    func_001591E8(self,0);
+    u8* object=*(u8**)(self+0x10);
+    u8* table=*(u8**)(object+0xc);
+    typedef void (*Fn)(void*,s32,s32,s32,s32);
+    (*(Fn*)(table+0x364))(object+*(s16*)(table+0x360),4,*(s32*)(self+0x38),4,*(s32*)(self+0x38));
+    *(u32*)(*(u8**)(self+0x10)+0x11b8)|=1;
+}
+
+void func_001592A8(u8* self)
+{
+    func_00238978(self);
+    func_001599E0(self,0);
+    u8* object=*(u8**)(self+0x10);
+    u8* table=*(u8**)(object+0xc);
+    typedef void (*Fn)(void*,s32,s32,s32,s32);
+    (*(Fn*)(table+0x364))(object+*(s16*)(table+0x360),4,*(s32*)(self+0x38),4,*(s32*)(self+0x38));
+    *(u32*)(*(u8**)(self+0x10)+0x11b8)|=1;
+}

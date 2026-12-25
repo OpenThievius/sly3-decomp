@@ -11,6 +11,8 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001A5960`](../nonmatching/func_001A5960.cpp) | State loop: two of 25 words differ. GCC uses a normal branch and moves the loaded value in the delay slot; retail uses a likely branch and reloads the field. |
+| [`func_001A39E0`](../nonmatching/func_001A39E0.cpp) | State loop: two of 25 words differ. GCC uses a normal branch and moves the loaded value in the delay slot; retail uses a likely branch and reloads the field. |
 | [`func_00255A40`](../nonmatching/func_00255A40.cpp) | State dispatch: two of 22 words differ. GCC emits a likely branch and restores the saved register in its delay slot; retail uses a normal branch and computes the subobject address. |
 | [`func_00255908`](../nonmatching/func_00255908.cpp) | State dispatch: two of 22 words differ. The first branch and its delay slot differ as in `func_00255A40`; three source forms did not change scheduling. |
 | [`func_0016F090`](../nonmatching/func_0016F090.cpp) | The entry update loop is reconstructed. Testing zero before the value one reduced the difference to 12 of 36 words; saved register allocation and the first branch target still differ. |
