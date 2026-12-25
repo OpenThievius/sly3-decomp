@@ -443,3 +443,13 @@ void* func_001FD758(u8* self)
     *(s32*)(self+0x1c)=func_001D24D0(request,(s32)&D_00347EF0);
     return self;
 }
+
+void func_00292034(void*, s32, s32);
+void func_001FD2C0(u8* self, f32* value)
+{
+    s32 local[7];
+    func_00292034(local, 0, 0x1C);
+    local[1] = (s32)value[0];
+    local[2] = (s32)value[1];
+    func_001FD250(self, (const Entry_001FD250*)local);
+}

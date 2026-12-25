@@ -453,3 +453,15 @@ void func_001D4BF8(void* self)
     func_001D4C48(0);
     if (*(s32*)(state+0x38)<=0) func_001D2DF8(state);
 }
+
+void func_0023BBE0(void*);
+void func_00137588(s32, s32, s32, void*, f32, f32);
+void func_001309D8(void*);
+void func_001D6D20(char*, s32);
+void func_001D6C40(char* self)
+{
+    func_0023BBE0(self);
+    func_00137588(0, (s32)self, 0, self + 0x214, 0.0f, 1.0f);
+    func_001309D8(self + 0x248);
+    func_001D6D20(self, 0);
+}
