@@ -454,3 +454,24 @@ void func_00240980(u8* self)
     func_0013BDE0(self);
     if (self) func_002BF240(self,3);
 }
+
+extern void func_0023B920(void*,void*);
+extern void func_0023B978(void*,void*);
+void func_00240000(u8* self,u32 value)
+{
+    s32 i=0;
+    while (i<*(s32*)(self+0xd0)) {
+        u8* node=*(u8**)(self+0xd4)+i*0xd0;
+        if (*(u32*)(node+0x10)==value) func_0023B920(self,node);
+        ++i;
+    }
+}
+void func_00240080(u8* self,u32 value)
+{
+    s32 i=0;
+    while (i<*(s32*)(self+0xd0)) {
+        u8* node=*(u8**)(self+0xd4)+i*0xd0;
+        if (*(u32*)(node+0x10)==value) func_0023B978(self,node);
+        ++i;
+    }
+}
