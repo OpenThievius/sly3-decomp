@@ -392,3 +392,17 @@ void func_001EA3F8(u8* self, s32 mode, u8* data)
         *(s32*)(self + 0x16E4) = next;
     }
 }
+
+extern u8 D_0047A26C[];
+s32 func_0011B0F0(s32*);
+void func_0011B028(void*,void*);
+void func_001E7228(void*);
+void func_001E8288()
+{
+    while (!func_0011B0F0((s32*)D_0047A26C))
+    {
+        void* node = *(void**)D_0047A26C;
+        func_0011B028(D_0047A26C,node);
+        func_001E7228(node);
+    }
+}

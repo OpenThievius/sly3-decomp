@@ -340,3 +340,32 @@ void func_0021DC60(void* list, s32 key, u8* next)
         t->call(old + t->offset, 1, next);
     }
 }
+
+extern s32 D_0046F550;
+extern s32 D_00370AC8;
+extern s32 D_0046F770;
+extern s32 D_0046FAA0;
+extern s32 D_003751D0;
+extern s32 D_00375240;
+extern s32 D_0046FBE0;
+extern s32 D_0046FC30;
+extern s32 D_0046FC90;
+void func_001D2C20(void*);
+void func_001C4F18(void*);
+
+void func_0021E678(void*);
+void func_00222800(void*);
+void func_0021D8B0()
+{
+    func_001D2C20((void*)&D_0046F550);
+    func_001C4F18((void*)&D_00370AC8);
+    func_0021EB48((char*)&D_0046F7A0);
+    func_0021EB48((char*)&D_0046F810);
+    func_0021E678((void*)&D_0046F770);
+    func_0021EB48((char*)&D_0046FAA0);
+    func_0021EB48((char*)&D_003751D0);
+    func_0021EB48((char*)&D_00375240);
+    func_0021EB48((char*)&D_0046FBE0);
+    func_0021EB48((char*)&D_0046FC30);
+    func_00222800((void*)&D_0046FC90);
+}
