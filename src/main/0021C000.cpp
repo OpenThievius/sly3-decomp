@@ -314,3 +314,58 @@ void func_0021D618(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void* func_0021DC30(void*, s32);
+void func_001C8BF0(u8*);
+struct CallbackTable_0021DC60
+{
+    u8 pad[0x48];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*, s32, u8*);
+};
+void func_0021DC60(void* list, s32 key, u8* next)
+{
+    u8* old = (u8*)func_0021DC30(list, key);
+    if (old == next)
+        return;
+    if (next != 0)
+    {
+        CallbackTable_0021DC60* t = *(CallbackTable_0021DC60**)(next + 0xC);
+        t->call(next + t->offset, 0, old);
+    }
+    if (old != 0)
+    {
+        CallbackTable_0021DC60* t = *(CallbackTable_0021DC60**)(old + 0xC);
+        t->call(old + t->offset, 1, next);
+    }
+}
+
+extern s32 D_0046F550;
+extern s32 D_00370AC8;
+extern s32 D_0046F770;
+extern s32 D_0046FAA0;
+extern s32 D_003751D0;
+extern s32 D_00375240;
+extern s32 D_0046FBE0;
+extern s32 D_0046FC30;
+extern s32 D_0046FC90;
+void func_001D2C20(void*);
+void func_001C4F18(void*);
+
+void func_0021E678(void*);
+void func_00222800(void*);
+void func_0021D8B0()
+{
+    func_001D2C20((void*)&D_0046F550);
+    func_001C4F18((void*)&D_00370AC8);
+    func_0021EB48((char*)&D_0046F7A0);
+    func_0021EB48((char*)&D_0046F810);
+    func_0021E678((void*)&D_0046F770);
+    func_0021EB48((char*)&D_0046FAA0);
+    func_0021EB48((char*)&D_003751D0);
+    func_0021EB48((char*)&D_00375240);
+    func_0021EB48((char*)&D_0046FBE0);
+    func_0021EB48((char*)&D_0046FC30);
+    func_00222800((void*)&D_0046FC90);
+}

@@ -288,3 +288,59 @@ void* func_0025E250(s32 index, void* key)
     }
     return 0;
 }
+
+typedef s32 (*Call_0025CEC8)(u8*);
+s32 func_0025CEC8(u8* self,u8* arg)
+{
+    if (!func_0025CE90(self,arg)) return 0;
+    u8* object=*(u8**)(arg+4);
+    u8* table=*(u8**)(object+0xc);
+    return (*(Call_0025CEC8*)(table+0x214))(object+*(s16*)(table+0x210));
+}
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BBCD8(u8*,s32);
+void func_0025DCA8(u8* unused,s32 key,s32 unused2,u8* self)
+{
+    u8* root=*(u8**)self;
+    if (root && (key==-1 || *(s32*)(root+0x60)==key))
+    {
+        func_00244CA8(root,0.0f);
+        func_002BBCD8(self,0);
+    }
+}
+
+s32 func_00165DC8(void*);
+typedef void (*Callback_25EA)(void*);
+void func_0025EA08(void*,u8* next,u8** slot)
+{
+    u8* old = *slot;
+    s32 notify = 0;
+    if (old && !func_00165DC8(old))
+    {
+        notify = 1;
+        u8* table = *(u8**)(old+0xC);
+        ((Callback_25EA)*(u32*)(table+0x1CC))(old+*(s16*)(table+0x1C8));
+    }
+    *slot = next;
+    if (next && notify)
+    {
+        u8* table = *(u8**)(next+0xC);
+        ((Callback_25EA)*(u32*)(table+0x1C4))(next+*(s16*)(table+0x1C0));
+    }
+}
+
+struct RegistryList_25F398 { u8 pad[0x74]; s32 count; u8* entries[1]; };
+struct RegistryObject_25F398 { u8 pad[0xF90]; RegistryList_25F398* list; };
+struct RegistryEntry_25F398 { u8 pad[0xE8]; s32 id; };
+void func_0025F398(void* self,s32 index)
+{
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480,0);
+    if (!object || !func_0013B500(object,0x33))
+        return;
+    RegistryList_25F398* list = ((RegistryObject_25F398*)object)->list;
+    if (!list || index >= list->count)
+        return;
+    RegistryEntry_25F398* entry = (RegistryEntry_25F398*)list->entries[index];
+    func_00271730((s32)self,func_00150630(&D_00475480,entry->id));
+}

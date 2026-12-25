@@ -251,3 +251,15 @@ void func_0021AB48(u8* self, u32* entry)
     entry[2] = 0;
     --*(s32*)(self + 0x48);
 }
+
+void func_001C7938(u8*);
+void func_0021AB48(u8*,u32*);
+void func_0021AD78(u8* self)
+{
+    func_001C7938(self);
+    if (!*(u8**)(self + 0x50)) return;
+    for (s32 i = 0; i < *(s32*)(self + 0x4C); ++i) {
+        u32* entry = (u32*)(*(u8**)(self + 0x50) + i * 12);
+        if (*entry) func_0021AB48(self,entry);
+    }
+}

@@ -428,3 +428,50 @@ void func_00212738(Object_00212738* self)
     Dispatch_00212738* dispatch = self->dispatch;
     dispatch->call((u8*)self + dispatch->offset);
 }
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BBCD8(u8*,s32);
+extern void func_001F3C80(void*);
+void func_00213F68(u8* self)
+{
+    func_001F3C80(self);
+    u8* obj=*(u8**)(self+0x430);
+    if (obj) {
+        u8* table=*(u8**)(obj+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table+0x1b4))(obj+*(s16*)(table+0x1b0));
+    }
+    u8* slot=self+0x548;
+    if (*(u8**)slot) {
+        func_00244CA8(*(u8**)slot,0.0f);
+        func_002BBCD8(slot,0);
+    }
+}
+
+void func_00292034(void*,s32,s32);
+s32 func_00210DE0(void*);
+void func_002A1E68(void*,s32,void*);
+void func_00210D78(u8* self,s32 a,s32 b)
+{
+    if (func_00210DE0(self))
+    {
+        u8 temp[6];
+        func_00292034(temp,0,6);
+        temp[0] = a;
+        temp[1] = b;
+        func_002A1E68(*(void**)self,*(s32*)(self+4),temp);
+    }
+}
+
+void func_00210ED8(void*, s32);
+void func_00210E58(u8* self, s32 value)
+{
+    s32 mode = 2;
+    func_00210ED8(self, value);
+    if (*(s32*)(self + 8) == mode)
+        func_00210C90(self, 3);
+    if (value)
+        *(s32*)(self + 0x1C) = mode;
+    else
+        *(s32*)(self + 0x1C) = 3;
+}

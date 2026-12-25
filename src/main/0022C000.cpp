@@ -5,7 +5,7 @@ void func_0022D5B0(s32,s32);
 f32 func_0022DE50();
 s32 func_0022E148(s32, s32, s32, f32);
 s32 func_0022E380(s32, s32, s32, f32);
-s32 func_0022F380(s32, f32);
+u8* func_0022F380(u8*, f32);
 s32 func_00152488();
 s32 func_00155190(void *, s32);
 s32 func_0023DDA0(void *, s32, s32);
@@ -215,7 +215,7 @@ s32 func_0022EA50(void* pgoal)
 }
 
 void func_0022F350(s32 arg0) {
-    func_0022F380(arg0, func_0022DE50());
+    func_0022F380((u8*)arg0, func_0022DE50());
 }
 
 s32 func_0022FC08(char* self) { s32 value = -1; char* p = *(char**)(self + 0x16C); if (p != 0) { value = *(s32*)(p + 0x4C); } return value; }
@@ -277,4 +277,130 @@ s32 func_0022C260(u8* self)
         *current = value;
     }
     return value;
+}
+
+extern s32 func_0022F450(s32, s32);
+
+f32 func_0022F5B0(u8* p)
+{
+    if (*(s32*)(p+0xd8)<=0) return 0.0f;
+    u8* q=(u8*)func_0022F450((s32)p,0);
+    f32* values=*(f32**)(q+0x5c);
+    return values[*(s32*)(p+0xd8)-1];
+}
+
+typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
+extern Quad_00250600 func_00250600(u8*);
+extern void func_001B7268(u8*,s32,s32,s32,f32);
+
+void func_0022D318(u8* self)
+{
+    if (*(u32*)(self+0x15e0)) {
+        *(Quad_00250600*)(self+0x240)=func_00250600(self);
+        func_001B7268(self+0x320,1,0,0,1.0f);
+    }
+}
+f32 func_0022F3F8(u8* self)
+{
+    f32 first=func_0022DFC0(self);
+    f32 second=func_0022DFA0(self);
+    return (first-second)/((f32)*(s32*)(self+0xd8)*10.0f);
+}
+
+extern f32 func_0011EDB8(f32,f32);
+f32 func_0022E058(u8* self,f32 value)
+{
+    if (!*(s32*)(self+0xd4)) return value;
+    f32 last=(*(f32**)(self+0xe0))[*(s32*)(self+0xd8)-1];
+    if (0.0f<=value && value<=last) return value;
+    return func_0011EDB8(value,last);
+}
+
+extern void func_00153738(u8*,s32,s32);
+void func_0022D538(u8* self,s32 mode,s32 value)
+{
+    func_00153738(self,mode,value);
+    if ((mode==1 || mode==3) && *(u8**)(self+0x15e0))
+    {
+        u8* state=*(u8**)(self+0x15e0);
+        if (**(s32**)(state+0x14)==value)
+            func_0022D318(self);
+    }
+}
+
+f32 func_0022DFF0(u8* self,f32 value)
+{
+    if (!*(s32*)(self+0xd4)) return value;
+    f32* values=*(f32**)(self+0xdc);
+    f32 first=values[0];
+    f32 last=values[*(s32*)(self+0xd8)-1];
+    if (first<=value && value<=last) return value;
+    return first+func_0011EDB8(value-first,last-first);
+}
+
+extern void* func_001C9A50(s32);
+extern u8* func_002BF168(void*);
+extern f32 func_0022DD48(u8*,f32);
+u8* func_0022F380(u8* self,f32 value)
+{
+    u8* result=func_002BF168(func_001C9A50(0x50));
+    func_0022E148((s32)self,(s32)(result+0x20),(s32)(result+0x30),value);
+    *(f32*)(result+0x44)=value;
+    f32 computed=func_0022DD48(self,value);
+    *(u8**)(result+0x48)=self;
+    *(f32*)(result+0x40)=computed;
+    return result;
+}
+
+extern s32 func_00156948(u8*);
+extern s32 func_001C8F20(s32,s32);
+extern s32 func_0013CD00(s32,s32);
+s32 func_0022D130(u8* self,s32 arg)
+{
+    s32 result=func_00156948(self);
+    if (*(u8**)(self+0x15e0))
+    {
+        u8* state=*(u8**)(self+0x15e0);
+        if (func_001C8F20(arg,**(s32**)(state+0x14)))
+            result=func_0013CD00(result,3);
+    }
+    if (*(u8**)(self+0x15f0))
+    {
+        u8* state=*(u8**)(self+0x15f0);
+        if (func_001C8F20(arg,**(s32**)(state+0x14)))
+            result=func_0013CD00(result,3);
+    }
+    return result;
+}
+extern s32 func_00156998(u8*);
+extern s32 func_001A7A80(void*,s32,f32);
+extern void func_001BDB50(void*);
+extern void func_001BE220(void*);
+void func_0022C500(u8* self)
+{
+    if (!func_00156998(self)) return;
+    if (*(s32*)(self+0xf64)==1 && !*(s32*)(self+0xf78))
+    {
+        if (func_001A7A80(*(void**)(self+0x134),0x4f0,0.25f))
+            func_001BDB50(self+0xf60);
+    }
+    func_001BE220(self+0xf60);
+}
+
+extern void func_0024E2B8(u8*);
+extern void func_001B88E0(u8*);
+extern void func_001B5910(u8*);
+extern void func_001C2870(u8*);
+extern void func_0013A9E0(u8*);
+void func_0022D3E8(u8* self)
+{
+    func_0024E2B8(self);
+    s32 mode=*(s32*)(self+0x1470);
+    switch (mode)
+    {
+        case 3: func_001B88E0(self+0x320); break;
+        case 4: func_001B5910(self+0x500); break;
+        case 5: func_001C2870(self+0xe40); break;
+        case 7: func_0013A9E0(self+0x10d0); break;
+    }
 }

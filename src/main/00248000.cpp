@@ -398,3 +398,75 @@ s32 func_002489A0(List_2489A0* self, s32 value)
     }
     return -1;
 }
+
+extern void func_001C7DC8(char*);
+bool func_00249418(char* self)
+{
+    func_001C7DC8(self);
+    bool same=*(float*)(self+0xf8)==1250.0f;
+    if (same) *(float*)(self+0xf8)=1250.0f;
+    return same;
+}
+
+extern s32 D_0036BD48, D_00349870;
+struct Entry_24B8E8 { u8 pad[0x4c]; s32 state; };
+extern Entry_24B8E8 D_00475280[];
+extern void func_0029FDE8(s32,s32,s32);
+void func_0024B8E8()
+{
+    func_0029FDE8(D_0036BD48,0,0);
+    s32 index=1-D_00349870;
+    D_00349870=index;
+    D_00475280[index].state=2;
+}
+
+extern s32 func_00249CF8(s32,s32);
+extern void func_0024A588(void*,s32,s32,s32);
+extern void func_0012C718(void*,s32,s32,s32);
+void* func_0024AC18(void* self,u8* p,s32 index,s32 arg)
+{
+    if (index<0x718) {
+        s32 result=func_00249CF8((s32)p,index);
+        func_0024A588(self,(s32)p,result,arg);
+    } else {
+        func_0012C718(self,*(s32*)(p+4),index,arg);
+    }
+    return self;
+}
+
+s32 func_00249CF8(s32, s32);
+void func_00249D98(void*, u8*, s32);
+s32 func_0012C7D0(void*, s32, void*);
+void* func_0012AF00(void*, void*);
+void func_0012BC20(void*);
+void* func_0024AB90(void* self, u8* p, s32 index)
+{
+    if (index < 0x718)
+    {
+        s32 result = func_00249CF8((s32)p, index);
+        func_00249D98(self, p, result);
+    }
+    else
+    {
+        u8 local[0x10];
+        *(s16*)local = -1;
+        func_0012C7D0(*(void**)(p + 4), index, local);
+        func_0012AF00(self, local);
+        func_0012BC20(local);
+    }
+    return self;
+}
+
+extern s32 func_0013B540(void*);
+extern s32 func_0012C7D0(void*, s32, void*);
+extern void func_0012C718(void*, s32, s32, s32);
+extern s32 func_0012C650(s32, s32, s32, s32);
+void* func_0024AD00(void* self, u8* p, s32 index, s32 arg)
+{
+    func_0013B540(p);
+    if (func_0012C7D0(*(void**)(p + 4), index, 0))
+        func_0012C718(self, *(s32*)(p + 4), index, arg);
+    else
+        func_0012C650((s32)self, *(s32*)(p + 4), index, arg);
+    return self;
+}

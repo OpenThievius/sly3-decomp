@@ -80,3 +80,18 @@ void func_002683F8(State_2683F8* self, s32 index, s32 value)
     if ((entry->flags & 0x1000000) != 0)
         func_00267970(self->target, value);
 }
+
+typedef unsigned int Quad_25 __attribute__((mode(TI)));
+extern s32 D_00349CD0;
+extern Quad_25 D_00317560;
+void func_001F3BF8(void*);
+void func_001C8970(void*,s32,s32*,s32);
+void func_0023ED58(void*,Quad_25);
+void func_0023EC98(void*,s32);
+void func_0026BF60(void* self)
+{
+    func_001F3BF8(self);
+    func_001C8970(self,13,&D_00349CD0,0);
+    func_0023ED58(self,D_00317560);
+    func_0023EC98(self,1);
+}

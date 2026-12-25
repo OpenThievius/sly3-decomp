@@ -114,3 +114,41 @@ u8* func_00205840(void*, u8* list)
     }
     return result;
 }
+
+extern void func_0023EDC8(void*,void*);
+extern void func_0023DEF8(void*,void*,void*);
+void func_00206CD8(u8* self,void* other)
+{
+    func_0023EDC8(self,other);
+    for (u32 i=0;i<4;++i)
+        func_0023DEF8(self,other,(self+i*0x60)+0x194);
+}
+
+extern void func_00244CA8(void*,f32);
+extern void func_002BBCD8(void*,s32);
+void func_00205198(u8* self)
+{
+    u8* slot=self+0x3e8;
+    if (slot) {
+        if (*(u8**)slot) {
+            func_00244CA8(*(u8**)slot,0.0f);
+            func_002BBCD8(slot,0);
+        }
+    }
+    *(u32*)(self+0x3f0)=0;
+}
+
+void func_001F4278(u8*,s32,u8*);
+void func_00207FA0(u8* self, s32 mode, u8* data)
+{
+    func_001F4278(self,mode,data);
+    switch (mode) {
+    case 6:
+        if (*(u8**)(data + 4) == self) *(s32*)(self + 0x414) = *(s32*)data;
+        break;
+    case 7:
+        if (*(u8**)(data + 4) == self && *(s32*)data == *(s32*)(self + 0x414))
+            *(s32*)(self + 0x414) = 0;
+        break;
+    }
+}

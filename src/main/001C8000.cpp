@@ -408,3 +408,32 @@ Vec4_1C8548 func_001C8548(s32 index)
     components[index] = 1.0f;
     return *(Vec4_1C8548*)components;
 }
+
+extern void func_002BAA50(void*,s32);
+extern void func_002BBF40(void*,s32);
+extern void func_0013BDE0(void*);
+extern void func_002BE578(void*,s32);
+extern void func_002BEAD8(void*,s32);
+extern void func_002BF240(void*,s32);
+void func_001C99F0(u8* self)
+{
+    s32 count=*(s32*)(self+0x10)-1;
+    *(s32*)(self+0x10)=count;
+    if (count>0) return;
+    func_002BAA50(self,0);
+    func_002BBF40(self+4,0);
+    func_0013BDE0(self);
+    if (self) func_002BE578(self,3);
+}
+
+typedef void (*Callback_1C93)(void*,s32);
+void func_001C93A8(u8* self)
+{
+    if (*(u64*)(self+0x28) & 0x0800000000000000ULL)
+    {
+        u8* table = *(u8**)(self+0xC);
+        ((Callback_1C93)*(u32*)(table+0xF4))(self+*(s16*)(table+0xF0),0);
+        table = *(u8**)(self+0xC);
+        ((Callback_1C93)*(u32*)(table+0xEC))(self+*(s16*)(table+0xE8),0);
+    }
+}

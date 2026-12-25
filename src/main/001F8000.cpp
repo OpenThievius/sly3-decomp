@@ -223,3 +223,31 @@ State_1F94* func_001F94F0(State_1F94* p, Packed_1F94* a,
     *(u8*)((u8*)p + 16) = 0;
     return p;
 }
+
+struct __attribute__((packed)) CallbackValue_1F { u64 value; };
+extern CallbackValue_1F D_003255A0;
+extern s32 D_00475480;
+void func_001C85C0(void*);
+void func_0015DD68(void*, s32, u8*, u64, s32);
+void func_001FB580(u8* self)
+{
+    func_001C85C0(self);
+    if (*(s32*)(self + 0xD4) == 1)
+    {
+        func_0015DD68(&D_00475480, 3, self, D_003255A0.value, 0);
+    }
+}
+
+extern f32 D_0036BBD8;
+extern void* D_00467BE0;
+
+void func_002936C0(void*);
+struct State_1F9820 { f32 value; s32 a, b; };
+void func_001F9820(State_1F9820* state, s32 a, s32 b)
+{
+    state->a = a;
+    state->value = D_0036BBD8;
+    state->b = b;
+    D_0036AEB0 = (s32)state;
+    func_002936C0(D_00467BE0);
+}

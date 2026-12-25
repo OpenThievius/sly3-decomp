@@ -200,3 +200,80 @@ s32 func_00277674()
 {
     return 1;
 }
+
+void func_002775B8(u8* p)
+{
+    typedef void (*Fn)(u8*,s32);
+    if (*(s32*)(p+0x13c)==10) {
+        u8* t = *(u8**)(p+0xc);
+        ((Fn)*(void**)(t+0x284))(p+*(s16*)(t+0x280),5);
+    } else {
+        u8* t = *(u8**)(p+0xc);
+        ((Fn)*(void**)(t+0x284))(p+*(s16*)(t+0x280),3);
+    }
+}
+
+typedef long long Quad_00276F28 __attribute__((vector_size(16)));
+extern void func_001FC968(void*);
+void func_00276F28(u8* p)
+{
+    func_001FC968(p);
+    if (*(s32*)(p+0x40)>0) {
+        u8* q=*(u8**)(p+0x44);
+        if (!*(u32*)(q+0x94)) {
+            *(Quad_00276F28*)(p+0x190)=*(Quad_00276F28*)(q+0x00);
+            *(Quad_00276F28*)(p+0x1a0)=*(Quad_00276F28*)(q+0x10);
+            *(Quad_00276F28*)(p+0x1b0)=*(Quad_00276F28*)(q+0x20);
+            *(Quad_00276F28*)(p+0x1c0)=*(Quad_00276F28*)(q+0x30);
+        }
+    }
+}
+
+extern void func_0023BBE0(void*);
+void func_00276EC8(u8* self)
+{
+    func_0023BBE0(self);
+    if (*(s32*)(self+0x130)!=6) {
+        u8* table=*(u8**)(self+0xc);
+        typedef void (*Call1)(u8*,s32);
+        typedef void (*Call0)(u8*);
+        (*(Call1*)(table+0x284))(self+*(s16*)(table+0x280),-1);
+        table=*(u8**)(self+0xc);
+        (*(Call0*)(table+0x4c))(self+*(s16*)(table+0x48));
+    }
+}
+
+void func_0013BEC0();
+struct SelectTable_00277188
+{
+    u8 pad[0x280];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*, s32);
+};
+void func_00277188(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0();
+    if (mode == 6 && *(u8**)(data + 4) == self)
+    {
+        u32 value = *(u32*)(self + 0x130);
+        if (value - 1 < 2)
+        {
+            SelectTable_00277188* t = *(SelectTable_00277188**)(self + 0xC);
+            t->call(self + t->offset, 3);
+        }
+    }
+}
+
+extern s32 D_00329150[];
+struct TypeNode_277510 { u8 pad[0x10]; TypeNode_277510* parent; };
+s32 func_00277510(void* unused,TypeNode_277510* node)
+{
+    while (node) {
+        for (u32 i=0; i<6; ++i)
+            if (func_0013B500(node,D_00329150[i]))
+                return 0;
+        node = node->parent;
+    }
+    return 1;
+}

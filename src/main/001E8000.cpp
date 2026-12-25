@@ -361,3 +361,48 @@ s32 func_001EB750(f32 value)
     if (value < -0.01f) return 1;
     return 2;
 }
+
+extern void func_0024E2B8(u8*);
+extern void func_001B88E0(u8*);
+extern void func_001B5910(u8*);
+extern void func_001C2870(u8*);
+extern void func_0013A9E0(u8*);
+void func_001EA2F8(u8* self)
+{
+    func_0024E2B8(self);
+    s32 mode=*(s32*)(self+0x1470);
+    switch (mode)
+    {
+        case 4: func_001B88E0(self+0x320); break;
+        case 5: func_001B5910(self+0x500); break;
+        case 6: func_001C2870(self+0xe40); break;
+        case 7: func_0013A9E0(self+0x10d0); break;
+    }
+}
+
+void func_00153738(u8*,s32,u8*);
+void func_001EA3F8(u8* self, s32 mode, u8* data)
+{
+    func_00153738(self,mode,data);
+    if (mode == 0xA && *(s32*)data == *(s32*)(self + 0x16A4) && *(s32*)(data + 8) == 0x704)
+    {
+        s32 next = *(s32*)(self + 0x16E4) + 1;
+        s32 limit = *(s32*)(self + 0x16E8);
+        if (next >= limit) next = limit;
+        *(s32*)(self + 0x16E4) = next;
+    }
+}
+
+extern u8 D_0047A26C[];
+s32 func_0011B0F0(s32*);
+void func_0011B028(void*,void*);
+void func_001E7228(void*);
+void func_001E8288()
+{
+    while (!func_0011B0F0((s32*)D_0047A26C))
+    {
+        void* node = *(void**)D_0047A26C;
+        func_0011B028(D_0047A26C,node);
+        func_001E7228(node);
+    }
+}

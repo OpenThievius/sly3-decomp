@@ -10,7 +10,7 @@ void func_0023B530(u8* self, f32 value)
 }
 void func_002380B8(s32, s32);
 void func_002383A0(s32, s32);
-s32 func_00238AE8(s32);
+void func_00238AE8(void*);
 void func_00238B48(s32, s32);
 void func_00238E70(s32, s32);
 s32 func_00239A78();
@@ -65,7 +65,7 @@ void func_00238978(void) {
 }
 
 void func_00238980(s32 arg0) {
-    func_00238AE8(arg0 + 0x18);
+    func_00238AE8((void*)(arg0 + 0x18));
 }
 
 void func_002389A0(void) {
@@ -134,9 +134,9 @@ s32 func_00239E50(char* self)
 	return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x3C));
 }
 
-void func_00239E70(char* self)
+s32 func_00239E70(char* self)
 {
-    func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x34));
+    return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x34));
 }
 
 s32 func_0023A640(s32 arg0)
@@ -624,4 +624,62 @@ void func_0023B720(char* self, char* node)
             func_0023E228(self);
         }
     }
+}
+
+extern void func_00239F58(u8*);
+extern void func_0023A428(u8*,s32);
+void func_0023A9F0(u8* self,u32 mask)
+{
+    *(u32*)(self+0x48)=mask;
+    if (*(u8**)(self+0x30) && (*(u32*)(*(u8**)(self+0x40)+0x10) & mask))
+    {
+        func_00239F58(self);
+        func_0023A428(self,0);
+    }
+}
+void func_00238AE8(u8* self)
+{
+    u8* obj=*(u8**)self;
+    if (!obj) return;
+    u8* slot=*(u8**)(obj+0x10)+0x29c;
+    u8* table=*(u8**)(obj+0xc);
+    typedef void (*Call)(u8*);
+    (*(Call*)(table+0x4c))(obj+*(s16*)(table+0x48));
+    func_00238770((State_00238770*)slot);
+    *(u8**)self=0;
+}
+
+extern s32 func_0023A210(s32,s32,s32,s32,s32);
+extern void func_00239CE8(char*,s32);
+
+void func_00239DB8(char* self,s32 key)
+{
+    if (func_00239CC0((s32)self) || key==-1) return;
+    s32 index=func_00239A78(*(u8**)(self+0x24),key);
+    if (index==-1) return;
+    s32 value=!*(s32*)(self+0x30) ? *(s32*)(self+0x34) : *(s32*)(self+0x38);
+    if (func_0023A210(*(s32*)(self+0x24),*(s32*)(self+0x48),value,index,0))
+        func_00239CE8(self,key);
+}
+
+s32 func_00239B20(u8* self,u32 mask,s32 row,s32 col)
+{
+    u8* entry=(u8*)func_00239AD8(self,mask);
+    s32 result=0;
+    if (entry) {
+        s32 offset=row* *(s32*)(self+0x40)+col;
+        result=*(signed char*)(*(u8**)(entry+4)+offset);
+    }
+    return result;
+}
+
+void func_002371C8(u8*, u8*);
+void func_00238060(u8* self)
+{
+    u8* node = *(u8**)(self + 0x50);
+    while (node < *(u8**)(self + 0x54)) {
+        func_002371C8(*(u8**)node, node + 4);
+        node += 12;
+    }
+    *(u8**)(self + 0x54) = *(u8**)(self + 0x50);
 }

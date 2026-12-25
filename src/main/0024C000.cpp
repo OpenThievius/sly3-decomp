@@ -268,3 +268,84 @@ void func_0024E3A8(u8* p)
     f32 v=func_002A3EE8(r[1],r[0]);
     func_0024E878(p,v);
 }
+
+typedef long long Quad_0024E988 __attribute__((vector_size(16)));
+extern f32 func_0011D4F8(void*);
+void func_0024E988(u8* p, u8* src)
+{
+    if (!*(u32*)(p+0x1b4)) {
+        *(f32*)(p+0x1bc)=func_0011D4F8(src);
+        *(Quad_0024E988*)(p+0x1c0)=*(Quad_0024E988*)(src+0x00);
+        *(Quad_0024E988*)(p+0x1d0)=*(Quad_0024E988*)(src+0x10);
+        *(Quad_0024E988*)(p+0x1e0)=*(Quad_0024E988*)(src+0x20);
+    }
+}
+
+typedef s32 (*Call_0024FC50)(u8*);
+extern s32 func_0025CDD0(void*,void*);
+s32 func_0024FC50(u8* self,u8* arg)
+{
+    if (!func_0025CDD0(self,arg)) return 0;
+    u8* object=*(u8**)(arg+4);
+    u8* table=*(u8**)(object+0xc);
+    return (*(Call_0024FC50*)(table+0x214))(object+*(s16*)(table+0x210));
+}
+
+typedef long long Quad_24E8E8 __attribute__((vector_size(16)));
+extern f32 func_001205C8(Quad_24E8E8);
+void func_0024E8E8(u8* self,Quad_24E8E8 value)
+{
+    f32 result=func_001205C8(value);
+    func_0024E878(self,result);
+}
+
+void func_0013BEC0(u8*,s32,u8*);
+void func_0024BF20(void*);
+void func_0024C118(void*);
+void func_0024D5C0(u8* self,s32 mode,u8* data)
+{
+    func_0013BEC0(self,mode,data);
+    if (mode == 0x18) {
+        s32 node = func_001F4AD0(&D_00475480,0);
+        if (node && func_0013B500(node,0x33)) {
+            void* p = *(void**)(node + 0xF90);
+            if (p) {
+                func_0024BF20(p);
+                func_0024C118(*(void**)(node + 0xF90));
+            }
+        }
+    }
+}
+
+typedef long long Vector_24F278 __attribute__((vector_size(16)));
+extern Vector_24F278 D_00317560;
+s32 func_00138AC8(s32);
+u8* func_00136EE0(u8*,u8*,s32,s32);
+struct Table_24F278 { u8 pad[0x18]; s16 offset; u8 gap[2]; void (*call)(u8*,s32,Vector_24F278*,f32,f32); };
+Vector_24F278 func_0024F278(u8* self,u8* object,f32 value)
+{
+    Vector_24F278 result = D_00317560;
+    if (object && !func_00138AC8((s32)object)) {
+        u8* p = func_00136EE0(*(u8**)(object + 0x14),self,1,1);
+        if (p) {
+            u8* target = *(u8**)(p + 4);
+            Table_24F278* table = *(Table_24F278**)target;
+            table->call(target + table->offset,0,&result,value,*(f32*)(object + 0x40));
+        }
+    }
+    return result;
+}
+
+Vector_24F278 func_0024F318(u8* self,u8* object,f32 value)
+{
+    Vector_24F278 result = D_00317560;
+    if (object && !func_00138AC8((s32)object)) {
+        u8* p = func_00136EE0(*(u8**)(object + 0x14),self,6,1);
+        if (p) {
+            u8* target = *(u8**)(p + 4);
+            Table_24F278* table = *(Table_24F278**)target;
+            table->call(target + table->offset,0,&result,value,*(f32*)(object + 0x40));
+        }
+    }
+    return result;
+}

@@ -410,3 +410,16 @@ s32 func_0014F278(Stream_0014F278* self, s32 length, void* output)
     self->remaining -= count;
     return count;
 }
+
+extern s32 D_00320278[];
+struct TypeNode_14C778 { u8 pad[0x10]; TypeNode_14C778* parent; };
+s32 func_0014C778(void* unused,TypeNode_14C778* node)
+{
+    while (node) {
+        for (u32 i=0; i<5; ++i)
+            if (func_0013B500((s32)node,D_00320278[i]))
+                return 0;
+        node = node->parent;
+    }
+    return 1;
+}

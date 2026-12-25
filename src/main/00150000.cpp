@@ -288,3 +288,18 @@ void* func_00150630(Table_00150630* self, s32 key) {
     }
     return D_004BB210;
 }
+
+u8* func_00150690(s32, u8*, s32, s32);
+u8* func_001507E0(u8* self, u8* other)
+{
+    if (self == 0)
+        return 0;
+    u8* t = *(u8**)(self + 0xC);
+    typedef u8* (*Get)(u8*);
+    u8* p = ((Get)*(u32*)(t + 0x34))(self + *(s16*)(t + 0x30));
+    u8* result = func_00150690(*(s32*)(p + 4), other, *(s32*)(self + 0x18), -1);
+    t = *(u8**)(result + 0xC);
+    typedef void (*Call)(u8*, u8*);
+    ((Call)*(u32*)(t + 0x164))(result + *(s16*)(t + 0x160), self);
+    return result;
+}

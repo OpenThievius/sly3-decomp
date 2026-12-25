@@ -28,7 +28,7 @@ s32 func_00238970();
 s32 func_00157688(void *, s32);
 s32 func_00157950(s32);
 s32 func_002389A0();
-s32 func_00157800();
+s32 func_00157800(void*);
 s32 func_001F43C8(s32);
 s32 func_001F43D0(s32, s32);
 s32 func_001F4430(s32);
@@ -325,7 +325,7 @@ void func_00157648(char *self)
 
 s32 func_001577C0(char* self)
 {
-    if (func_00157800() == 0) return 0;
+    if (func_00157800(self) == 0) return 0;
     return func_00157950(*(s32*)(self + 0x18));
 }
 
@@ -568,4 +568,40 @@ void func_001573B0(s32 arg0, s32 arg1) {
             func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
         }
     }
+}
+
+extern f32 func_0022DFB0(void*);
+extern f32 func_0022DFD8(void*);
+s32 func_00157800(void* self)
+{
+    u8* p = (u8*)self;
+    u8* object = *(u8**)(p + 0x30);
+    if (*(s32*)(object + 0xd4) != 0)
+        return 0;
+    f32 value;
+    if (*(s32*)(p + 0x34) != 0)
+        value = func_0022DFD8(object);
+    else
+        value = func_0022DFB0(object);
+    if (10.0f < __builtin_fabsf(*(f32*)(p + 0x38) - value))
+        return 0;
+    return 1;
+}
+
+typedef long long Quad_1578C8 __attribute__((vector_size(16)));
+extern void func_00238978(void*);
+extern u8* func_00238690(void*,s32);
+extern void func_00157970(void*,Quad_1578C8);
+void func_001578C8(u8* self)
+{
+    func_00238978(self);
+    u8* result=func_00238690(*(u8**)(self+0x10)+0x29c,0xef);
+    *(s32*)(result+0x38)=*(s32*)(self+0x30);
+    *(f32*)(result+0x44)=*(f32*)(self+0x34);
+    *(s32*)(result+0xbc)=*(s32*)(self+0x38);
+    *(f32*)(result+0xc0)=*(f32*)(self+0x3c);
+    *(s32*)(result+0xa0)=*(s32*)(self+0x50);
+    func_00157970(self,*(Quad_1578C8*)(self+0x40));
+    u8* table=*(u8**)(result+0xc);
+    (*(void (**)(void*))(table+0x44))(result+*(s16*)(table+0x40));
 }

@@ -498,3 +498,80 @@ void func_00131358(f32 a, f32 b, f32 c, u8* self, u32 key, s32 x, s32 y)
         *(f32*)(entry + 20) = c;
     }
 }
+
+s32 func_00254F80(u8*);
+s32 func_00132C58(u8*, s32);
+s32 func_001328B0(u8*);
+s32 func_00131850(u8*, s32, u8*);
+s32 func_001327F0(u8* self, s32 code, u8* data)
+{
+    if (code != 10)
+        goto fallback;
+    {
+        u8* object = *(u8**)(self + 0x40);
+        if (object == 0 || *(s32*)data != func_00254F80(object))
+            goto fallback;
+    }
+    switch (*(s32*)(data + 8))
+    {
+    case 0x3D:
+        if (*(s32*)(self + 0xD0) == 0)
+            func_00132C58(self, 1);
+        return 1;
+    case 0x4D:
+        func_001328B0(self);
+        return 1;
+    }
+fallback:
+    return func_00131850(self, code, data);
+}
+
+void func_001C85C0(void*);
+void func_00244CA8(void*,f32);
+void func_002BBCD8(void*,s32);
+void func_001312C8(u8* self)
+{
+    func_001C85C0(self);
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i)
+    {
+        u8** slots = *(u8***)(self + 0xD8);
+        u8** slot = (u8**)((u32)(i * 4) + (u32)slots);
+        if (slot && *slot)
+        {
+            func_00244CA8(*slot, 0.0f);
+            func_002BBCD8(slot, 0);
+        }
+    }
+}
+
+void* func_0012FFB0(s32,void*,void*,void*,void*);
+void func_0028ECE0(void*,void*,void*);
+void* func_00130190(void* a,void* b,void* c,void* d,f32 x,f32 y)
+{
+    u8* result = (u8*)func_0012FFB0(4,a,b,c,d);
+    *(f32*)(result+0x1C) = x;
+    *(f32*)(result+0x20) = y;
+    func_0028ECE0(a,b,result);
+    return result;
+}
+
+typedef long long Quad_130 __attribute__((vector_size(16)));
+void* func_0012FFB0(s32,void*,void*,void*,void*);
+void func_0028ECE0(void*,void*,void*);
+void* func_00130078(void* a,void* b,void* c,void* kind,void* d,Quad_130 q)
+{
+    u8* result = (u8*)func_0012FFB0(1,a,b,c,kind);
+    *(void**)(result+0x1C) = d;
+    *(Quad_130*)(result+0x20) = q;
+    func_0028ECE0(a,b,result);
+    return result;
+}
+void* func_00130348(void* a,void* b,void* c,Quad_130 q,Quad_130 r,f32 value)
+{
+    u8* result = (u8*)func_0012FFB0(8,a,b,c, (void*)0x12);
+    *(f32*)(result+0x1C) = value;
+    *(Quad_130*)(result+0x20) = q;
+    *(Quad_130*)(result+0x30) = r;
+    func_0028ECE0(a,b,result);
+    return result;
+}

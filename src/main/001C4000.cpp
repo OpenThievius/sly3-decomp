@@ -476,3 +476,44 @@ void func_001C71E8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 D_004BC220;
+extern void func_0027ED18(u8*);
+void func_001C4F70(u8* self)
+{
+    if (*(u8**)self) {
+        func_0027ED18((u8*)&D_004BC220);
+        u8* q=*(u8**)self;
+        u8* t=*(u8**)(q+0xc);
+        s16 offset=*(s16*)(t+0x1c0);
+        typedef void (*Fn)(u8*);
+        Fn fn=*(Fn*)(t+0x1c4);
+        fn(q+offset);
+    }
+}
+
+void func_001C5580(u8* self,s32 value)
+{
+    if (value==*(s32*)(self+0x14c)) return;
+    func_001C5A40((s32)self);
+    *(s32*)(self+0x14c)=value;
+    if (value) *(s32*)(self+0x150)=0;
+    func_001C5A40((s32)self);
+}
+void func_001C55D8(u8* self,s32 value)
+{
+    if (value==*(s32*)(self+0x150)) return;
+    func_001C5A40((s32)self);
+    *(s32*)(self+0x150)=value;
+    if (value) *(s32*)(self+0x14c)=0;
+    func_001C5A40((s32)self);
+}
+
+extern s32 D_0047A208;
+void func_001C5A40(u8* self)
+{
+    if (!*(s32*)(self+0x150))
+        func_001C5250(&D_00475480);
+    if (!*(s32*)(self+0x14C) && *(s32*)(self+0xD0))
+        D_0047A208 = 1;
+}

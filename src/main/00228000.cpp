@@ -112,3 +112,54 @@ void func_0022B770(void* self)
         *(s32*)(bytes + 0x6c) = 0;
     }
 }
+
+extern void func_0022B580(char*,s32,s32,s32);
+void func_0022B828(char* self)
+{
+    while (*(s32*)(self+0x98)) {
+        char* p=self+0x90+*(s32*)(self+0x98)*12;
+        func_0022B580(self,*(s32*)p,*(s32*)(p+4),*(s32*)(p+8));
+    }
+}
+
+extern s32 func_0013BD88(s32,void*);
+extern void func_00203030(void*);
+extern void func_0020BD70(void*);
+void func_0022B718(u8* self)
+{
+    if (*(u8**)(self+0x60)) {
+        func_0013BD88(*(s32*)(self+0x60),self);
+        u8* q=*(u8**)(self+0x60);
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Fn)(u8*);
+        ((Fn)*(void**)(t+0x14))(q+*(s16*)(t+0x10));
+        *(u32*)(self+0x60)=0;
+        *(u32*)(self+0x64)=0;
+    }
+}
+
+void func_00137B00(u8*);
+void func_00156690(u8*);
+struct CallbackTable_0022B678
+{
+    u8 pad[0x10];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*);
+};
+void func_0022B678(u8* self)
+{
+    if (*(u8**)(self + 0x54) != 0)
+    {
+        func_00137B00(*(u8**)(self + 0x54));
+        u8* p = *(u8**)(self + 0x54);
+        CallbackTable_0022B678* t = *(CallbackTable_0022B678**)(p + 0xC);
+        t->call(p + t->offset);
+        *(u32*)(self + 0x54) = 0;
+    }
+    if (*(u8**)(self + 0x5C) != 0)
+    {
+        func_00156690(*(u8**)(self + 0x5C));
+        *(u32*)(self + 0x5C) = 0;
+    }
+}

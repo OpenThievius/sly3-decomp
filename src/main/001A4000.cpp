@@ -418,3 +418,24 @@ void func_001A75E8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_001A6B00(u8* self, u8* next)
+{
+    u8* old = *(u8**)(self + 0x44);
+    if (next == old)
+        return;
+    if (old != 0)
+    {
+        u8* t = *(u8**)(old + 0xC);
+        typedef void (*Call)(u8*);
+        ((Call)*(u32*)(t + 0x14))(old + *(s16*)(t + 0x10));
+    }
+    *(u8**)(self + 0x44) = next;
+    if (next != 0)
+    {
+        u8* t = *(u8**)(next + 0xC);
+        typedef void (*Call)(u8*);
+        ((Call)*(u32*)(t + 0xC))(next + *(s16*)(t + 8));
+    }
+    *(s32*)(self + 0x48) = 1;
+}

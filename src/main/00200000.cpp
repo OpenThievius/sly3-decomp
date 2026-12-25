@@ -208,3 +208,30 @@ extern void func_00202278(void*,s32);
 extern void func_001FF4D8(void*);
 extern u8 D_00361578[];
 void* func_00202220(u8* p) { func_001FEEF8(p); *(void**)(p+0x40)=D_00361578; func_0011AF38(p+0x50,0x8); func_00202278(p,0); func_001FF4D8(p); return p; }
+
+extern void func_002BAA50(void*,s32);
+extern void func_002BBF40(void*,s32);
+extern void func_0013BDE0(void*);
+extern void func_002BE578(void*,s32);
+extern void func_002BEAD8(void*,s32);
+extern void func_002BF240(void*,s32);
+void func_00202C30(u8* self)
+{
+    s32 count=*(s32*)(self+0x88)-1;
+    *(s32*)(self+0x88)=count;
+    if (count>0) return;
+    func_002BAA50(self,0);
+    func_002BBF40(self+4,0);
+    func_0013BDE0(self);
+    if (self) func_002BEAD8(self,3);
+}
+
+void func_001C7DC8(u8*);
+f32 func_0022F998(u8*);
+void func_00203638(u8* self)
+{
+    func_001C7DC8(self);
+    s32 same = *(f32*)(self + 0x1A8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
+}

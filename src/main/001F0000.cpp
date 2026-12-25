@@ -453,3 +453,60 @@ void func_001F39F8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 func_00156998(u8*);
+extern s32 func_001A7A80(void*,s32,f32);
+extern void func_001BDB50(void*);
+extern void func_001BE220(void*);
+void func_001F0268(u8* self)
+{
+    if (!func_00156998(self)) return;
+    if (*(s32*)(self+0xf64)==1 && !*(s32*)(self+0xf78))
+    {
+        if (func_001A7A80(*(void**)(self+0x134),0x4f0,0.25f))
+            func_001BDB50(self+0xf60);
+    }
+    func_001BE220(self+0xf60);
+}
+
+void func_001C7DC8(u8*);
+f32 func_0022F998(u8*);
+void func_001F31B0(u8* self)
+{
+    func_001C7DC8(self);
+    s32 same = *(f32*)(self + 0x1A8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
+}
+
+// The callback uses a 0x80-byte result area; this wrapper copies its first quad.
+typedef unsigned int Quad_1F3CB8 __attribute__((mode(TI)));
+s32 func_0011AF60(s32*,void*);
+struct Result_1F3CB8 { Quad_1F3CB8 first; u8 rest[0x70]; };
+struct Table_1F3CB8 { u8 pad[0x2A8]; s16 offset; u8 padding[2]; void (*call)(u8*,Result_1F3CB8*); };
+void func_001F3CB8(u8* self,Quad_1F3CB8* out)
+{
+    *(u8**)((u8*)out + 0x60) = self;
+    func_0011AF60((s32*)(self + 0x158),out);
+    Table_1F3CB8* t = *(Table_1F3CB8**)(self + 0xC);
+    Result_1F3CB8 value;
+    t->call(self + t->offset,&value);
+    *out = value.first;
+}
+
+void func_0023AE08(void*);
+void func_0011AF38(void*,s32);
+extern u8 D_0036E6D0[];
+void func_001F3B50(u8* self)
+{
+    func_0023AE08(self);
+    *(s32*)(self+0x130) = -1;
+    *(void**)(self+0x134) = D_0036E6D0;
+    func_0011AF38(self+0x158,100);
+    s32 flags = *(s32*)(self+0x3C);
+    *(s32*)(self+0x188) = -1;
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self+0x3C) = flags | 2;
+}

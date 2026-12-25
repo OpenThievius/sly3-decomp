@@ -406,3 +406,79 @@ void func_00198A20(s32 self, Quad_00198A20 value)
         *(Quad_00198A20*)(address + data) = value;
     }
 }
+
+extern s32 D_00475480;
+extern void func_0025D3F8(void*,s32,void*,void*,s32);
+void func_0019E1F8(u8* self)
+{
+    func_0025D3F8(&D_00475480,*(s32*)(self+0x230),self+0x234,self,1);
+    u8* table=*(u8**)(self+0xc);
+    typedef void (*Fn)(void*,s32,void*,void*,void*,void*);
+    (*(Fn*)(table+0x1c))(self+*(s16*)(table+0x18),5,0,0,0,0);
+}
+
+void func_0013BEC0();
+s32 func_0013B500(u8*, s32);
+void func_00199118(u8*, u8*, s32, s32);
+void func_00199F80(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0();
+    switch (mode)
+    {
+    case 1:
+    case 3:
+        {
+            s32 item = func_0013B500(data, 0x3A);
+            if (item != 0)
+            {
+                Entry_001990D0* result = func_001990D0((State_001990D0*)self, (s32)data);
+                func_00199118(self, (u8*)result, 2, 0);
+            }
+        }
+        break;
+    }
+}
+typedef long long Quad_00198250 __attribute__((vector_size(16)));
+struct Dispatch_00198250
+{
+    u8 pad[0x120];
+    s16 offset;
+    u8 padding[2];
+    u8* (*call)(u8*);
+};
+void func_001976B8(u8*, Quad_00198250, s32, s32, s32);
+void func_00198250(u8* self, s32 a, s32 b, s32 c)
+{
+    u8* object = *(u8**)(self + 0x10);
+    Dispatch_00198250* t = *(Dispatch_00198250**)(object + 0xC);
+    u8* result = t->call(object + t->offset);
+    func_001976B8(*(u8**)(self + 0x30), *(Quad_00198250*)(result + 0x30), a, b, c);
+}
+
+s32 func_00138AC8(s32);
+s32 func_00239E70(char*);
+s32 func_00239E50(char*);
+s32 func_0019BAA0(u8* self)
+{
+    u8* a = *(u8**)(self + 0x19C);
+    if (a) return func_00138AC8((s32)a);
+    u8* b = *(u8**)(self + 0x1A0);
+    s32 result = 1;
+    if (b) {
+        s32 first = func_00239E70((char*)b);
+        result = first == func_00239E50(*(char**)(self + 0x1A0));
+    }
+    return result;
+}
+
+void func_00199118(void*, void*, s32, s32);
+void func_0019A030(u8* self)
+{
+    if (!*(u8**)(self + 0x50))
+        return;
+    for (s32 i = 0; i < *(s32*)(self + 0x4C); ++i) {
+        u8* entry = *(u8**)(self + 0x50) + i * 0x30;
+        if (*(u32*)entry)
+            func_00199118(self, entry, 0, 0);
+    }
+}

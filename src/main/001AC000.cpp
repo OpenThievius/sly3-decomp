@@ -45,3 +45,19 @@ void* func_001AFA98() { return &D_00322AA0; }
 void func_001AFAA8(u8* self, s32 a1) { if (a1) { *(s32*)(self + 0xA00) = 1; func_001B40F0(self + 0x500, 6, a1, 0); } else if (*(s32*)(self + 0x508) == 6) { u32 p = *(u32*)(self + 0xC); s16 off = *(s16*)(p + 0x318); p = *(u32*)(p + 0x31C); ((Cb_154B48)p)(self + off, 0); } }
 
 void func_001AFBE0(u8* o, v2l v) { *(v2l*)(o+0x1E60) = v; }
+
+extern s32 func_00156998(u8*);
+extern s32 func_001A7A80(void*,s32,f32);
+extern void func_001BDB50(void*);
+extern void func_001BE220(void*);
+void func_001ACCA8(u8* self)
+{
+    if (!func_00156998(self)) return;
+    if (*(s32*)(self+0xf64)==1 && !*(s32*)(self+0xf78))
+    {
+        s32 key=*(s32*)(self+0x1d50)==7 ? 0x410 : 0x4f0;
+        if (func_001A7A80(*(void**)(self+0x134),key,0.25f))
+            func_001BDB50(self+0xf60);
+    }
+    func_001BE220(self+0xf60);
+}

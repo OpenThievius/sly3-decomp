@@ -373,3 +373,39 @@ void func_001F6498(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_0013BEC0(u8*,s32,u8*);
+void func_00244CA8(void*,f32);
+void func_002BBCD8(void*,s32);
+void func_001F4278(u8* self,s32 mode,u8* data)
+{
+    func_0013BEC0(self,mode,data);
+    if (mode == 7) {
+        u8* p = self + 0x150;
+        if (p && *(u8**)p) {
+            func_00244CA8(*(u8**)p,0.0f);
+            func_002BBCD8(p,0);
+        }
+    }
+}
+
+s32 func_001FE728(void*,s32);
+struct SelectTable_001F6830
+{
+    u8 pad[0x280];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*, s32);
+};
+void func_001F6830(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0(self,mode,data);
+    if (mode == 0xB && *(s32*)data == *(s32*)(self + 0x140) && *(s32*)(data + 8) == 0x9D)
+    {
+        u8* p = *(u8**)(self + 0x198);
+        if (p != 0)
+            func_001FE728(p, 1);
+        SelectTable_001F6830* t = *(SelectTable_001F6830**)(self + 0xC);
+        t->call(self + t->offset, -1);
+    }
+}

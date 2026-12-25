@@ -224,3 +224,99 @@ s32 func_00263028(u64 unused, u16* p, s32 value)
     }
     return 0;
 }
+
+void func_00260EC8(char* self,s32 mode)
+{
+    if (mode==-1) {
+        char* table=*(char**)(self+0xc);
+        typedef void (*Call)(char*);
+        (*(Call*)(table+0x1c4))(self+*(s16*)(table+0x1c0));
+    } else {
+        func_00260F18(self,-1,mode,-1);
+    }
+}
+
+extern void func_001FCAC8();
+extern void func_00261050(void*,s32);
+extern void func_00261070(void*,s32);
+void func_002614B0(u8* self)
+{
+    func_001FCAC8();
+    if (*(s32*)(self+0xa0)) {
+        s32 value=!*(s32*)(self+0xb0);
+        func_00261050(self,value);
+        func_00261070(self,value);
+    }
+}
+
+void func_00266F20(void*);
+void func_00263080(void*,s32);
+typedef void (*Callback_262)(void*,s32);
+void func_00262188(u8* self,s32 value)
+{
+    func_00266F20(*(void**)(self+0x74));
+    u8* table = *(u8**)(self+0xC);
+    s16 adjustment = *(s16*)(table+0xB8);
+    Callback_262 callback = *(Callback_262*)(table+0xBC);
+    callback(self+adjustment,1);
+    if (*(void**)(self+0x9C))
+        func_00263080(self,0);
+    *(s32*)(self+0x6C) = value;
+}
+
+void func_002BFD38(void*, s32);
+struct Node_262128 { u8 pad[0x94]; s32 count; u8 pad98[0xC]; Node_262128* next; };
+struct List_262128 { u8 pad[0x431C]; Node_262128* head; };
+s32 func_00262128(s32* raw, s32 index)
+{
+    List_262128* self = (List_262128*)raw;
+    s32 scratch[4];
+    Node_262128* node = self->head;
+    while (node) {
+        if (index < node->count) {
+            func_002BFD38(scratch, 2);
+            return 1;
+        }
+        node = node->next;
+    }
+    func_002BFD38(scratch, 2);
+    return 0;
+}
+
+typedef u32 Quad_262848 __attribute__((mode(TI)));
+struct Block_262848 { Quad_262848 a, b; };
+struct Dispatch_262848 { u8 pad0[8]; s16 offset, pad; void* (*call)(void*, s32, s32); };
+struct Owner_262848 { Dispatch_262848* dispatch; };
+void func_00262848(void* raw, void* input)
+{
+    u8* self = (u8*)raw;
+    Block_262848* source = (Block_262848*)input;
+    void** slot = (void**)(self + 0xEC);
+    if (!*slot) {
+        Owner_262848* owner = *(Owner_262848**)(self + 0xB4);
+        Dispatch_262848* dispatch = owner->dispatch;
+        *slot = dispatch->call((u8*)owner + dispatch->offset, 0x20, 0x29);
+    }
+    *(Block_262848*)*slot = *source;
+}
+
+typedef u32 Quad_262708 __attribute__((mode(TI)));
+struct Block_262708 { Quad_262708 data[3]; };
+struct Frame_262708 { f32 values[6]; u8 pad[8]; Block_262708 block; };
+
+void func_00262708(void* self, void* input)
+{
+    Block_262708* source = (Block_262708*)input;
+    Frame_262708 frame;
+    frame.block = *source;
+    f32* first = (f32*)&frame.block.data[0];
+    f32* second = (f32*)&frame.block.data[1];
+    f32* third = (f32*)&frame.block.data[2];
+    frame.values[0] = first[0];
+    frame.values[1] = first[1];
+    frame.values[2] = second[0];
+    frame.values[3] = second[1];
+    frame.values[4] = third[0];
+    frame.values[5] = third[1];
+    func_00262848(self, frame.values);
+}

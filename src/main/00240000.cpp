@@ -386,3 +386,92 @@ void func_00241A38(u8* self, s32 value)
     }
     *(s32*)(self + 0xa4) = 0;
 }
+
+typedef void (*Call_002413E0)(u8*);
+void func_002413E0(u8* self,f32 value)
+{
+    if (value<=0.0f)
+    {
+        if (!func_0013B500((s32)self,0x76))
+        {
+            u8* table=*(u8**)(self+0xc);
+            (*(Call_002413E0*)(table+0x4c))(self+*(s16*)(table+0x48));
+        }
+    }
+    else
+    {
+        u8* table=*(u8**)(self+0xc);
+        (*(Call_002413E0*)(table+0x44))(self+*(s16*)(table+0x40));
+    }
+    *(f32*)(self+0x104)=value;
+}
+
+extern void* func_0023F3B8(u8*);
+extern void* func_001C9A50(s32);
+extern u8* func_002BF328(void*);
+s32 func_00241EA8(s32 self,s32 unused)
+{
+    void* state=func_0023F3B8((u8*)self);
+    if (!state) return 0;
+    u8* result=func_002BF328(func_001C9A50(0x30));
+    *(s32*)(result+0x20)=self;
+    *(void**)(result+0x24)=state;
+    return (s32)result;
+}
+
+extern u8* func_002BF2F0(void*);
+u8* func_00241E10(u8* self,s32 key,s32 kind)
+{
+    s32 count=*(s32*)(self+0x40);
+    for (s32 i=0;i<count;i++)
+    {
+        u8* item=*(u8**)(self+0x44)+i*0x100;
+        if (*(s32*)(item+0x94)==kind &&
+            (key==-1 || *(s32*)(item+0x9c)==key))
+        {
+            u8* result=func_002BF2F0(func_001C9A50(0x30));
+            *(u8**)(result+0x20)=self;
+            *(u8**)(result+0x24)=item;
+            return result;
+        }
+    }
+    return 0;
+}
+
+extern void func_002BAA50(void*,s32);
+extern void func_002BBF40(void*,s32);
+extern void func_0013BDE0(void*);
+extern void func_002BE578(void*,s32);
+extern void func_002BEAD8(void*,s32);
+extern void func_002BF240(void*,s32);
+void func_00240980(u8* self)
+{
+    s32 count=*(s32*)(self+0x10)-1;
+    *(s32*)(self+0x10)=count;
+    if (count>0) return;
+    func_002BAA50(self,0);
+    func_002BBF40(self+4,0);
+    func_0013BDE0(self);
+    if (self) func_002BF240(self,3);
+}
+
+extern void func_0023B920(void*,void*);
+extern void func_0023B978(void*,void*);
+void func_00240000(u8* self,u32 value)
+{
+    s32 i=0;
+    while (i<*(s32*)(self+0xd0)) {
+        u8* node=*(u8**)(self+0xd4)+i*0xd0;
+        if (*(u32*)(node+0x10)==value) func_0023B920(self,node);
+        ++i;
+    }
+}
+void func_00240080(u8* self,u32 value)
+{
+    s32 i=0;
+    while (i<*(s32*)(self+0xd0)) {
+        u8* node=*(u8**)(self+0xd4)+i*0xd0;
+        if (*(u32*)(node+0x10)==value) func_0023B978(self,node);
+        ++i;
+    }
+}

@@ -242,3 +242,266 @@ f32 func_00237EC8(u8* self)
     return func_0011EDB8(D_0036BB98 * *(f32*)(self + 0x50),
                          6.2831855f) * 0.15915494f;
 }
+
+struct __attribute__((aligned(16))) Record_00235D08
+{
+    u32 words[4];
+};
+
+extern void func_0027E4C0(s32, s32, s32, u32*, s32);
+
+s32 func_00235D08(u8* self, s32 index, s32 flags, s32 destination)
+{
+    u32 offset = (u32)index * 8;
+    u8* entries = *(u8**)(self + 0x20);
+    u8* entry = *(u8**)(entries + offset + 4);
+    Record_00235D08 record = *(Record_00235D08*)(entry + 0x30);
+    func_0027E4C0(destination, 12, 1, record.words, flags);
+    return 1;
+}
+
+extern s32 D_00479DA4;
+extern s32 func_00237120(void*);
+extern void func_002BF1C8(s32, s32);
+
+void func_00235FF8()
+{
+    u8* node = (u8*)D_00479DA4;
+    while (node && !*(s32*)(node + 0x34))
+    {
+        if (func_00237120(node))
+        {
+            u8* table = *(u8**)(node + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x44))(node + *(s16*)(table + 0x40));
+        }
+        node = *(u8**)(node + 0x44);
+    }
+    s32 state;
+    func_002BF1C8((s32)&state, 2);
+}
+
+extern s32 func_0011AEF8(void*);
+extern void func_00237168(u8*);
+
+void func_00237220(u8* self, s32 index)
+{
+    if (func_0011AEF8(self + 0x38))
+        return;
+
+    s32 last = *(s32*)(self + 0x1C) - 1;
+    s32 value;
+    if (index < 0)
+        value = 0;
+    else if (last < index)
+        value = last;
+    else
+        value = index;
+
+    u32 narrowed = (u16)value;
+    if (*(u16*)(self + 0x28) != narrowed)
+    {
+        *(u16*)(self + 0x28) = narrowed;
+        func_00237168(self);
+    }
+}
+
+extern s32 func_001D2898(s32, s32, s32);
+extern void func_002BF1F0(s32, s32);
+
+void func_002371C8(u8* self, u8* other)
+{
+    u8* node = *(u8**)(self + 0x38);
+    while (node)
+    {
+        func_001D2898(*(s32*)(node + 8), (s32)other, 8);
+        node = *(u8**)(node + 0x10);
+    }
+    s32 state;
+    func_002BF1F0((s32)&state, 2);
+}
+
+extern s32 D_0036C328;
+extern void func_002371C8(u8*, u8*);
+
+struct __attribute__((packed)) QueueValue
+{
+    u64 value;
+};
+
+void func_00237168(u8* self)
+{
+    u8* queue = (u8*)D_0036C328;
+    if (queue)
+    {
+        u32 cursor = *(u32*)(queue + 0x54);
+        if (cursor < *(u32*)(queue + 0x58))
+        {
+            *(u32*)(queue + 0x54) = cursor + 12;
+            *(u8**)cursor = self;
+            *(QueueValue*)(cursor + 4) = *(QueueValue*)(self + 0x24);
+        }
+    }
+    else
+    {
+        func_002371C8(self, self + 0x24);
+    }
+}
+
+extern s32 D_00479DA4;
+extern void func_0011AD60(void*, s32);
+extern void func_0011ADA8(void*, s32);
+extern void func_0011AD80(void*, s32);
+
+void func_00236FE0(u8* self, u8* values)
+{
+    *(u32*)(self + 0x14) = *(u32*)values;
+    *(u32*)(self + 0x18) = *(u32*)(values + 4);
+    *(u32*)(self + 0x20) = *(u16*)(values + 8);
+    *(u32*)(self + 0x1C) = *(u16*)(values + 10);
+    func_0011AD60(self + 0x38, 16);
+    if (!*(u32*)(self + 0x34))
+    {
+        func_0011ADA8(&D_00479DA4, (s32)self);
+        return;
+    }
+    func_0011AD80(&D_00479DA4, (s32)self);
+}
+
+extern s32 D_00479DA4;
+extern s32 func_001D2898(s32, s32, s32);
+extern void func_0011AD70(void*);
+extern void func_0011AD68(s32*);
+extern void func_0011AD80(void*, s32);
+
+u8* func_00236F58(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Create)(u8*);
+    u8* first = (*(Create*)(table + 0x34))(self + *(s16*)(table + 0x30));
+    typedef u8* (*Next)();
+    u8* result = (*(Next*)(first + 0x10))();
+    func_001D2898((s32)result, (s32)self, *(s32*)(first + 0xC));
+    func_0011AD70(result + 0x38);
+    func_0011AD68((s32*)(result + 0x44));
+    func_0011AD80(&D_00479DA4, (s32)result);
+    return result;
+}
+
+extern s32 D_0046FF40;
+struct Entry_00237060 { u32 words[5]; };
+extern void func_0011AD68(s32*);
+extern void func_0011ADA8(void*, s32);
+extern void func_0027E420(s32, s32, s32, s32, s32*, void**);
+extern void func_00235D50(s32*);
+
+s32 func_00237060(u8* self, s32 flags, s32 source)
+{
+    Entry_00237060 temporary;
+    Entry_00237060* entry;
+    if (D_0046FF40 < 0x400)
+    {
+        entry = (Entry_00237060*)D_0046FF48 + D_0046FF40++;
+        func_0011AD68((s32*)&entry->words[4]);
+        func_0011ADA8(self + 0x38, (s32)entry);
+        entry->words[3] = (u32)self;
+    }
+    else
+        entry = &temporary;
+    func_0027E420(source, 13, 1, flags, (s32*)entry, (void**)&entry->words[2]);
+    entry->words[1] = (u32)(self + 0x24);
+    func_00235D50((s32*)entry);
+    return 1;
+}
+
+extern void func_00239C20(void*);
+void func_0023AC58(u8* p)
+{
+    if (*(u8**)p) {
+        func_00239C20(*(u8**)p);
+        u8* q=*(u8**)p;
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Fn)(u8*);
+        ((Fn)*(void**)(t+0x14))(q+*(s16*)(t+0x10));
+        *(u32*)p=0;
+    }
+}
+
+void func_00237C40(u8* self, u8* values)
+{
+    func_00236FE0(self, values);
+    *(f32*)(self + 0x50) = *(f32*)(values + 0xC);
+    *(f32*)(self + 0x54) = *(f32*)(values + 0x10);
+    *(f32*)(self + 0x58) = *(f32*)(values + 0x14);
+    *(f32*)(self + 0x5C) = *(f32*)(values + 0x18);
+    *(f32*)(self + 0x64) = 1.0f;
+    *(f32*)(self + 0x60) = 1.0f;
+}
+
+void func_0011F230(const u8*, f32*);
+void func_0011F288(const f32*, u8, u8*);
+void func_002369D8(f32*);
+void func_00236A78(f32*);
+struct __attribute__((packed)) ColorNext { u32 value; };
+void func_00236908(u8* color)
+{
+    if ((*(s32*)D_0036DBEC >> 1) & 1)
+    {
+        f32 values[4];
+        ColorNext local = *(ColorNext*)color;
+        func_0011F230((u8*)&local, values);
+        func_002369D8(values);
+        func_0011F288(values, color[3], color);
+    }
+}
+void func_00236970(u8* color)
+{
+    if ((*(s32*)D_0036DBEC >> 1) & 1)
+    {
+        f32 values[4];
+        ColorNext local = *(ColorNext*)color;
+        func_0011F230((u8*)&local, values);
+        func_00236A78(values);
+        func_0011F288(values, color[3], color);
+    }
+}
+
+struct FlagTable_238888 { u8 pad[0x60]; s16 offset; u8 pad2[2]; s32 (*call)(void*); };
+struct FlagObject_238888 { u8 pad[0xC]; FlagTable_238888* table; };
+struct FlagList_238888 { s32 pad; s32 count; FlagObject_238888* entries[1]; };
+s32 func_00238888(FlagList_238888* self)
+{
+    for (s32 i = self->count - 1; i >= 0; --i) {
+        FlagObject_238888* object = self->entries[i];
+        FlagTable_238888* table = object->table;
+        s32 flags = table->call((u8*)object+table->offset);
+        if (!(flags & 0x1000))
+            return flags;
+    }
+    return 0x1000;
+}
+
+s32 func_0013B500(void*,s32);
+struct FindList_238 { s32 pad; s32 count; void* entries[1]; };
+void* func_002387A8(FindList_238* self,s32 type)
+{
+    for (s32 i=0; i < self->count; ++i) {
+        void* object = self->entries[i];
+        if (func_0013B500(object,type))
+            return object;
+    }
+    return 0;
+}
+
+struct VisitTable_238 { u8 pad[0x68]; s16 offset; u8 pad2[2]; s32 (*call)(void*); };
+struct VisitObject_238 { u8 pad[0xC]; VisitTable_238* table; };
+struct VisitList_238 { s32 pad; s32 count; VisitObject_238* entries[1]; };
+void func_00238828(VisitList_238* self)
+{
+    for (s32 i = self->count - 1; i >= 0; --i) {
+        VisitObject_238* object = self->entries[i];
+        VisitTable_238* table = object->table;
+        if (table->call((u8*)object+table->offset))
+            break;
+    }
+}

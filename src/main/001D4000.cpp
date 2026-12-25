@@ -432,3 +432,77 @@ void func_001D5178(u32* out)
     D_003899E8 = index;
     *out = D_00345F90[index];
 }
+
+extern void func_0014C0B8(void*,s32,s32);
+extern void func_0014CE20(void*);
+void func_001D6E78(u8* self,s32 mode,s32 value)
+{
+    func_0014C0B8(self,mode,value);
+    if (mode==1 && *(s32*)(self+0x1f0)==value)
+        func_0014CE20(self);
+}
+
+extern s32 D_0046F550;
+extern void func_001D2D90(void*,void*);
+extern void func_001D4C48(s32);
+extern void func_001D2DF8(void*);
+void func_001D4BF8(void* self)
+{
+    u8* state=(u8*)&D_0046F550;
+    func_001D2D90(state,self);
+    func_001D4C48(0);
+    if (*(s32*)(state+0x38)<=0) func_001D2DF8(state);
+}
+
+void func_0023BBE0(void*);
+void func_00137588(s32, s32, s32, void*, f32, f32);
+void func_001309D8(void*);
+void func_001D6D20(char*, s32);
+void func_001D6C40(char* self)
+{
+    func_0023BBE0(self);
+    func_00137588(0, (s32)self, 0, self + 0x214, 0.0f, 1.0f);
+    func_001309D8(self + 0x248);
+    func_001D6D20(self, 0);
+}
+
+extern s32 D_004BC230;
+
+void func_00283BB0(void*,void*,s32,s32);
+void func_00187040(void*);
+void func_001D57B8(u8* self)
+{
+    func_00283BB0(&D_004BC230, *(void**)(self+0xC), 0, -1);
+    if (*(void**)D_004794C4)
+        func_00187040(*(void**)D_004794C4);
+    if (self)
+        *(s32*)(self+0x1C) |= 2;
+}
+
+extern u8 D_00345990[],D_003459F0[];
+struct SelectState_D46 { u8 pad[0x38]; s32 index; u8 pad2[0x1FC-0x3C]; s32 mode; s32 limit; };
+struct SelectEntry_D46 { s32 pad; void* kind; u8 rest[0x1C-8]; };
+s32 func_001D46B0(SelectState_D46* self)
+{
+    if (!func_0021DD30((s32*)self))
+        return 0;
+    s32 index = self->index;
+    if (index <= 0)
+        return 0;
+    SelectEntry_D46* entry = (SelectEntry_D46*)((u8*)self+0x20+index*0x1C);
+    if (self->mode == 1 && index < self->limit)
+        entry = (SelectEntry_D46*)((u8*)self+0x20+self->limit*0x1C);
+    return entry->kind == D_00345990;
+}
+s32 func_001D4738(SelectState_D46* self)
+{
+    if (!func_0021DD30((s32*)self))
+        return 0;
+    s32 index = self->index;
+    if (index <= 0)
+        return 0;
+    SelectEntry_D46* entry = (SelectEntry_D46*)((u8*)self+0x20+index*0x1C);
+    if (self->mode == 1 && index < self->limit)
+        entry = (SelectEntry_D46*)((u8*)self+0x20+self->limit*0x1C);
+    return entry->kind == D_003459F0;
+}

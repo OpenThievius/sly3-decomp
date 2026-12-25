@@ -33,7 +33,7 @@ src/main/0023C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00248000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0024C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0025C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/0027C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/0027C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00280000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00290000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00124000.cpp	-Os -G0 -fno-exceptions -fno-rtti
@@ -68,6 +68,7 @@ src/main/001D0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001E0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001F8000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00220000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/0022C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00224000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00240000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0014C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
@@ -89,7 +90,11 @@ src/main/00120000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00254000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00204000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001E8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0
+src/main/001EC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00214000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00228000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00218000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001D8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/001DC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/001AC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/0028C000.cpp	-Os -G0 -fno-exceptions -fno-rtti

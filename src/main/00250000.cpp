@@ -247,3 +247,82 @@ bool func_002503C8(f32 value, void* self)
     }
     return result;
 }
+
+void func_001F4278(u8*,s32,u8*);
+void func_0025A030(void*,s32);
+void func_00238610(u8*,s32,u8*);
+void func_00252440(u8* self,s32 mode,u8* data)
+{
+    func_001F4278(self,mode,data);
+    switch (mode) {
+    case 6:
+        if (*(u8**)(data + 4) == self) {
+            u8* p = *(u8**)data;
+            if (*(s32*)(p + 0x164) || *(s32*)(p + 0x168))
+                func_0025A030(*(u8**)(self + 0x4C4),(s32)p);
+        }
+        break;
+    case 7:
+        if (*(u8**)(data + 4) == self) {
+            u8* p = *(u8**)(self + 0x4C4);
+            if (*(u8**)data == *(u8**)(p + 0xC))
+                func_0025A030(p,0);
+        }
+        break;
+    }
+    func_00238610(self + 0x29C,mode,data);
+}
+
+void func_0024D9A8(void*,void*);
+void func_00253A28(void*);
+typedef void (*Callback_250)(void*,void*);
+void func_00250B78(u8* self, u8* other)
+{
+    u8* entry = *(u8**)(self + 0x10D0);
+    func_0024D9A8(self, other);
+    *(u8**)(self + 0x10D0) = entry;
+    u8* table = *(u8**)(entry + 0xC);
+    s16 adjustment = *(s16*)(table + 0x168);
+    Callback_250 callback = *(Callback_250*)(table + 0x16C);
+    callback(entry + adjustment, *(u8**)(other + 0x10D0));
+    func_00253A28(self);
+}
+
+void func_00254BB8(void*,void*);
+void func_00254C00(void*,void*);
+void func_00253728(void* self,u32 mask,s32 value,s32 extra,u8* entries)
+{
+    u32 bit = 1;
+    for (s32 i=0; i<26; ++i, bit <<= 1, entries += 0x10)
+    {
+        if (mask & bit)
+        {
+            func_00254BB8(entries,self);
+            *(s32*)(entries+4) = value;
+            *(s32*)(entries+0xC) = extra;
+            func_00254C00(entries,self);
+        }
+    }
+}
+
+void func_00254C00(void*,void*);
+void func_00253878(void*,void*);
+void func_002538C8(u8* self)
+{
+    for (s32 i=0; i < *(s32*)(self+0x4D0); ++i)
+        func_00254C00(self+0x4E0+i*0x20,self);
+    func_00253878(self,self+0xE20);
+    func_00253878(self,self+0xAE0);
+    func_00253878(self,self+0xC80);
+}
+
+void func_00254FE0(void*);
+void func_002539E0(void*,void*);
+void func_00253A28(u8* self)
+{
+    for (s32 i=0; i < *(s32*)(self+0x4D0); ++i)
+        func_00254FE0(self+0x4E0+i*0x20);
+    func_002539E0(self,self+0xE20);
+    func_002539E0(self,self+0xAE0);
+    func_002539E0(self,self+0xC80);
+}

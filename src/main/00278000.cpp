@@ -282,3 +282,38 @@ u8* func_0027AD80(void*, u8* list)
     }
     return result;
 }
+
+void func_00279998(u8*);
+struct ResetTable_00278D68
+{
+    u8 pad[0x48];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*);
+};
+void func_00278D68(u8* self)
+{
+    func_00279998(*(u8**)(self + 0x26C));
+    func_00279998(*(u8**)(self + 0x270));
+    u8* a = *(u8**)(self + 0x26C);
+    ResetTable_00278D68* t = *(ResetTable_00278D68**)(a + 0xC);
+    t->call(a + t->offset);
+    a = *(u8**)(self + 0x270);
+    t = *(ResetTable_00278D68**)(a + 0xC);
+    t->call(a + t->offset);
+    *(s32*)(self + 0x278) = 0;
+    *(s32*)(self + 0x274) = 0;
+    *(s32*)(self + 0x25C) = 0;
+}
+
+typedef long long Quad_00279960 __attribute__((vector_size(16)));
+void func_00279960(s32 self,Quad_00279960 value)
+{
+    s32 count = *(s32*)(self+0x134);
+    if (count < *(s32*)(self+0x130)) {
+        s32 address = count << 4;
+        s32 data = *(s32*)(self+0x138);
+        *(s32*)(self+0x134) = count + 1;
+        *(Quad_00279960*)(address+data) = value;
+    }
+}

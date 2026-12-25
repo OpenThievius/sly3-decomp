@@ -1009,3 +1009,15 @@ u32 func_002B58D8(u8* base)
 {
     return *(u32*)(*(u32*)(base + 0x20) + 0x134);
 }
+
+extern u8 D_00366690[];
+extern void func_002B8840(void*);
+void* func_002B5D18(u8* self)
+{
+    func_002B5AA8(self);
+    *(u8**)(self+0xc)=D_00366690;
+    u8* p=self+0x4e0;
+    for (s32 i=0x2f;i!=-1;--i,p+=0x20) func_002B8840(p);
+    func_002B5958(self+0xfc0);
+    return self;
+}

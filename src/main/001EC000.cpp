@@ -353,3 +353,61 @@ void func_001EDD18(char* self, s32* output)
     output[12] = value;
     output[11] = value;
 }
+
+extern void* func_00150690(s32,s32,s32,s32);
+extern void* func_001ECEC0(void*);
+extern void* func_001D2538(s32*);
+extern s32 func_001EDA28(void*);
+s32 func_001ED9B8(u8* p)
+{
+    if (!*(void**)(p+0x4dfc)) {
+        void* q = func_00150690(0x10,0,0x321,-1);
+        *(void**)(p+0x4df8)=q;
+        func_001ECEC0(q);
+        s32 req[2]; req[0]=0x30; req[1]=0x10;
+        *(void**)(p+0x4dfc)=func_001D2538(req);
+    }
+    return func_001EDA28(*(void**)(p+0x4dfc));
+}
+
+typedef long long Quad_001EE788 __attribute__((vector_size(16)));
+extern u8 D_00474FD0[];
+extern void func_0022EA88(u32,u32,void*,void*,u32,u32,u32);
+Quad_001EE788 func_001EE788(u8* p, u32 arg)
+{
+    Quad_001EE788 out;
+    u32 a=*(u32*)p;
+    if (a) {
+        func_0022EA88(a,arg,D_00474FD0,&out,0,0,0);
+    } else {
+        u8* q=*(u8**)(p+4);
+        if (q) {
+            u8* t=*(u8**)(q+0xc);
+            typedef u8* (*Fn)(u8*);
+            u8* r=((Fn)*(void**)(t+0x124))(q+*(s16*)(t+0x120));
+            out=*(Quad_001EE788*)(r+0x30);
+        } else out=*(Quad_001EE788*)(p+0x10);
+    }
+    return out;
+}
+
+typedef long long Quad_001EE7F8 __attribute__((vector_size(16)));
+extern f32 func_0022DFD8(void*);
+extern void func_0022E330(s32,s32,s32,f32);
+Quad_001EE7F8 func_001EE7F8(u8* p)
+{
+    Quad_001EE7F8 out;
+    if (*(u8**)p) {
+        f32 v=func_0022DFD8(*(u8**)p)*0.5f;
+        func_0022E330(*(s32*)p,(s32)&out,0,v);
+    } else {
+        u8* q=*(u8**)(p+4);
+        if (q) {
+            u8* t=*(u8**)(q+0xc);
+            typedef u8* (*Fn)(u8*);
+            u8* r=((Fn)*(void**)(t+0x124))(q+*(s16*)(t+0x120));
+            out=*(Quad_001EE7F8*)(r+0x30);
+        } else out=*(Quad_001EE7F8*)(p+0x10);
+    }
+    return out;
+}

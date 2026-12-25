@@ -238,3 +238,61 @@ void func_0028B030(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void func_0011AD80(void*, s32);
+extern void func_002896D0(u8*, u8*);
+
+void func_00289770(u8* self, u8* node)
+{
+    func_0011AD80(self + 0x678, (s32)node);
+    *(u8**)(node + 0xC) = self;
+    func_002896D0(self, node);
+}
+
+extern s32 func_0028A470(void*);
+
+u8* func_0028A5A8(u8* self, s32 mode)
+{
+    if (!*(s32*)(self + 0x44))
+        return 0;
+    s32 index = *(s32*)(self + 0x460);
+    u8* entry = self + 0x60 + index * 0x80;
+    if (mode == 1)
+        *(s32*)(entry + 0xC) = func_0028A470(self);
+    return entry;
+}
+
+extern s32 func_001C8F20(s32, s32);
+
+void func_002896D0(u8* self, u8* node)
+{
+    *(s32*)(node + 0x9C) = -1;
+    s32 result = func_001C8F20(*(s32*)node, *(s32*)(self + 0x688));
+    *(s32*)(node + 0x1C) = result;
+    if (result)
+    {
+        if (*(u16*)(node + 0x20) & 0x100)
+            *(s32*)(node + 0x14) = *(s32*)(self + 0x670);
+        if (*(u16*)(node + 0x20) & 0x200)
+            *(s32*)(node + 0x18) = *(s32*)(self + 0x674);
+    }
+    else
+    {
+        if (*(u16*)(node + 0x20) & 0x100)
+            *(u8**)(node + 0x14) = self + 0x470;
+        if (*(u16*)(node + 0x20) & 0x200)
+            *(u8**)(node + 0x18) = self + 0x570;
+    }
+}
+
+extern void func_0028AD48(u8*,u8*,s32);
+
+u8* func_0028AFC0(u8* self,s32 mode)
+{
+    u8* slot=self+0x698+*(s32*)(self+0x694)*0x54;
+    if (mode==1) {
+        while (*(s32*)(slot+0x28))
+            func_0028AD48(self,slot,0);
+    }
+    return slot;
+}

@@ -696,3 +696,177 @@ void func_0027FA70(u8* p,void* arg)
     typedef void(*Fn)(void*,s32,void*,void*,void*,void*);
     (*(Fn*)(t+0x1C))(p+*(s16*)(t+0x18),5,0,0,0,0);
 }
+
+struct Ring_0027E1D8
+{
+    u8 pad0[0xC];
+    u32* cursor;
+};
+
+void func_0027E1D8(void* self, s32 target)
+{
+    Ring_0027E1D8* ring = (Ring_0027E1D8*)self;
+    u32 address = (u32)ring->cursor;
+    s32 index = (address & 0xC) >> 2;
+    u32* cursor = (u32*)address;
+    if (index != target)
+    {
+        do
+        {
+            *cursor++ = 0;
+            index = (index + 1) % 4;
+        } while (index != target);
+    }
+    ring->cursor = cursor;
+}
+
+extern s32 func_0023E178(void*, void*);
+extern s32 func_0013CD00(s32, s32);
+
+s32 func_0027D5A8(void* self, void* other)
+{
+    s32 result = func_0023E178(self, other);
+    u8* current = *(u8**)((u8*)self + 0x1D0);
+    if (current && *(s32*)((u8*)other + 0x38) == *(s32*)(current + 0x38))
+        result = func_0013CD00(result, 1);
+    return result;
+}
+
+void func_0027ECB0(u8* self, s32 value, s32 kind)
+{
+    func_0027ED18(self);
+    if (kind != 0x37)
+    {
+        *(s32*)self = value;
+        u32 packed;
+        func_0027EB50(&packed, kind);
+        __builtin_memcpy(self + 4, &packed, 4);
+    }
+}
+
+extern s32 func_0027E3A8(s32, s32, s32, s32);
+
+void func_0027E420(s32 self, s32 count, s32 size, s32 flags, s32* result, void** cursor)
+{
+    if (!size)
+    {
+        if (cursor)
+            *cursor = 0;
+        if (result)
+            *result = 0;
+    }
+    else
+    {
+        s32 length = func_0027E3A8(self, count, size, flags);
+        if (cursor)
+            *cursor = *(u32**)(self + 0xC);
+        *(u8**)(self + 0xC) += ((length + 3) / 4) * 4;
+        if (result)
+            *result = length;
+    }
+}
+
+extern void func_00174868(void*, s32, s32);
+extern void func_00174708(void*, s32, s32);
+
+void func_0027E660(void* self, u32 count, u32 value, u32 flag)
+{
+    func_0027E1D8(self, 3);
+    u32 header = (flag << 31) | 0x50000000;
+    u32** cursor = (u32**)((u8*)self + 12);
+    u32* position = *cursor;
+    *cursor = position + 1;
+    *position = count | header;
+    func_00174868(self, count, value);
+}
+
+void func_0027E6E0(void* self, u32 count, u32 value, u32 flag)
+{
+    func_0027E1D8(self, 3);
+    u32 header = (flag << 31) | 0x50000000;
+    u32** cursor = (u32**)((u8*)self + 12);
+    u32* position = *cursor;
+    *cursor = position + 1;
+    *position = count | header;
+    func_00174708(self, count, value);
+}
+
+void func_0027E5A8(void* self, s32 count, s32 size, s32 data, u32 flags, u32* output)
+{
+    if (size)
+    {
+        func_0027E1D8(self, 3);
+        s32 length = func_0027E3A8((s32)self, count, size, flags);
+        func_00174708(self, (length + 15) / 16, data);
+        if (output)
+            *output = *(u32*)((u8*)self + 8) - 12;
+    }
+}
+
+extern s32 func_00290438(void*, void*);
+extern s32 func_001190A8(void*);
+extern void func_001193F8(void*, void*);
+extern void func_00119640(void*, void*, void*);
+extern s32 func_001519C8(void*, void*);
+
+void func_0027E918(u8* self, void* other)
+{
+    func_00290438(self, other);
+    *(s32*)(self + 0xD0) = func_001190A8(other);
+    func_001193F8(other, self + 0xE8);
+    func_00119640(other, self + 0xE8, self + 0xD8);
+    func_001519C8(self, other);
+}
+
+extern void func_0028FD70(void*);
+extern void func_001C9118(void*, s32);
+
+void func_0027FAC8(u8* self)
+{
+    func_0028FD70(self);
+    *(s32*)(self + 0x178) = 0x1A8;
+    *(s32*)(self + 0x17C) = -1;
+    func_001C9118(self, 0);
+    s32 value = *(s32*)(self + 0x3C);
+    if (!(value & 1))
+        *(s32*)value |= 2;
+    else
+        *(s32*)(self + 0x3C) = value | 2;
+}
+
+extern void func_0023EDC8(void*, void*);
+extern void func_0023DEF8(void*, void*, void*);
+
+void func_0027C1C0(u8* self, void* other)
+{
+    func_0023EDC8(self, other);
+    func_0023DEF8(self, other, self + 0x358);
+    for (u32 i = 0; i < 4; ++i)
+        func_0023DEF8(self, other, (self + i * 0x60) + 0x194);
+}
+
+extern s32 D_00475480;
+extern s32 func_0017E208(void*, s32, s32, s32, s32, s32*);
+
+s32 func_0027F990()
+{
+    s32 entries[32];
+    s32 result = 0;
+    s32 count = func_0017E208(&D_00475480, 5, 24, 0, 32, entries);
+    for (s32 i = 0; i < count; i++)
+    {
+        s32 entry = entries[i];
+        if (*(s32*)(entry + 0x120))
+            result = entry;
+    }
+    return result;
+}
+
+typedef long long Quad_27F258 __attribute__((vector_size(16)));
+extern Quad_27F258 func_001C9428(void*,void*,Quad_27F258);
+extern void func_0027F298(void*,Quad_27F258);
+void func_0027F258(void* self,Quad_27F258 value)
+{
+    Quad_27F258 result=func_001C9428(0,self,value);
+    func_0027F298(self,result);
+}

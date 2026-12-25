@@ -350,3 +350,119 @@ s32 func_00188A38(u8* self)
     }
     return value >= 2;
 }
+
+void func_00238980(void*);
+void func_0018BB20(void*,s32);
+void func_0018BF48(void*,s32);
+void func_00252FC0(void*,s32);
+void* func_001FC118(void*);
+void func_001FC090(void*,void*);
+void func_0018B780(u8* self)
+{
+    func_00238980(self);
+    func_0018BB20(self,-1);
+    func_0018BF48(self,-1);
+    func_00252FC0(*(void**)(self+0x10),0x40);
+    if (*(s32*)(self+0x74))
+    {
+        void* result = func_001FC118(*(void**)(self+0x10));
+        func_001FC090(result,*(void**)(self+0x10));
+        *(s32*)(self+0x74) = 0;
+    }
+}
+
+struct VirtualTable_189DA0 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00189DA0(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    if (func_001880F0(self)) {
+        local.ptr = &local;
+        VirtualTable_189DA0* table = *(VirtualTable_189DA0**)(self+0xC);
+        table->call(self+table->offset,0x1A,0,1,&local.ptr,0);
+    }
+}
+
+struct PayloadTable_189DF8 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00189DF8(u8* self,s32 first,s32 second)
+{
+    if (func_001880F0(self)) {
+        struct Payload { s32* first; s32* second; } payload;
+        payload.first = &first;
+        payload.second = &second;
+        PayloadTable_189DF8* table = *(PayloadTable_189DF8**)(self+0xC);
+        table->call(self+table->offset,0x14,0,2,&payload,0);
+    }
+}
+
+s32 func_001880F0(void*);
+s32 func_00185FD8(void*);
+void func_001854C8(s32*,s32,void*);
+extern s32 D_0036C700[];
+struct EventTable_188868 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00188868(u8* self,s32 value)
+{
+    s32* ptr = &value;
+    if (func_001880F0(self)) {
+        D_0036C700[2] = value;
+        func_001854C8(D_0036C700,0x2B,self);
+        EventTable_188868* table = *(EventTable_188868**)(self+0xC);
+        table->call(self+table->offset,0x15,0,1,&ptr,0);
+    }
+    if (*(u8**)(self+0x6C) && func_00185FD8(*(u8**)(self+0x6C))) {
+        u8* other = *(u8**)(self+0x6C);
+        EventTable_188868* table = *(EventTable_188868**)(other+0xC);
+        table->call(other+table->offset,0x15,0,1,&ptr,0);
+    }
+}
+
+extern u8 D_00475480[],D_004BC230[],D_0046F770[];
+void func_0018AAB8(char*,char*);
+s32 func_002845B0(void*,void*,s32);
+void func_001871C0(void*);
+s32 func_001880F0(void*);
+void func_001854C8(void*,s32,void*);
+void func_00185A70(void*,s32,s32,s32);
+void func_00185DB0(void*,s32,s32,s32,s32);
+void func_0021E930(void*,s32);
+struct EventInitTable_188928 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00188928(u8* self)
+{
+    func_0018AAB8((char*)D_00475480,0);
+    if (func_002845B0(D_004BC230,self,5)) {
+        func_001871C0(*(void**)(self+0x6C));
+        return;
+    }
+    if (!func_001880F0(self))
+        return;
+    func_001854C8(D_0036C700,0x28,self);
+    func_00185A70(self,5,*(s32*)(self+0x98),*(s32*)(self+0x9C));
+    func_00185DB0(self,5,*(s32*)(self+0xA0),*(s32*)(self+0xA4),*(s32*)(self+0xFC));
+    s32 index = *(s32*)(self+0x4C);
+    if (index != -1 && *(s32*)(self+0x50))
+        func_0021E930(D_0046F770,index);
+    EventInitTable_188928* table = *(EventInitTable_188928**)(self+0xC);
+    table->call(self+table->offset,0x17,0,0,0,0);
+}
+
+s32 func_0025E150();
+s32 func_00186200(s32, s32);
+s32 func_0018ADB0()
+{
+    u8* base = D_00475480;
+    if (*(s32*)(base + 0x4044)) {
+        s32 value = func_0025E150();
+        return func_00186200(*(s32*)(base + 0x4044), value) == 1;
+    }
+    return 0;
+}
+
+s32 func_002852B0(void*);
+s32 func_0018ADB0();
+s32 func_0018AE00()
+{
+    u8* base = D_004BC230;
+    if (func_002852B0(base) && *(s32*)(*(u8**)(base + 0x14) + 0x54))
+        return 1;
+    return func_0018ADB0();
+}

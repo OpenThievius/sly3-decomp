@@ -152,3 +152,33 @@ void func_00216318(u8* self)
     func_0011E598(*(f32*)(self + 0x224), D_00325EA8[1],
                   D_0036BB9C, D_00325EA8, 0);
 }
+
+extern void func_00215388(void*,s32);
+void func_002151E8(u8* self)
+{
+    if (*(s32*)(self+0x1b8)!=1) return;
+    u8* p=*(u8**)(self+0x4f0);
+    if (!p) return;
+    u8* table=*(u8**)p;
+    typedef s32 (*Call)(u8*);
+    s32 result=(*(Call*)(table+0xc))(p+*(s16*)(table+8));
+    func_00215388(self,result);
+}
+
+void func_00215958(u8*);
+void func_002158F0(u8* self, u8* next)
+{
+    u8* old = *(u8**)(self + 0x1A8);
+    if (old == next)
+        return;
+    if (old != 0)
+    {
+        u8* table = *(u8**)(old + 0xC);
+        typedef void (*Call)(u8*);
+        ((Call)*(u32*)(table + 0x1B4))(old + *(s16*)(table + 0x1B0));
+    }
+    *(u8**)(self + 0x1A8) = next;
+    if (next != 0)
+        *(u8**)(next + 0x13C) = self;
+    func_00215958(self);
+}

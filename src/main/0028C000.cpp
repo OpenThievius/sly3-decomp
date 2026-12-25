@@ -105,3 +105,15 @@ void func_0028FC18(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void func_0028E768(void*);
+void func_0028E8A8(u8* self)
+{
+    func_0028E768(self);
+    u8* node=*(u8**)(self+0x54);
+    while (node!=*(u8**)(self+0x60)) {
+        u8* table=*(u8**)(node+0xc);
+        (*(void (**)(void*))(table+0xa4))(node+*(s16*)(table+0xa0));
+        node=*(u8**)(node+0x24);
+    }
+}

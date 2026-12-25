@@ -387,3 +387,128 @@ void func_001FEDA0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+s32 func_001FE950(u8* p, s32 id)
+{
+    s32 n = *(s32*)(p+0xd0);
+    for (s32 i=0; i<n; ++i) {
+        u8* q = (*(u8***)(p+0xd4))[i];
+        if (*(s32*)(q+4)==id) {
+            u8* t = *(u8**)(q+0x18);
+            typedef s32 (*Fn)(u8*);
+            return ((Fn)*(void**)(t+0x24))(q+*(s16*)(t+0x20));
+        }
+    }
+    return 0;
+}
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BE970(u8*,s32);
+void func_001FF098(u8* self)
+{
+    u8* slot=self+0xc;
+    if (slot) {
+        if (*(u8**)slot) {
+            func_00244CA8(*(u8**)slot,0.0f);
+            func_002BE970(slot,0);
+        }
+    }
+    func_0011B028((s32)(*(u8**)self+0x6c),self);
+}
+
+extern void func_0028FD70(void*);
+void func_001FEA08(u8* self)
+{
+    func_0028FD70(self);
+    s32 flags=*(s32*)(self+0x3c);
+    *(s32*)(self+0x110)=1;
+    *(f32*)(self+0x10c)=100.0f;
+    *(s32*)(self+0xd0)=-1;
+    *(s32*)(self+0x114)=0;
+    if ((flags^1)&1) *(s32*)flags |= 2;
+    else *(s32*)(self+0x3c)=flags|2;
+}
+
+extern void func_001FCCE8(void*);
+extern s32 func_001D24D0(void*,s32);
+extern s32 D_00361490;
+extern s32 D_00347EF0;
+void* func_001FD758(u8* self)
+{
+    func_001FCCE8(self);
+    *(s32*)(self+0x18)=(s32)&D_00361490;
+    s32 request[2];
+    request[1]=0x10;
+    request[0]=0x30;
+    *(s32*)(self+0x1c)=func_001D24D0(request,(s32)&D_00347EF0);
+    return self;
+}
+
+void func_00292034(void*, s32, s32);
+void func_001FD2C0(u8* self, f32* value)
+{
+    s32 local[7];
+    func_00292034(local, 0, 0x1C);
+    local[1] = (s32)value[0];
+    local[2] = (s32)value[1];
+    func_001FD250(self, (const Entry_001FD250*)local);
+}
+
+struct __attribute__((packed, aligned(4))) EntryCopy_001FD320
+{
+    u64 first;
+    u64 second;
+    u64 third;
+    u32 fourth;
+};
+struct __attribute__((packed)) Unaligned_001FD320 { u64 value; };
+extern u8 D_003255A8[];
+extern u8 D_003255C8[];
+void func_001FD320(u8* self, u8* p, f32 x)
+{
+    EntryCopy_001FD320 local = *(EntryCopy_001FD320*)D_003255A8;
+    *(Unaligned_001FD320*)((u8*)&local + 4) = *(Unaligned_001FD320*)p;
+    *(f32*)((u8*)&local + 0xC) = x;
+    func_001FD250(self, (const Entry_001FD250*)&local);
+}
+void func_001FD390(u8* self, s32 value, f32 x, f32 y, f32 z, f32 w)
+{
+    EntryCopy_001FD320 local = *(EntryCopy_001FD320*)D_003255C8;
+    *(s32*)((u8*)&local + 4) = value;
+    *(f32*)((u8*)&local + 8) = x;
+    *(f32*)((u8*)&local + 0xC) = y;
+    *(f32*)((u8*)&local + 0x10) = z;
+    *(f32*)((u8*)&local + 0x14) = w;
+    func_001FD250(self, (const Entry_001FD250*)&local);
+}
+
+struct Table_1FC868 {
+    u8 pad0[0x18]; s16 secondOffset; u8 pad1[2]; void (*second)(u8*,s32,s32,s32,void*,s32);
+    u8 pad2[0xF8-0x20]; s16 firstOffset; u8 pad3[2]; void (*first)(u8*);
+};
+void func_001FC868(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    Table_1FC868* table = *(Table_1FC868**)(self + 0xC);
+    table->first(self + table->firstOffset);
+    local.ptr = &local;
+    table = *(Table_1FC868**)(self + 0xC);
+    table->second(self + table->secondOffset,0x11,0,1,&local.ptr,0);
+}
+
+struct Table_1FC768 {
+    u8 pad0[0x18]; s16 secondOffset; u8 pad1[2]; void (*second)(u8*,s32,s32,s32,void*,s32);
+    u8 pad2[0x100-0x20]; s16 firstOffset; u8 pad3[2]; void (*first)(u8*);
+};
+s32 func_001FC768(u8* self,s32 value)
+{
+    struct Local { s32 value; void* ptr; } local;
+    local.value = value;
+    Table_1FC768* table = *(Table_1FC768**)(self + 0xC);
+    table->first(self + table->firstOffset);
+    local.ptr = &local;
+    table = *(Table_1FC768**)(self + 0xC);
+    table->second(self + table->secondOffset,0x12,0,1,&local.ptr,0);
+    return 1;
+}

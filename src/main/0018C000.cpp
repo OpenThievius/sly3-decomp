@@ -186,3 +186,81 @@ void func_0018CDA0(Ctx_18CDA0* self, u32 a1, f32 f) { func_0018C878((u8*)self, 0
 u8* func_0018D138(u8* a) { *(s32*)(a+0x4C) = -1; return a; }
 
 void func_0018FF30(u8* p,s32 key) { for(s32 i=0;i<*(s32*)(p+0x38);++i) { u8* a=*(u8**)(p+0x40)+i*0x28; u8* b=*(u8**)(p+0x3C)+i*0x14; if(*(s32*)a==key) { *(s32*)(a+0x1C)=0; *(s32*)(a+0x10)=0; *(s32*)(b+8)=0; } } }
+
+void func_0018CB68(u8* self,f32 x,f32 y,f32 z)
+{
+    func_0018C878(self,1,2);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(f32*)p=x;
+    *(f32*)(p+4)=y;
+    *(f32*)(p+8)=z;
+}
+
+void func_0018CBD0(u8* self,s32 x,s32 y,s64 z)
+{
+    func_0018C878(self,1,5);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(s32*)p=x;
+    *(s32*)(p+4)=y;
+    *(s64*)(p+8)=z;
+}
+
+void func_0018CE18(u8* self,s32 x,s32 y)
+{
+    func_0018C878(self,0,3);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+8;
+    *(u64*)p=((u64)(s64)y<<16)|(u64)(s64)x;
+}
+
+void func_0018CE78(u8* self,s32 x,s32 y,s32 z)
+{
+    func_0018C878(self,0,5);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+8;
+    *(u64*)p=(u64)(s64)x | ((u64)(s64)y<<16) | ((u64)(s64)z<<32);
+}
+
+void func_0018CEE8(u8* self,s32 x,s32 y,s32 z,s32 w)
+{
+    func_0018C878(self,0,4);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+8;
+    *(u64*)p=(u64)(s64)x | ((u64)(s64)y<<16) |
+        ((u64)(s64)z<<32) | ((u64)(s64)w<<56);
+}
+
+void func_0018CB10(u8* self,s32 x,s32 y)
+{
+    func_0018C878(self,1,3);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(s32*)p=x;
+    *(s32*)(p+4)=y;
+}
+
+void func_0018CCC0(u8* self,s64 x,s64 y)
+{
+    func_0018C878(self,1,14);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+16;
+    *(s64*)p=y;
+    *(s64*)(p+8)=x;
+}
+
+extern void func_0018CA08(char*,s32,s32,s32);
+void func_0018C798(char* self)
+{
+    if (*(s32*)(self+0x1c)) {
+        char* table=*(char**)(self+0x18);
+        typedef void (*Call)(char*,s32);
+        (*(Call*)(table+0xc))(self+*(s16*)(table+8),1);
+    } else {
+        func_0018CA08(self,0,1,14);
+        char* table=*(char**)(self+0x18);
+        typedef void (*Call)(char*,s32);
+        (*(Call*)(table+0xc))(self+*(s16*)(table+8),1);
+    }
+}

@@ -201,3 +201,44 @@ void func_002852C0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void func_00262B60(void*,s32,s32*);
+void func_002876E8(char* self)
+{
+    if (*(s32*)(self+0x190)!=1) return;
+    s32 mode=-1;
+    char* state=*(char**)(self+0x1ac);
+    if (state && *(s32*)(state+0x11c4)==4) mode=0x3c6;
+    s32 handle=*(s32*)(self+0x2c8);
+    if (handle) func_00262B60((void*)handle,mode,(s32*)(self+0x2d0));
+}
+
+void func_001F4278(u8*,s32,u8*);
+void func_00153738();
+struct Table_285980 { u8 pad[0x270]; s16 offset; u8 padding[2]; void (*call)(u8*, s32); };
+void func_00285980(u8* self, s32 mode, u8* data)
+{
+    func_001F4278(self,mode,data);
+    if (mode == 0xC && *(s32*)data == *(s32*)(self + 0x2E4))
+    {
+        Table_285980* t = *(Table_285980**)(self + 0xC);
+        t->call(self + t->offset, *(s32*)(data + 8));
+    }
+}
+
+void func_001F3BF8(void*);
+void* func_0017E1B8(void*,s32,s32,void*);
+void func_0023AAE8(void*,void*,s32,s32,void*);
+void func_0013BD00(void*,void*);
+void func_002855B8(u8* self)
+{
+    func_001F3BF8(self);
+    *(u8**)(*(u8**)(self+0x204)+0x164) = self;
+    func_0023ED58(self,D_00317560);
+    void* result = func_0017E1B8(&D_00475480,4,0x27D,self);
+    *(void**)(self+0x2D8) = result;
+    if (result)
+        func_0023AAE8(result,self,-1,0,self+0x2DC);
+    if (*(void**)(self+0x2E4))
+        func_0013BD00(*(void**)(self+0x2E4),self);
+}

@@ -399,3 +399,14 @@ void func_00283500(f32 value, u8* self)
     *(f32*)(self + 0xA0) = value;
     *(f32*)(self + 0x84) = func_0011EE68(value * 0.001f, D_00341FF0);
 }
+
+void func_00281250(char* self)
+{
+    char* node=*(char**)(self+0x110);
+    while (node) {
+        char* table=*(char**)(*(char**)node+0xc);
+        typedef void (*Call)(char*,char*);
+        (*(Call*)(table+0x25c))(*(char**)node+*(s16*)(table+0x258),node);
+        node=*(char**)(node+8);
+    }
+}
