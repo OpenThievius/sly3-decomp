@@ -366,3 +366,18 @@ void func_00226500(u8* self, s32 mode, u8* data)
             *(s32*)(self + 0x64) = 1;
     }
 }
+
+extern s32 func_0017E1B8(s32*,s32,s32,s32);
+extern s32 func_001FBEC0(u8*);
+s32 func_00226770(u8* self,s32 key)
+{
+    s32 result;
+    if (key == -1)
+        result = 0;
+    else {
+        result = func_0017E1B8(&D_00475480,4,key,*(s32*)(self+0x1C));
+        if (result && func_0013B500(result,8))
+            result = func_001FBEC0((u8*)result);
+    }
+    return result;
+}
