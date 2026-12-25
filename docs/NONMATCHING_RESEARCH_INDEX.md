@@ -7,7 +7,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 ## Draft #22 retained candidates
 
 These candidates remain unlinked and do not count toward progress. The
-word distances use the flags of `src/main/0027C000.cpp`.
+word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
@@ -20,6 +20,7 @@ word distances use the flags of `src/main/0027C000.cpp`.
 | [`func_002239B8`](../nonmatching/func_002239B8.cpp) | Allocates the state array. Size and alignment constants use different registers: 4 of 19 words differ. |
 | [`func_00222CD8`](../nonmatching/func_00222CD8.cpp) | Resets the state fields and calls the linked object. Two stores around the object load trade places: 2 of 24 words differ. |
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
+| [`func_00231948`](../nonmatching/func_00231948.cpp) | Allocation and constructor calls match; request constants and argument moves are scheduled differently: 5 of 21 words differ. |
 
 ## Draft #16 retained candidates
 
