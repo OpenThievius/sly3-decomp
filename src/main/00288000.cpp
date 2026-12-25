@@ -261,3 +261,26 @@ u8* func_0028A5A8(u8* self, s32 mode)
         *(s32*)(entry + 0xC) = func_0028A470(self);
     return entry;
 }
+
+extern s32 func_001C8F20(s32, s32);
+
+void func_002896D0(u8* self, u8* node)
+{
+    *(s32*)(node + 0x9C) = -1;
+    s32 result = func_001C8F20(*(s32*)node, *(s32*)(self + 0x688));
+    *(s32*)(node + 0x1C) = result;
+    if (result)
+    {
+        if (*(u16*)(node + 0x20) & 0x100)
+            *(s32*)(node + 0x14) = *(s32*)(self + 0x670);
+        if (*(u16*)(node + 0x20) & 0x200)
+            *(s32*)(node + 0x18) = *(s32*)(self + 0x674);
+    }
+    else
+    {
+        if (*(u16*)(node + 0x20) & 0x100)
+            *(u8**)(node + 0x14) = self + 0x470;
+        if (*(u16*)(node + 0x20) & 0x200)
+            *(u8**)(node + 0x18) = self + 0x570;
+    }
+}
