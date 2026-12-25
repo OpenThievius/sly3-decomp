@@ -361,3 +361,21 @@ s32 func_001EB750(f32 value)
     if (value < -0.01f) return 1;
     return 2;
 }
+
+extern void func_0024E2B8(u8*);
+extern void func_001B88E0(u8*);
+extern void func_001B5910(u8*);
+extern void func_001C2870(u8*);
+extern void func_0013A9E0(u8*);
+void func_001EA2F8(u8* self)
+{
+    func_0024E2B8(self);
+    s32 mode=*(s32*)(self+0x1470);
+    switch (mode)
+    {
+        case 4: func_001B88E0(self+0x320); break;
+        case 5: func_001B5910(self+0x500); break;
+        case 6: func_001C2870(self+0xe40); break;
+        case 7: func_0013A9E0(self+0x10d0); break;
+    }
+}
