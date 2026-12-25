@@ -3136,12 +3136,14 @@ func_00235DE0	func_00236448	match
 func_00235E60	func_002364C8	match
 func_00235F40	func_002365A8	match
 func_00235F68	func_002365D0	match
+func_00235FF8	func_00236660	match
 func_00236298	func_00236900	match
 func_00236D58	func_002373C0	match
 func_00236E90	func_002374F8	match
 func_00237120	func_00237788	match
 func_00237150	func_002377B8	match
 func_00237158	func_002377C0	match
+func_00237220	func_00237888	match
 func_00237348	func_002379B0	match
 func_002374F8	func_00237B60	match
 func_00237760	func_00237DC8	match
