@@ -465,3 +465,16 @@ void func_001D6C40(char* self)
     func_001309D8(self + 0x248);
     func_001D6D20(self, 0);
 }
+
+extern s32 D_004BC230;
+
+void func_00283BB0(void*,void*,s32,s32);
+void func_00187040(void*);
+void func_001D57B8(u8* self)
+{
+    func_00283BB0(&D_004BC230, *(void**)(self+0xC), 0, -1);
+    if (*(void**)D_004794C4)
+        func_00187040(*(void**)D_004794C4);
+    if (self)
+        *(s32*)(self+0x1C) |= 2;
+}

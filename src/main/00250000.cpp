@@ -272,3 +272,18 @@ void func_00252440(u8* self,s32 mode,u8* data)
     }
     func_00238610(self + 0x29C,mode,data);
 }
+
+void func_0024D9A8(void*,void*);
+void func_00253A28(void*);
+typedef void (*Callback_250)(void*,void*);
+void func_00250B78(u8* self, u8* other)
+{
+    u8* entry = *(u8**)(self + 0x10D0);
+    func_0024D9A8(self, other);
+    *(u8**)(self + 0x10D0) = entry;
+    u8* table = *(u8**)(entry + 0xC);
+    s16 adjustment = *(s16*)(table + 0x168);
+    Callback_250 callback = *(Callback_250*)(table + 0x16C);
+    callback(entry + adjustment, *(u8**)(other + 0x10D0));
+    func_00253A28(self);
+}

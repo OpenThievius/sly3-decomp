@@ -70,6 +70,8 @@ word distances use each destination source window’s flags.
 | [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Calls and registry operations match; GCC loads the global address high word in the initial branch delay slot, while retail leaves a nop and branches to the later load. Two instructions differ. |
 | [`func_001F7FB0`](../nonmatching/func_001F7FB0.cpp) | All initialization values match; GCC schedules the 0.75 load earlier and the 0.6 stores together. Retail loads 0.75 last and interleaves the stores. |
 
+| [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future

@@ -248,3 +248,18 @@ void func_002614B0(u8* self)
         func_00261070(self,value);
     }
 }
+
+void func_00266F20(void*);
+void func_00263080(void*,s32);
+typedef void (*Callback_262)(void*,s32);
+void func_00262188(u8* self,s32 value)
+{
+    func_00266F20(*(void**)(self+0x74));
+    u8* table = *(u8**)(self+0xC);
+    s16 adjustment = *(s16*)(table+0xB8);
+    Callback_262 callback = *(Callback_262*)(table+0xBC);
+    callback(self+adjustment,1);
+    if (*(void**)(self+0x9C))
+        func_00263080(self,0);
+    *(s32*)(self+0x6C) = value;
+}
