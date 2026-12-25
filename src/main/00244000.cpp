@@ -339,3 +339,98 @@ void func_00244A10(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void func_00245370(void*);
+extern void func_002453D8(void*);
+
+void func_00245320(void* ptr, s32 mask, s32 bits)
+{
+    u8* p = (u8*)ptr;
+    mask &= 0xffff;
+    bits &= 0xffff;
+    u16 old = *(u16*)(p+0x5c);
+    u16 value = (old & ~mask) | (bits & mask);
+    *(u16*)(p+0x5c) = value;
+    if (value) func_00245370(p);
+    else func_002453D8(p);
+}
+
+extern u8 D_0047503C[];
+extern s32 func_0011B0C0(u8*, s32);
+extern void func_0011AF60(void*, void*);
+extern void func_0011B028(void*, void*);
+
+struct Callbacks_00245370
+{
+    u8 pad[8];
+    s16 removeOffset;
+    u8 padA[2];
+    void (*remove)(u8*);
+    s16 addOffset;
+    u8 pad12[2];
+    void (*add)(u8*);
+};
+
+void func_00245370(void* ptr)
+{
+    u8* p = (u8*)ptr;
+    if (!func_0011B0C0(D_0047503C, (s32)p)) {
+        Callbacks_00245370* t = *(Callbacks_00245370**)(p+0xc);
+        t->remove(p + t->removeOffset);
+        func_0011AF60(D_0047503C, p);
+    }
+}
+
+void func_002453D8(void* ptr)
+{
+    u8* p = (u8*)ptr;
+    if (func_0011B0C0(D_0047503C, (s32)p)) {
+        func_0011B028(D_0047503C, p);
+        Callbacks_00245370* t = *(Callbacks_00245370**)(p+0xc);
+        t->add(p + t->addOffset);
+    }
+}
+
+extern void func_00245998(void);
+extern void func_00291148(s32, s32, s32);
+extern void func_00244C70(void*);
+struct Table_00245E78 { u8 pad[8]; s16 off; u8 pad2[2]; void (*fn)(u8*); };
+
+void func_00245E78(u8* p)
+{
+    if (*(u16*)(p+0x5c) & 0x400) {
+        Table_00245E78* t = *(Table_00245E78**)(p+0xc);
+        t->fn(p+t->off);
+        func_00291148(*(s32*)(p+0x44), (s32)func_00245998, (s32)p);
+        func_00245320(p, 0x400, 0);
+    }
+}
+
+void func_00245EE0(u8* p, s32 b)
+{
+    typedef s32 (*Fn)(u8*);
+    if (!b) {
+        u8* t = *(u8**)(p+0xc);
+        ((Fn)*(void**)(t+0x3c))(p+*(s16*)(t+0x38));
+    } else {
+        u8* t = *(u8**)(p+0xc);
+        s32 mask = 0x1ff;
+        s32 v = ((Fn)*(void**)(t+0x44))(p+*(s16*)(t+0x40));
+        if (v != 2) mask = 0x3ff;
+        func_00245320(p, mask, 8);
+    }
+}
+
+void func_00246AC8(void* ptr, s64 value)
+{
+    u8* p = (u8*)(s32)value;
+    if (ptr) {
+        *(u16*)(p+0x5e) = 0;
+        func_00244C70(p);
+    } else {
+        func_00245320(p, 0x1000, 0x1000);
+    }
+    u8* t = *(u8**)(p+0xc);
+    typedef void (*Fn)(u8*);
+    ((Fn)*(void**)(t+0x14))(p+*(s16*)(t+0x10));
+}
