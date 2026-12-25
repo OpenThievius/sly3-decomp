@@ -672,3 +672,14 @@ s32 func_00239B20(u8* self,u32 mask,s32 row,s32 col)
     }
     return result;
 }
+
+void func_002371C8(u8*, u8*);
+void func_00238060(u8* self)
+{
+    u8* node = *(u8**)(self + 0x50);
+    while (node < *(u8**)(self + 0x54)) {
+        func_002371C8(*(u8**)node, node + 4);
+        node += 12;
+    }
+    *(u8**)(self + 0x54) = *(u8**)(self + 0x50);
+}

@@ -432,3 +432,16 @@ u32 func_00254F80(u32* p)
         return 0;
     }
 }
+
+void* func_001D2470(void*);
+void func_00257F50(u8* self)
+{
+    if (*(u32*)(self + 0x17C4))
+        return;
+    s32 size[2];
+    size[0] = 24;
+    size[1] = 16;
+    *(s32**)(self + 0x17C4) = (s32*)func_001D2470(size);
+    for (s32 i = 0; i < 6; ++i)
+        (*(s32**)(self + 0x17C4))[i] = -1;
+}
