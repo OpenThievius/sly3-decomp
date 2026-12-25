@@ -719,3 +719,27 @@ void func_0027E1D8(void* self, s32 target)
     }
     ring->cursor = cursor;
 }
+
+extern s32 func_0023E178(void*, void*);
+extern s32 func_0013CD00(s32, s32);
+
+s32 func_0027D5A8(void* self, void* other)
+{
+    s32 result = func_0023E178(self, other);
+    u8* current = *(u8**)((u8*)self + 0x1D0);
+    if (current && *(s32*)((u8*)other + 0x38) == *(s32*)(current + 0x38))
+        result = func_0013CD00(result, 1);
+    return result;
+}
+
+void func_0027ECB0(u8* self, s32 value, s32 kind)
+{
+    func_0027ED18(self);
+    if (kind != 0x37)
+    {
+        *(s32*)self = value;
+        u32 packed;
+        func_0027EB50(&packed, kind);
+        __builtin_memcpy(self + 4, &packed, 4);
+    }
+}
