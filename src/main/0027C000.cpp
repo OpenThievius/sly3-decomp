@@ -844,3 +844,20 @@ void func_0027C1C0(u8* self, void* other)
     for (u32 i = 0; i < 4; ++i)
         func_0023DEF8(self, other, (self + i * 0x60) + 0x194);
 }
+
+extern s32 D_00475480;
+extern s32 func_0017E208(void*, s32, s32, s32, s32, s32*);
+
+s32 func_0027F990()
+{
+    s32 entries[32];
+    s32 result = 0;
+    s32 count = func_0017E208(&D_00475480, 5, 24, 0, 32, entries);
+    for (s32 i = 0; i < count; i++)
+    {
+        s32 entry = entries[i];
+        if (*(s32*)(entry + 0x120))
+            result = entry;
+    }
+    return result;
+}

@@ -305,3 +305,65 @@ void func_00237220(u8* self, s32 index)
         func_00237168(self);
     }
 }
+
+extern s32 func_001D2898(s32, s32, s32);
+extern void func_002BF1F0(s32, s32);
+
+void func_002371C8(u8* self, u8* other)
+{
+    u8* node = *(u8**)(self + 0x38);
+    while (node)
+    {
+        func_001D2898(*(s32*)(node + 8), (s32)other, 8);
+        node = *(u8**)(node + 0x10);
+    }
+    s32 state;
+    func_002BF1F0((s32)&state, 2);
+}
+
+extern s32 D_0036C328;
+extern void func_002371C8(u8*, u8*);
+
+struct __attribute__((packed)) QueueValue
+{
+    u64 value;
+};
+
+void func_00237168(u8* self)
+{
+    u8* queue = (u8*)D_0036C328;
+    if (queue)
+    {
+        u32 cursor = *(u32*)(queue + 0x54);
+        if (cursor < *(u32*)(queue + 0x58))
+        {
+            *(u32*)(queue + 0x54) = cursor + 12;
+            *(u8**)cursor = self;
+            *(QueueValue*)(cursor + 4) = *(QueueValue*)(self + 0x24);
+        }
+    }
+    else
+    {
+        func_002371C8(self, self + 0x24);
+    }
+}
+
+extern s32 D_00479DA4;
+extern void func_0011AD60(void*, s32);
+extern void func_0011ADA8(void*, s32);
+extern void func_0011AD80(void*, s32);
+
+void func_00236FE0(u8* self, u8* values)
+{
+    *(u32*)(self + 0x14) = *(u32*)values;
+    *(u32*)(self + 0x18) = *(u32*)(values + 4);
+    *(u32*)(self + 0x20) = *(u16*)(values + 8);
+    *(u32*)(self + 0x1C) = *(u16*)(values + 10);
+    func_0011AD60(self + 0x38, 16);
+    if (!*(u32*)(self + 0x34))
+    {
+        func_0011ADA8(&D_00479DA4, (s32)self);
+        return;
+    }
+    func_0011AD80(&D_00479DA4, (s32)self);
+}
