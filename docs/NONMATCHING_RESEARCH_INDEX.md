@@ -21,6 +21,8 @@ word distances use each destination source window’s flags.
 | [`func_00222CD8`](../nonmatching/func_00222CD8.cpp) | Resets the state fields and calls the linked object. Two stores around the object load trade places: 2 of 24 words differ. |
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
 | [`func_00231948`](../nonmatching/func_00231948.cpp) | Allocation and constructor calls match; request constants and argument moves are scheduled differently: 5 of 21 words differ. |
+| [`func_0026D1E8`](../nonmatching/func_0026D1E8.cpp) | Vector copy matches; retail has a nop before the scalar addition, shifting the branch and return. |
+| [`func_0022F5B0`](../nonmatching/func_0022F5B0.cpp) | Float lookup matches operations; GCC schedules the zero return and branch differently. |
 
 ## Draft #16 retained candidates
 
@@ -280,7 +282,7 @@ into `src/`.
 - `func_002239B8` — No additional research note recorded.
 - `func_00226B78` — No additional research note recorded.
 - `func_0022D4E8` — No additional research note recorded.
-- `func_0022F5B0` — No additional research note recorded.
+- `func_0022F5B0` — Near miss: indexed float lookup and call match; zero return and branch scheduling differ.
 - `func_0023B650` — Null checks and conditional return scheduling differ from retail.
 - `func_0023E130` — Unlinked attempt. Loop and early-return layout differ.
 - `func_0023FCD8` — Near miss after three forms. For each record of stride 0xD0, replaces bit 16 in the 64-bit flags word at +0x18 with the low bit of `value`. The 64-bit expression compiles, but GCC hoists mask work and pointer-steps through the records; retail recomputes the scaled address and mask inside the loop.
