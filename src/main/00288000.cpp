@@ -284,3 +284,15 @@ void func_002896D0(u8* self, u8* node)
             *(u8**)(node + 0x18) = self + 0x570;
     }
 }
+
+extern void func_0028AD48(u8*,u8*,s32);
+
+u8* func_0028AFC0(u8* self,s32 mode)
+{
+    u8* slot=self+0x698+*(s32*)(self+0x694)*0x54;
+    if (mode==1) {
+        while (*(s32*)(slot+0x28))
+            func_0028AD48(self,slot,0);
+    }
+    return slot;
+}

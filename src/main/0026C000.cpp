@@ -362,3 +362,16 @@ extern void func_0023D338(void*); extern void func_0011D048(void*,void*,void*);
 void func_0026CC78(u8* p) { func_0023D338(p); u8* t=*(u8**)(p+0xC); s32 delta=*(s16*)(t+288); void* (*fn)(void*)=*(void*(**)(void*))(t+292); void* result=fn(p+delta); func_0011D048(result,p+0x1DC,p+0x1E0); }
 
 bool func_0026DE50(void* p) { return 0.0f < *(f32*)((u8*)p + 0x1A0); }
+
+s32 func_0026CBE8(s32 self,s32 key)
+{
+    while (self) {
+        s32 node=*(s32*)self;
+        while (node) {
+            if (*(s32*)(node+0x48)==key) return 1;
+            node=*(s32*)(node+0xAC);
+        }
+        self=*(s32*)(self+4);
+    }
+    return 0;
+}
