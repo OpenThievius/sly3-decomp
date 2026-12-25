@@ -28,6 +28,8 @@ word distances use each destination source window’s flags.
 
 | [`func_00155328`](../nonmatching/func_00155328.cpp) | Selected float inputs and offset match in intent; scheduling differs in 8 of 22 words on both versions. |
 
+| [`func_0023B920`](../nonmatching/func_0023B920.cpp) | Clears the state flag and conditionally calls the update helper. GCC loads the flag byte into v1 and tests it directly; retail uses v0 and extends it before the low bit test. The branch and return offsets differ. No barrier was added. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future
