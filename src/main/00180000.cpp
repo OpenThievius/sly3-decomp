@@ -443,3 +443,17 @@ void func_001818C8(u8* self, s32 value)
         break;
     }
 }
+
+void func_0018CA08(char*,s32,s32,s32);
+void func_0018CCC0(u8*,s64,s64);
+void func_0018C798(char*);
+void func_001748B8(void*);
+void func_00174550(void*,u32*,u32*);
+void func_00182E68(u8* self,u32* first,u32* second)
+{
+    func_0018CA08((char*)self,0,1,14);
+    func_0018CCC0(self,0x61,0);
+    func_0018C798((char*)self);
+    func_001748B8(self);
+    func_00174550(self,first,second);
+}
