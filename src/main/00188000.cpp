@@ -382,3 +382,15 @@ void func_00189DA0(u8* self,s32 value)
         table->call(self+table->offset,0x1A,0,1,&local.ptr,0);
     }
 }
+
+struct PayloadTable_189DF8 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*,s32,s32,s32,void*,s32); };
+void func_00189DF8(u8* self,s32 first,s32 second)
+{
+    if (func_001880F0(self)) {
+        struct Payload { s32* first; s32* second; } payload;
+        payload.first = &first;
+        payload.second = &second;
+        PayloadTable_189DF8* table = *(PayloadTable_189DF8**)(self+0xC);
+        table->call(self+table->offset,0x14,0,2,&payload,0);
+    }
+}
