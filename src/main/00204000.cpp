@@ -137,3 +137,18 @@ void func_00205198(u8* self)
     }
     *(u32*)(self+0x3f0)=0;
 }
+
+void func_001F4278(u8*,s32,u8*);
+void func_00207FA0(u8* self, s32 mode, u8* data)
+{
+    func_001F4278(self,mode,data);
+    switch (mode) {
+    case 6:
+        if (*(u8**)(data + 4) == self) *(s32*)(self + 0x414) = *(s32*)data;
+        break;
+    case 7:
+        if (*(u8**)(data + 4) == self && *(s32*)data == *(s32*)(self + 0x414))
+            *(s32*)(self + 0x414) = 0;
+        break;
+    }
+}

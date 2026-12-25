@@ -298,3 +298,21 @@ void func_0024E8E8(u8* self,Quad_24E8E8 value)
     f32 result=func_001205C8(value);
     func_0024E878(self,result);
 }
+
+void func_0013BEC0(u8*,s32,u8*);
+void func_0024BF20(void*);
+void func_0024C118(void*);
+void func_0024D5C0(u8* self,s32 mode,u8* data)
+{
+    func_0013BEC0(self,mode,data);
+    if (mode == 0x18) {
+        s32 node = func_001F4AD0(&D_00475480,0);
+        if (node && func_0013B500(node,0x33)) {
+            void* p = *(void**)(node + 0xF90);
+            if (p) {
+                func_0024BF20(p);
+                func_0024C118(*(void**)(node + 0xF90));
+            }
+        }
+    }
+}
