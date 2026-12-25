@@ -329,3 +329,18 @@ void func_0025EA08(void*,u8* next,u8** slot)
         ((Callback_25EA)*(u32*)(table+0x1C4))(next+*(s16*)(table+0x1C0));
     }
 }
+
+struct RegistryList_25F398 { u8 pad[0x74]; s32 count; u8* entries[1]; };
+struct RegistryObject_25F398 { u8 pad[0xF90]; RegistryList_25F398* list; };
+struct RegistryEntry_25F398 { u8 pad[0xE8]; s32 id; };
+void func_0025F398(void* self,s32 index)
+{
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480,0);
+    if (!object || !func_0013B500(object,0x33))
+        return;
+    RegistryList_25F398* list = ((RegistryObject_25F398*)object)->list;
+    if (!list || index >= list->count)
+        return;
+    RegistryEntry_25F398* entry = (RegistryEntry_25F398*)list->entries[index];
+    func_00271730((s32)self,func_00150630(&D_00475480,entry->id));
+}
