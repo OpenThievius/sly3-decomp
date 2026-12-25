@@ -3534,6 +3534,7 @@ func_00250820	func_00250E88	match
 func_00250B58	func_002511C0	match
 func_00250D58	func_002513C0	match
 func_00252408	func_00252A70	match
+func_00252440	func_00252AA8	match
 func_00252A78	func_002530E0	match	rodata
 func_00252D80	func_002533E8	match
 func_00252DE0	func_00253448	match
