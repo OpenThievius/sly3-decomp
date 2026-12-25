@@ -375,3 +375,14 @@ s32 func_0026CBE8(s32 self,s32 key)
     }
     return 0;
 }
+
+void func_0028FD70(u8*);
+void func_001C9118(u8*, s32);
+void func_0026F970(u8* self)
+{
+    func_0028FD70(self);
+    *(u32*)(self + 0xD8) = 0x0200017E;
+    *(f32*)(self + 0xDC) = 25.0f;
+    *(s32*)(self + 0xE4) = -1;
+    func_001C9118(self, 1);
+}

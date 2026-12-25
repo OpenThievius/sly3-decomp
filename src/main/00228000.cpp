@@ -137,3 +137,29 @@ void func_0022B718(u8* self)
         *(u32*)(self+0x64)=0;
     }
 }
+
+void func_00137B00(u8*);
+void func_00156690(u8*);
+struct CallbackTable_0022B678
+{
+    u8 pad[0x10];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*);
+};
+void func_0022B678(u8* self)
+{
+    if (*(u8**)(self + 0x54) != 0)
+    {
+        func_00137B00(*(u8**)(self + 0x54));
+        u8* p = *(u8**)(self + 0x54);
+        CallbackTable_0022B678* t = *(CallbackTable_0022B678**)(p + 0xC);
+        t->call(p + t->offset);
+        *(u32*)(self + 0x54) = 0;
+    }
+    if (*(u8**)(self + 0x5C) != 0)
+    {
+        func_00156690(*(u8**)(self + 0x5C));
+        *(u32*)(self + 0x5C) = 0;
+    }
+}
