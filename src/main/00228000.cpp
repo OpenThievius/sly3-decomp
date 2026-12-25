@@ -112,3 +112,12 @@ void func_0022B770(void* self)
         *(s32*)(bytes + 0x6c) = 0;
     }
 }
+
+extern void func_0022B580(char*,s32,s32,s32);
+void func_0022B828(char* self)
+{
+    while (*(s32*)(self+0x98)) {
+        char* p=self+0x90+*(s32*)(self+0x98)*12;
+        func_0022B580(self,*(s32*)p,*(s32*)(p+4),*(s32*)(p+8));
+    }
+}

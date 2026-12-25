@@ -80,3 +80,13 @@ s32 func_00267270(u8* p)
     }
     return 0;
 }
+
+extern void* func_00265D68(char*);
+float func_00265DE0(char* self,unsigned short index)
+{
+    void* entry;
+    if (index<256)
+        entry=*(void**)(*(char**)(self+0x14)+index*4);
+    else entry=func_00265D68(self);
+    return entry ? *(float*)((char*)entry+4) : *(float*)(self+0x18);
+}
