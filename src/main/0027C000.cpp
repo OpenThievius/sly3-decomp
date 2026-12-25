@@ -833,3 +833,14 @@ void func_0027FAC8(u8* self)
     else
         *(s32*)(self + 0x3C) = value | 2;
 }
+
+extern void func_0023EDC8(void*, void*);
+extern void func_0023DEF8(void*, void*, void*);
+
+void func_0027C1C0(u8* self, void* other)
+{
+    func_0023EDC8(self, other);
+    func_0023DEF8(self, other, self + 0x358);
+    for (u32 i = 0; i < 4; ++i)
+        func_0023DEF8(self, other, (self + i * 0x60) + 0x194);
+}
