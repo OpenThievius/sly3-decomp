@@ -175,3 +175,14 @@ void func_0019DDF8(f32 value, void* object)
 {
     *(f32*)((u8*)object + 0x3F4) = value * 5.0f;
 }
+
+extern void func_0019B420(void*);
+extern void func_0011AF38(void*,s32);
+void func_0019E260(u8* self)
+{
+    func_0019B420(self);
+    s32 flags=*(s32*)(self+0x3c);
+    if (!(flags&1)) *(s32*)flags |= 8;
+    else *(s32*)(self+0x3c)=flags|8;
+    func_0011AF38(self+0x2b8,0x60);
+}
