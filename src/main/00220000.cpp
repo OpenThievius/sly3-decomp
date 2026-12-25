@@ -411,3 +411,45 @@ void func_00222FF0(u8* self, s32 value, s32 arg, s32 state)
     typedef void (*Call)(u8*,s32);
     (*(Call*)(table+0x54))(self+*(s16*)(table+0x50),arg);
 }
+
+extern s32 func_0021DD30(u8*);
+extern void func_0021DE60(u8*);
+extern void func_00165548(u8*,s32,f32);
+extern void func_001A9420(u8*,s32,void*);
+extern u8 D_0036BB98[];
+
+void func_00222DC8(u8* self)
+{
+    if (func_0021DD30(self)) {
+        func_00165548(D_0036BB98,9,1.0f);
+        func_001A9420((u8*)&D_00475480,-1,0);
+        func_0021DE60(self);
+        u8* q=*(u8**)(self+0x34);
+        u8* table=*(u8**)(q+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table+0x1b4))(q+*(s16*)(table+0x1b0));
+        *(u32*)(self+0x34)=0;
+    }
+}
+
+extern void func_0021DDC0(u8*);
+extern void func_001A93C8(u8*,s32,void*);
+extern s32 D_0046FD30;
+
+void func_00222D38(u8* self)
+{
+    func_0021DDC0(self);
+    func_00165548(D_0036BB98,9,0.0f);
+    func_001A93C8((u8*)&D_00475480,-1,0);
+    if (!D_0046FD30) {
+        u8* q=*(u8**)(self+0x34);
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Call)(u8*,s32);
+        (*(Call*)(t+0x1ac))(q+*(s16*)(t+0x1a8),0x377);
+    } else {
+        u8* q=*(u8**)(self+0x34);
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(t+0x1c4))(q+*(s16*)(t+0x1c0));
+    }
+}
