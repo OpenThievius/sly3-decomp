@@ -5,7 +5,7 @@ void func_0022D5B0(s32,s32);
 f32 func_0022DE50();
 s32 func_0022E148(s32, s32, s32, f32);
 s32 func_0022E380(s32, s32, s32, f32);
-s32 func_0022F380(s32, f32);
+u8* func_0022F380(u8*, f32);
 s32 func_00152488();
 s32 func_00155190(void *, s32);
 s32 func_0023DDA0(void *, s32, s32);
@@ -215,7 +215,7 @@ s32 func_0022EA50(void* pgoal)
 }
 
 void func_0022F350(s32 arg0) {
-    func_0022F380(arg0, func_0022DE50());
+    func_0022F380((u8*)arg0, func_0022DE50());
 }
 
 s32 func_0022FC08(char* self) { s32 value = -1; char* p = *(char**)(self + 0x16C); if (p != 0) { value = *(s32*)(p + 0x4C); } return value; }
@@ -314,4 +314,40 @@ f32 func_0022E058(u8* self,f32 value)
     f32 last=(*(f32**)(self+0xe0))[*(s32*)(self+0xd8)-1];
     if (0.0f<=value && value<=last) return value;
     return func_0011EDB8(value,last);
+}
+
+extern void func_00153738(u8*,s32,s32);
+void func_0022D538(u8* self,s32 mode,s32 value)
+{
+    func_00153738(self,mode,value);
+    if ((mode==1 || mode==3) && *(u8**)(self+0x15e0))
+    {
+        u8* state=*(u8**)(self+0x15e0);
+        if (**(s32**)(state+0x14)==value)
+            func_0022D318(self);
+    }
+}
+
+f32 func_0022DFF0(u8* self,f32 value)
+{
+    if (!*(s32*)(self+0xd4)) return value;
+    f32* values=*(f32**)(self+0xdc);
+    f32 first=values[0];
+    f32 last=values[*(s32*)(self+0xd8)-1];
+    if (first<=value && value<=last) return value;
+    return first+func_0011EDB8(value-first,last-first);
+}
+
+extern void* func_001C9A50(s32);
+extern u8* func_002BF168(void*);
+extern f32 func_0022DD48(u8*,f32);
+u8* func_0022F380(u8* self,f32 value)
+{
+    u8* result=func_002BF168(func_001C9A50(0x50));
+    func_0022E148((s32)self,(s32)(result+0x20),(s32)(result+0x30),value);
+    *(f32*)(result+0x44)=value;
+    f32 computed=func_0022DD48(self,value);
+    *(u8**)(result+0x48)=self;
+    *(f32*)(result+0x40)=computed;
+    return result;
 }
