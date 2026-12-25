@@ -242,3 +242,25 @@ void func_00276EC8(u8* self)
         (*(Call0*)(table+0x4c))(self+*(s16*)(table+0x48));
     }
 }
+
+void func_0013BEC0();
+struct SelectTable_00277188
+{
+    u8 pad[0x280];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*, s32);
+};
+void func_00277188(u8* self, s32 mode, u8* data)
+{
+    func_0013BEC0();
+    if (mode == 6 && *(u8**)(data + 4) == self)
+    {
+        u32 value = *(u32*)(self + 0x130);
+        if (value - 1 < 2)
+        {
+            SelectTable_00277188* t = *(SelectTable_00277188**)(self + 0xC);
+            t->call(self + t->offset, 3);
+        }
+    }
+}

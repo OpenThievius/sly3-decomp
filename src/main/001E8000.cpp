@@ -379,3 +379,16 @@ void func_001EA2F8(u8* self)
         case 7: func_0013A9E0(self+0x10d0); break;
     }
 }
+
+void func_00153738(u8*,s32,u8*);
+void func_001EA3F8(u8* self, s32 mode, u8* data)
+{
+    func_00153738(self,mode,data);
+    if (mode == 0xA && *(s32*)data == *(s32*)(self + 0x16A4) && *(s32*)(data + 8) == 0x704)
+    {
+        s32 next = *(s32*)(self + 0x16E4) + 1;
+        s32 limit = *(s32*)(self + 0x16E8);
+        if (next >= limit) next = limit;
+        *(s32*)(self + 0x16E4) = next;
+    }
+}

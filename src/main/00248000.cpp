@@ -456,3 +456,17 @@ void* func_0024AB90(void* self, u8* p, s32 index)
     }
     return self;
 }
+
+extern s32 func_0013B540(void*);
+extern s32 func_0012C7D0(void*, s32, void*);
+extern void func_0012C718(void*, s32, s32, s32);
+extern s32 func_0012C650(s32, s32, s32, s32);
+void* func_0024AD00(void* self, u8* p, s32 index, s32 arg)
+{
+    func_0013B540(p);
+    if (func_0012C7D0(*(void**)(p + 4), index, 0))
+        func_0012C718(self, *(s32*)(p + 4), index, arg);
+    else
+        func_0012C650((s32)self, *(s32*)(p + 4), index, arg);
+    return self;
+}

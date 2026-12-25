@@ -212,3 +212,16 @@ void func_002876E8(char* self)
     s32 handle=*(s32*)(self+0x2c8);
     if (handle) func_00262B60((void*)handle,mode,(s32*)(self+0x2d0));
 }
+
+void func_001F4278(u8*,s32,u8*);
+void func_00153738();
+struct Table_285980 { u8 pad[0x270]; s16 offset; u8 padding[2]; void (*call)(u8*, s32); };
+void func_00285980(u8* self, s32 mode, u8* data)
+{
+    func_001F4278(self,mode,data);
+    if (mode == 0xC && *(s32*)data == *(s32*)(self + 0x2E4))
+    {
+        Table_285980* t = *(Table_285980**)(self + 0xC);
+        t->call(self + t->offset, *(s32*)(data + 8));
+    }
+}
