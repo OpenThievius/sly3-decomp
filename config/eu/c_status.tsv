@@ -2334,6 +2334,7 @@ func_001C4DC0	func_001C5060	match
 func_001C4EF8	func_001C5198	match
 func_001C4F18	func_001C51B8	match
 func_001C4F68	func_001C5208	match
+func_001C4F70	func_001C5210	match
 func_001C4FC0	func_001C5260	match
 func_001C4FF8	func_001C5298	match
 func_001C5130	func_001C53D0	match
