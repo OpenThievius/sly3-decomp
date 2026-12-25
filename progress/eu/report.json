@@ -1,15 +1,15 @@
 {
  "measures": {
-  "fuzzy_match_percent": 17.638463434386114,
+  "fuzzy_match_percent": 17.693479102848492,
   "total_code": "1817664",
-  "matched_code": "320608",
-  "matched_code_percent": 17.638463434386114,
+  "matched_code": "321608",
+  "matched_code_percent": 17.693479102848492,
   "total_data": "700140",
   "matched_data": "0",
   "matched_data_percent": 0.0,
   "total_functions": 8919,
-  "matched_functions": 4567,
-  "matched_functions_percent": 51.20529207310236,
+  "matched_functions": 4577,
+  "matched_functions_percent": 51.317412265949095,
   "complete_code": "0",
   "complete_code_percent": 0.0,
   "complete_data": "0",
@@ -80933,16 +80933,16 @@
   {
    "name": "lib/002BC000",
    "measures": {
-    "fuzzy_match_percent": 51.939546599496225,
+    "fuzzy_match_percent": 58.2367758186398,
     "total_code": "15880",
-    "matched_code": "8248",
-    "matched_code_percent": 51.939546599496225,
+    "matched_code": "9248",
+    "matched_code_percent": 58.2367758186398,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 282,
-    "matched_functions": 217,
-    "matched_functions_percent": 76.95035460992908,
+    "matched_functions": 227,
+    "matched_functions_percent": 80.49645390070921,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
@@ -81809,7 +81809,7 @@
     {
      "name": "func_002BD738",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "5920",
      "metadata": {
       "virtual_address": "2873144"
@@ -81818,7 +81818,7 @@
     {
      "name": "func_002BD7A0",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6024",
      "metadata": {
       "virtual_address": "2873248"
@@ -81827,7 +81827,7 @@
     {
      "name": "func_002BD808",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6128",
      "metadata": {
       "virtual_address": "2873352"
@@ -81854,7 +81854,7 @@
     {
      "name": "func_002BD938",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6432",
      "metadata": {
       "virtual_address": "2873656"
@@ -81863,7 +81863,7 @@
     {
      "name": "func_002BD9A0",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "6536",
      "metadata": {
       "virtual_address": "2873760"
@@ -82025,7 +82025,7 @@
     {
      "name": "func_002BE1A8",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "8592",
      "metadata": {
       "virtual_address": "2875816"
@@ -82034,7 +82034,7 @@
     {
      "name": "func_002BE210",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "8696",
      "metadata": {
       "virtual_address": "2875920"
@@ -82043,7 +82043,7 @@
     {
      "name": "func_002BE278",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "8800",
      "metadata": {
       "virtual_address": "2876024"
@@ -82070,7 +82070,7 @@
     {
      "name": "func_002BE3A8",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "9104",
      "metadata": {
       "virtual_address": "2876328"
@@ -82079,7 +82079,7 @@
     {
      "name": "func_002BE410",
      "size": "100",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "9208",
      "metadata": {
       "virtual_address": "2876432"
@@ -83818,16 +83818,16 @@
    "id": "lib",
    "name": "Libraries",
    "measures": {
-    "fuzzy_match_percent": 14.894255930676504,
+    "fuzzy_match_percent": 15.430483462742911,
     "total_code": "186488",
-    "matched_code": "27776",
-    "matched_code_percent": 14.894255930676504,
+    "matched_code": "28776",
+    "matched_code_percent": 15.430483462742911,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 1299,
-    "matched_functions": 590,
-    "matched_functions_percent": 45.41955350269438,
+    "matched_functions": 600,
+    "matched_functions_percent": 46.18937644341801,
     "complete_code": "0",
     "complete_code_percent": 0.0,
     "complete_data": "0",
