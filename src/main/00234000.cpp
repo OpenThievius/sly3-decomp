@@ -413,3 +413,16 @@ s32 func_00237060(u8* self, s32 flags, s32 source)
     func_00235D50((s32*)entry);
     return 1;
 }
+
+extern void func_00239C20(void*);
+void func_0023AC58(u8* p)
+{
+    if (*(u8**)p) {
+        func_00239C20(*(u8**)p);
+        u8* q=*(u8**)p;
+        u8* t=*(u8**)(q+0xc);
+        typedef void (*Fn)(u8*);
+        ((Fn)*(void**)(t+0x14))(q+*(s16*)(t+0x10));
+        *(u32*)p=0;
+    }
+}
