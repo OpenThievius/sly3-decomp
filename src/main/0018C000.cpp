@@ -214,3 +214,11 @@ void func_0018CE18(u8* self,s32 x,s32 y)
     *(u8**)(self+0xc)=p+8;
     *(u64*)p=((u64)(s64)y<<16)|(u64)(s64)x;
 }
+
+void func_0018CE78(u8* self,s32 x,s32 y,s32 z)
+{
+    func_0018C878(self,0,5);
+    u8* p=*(u8**)(self+0xc);
+    *(u8**)(self+0xc)=p+8;
+    *(u64*)p=(u64)(s64)x | ((u64)(s64)y<<16) | ((u64)(s64)z<<32);
+}
