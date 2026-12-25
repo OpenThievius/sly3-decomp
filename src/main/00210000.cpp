@@ -428,3 +428,22 @@ void func_00212738(Object_00212738* self)
     Dispatch_00212738* dispatch = self->dispatch;
     dispatch->call((u8*)self + dispatch->offset);
 }
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BBCD8(u8*,s32);
+extern void func_001F3C80(void*);
+void func_00213F68(u8* self)
+{
+    func_001F3C80(self);
+    u8* obj=*(u8**)(self+0x430);
+    if (obj) {
+        u8* table=*(u8**)(obj+0xc);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table+0x1b4))(obj+*(s16*)(table+0x1b0));
+    }
+    u8* slot=self+0x548;
+    if (*(u8**)slot) {
+        func_00244CA8(*(u8**)slot,0.0f);
+        func_002BBCD8(slot,0);
+    }
+}

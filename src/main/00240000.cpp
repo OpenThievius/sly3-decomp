@@ -386,3 +386,22 @@ void func_00241A38(u8* self, s32 value)
     }
     *(s32*)(self + 0xa4) = 0;
 }
+
+typedef void (*Call_002413E0)(u8*);
+void func_002413E0(u8* self,f32 value)
+{
+    if (value<=0.0f)
+    {
+        if (!func_0013B500((s32)self,0x76))
+        {
+            u8* table=*(u8**)(self+0xc);
+            (*(Call_002413E0*)(table+0x4c))(self+*(s16*)(table+0x48));
+        }
+    }
+    else
+    {
+        u8* table=*(u8**)(self+0xc);
+        (*(Call_002413E0*)(table+0x44))(self+*(s16*)(table+0x40));
+    }
+    *(f32*)(self+0x104)=value;
+}

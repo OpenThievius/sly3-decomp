@@ -401,3 +401,17 @@ s32 func_001FE950(u8* p, s32 id)
     }
     return 0;
 }
+
+extern void func_00244CA8(u8*,f32);
+extern void func_002BE970(u8*,s32);
+void func_001FF098(u8* self)
+{
+    u8* slot=self+0xc;
+    if (slot) {
+        if (*(u8**)slot) {
+            func_00244CA8(*(u8**)slot,0.0f);
+            func_002BE970(slot,0);
+        }
+    }
+    func_0011B028((s32)(*(u8**)self+0x6c),self);
+}
