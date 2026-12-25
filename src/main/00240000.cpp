@@ -405,3 +405,35 @@ void func_002413E0(u8* self,f32 value)
     }
     *(f32*)(self+0x104)=value;
 }
+
+extern void* func_0023F3B8(u8*);
+extern void* func_001C9A50(s32);
+extern u8* func_002BF328(void*);
+s32 func_00241EA8(s32 self,s32 unused)
+{
+    void* state=func_0023F3B8((u8*)self);
+    if (!state) return 0;
+    u8* result=func_002BF328(func_001C9A50(0x30));
+    *(s32*)(result+0x20)=self;
+    *(void**)(result+0x24)=state;
+    return (s32)result;
+}
+
+extern u8* func_002BF2F0(void*);
+u8* func_00241E10(u8* self,s32 key,s32 kind)
+{
+    s32 count=*(s32*)(self+0x40);
+    for (s32 i=0;i<count;i++)
+    {
+        u8* item=*(u8**)(self+0x44)+i*0x100;
+        if (*(s32*)(item+0x94)==kind &&
+            (key==-1 || *(s32*)(item+0x9c)==key))
+        {
+            u8* result=func_002BF2F0(func_001C9A50(0x30));
+            *(u8**)(result+0x20)=self;
+            *(u8**)(result+0x24)=item;
+            return result;
+        }
+    }
+    return 0;
+}
