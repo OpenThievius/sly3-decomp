@@ -663,3 +663,20 @@ void func_001A2768(u8* self)
     *(f32*)(self+0x158) = 1250.0f;
     *(s32*)(self+0x14C) = 0;
 }
+
+typedef long long Quad_001A29B8 __attribute__((vector_size(16)));
+f32 func_002A3EE8(f32,f32);
+struct Table_001A29B8 { u8 pad[0x120]; s16 offset; u8 pad2[2]; void* (*call)(void*); };
+void func_001A29B8(u8* self,s32 unused,Quad_001A29B8* quad,f32* value)
+{
+    if (quad) {
+        Table_001A29B8* table = *(Table_001A29B8**)(self+0xC);
+        u8* result = (u8*)table->call(self+table->offset);
+        *quad = *(Quad_001A29B8*)(result+0x30);
+    }
+    if (value) {
+        Table_001A29B8* table = *(Table_001A29B8**)(self+0xC);
+        f32* result = (f32*)table->call(self+table->offset);
+        *value = func_002A3EE8(result[1],result[0]);
+    }
+}
