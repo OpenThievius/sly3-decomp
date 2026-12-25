@@ -19,6 +19,7 @@ word distances use the flags of `src/main/0027C000.cpp`.
 | [`func_00281178`](../nonmatching/func_00281178.cpp) | Frees a linked list. The loop differs by a nop after the call, shifting the branch and return; 9 of 19 words differ by position. |
 | [`func_002239B8`](../nonmatching/func_002239B8.cpp) | Allocates the state array. Size and alignment constants use different registers: 4 of 19 words differ. |
 | [`func_00222CD8`](../nonmatching/func_00222CD8.cpp) | Resets the state fields and calls the linked object. Two stores around the object load trade places: 2 of 24 words differ. |
+| [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
 
 ## Draft #16 retained candidates
 
