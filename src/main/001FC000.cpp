@@ -453,3 +453,31 @@ void func_001FD2C0(u8* self, f32* value)
     local[2] = (s32)value[1];
     func_001FD250(self, (const Entry_001FD250*)local);
 }
+
+struct __attribute__((packed, aligned(4))) EntryCopy_001FD320
+{
+    u64 first;
+    u64 second;
+    u64 third;
+    u32 fourth;
+};
+struct __attribute__((packed)) Unaligned_001FD320 { u64 value; };
+extern u8 D_003255A8[];
+extern u8 D_003255C8[];
+void func_001FD320(u8* self, u8* p, f32 x)
+{
+    EntryCopy_001FD320 local = *(EntryCopy_001FD320*)D_003255A8;
+    *(Unaligned_001FD320*)((u8*)&local + 4) = *(Unaligned_001FD320*)p;
+    *(f32*)((u8*)&local + 0xC) = x;
+    func_001FD250(self, (const Entry_001FD250*)&local);
+}
+void func_001FD390(u8* self, s32 value, f32 x, f32 y, f32 z, f32 w)
+{
+    EntryCopy_001FD320 local = *(EntryCopy_001FD320*)D_003255C8;
+    *(s32*)((u8*)&local + 4) = value;
+    *(f32*)((u8*)&local + 8) = x;
+    *(f32*)((u8*)&local + 0xC) = y;
+    *(f32*)((u8*)&local + 0x10) = z;
+    *(f32*)((u8*)&local + 0x14) = w;
+    func_001FD250(self, (const Entry_001FD250*)&local);
+}
