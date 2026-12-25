@@ -480,3 +480,28 @@ s32 func_00238888(FlagList_238888* self)
     }
     return 0x1000;
 }
+
+s32 func_0013B500(void*,s32);
+struct FindList_238 { s32 pad; s32 count; void* entries[1]; };
+void* func_002387A8(FindList_238* self,s32 type)
+{
+    for (s32 i=0; i < self->count; ++i) {
+        void* object = self->entries[i];
+        if (func_0013B500(object,type))
+            return object;
+    }
+    return 0;
+}
+
+struct VisitTable_238 { u8 pad[0x68]; s16 offset; u8 pad2[2]; s32 (*call)(void*); };
+struct VisitObject_238 { u8 pad[0xC]; VisitTable_238* table; };
+struct VisitList_238 { s32 pad; s32 count; VisitObject_238* entries[1]; };
+void func_00238828(VisitList_238* self)
+{
+    for (s32 i = self->count - 1; i >= 0; --i) {
+        VisitObject_238* object = self->entries[i];
+        VisitTable_238* table = object->table;
+        if (table->call((u8*)object+table->offset))
+            break;
+    }
+}
