@@ -314,3 +314,29 @@ void func_0021D618(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void* func_0021DC30(void*, s32);
+void func_001C8BF0(u8*);
+struct CallbackTable_0021DC60
+{
+    u8 pad[0x48];
+    s16 offset;
+    u8 padding[2];
+    void (*call)(u8*, s32, u8*);
+};
+void func_0021DC60(void* list, s32 key, u8* next)
+{
+    u8* old = (u8*)func_0021DC30(list, key);
+    if (old == next)
+        return;
+    if (next != 0)
+    {
+        CallbackTable_0021DC60* t = *(CallbackTable_0021DC60**)(next + 0xC);
+        t->call(next + t->offset, 0, old);
+    }
+    if (old != 0)
+    {
+        CallbackTable_0021DC60* t = *(CallbackTable_0021DC60**)(old + 0xC);
+        t->call(old + t->offset, 1, next);
+    }
+}
