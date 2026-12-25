@@ -11,6 +11,7 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001F4DD8`](../nonmatching/func_001F4DD8.cpp) | With typed fields, only the comparison load and first store are reversed. The branch and both return paths otherwise match. |
 | [`func_00261528`](../nonmatching/func_00261528.cpp) | Divides the input, clamps it and dispatches the result. The body matches; retail has two leading nops before the division, which the compiler does not emit. No padding was forced. |
 | [`func_002389C0`](../nonmatching/func_002389C0.cpp) | Initializes the owner and increments references along the linked list. GCC omits the load delay nop before the loop branch, shifting the exit targets by one word. Two loop forms gave the same result. |
 | [`func_00239688`](../nonmatching/func_00239688.cpp) | Callback traversal matches except for two instructions: GCC adds the index to the base in v0; retail uses v1 for the address and load. A typed entry did not change allocation. |
