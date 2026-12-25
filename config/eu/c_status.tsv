@@ -2846,6 +2846,8 @@ func_001FCCC8	func_001FD128	match
 func_001FCEE8	func_001FD348	match
 func_001FD250	func_001FD6B0	match
 func_001FD2C0	func_001FD720	match
+func_001FD320	func_001FD780	match
+func_001FD390	func_001FD7F0	match
 func_001FD400	func_001FD860	match
 func_001FD460	func_001FD8C0	match
 func_001FD4D0	func_001FD930	match
