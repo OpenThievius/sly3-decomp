@@ -488,7 +488,7 @@ void func_00220AF0(s32 self,s32 index)
     }
 }
 
-struct Entry_00343098 { u8 pad[0x1c]; s32 key; u8 tail[0x1c]; };
+struct Entry_00343098 { u8 pad[8]; s32 format; u8 pad2[0x10]; s32 key; u8 tail[0x1c]; };
 extern Entry_00343098 D_00343098[];
 void func_002209E8(s32 self,s32 index)
 {
@@ -497,4 +497,31 @@ void func_002209E8(s32 self,s32 index)
     s32 key=-1;
     if (id<0x43) key=D_00343098[id].key;
     if (key!=-1) func_00271730(self,func_00150630(&D_00475480,key));
+}
+
+extern u8 D_003260C0[];
+extern void func_002717E0(u8*,u8*);
+void func_00220A70(u8* self,s32 index)
+{
+    s32 row=D_0046F810.row+index;
+    u32 id=*(u32*)((u8*)&D_0046F810+row*8+0x5c);
+    s32 key=0;
+    if (id<0x43) key=D_00343098[id].format;
+    if (key) {
+        u8 buf[16];
+        func_00271448(buf,D_003260C0,key);
+        func_002717E0(self,buf);
+    }
+}
+void func_00220B70(u8* self,s32 index)
+{
+    s32 row=D_0046F810.row+index;
+    u32 id=*(u32*)((u8*)&D_0046F810+row*8+0x5c);
+    s32 key=0;
+    if (id<0x40) key=D_00349070[id].first;
+    if (key) {
+        u8 buf[16];
+        func_00271448(buf,D_003260C0,key);
+        func_00271828(self,buf);
+    }
 }
