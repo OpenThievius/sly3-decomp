@@ -351,3 +351,38 @@ u8* func_0022F380(u8* self,f32 value)
     *(f32*)(result+0x40)=computed;
     return result;
 }
+
+extern s32 func_00156948(u8*);
+extern s32 func_001C8F20(s32,s32);
+extern s32 func_0013CD00(s32,s32);
+s32 func_0022D130(u8* self,s32 arg)
+{
+    s32 result=func_00156948(self);
+    if (*(u8**)(self+0x15e0))
+    {
+        u8* state=*(u8**)(self+0x15e0);
+        if (func_001C8F20(arg,**(s32**)(state+0x14)))
+            result=func_0013CD00(result,3);
+    }
+    if (*(u8**)(self+0x15f0))
+    {
+        u8* state=*(u8**)(self+0x15f0);
+        if (func_001C8F20(arg,**(s32**)(state+0x14)))
+            result=func_0013CD00(result,3);
+    }
+    return result;
+}
+extern s32 func_00156998(u8*);
+extern s32 func_001A7A80(void*,s32,f32);
+extern void func_001BDB50(void*);
+extern void func_001BE220(void*);
+void func_0022C500(u8* self)
+{
+    if (!func_00156998(self)) return;
+    if (*(s32*)(self+0xf64)==1 && !*(s32*)(self+0xf78))
+    {
+        if (func_001A7A80(*(void**)(self+0x134),0x4f0,0.25f))
+            func_001BDB50(self+0xf60);
+    }
+    func_001BE220(self+0xf60);
+}
