@@ -478,3 +478,18 @@ void func_001F31B0(u8* self)
     if (same)
         *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
 }
+
+// The callback uses a 0x80-byte result area; this wrapper copies its first quad.
+typedef unsigned int Quad_1F3CB8 __attribute__((mode(TI)));
+s32 func_0011AF60(s32*,void*);
+struct Result_1F3CB8 { Quad_1F3CB8 first; u8 rest[0x70]; };
+struct Table_1F3CB8 { u8 pad[0x2A8]; s16 offset; u8 padding[2]; void (*call)(u8*,Result_1F3CB8*); };
+void func_001F3CB8(u8* self,Quad_1F3CB8* out)
+{
+    *(u8**)((u8*)out + 0x60) = self;
+    func_0011AF60((s32*)(self + 0x158),out);
+    Table_1F3CB8* t = *(Table_1F3CB8**)(self + 0xC);
+    Result_1F3CB8 value;
+    t->call(self + t->offset,&value);
+    *out = value.first;
+}
