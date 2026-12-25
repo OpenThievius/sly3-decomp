@@ -306,3 +306,12 @@ f32 func_0022F3F8(u8* self)
     f32 second=func_0022DFA0(self);
     return (first-second)/((f32)*(s32*)(self+0xd8)*10.0f);
 }
+
+extern f32 func_0011EDB8(f32,f32);
+f32 func_0022E058(u8* self,f32 value)
+{
+    if (!*(s32*)(self+0xd4)) return value;
+    f32 last=(*(f32**)(self+0xe0))[*(s32*)(self+0xd8)-1];
+    if (0.0f<=value && value<=last) return value;
+    return func_0011EDB8(value,last);
+}
