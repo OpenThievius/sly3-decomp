@@ -387,3 +387,29 @@ u8* func_00236F58(u8* self)
     func_0011AD80(&D_00479DA4, (s32)result);
     return result;
 }
+
+extern s32 D_0046FF40;
+struct Entry_00237060 { u32 words[5]; };
+extern void func_0011AD68(s32*);
+extern void func_0011ADA8(void*, s32);
+extern void func_0027E420(s32, s32, s32, s32, s32*, void**);
+extern void func_00235D50(s32*);
+
+s32 func_00237060(u8* self, s32 flags, s32 source)
+{
+    Entry_00237060 temporary;
+    Entry_00237060* entry;
+    if (D_0046FF40 < 0x400)
+    {
+        entry = (Entry_00237060*)D_0046FF48 + D_0046FF40++;
+        func_0011AD68((s32*)&entry->words[4]);
+        func_0011ADA8(self + 0x38, (s32)entry);
+        entry->words[3] = (u32)self;
+    }
+    else
+        entry = &temporary;
+    func_0027E420(source, 13, 1, flags, (s32*)entry, (void**)&entry->words[2]);
+    entry->words[1] = (u32)(self + 0x24);
+    func_00235D50((s32*)entry);
+    return 1;
+}
