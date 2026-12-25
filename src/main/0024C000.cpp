@@ -316,3 +316,36 @@ void func_0024D5C0(u8* self,s32 mode,u8* data)
         }
     }
 }
+
+typedef long long Vector_24F278 __attribute__((vector_size(16)));
+extern Vector_24F278 D_00317560;
+s32 func_00138AC8(s32);
+u8* func_00136EE0(u8*,u8*,s32,s32);
+struct Table_24F278 { u8 pad[0x18]; s16 offset; u8 gap[2]; void (*call)(u8*,s32,Vector_24F278*,f32,f32); };
+Vector_24F278 func_0024F278(u8* self,u8* object,f32 value)
+{
+    Vector_24F278 result = D_00317560;
+    if (object && !func_00138AC8((s32)object)) {
+        u8* p = func_00136EE0(*(u8**)(object + 0x14),self,1,1);
+        if (p) {
+            u8* target = *(u8**)(p + 4);
+            Table_24F278* table = *(Table_24F278**)target;
+            table->call(target + table->offset,0,&result,value,*(f32*)(object + 0x40));
+        }
+    }
+    return result;
+}
+
+Vector_24F278 func_0024F318(u8* self,u8* object,f32 value)
+{
+    Vector_24F278 result = D_00317560;
+    if (object && !func_00138AC8((s32)object)) {
+        u8* p = func_00136EE0(*(u8**)(object + 0x14),self,6,1);
+        if (p) {
+            u8* target = *(u8**)(p + 4);
+            Table_24F278* table = *(Table_24F278**)target;
+            table->call(target + table->offset,0,&result,value,*(f32*)(object + 0x40));
+        }
+    }
+    return result;
+}
