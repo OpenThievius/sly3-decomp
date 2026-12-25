@@ -11,6 +11,7 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00186E28`](../nonmatching/func_00186E28.cpp) | Global lookup and dispatch are reconstructed. GCC folds the +0x4044 load into the global address; retail loads the base first and uses the offset. Two symbol types did not change it. |
 | [`func_002385A8`](../nonmatching/func_002385A8.cpp) | Reverse callback traversal. GCC reduces the indexed access to a pointer loop and saves an extra register; retail retains the index. |
 | [`func_00238908`](../nonmatching/func_00238908.cpp) | Reverse callback traversal. GCC reduces the indexed access to a pointer loop and saves an extra register; retail retains the index. |
 | [`func_002A86A8`](../nonmatching/func_002A86A8.cpp) | Integer bit classification matches the operations, but GCC assigns the low word and high mask to different registers from retail. Two expression orders did not change it. |
