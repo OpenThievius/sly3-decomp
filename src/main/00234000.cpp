@@ -259,3 +259,49 @@ s32 func_00235D08(u8* self, s32 index, s32 flags, s32 destination)
     func_0027E4C0(destination, 12, 1, record.words, flags);
     return 1;
 }
+
+extern s32 D_00479DA4;
+extern s32 func_00237120(void*);
+extern void func_002BF1C8(s32, s32);
+
+void func_00235FF8()
+{
+    u8* node = (u8*)D_00479DA4;
+    while (node && !*(s32*)(node + 0x34))
+    {
+        if (func_00237120(node))
+        {
+            u8* table = *(u8**)(node + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x44))(node + *(s16*)(table + 0x40));
+        }
+        node = *(u8**)(node + 0x44);
+    }
+    s32 state;
+    func_002BF1C8((s32)&state, 2);
+}
+
+extern s32 func_0011AEF8(void*);
+extern void func_00237168(u8*);
+
+void func_00237220(u8* self, s32 index)
+{
+    if (func_0011AEF8(self + 0x38))
+        return;
+
+    s32 last = *(s32*)(self + 0x1C) - 1;
+    s32 value;
+    if (index < 0)
+        value = 0;
+    else if (last < index)
+        value = last;
+    else
+        value = index;
+
+    u32 narrowed = (u16)value;
+    if (*(u16*)(self + 0x28) != narrowed)
+    {
+        *(u16*)(self + 0x28) = narrowed;
+        func_00237168(self);
+    }
+}
