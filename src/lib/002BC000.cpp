@@ -1139,3 +1139,37 @@ void func_002BFE68(u8* self,s32 flags)
     }
     if (flags&1) func_001D2818(self);
 }
+
+extern s32 func_001D24D0(void*,s32);
+void* func_002BCAD8(u8* self,s32 value)
+{
+    if (value==1) {
+        *(s32*)(self+0xd0)=value;
+        s32* p=*(s32**)(self+0xd4);
+        if (*p>=2) {
+            --*p;
+            s32 request[2];
+            request[0]=0x100;
+            request[1]=0x10;
+            *(s32*)(self+0xd4)=func_001D24D0(request,*(s32*)(self+0xd4));
+            **(s32**)(self+0xd4)=value;
+        }
+    }
+    return *(void**)(self+0xd4);
+}
+void* func_002BD548(u8* self,s32 value)
+{
+    if (value==1) {
+        *(s32*)(self+0xd0)=value;
+        s32* p=*(s32**)(self+0xd4);
+        if (*p>=2) {
+            --*p;
+            s32 request[2];
+            request[0]=0x100;
+            request[1]=0x10;
+            *(s32*)(self+0xd4)=func_001D24D0(request,*(s32*)(self+0xd4));
+            **(s32**)(self+0xd4)=value;
+        }
+    }
+    return *(void**)(self+0xd4);
+}
