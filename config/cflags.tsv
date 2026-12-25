@@ -98,3 +98,4 @@ src/main/001D8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001DC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001C4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001AC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/0028C000.cpp	-Os -G0 -fno-exceptions -fno-rtti

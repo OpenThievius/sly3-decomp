@@ -441,3 +441,15 @@ void func_001D6E78(u8* self,s32 mode,s32 value)
     if (mode==1 && *(s32*)(self+0x1f0)==value)
         func_0014CE20(self);
 }
+
+extern s32 D_0046F550;
+extern void func_001D2D90(void*,void*);
+extern void func_001D4C48(s32);
+extern void func_001D2DF8(void*);
+void func_001D4BF8(void* self)
+{
+    u8* state=(u8*)&D_0046F550;
+    func_001D2D90(state,self);
+    func_001D4C48(0);
+    if (*(s32*)(state+0x38)<=0) func_001D2DF8(state);
+}

@@ -235,3 +235,16 @@ void func_00260EC8(char* self,s32 mode)
         func_00260F18(self,-1,mode,-1);
     }
 }
+
+extern void func_001FCAC8();
+extern void func_00261050(void*,s32);
+extern void func_00261070(void*,s32);
+void func_002614B0(u8* self)
+{
+    func_001FCAC8();
+    if (*(s32*)(self+0xa0)) {
+        s32 value=!*(s32*)(self+0xb0);
+        func_00261050(self,value);
+        func_00261070(self,value);
+    }
+}
