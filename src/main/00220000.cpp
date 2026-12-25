@@ -267,3 +267,15 @@ void func_00223590(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 D_003493A0;
+extern void func_0011C268(s32);
+extern void func_00289070(s32, s32, s32, s32, s32);
+
+void func_00221BC0(u8* self)
+{
+    s32 value = *(s32*)(self + 8);
+    D_003493A0 = value;
+    func_0011C268(value);
+    func_00289070((s32)&D_00475480, 0, 0x1A8, 2, -1);
+}
