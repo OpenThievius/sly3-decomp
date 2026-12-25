@@ -1085,3 +1085,45 @@ Q_2BE5F8 func_002BE5F8(S_2BE5F8* self)
 
 extern void func_001D2818(void*);
 void func_002BEB58(u8* p,s32 flags) { u8* obj=*(u8**)(p+0xC); if(obj) { u8* t=*(u8**)(obj+0xC); s32 delta=*(s16*)(t+0x10); void (*fn)(void*)=*(void(**)(void*))(t+0x14); fn(obj+delta); } if(flags&1) func_001D2818(p); }
+
+extern s32** func_002BF910(s32**);
+extern s32** func_002BF768(s32**);
+extern s32** func_002BDE08(s32**);
+extern s32** func_002BC090(s32**);
+extern void func_002BF928(u8*,s32,s32,s32);
+extern void func_002BF780(u8*,s32,s32,s32);
+extern void func_002BDE20(u8*,s32,s32,s32);
+extern void func_002BC0A8(u8*,s32,s32,s32);
+extern u8 D_00366D10[],D_00366D40[],D_00357AF0[],D_00352B58[];
+void* func_002BFA48(u8* self,s32 a,s32 b,s32 c)
+{
+    func_002BF910((s32**)self);
+    *(u8**)self=D_00366D10;
+    *(s32*)(self+0x10)=0;
+    func_002BF928(self,a,b,c);
+    return self;
+}
+void* func_002BF8A0(u8* self,s32 a,s32 b,s32 c)
+{
+    func_002BF768((s32**)self);
+    *(u8**)self=D_00366D40;
+    *(s32*)(self+0x10)=0;
+    func_002BF780(self,a,b,c);
+    return self;
+}
+void* func_002BDF40(u8* self,s32 a,s32 b,s32 c)
+{
+    func_002BDE08((s32**)self);
+    *(u8**)self=D_00357AF0;
+    *(s32*)(self+0x10)=0;
+    func_002BDE20(self,a,b,c);
+    return self;
+}
+void* func_002BC1C8(u8* self,s32 a,s32 b,s32 c)
+{
+    func_002BC090((s32**)self);
+    *(u8**)self=D_00352B58;
+    *(s32*)(self+0x10)=0;
+    func_002BC0A8(self,a,b,c);
+    return self;
+}
