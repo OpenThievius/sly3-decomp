@@ -407,3 +407,15 @@ bool func_00249418(char* self)
     if (same) *(float*)(self+0xf8)=1250.0f;
     return same;
 }
+
+extern s32 D_0036BD48, D_00349870;
+struct Entry_24B8E8 { u8 pad[0x4c]; s32 state; };
+extern Entry_24B8E8 D_00475280[];
+extern void func_0029FDE8(s32,s32,s32);
+void func_0024B8E8()
+{
+    func_0029FDE8(D_0036BD48,0,0);
+    s32 index=1-D_00349870;
+    D_00349870=index;
+    D_00475280[index].state=2;
+}
