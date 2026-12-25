@@ -2192,6 +2192,7 @@ func_001A2768	func_001A2A08	match
 func_001A27D8	func_001A2A78	match
 func_001A2800	func_001A2AA0	match
 func_001A29B0	func_001A2C50	match
+func_001A29B8	func_001A2C58	match
 func_001A2B30	func_001A2DD0	match
 func_001A2C68	func_001A2F08	match
 func_001A2D30	func_001A2FD0	match
