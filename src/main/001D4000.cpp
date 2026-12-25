@@ -478,3 +478,31 @@ void func_001D57B8(u8* self)
     if (self)
         *(s32*)(self+0x1C) |= 2;
 }
+
+extern u8 D_00345990[],D_003459F0[];
+struct SelectState_D46 { u8 pad[0x38]; s32 index; u8 pad2[0x1FC-0x3C]; s32 mode; s32 limit; };
+struct SelectEntry_D46 { s32 pad; void* kind; u8 rest[0x1C-8]; };
+s32 func_001D46B0(SelectState_D46* self)
+{
+    if (!func_0021DD30((s32*)self))
+        return 0;
+    s32 index = self->index;
+    if (index <= 0)
+        return 0;
+    SelectEntry_D46* entry = (SelectEntry_D46*)((u8*)self+0x20+index*0x1C);
+    if (self->mode == 1 && index < self->limit)
+        entry = (SelectEntry_D46*)((u8*)self+0x20+self->limit*0x1C);
+    return entry->kind == D_00345990;
+}
+s32 func_001D4738(SelectState_D46* self)
+{
+    if (!func_0021DD30((s32*)self))
+        return 0;
+    s32 index = self->index;
+    if (index <= 0)
+        return 0;
+    SelectEntry_D46* entry = (SelectEntry_D46*)((u8*)self+0x20+index*0x1C);
+    if (self->mode == 1 && index < self->limit)
+        entry = (SelectEntry_D46*)((u8*)self+0x20+self->limit*0x1C);
+    return entry->kind == D_003459F0;
+}
