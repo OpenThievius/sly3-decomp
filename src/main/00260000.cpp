@@ -224,3 +224,14 @@ s32 func_00263028(u64 unused, u16* p, s32 value)
     }
     return 0;
 }
+
+void func_00260EC8(char* self,s32 mode)
+{
+    if (mode==-1) {
+        char* table=*(char**)(self+0xc);
+        typedef void (*Call)(char*);
+        (*(Call*)(table+0x1c4))(self+*(s16*)(table+0x1c0));
+    } else {
+        func_00260F18(self,-1,mode,-1);
+    }
+}
