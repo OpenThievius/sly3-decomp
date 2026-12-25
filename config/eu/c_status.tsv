@@ -2215,6 +2215,7 @@ func_001A6488	func_001A6728	match
 func_001A64A8	func_001A6748	match
 func_001A64F0	func_001A6790	match
 func_001A6520	func_001A67C0	match
+func_001A6B00	func_001A6DA0	match
 func_001A6CA8	func_001A6F48	match
 func_001A6DD0	func_001A7070	match
 func_001A75E8	func_001A7888	match
