@@ -3038,6 +3038,7 @@ func_00221A58	func_00221EB8	match
 func_00221A78	func_00221ED8	match
 func_00221AC0	func_00221F20	match
 func_00221BA0	func_00222060	match
+func_00221BC0	func_00222080	match
 func_00222120	func_002225E0	match
 func_00222488	func_00222948	match
 func_002226F0	func_00222BB0	match
