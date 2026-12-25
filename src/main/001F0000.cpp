@@ -493,3 +493,20 @@ void func_001F3CB8(u8* self,Quad_1F3CB8* out)
     t->call(self + t->offset,&value);
     *out = value.first;
 }
+
+void func_0023AE08(void*);
+void func_0011AF38(void*,s32);
+extern u8 D_0036E6D0[];
+void func_001F3B50(u8* self)
+{
+    func_0023AE08(self);
+    *(s32*)(self+0x130) = -1;
+    *(void**)(self+0x134) = D_0036E6D0;
+    func_0011AF38(self+0x158,100);
+    s32 flags = *(s32*)(self+0x3C);
+    *(s32*)(self+0x188) = -1;
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self+0x3C) = flags | 2;
+}

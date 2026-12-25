@@ -72,6 +72,8 @@ word distances use each destination source window’s flags.
 
 | [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
 
+| [`func_001F65F0`](../nonmatching/func_001F65F0.cpp) | State initialization and tagged flag update are reconstructed. Five of 30 words differ in the ordering of four stores and the flag test. |
+
 ## Draft #16 retained candidates
 
 These 59 unlinked candidates are preserved in `nonmatching/` for future

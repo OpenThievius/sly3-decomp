@@ -287,3 +287,31 @@ void func_00250B78(u8* self, u8* other)
     callback(entry + adjustment, *(u8**)(other + 0x10D0));
     func_00253A28(self);
 }
+
+void func_00254BB8(void*,void*);
+void func_00254C00(void*,void*);
+void func_00253728(void* self,u32 mask,s32 value,s32 extra,u8* entries)
+{
+    u32 bit = 1;
+    for (s32 i=0; i<26; ++i, bit <<= 1, entries += 0x10)
+    {
+        if (mask & bit)
+        {
+            func_00254BB8(entries,self);
+            *(s32*)(entries+4) = value;
+            *(s32*)(entries+0xC) = extra;
+            func_00254C00(entries,self);
+        }
+    }
+}
+
+void func_00254C00(void*,void*);
+void func_00253878(void*,void*);
+void func_002538C8(u8* self)
+{
+    for (s32 i=0; i < *(s32*)(self+0x4D0); ++i)
+        func_00254C00(self+0x4E0+i*0x20,self);
+    func_00253878(self,self+0xE20);
+    func_00253878(self,self+0xAE0);
+    func_00253878(self,self+0xC80);
+}
