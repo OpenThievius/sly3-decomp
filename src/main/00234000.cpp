@@ -242,3 +242,20 @@ f32 func_00237EC8(u8* self)
     return func_0011EDB8(D_0036BB98 * *(f32*)(self + 0x50),
                          6.2831855f) * 0.15915494f;
 }
+
+struct __attribute__((aligned(16))) Record_00235D08
+{
+    u32 words[4];
+};
+
+extern void func_0027E4C0(s32, s32, s32, u32*, s32);
+
+s32 func_00235D08(u8* self, s32 index, s32 flags, s32 destination)
+{
+    u32 offset = (u32)index * 8;
+    u8* entries = *(u8**)(self + 0x20);
+    u8* entry = *(u8**)(entries + offset + 4);
+    Record_00235D08 record = *(Record_00235D08*)(entry + 0x30);
+    func_0027E4C0(destination, 12, 1, record.words, flags);
+    return 1;
+}
