@@ -444,3 +444,17 @@ void func_00245998(s32 flag, s64 value)
     Dispatch_00245960* t = *(Dispatch_00245960**)(p+0xc);
     t->method(p+t->offset);
 }
+
+extern void* func_001D2538(s32*);
+s32 func_00244B68()
+{
+    s32 request[2];
+    request[0] = 0x18;
+    request[1] = 0x10;
+    u8* p = (u8*)func_001D2538(request);
+    *(s32*)p = -1;
+    *(f32*)(p+4) = 300.0f;
+    *(f32*)(p+8) = 3000.0f;
+    *(f32*)(p+0xc) = 1.0f;
+    return (s32)p;
+}
