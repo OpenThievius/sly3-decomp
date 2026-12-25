@@ -743,3 +743,93 @@ void func_0027ECB0(u8* self, s32 value, s32 kind)
         __builtin_memcpy(self + 4, &packed, 4);
     }
 }
+
+extern s32 func_0027E3A8(s32, s32, s32, s32);
+
+void func_0027E420(s32 self, s32 count, s32 size, s32 flags, s32* result, void** cursor)
+{
+    if (!size)
+    {
+        if (cursor)
+            *cursor = 0;
+        if (result)
+            *result = 0;
+    }
+    else
+    {
+        s32 length = func_0027E3A8(self, count, size, flags);
+        if (cursor)
+            *cursor = *(u32**)(self + 0xC);
+        *(u8**)(self + 0xC) += ((length + 3) / 4) * 4;
+        if (result)
+            *result = length;
+    }
+}
+
+extern void func_00174868(void*, s32, s32);
+extern void func_00174708(void*, s32, s32);
+
+void func_0027E660(void* self, u32 count, u32 value, u32 flag)
+{
+    func_0027E1D8(self, 3);
+    u32 header = (flag << 31) | 0x50000000;
+    u32** cursor = (u32**)((u8*)self + 12);
+    u32* position = *cursor;
+    *cursor = position + 1;
+    *position = count | header;
+    func_00174868(self, count, value);
+}
+
+void func_0027E6E0(void* self, u32 count, u32 value, u32 flag)
+{
+    func_0027E1D8(self, 3);
+    u32 header = (flag << 31) | 0x50000000;
+    u32** cursor = (u32**)((u8*)self + 12);
+    u32* position = *cursor;
+    *cursor = position + 1;
+    *position = count | header;
+    func_00174708(self, count, value);
+}
+
+void func_0027E5A8(void* self, s32 count, s32 size, s32 data, u32 flags, u32* output)
+{
+    if (size)
+    {
+        func_0027E1D8(self, 3);
+        s32 length = func_0027E3A8((s32)self, count, size, flags);
+        func_00174708(self, (length + 15) / 16, data);
+        if (output)
+            *output = *(u32*)((u8*)self + 8) - 12;
+    }
+}
+
+extern s32 func_00290438(void*, void*);
+extern s32 func_001190A8(void*);
+extern void func_001193F8(void*, void*);
+extern void func_00119640(void*, void*, void*);
+extern s32 func_001519C8(void*, void*);
+
+void func_0027E918(u8* self, void* other)
+{
+    func_00290438(self, other);
+    *(s32*)(self + 0xD0) = func_001190A8(other);
+    func_001193F8(other, self + 0xE8);
+    func_00119640(other, self + 0xE8, self + 0xD8);
+    func_001519C8(self, other);
+}
+
+extern void func_0028FD70(void*);
+extern void func_001C9118(void*, s32);
+
+void func_0027FAC8(u8* self)
+{
+    func_0028FD70(self);
+    *(s32*)(self + 0x178) = 0x1A8;
+    *(s32*)(self + 0x17C) = -1;
+    func_001C9118(self, 0);
+    s32 value = *(s32*)(self + 0x3C);
+    if (!(value & 1))
+        *(s32*)value |= 2;
+    else
+        *(s32*)(self + 0x3C) = value | 2;
+}
