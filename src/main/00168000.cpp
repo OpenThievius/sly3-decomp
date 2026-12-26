@@ -11,6 +11,31 @@ void func_00169E28(u8* self)
 }
 typedef long long Quad_00169460 __attribute__((vector_size(16)));
 void func_00168E88(s32,s32);
+struct Record_169500 {
+    u8 pad0[8];
+    s32 value;
+    u8 padC[4];
+    s32 key;
+    u8 pad14[0x58];
+};
+struct Table_169500 {
+    u8 pad0[0x462C];
+    s32 count;
+    Record_169500* entries;
+};
+extern Table_169500 D_00475480;
+void func_00169500(s32 self, s32 key, s32 value)
+{
+    for (s32 i = 0; i < D_00475480.count; ++i) {
+        Record_169500* entry = &D_00475480.entries[i];
+        if (entry->key == key) {
+            entry->value = value;
+            break;
+        }
+    }
+}
+
+
 void func_00169558(s32,s32);
 void func_00169AA0(s32,s32);
 s32 func_0011E118(s32 *);
