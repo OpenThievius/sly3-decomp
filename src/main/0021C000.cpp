@@ -22,7 +22,7 @@ void func_0021EE50(s32);
 
 s32 func_001C0130(s32 *);
 s32 func_0021F510();
-s32 func_0021FE08(s32);
+void func_0021FE08(s32);
 
 void func_0021D750(void) {
     func_0021D618(1, 0xFFFF);
@@ -182,8 +182,8 @@ void func_0021E558(s32 self)
     func_00260E30(self);
 }
 
-extern void func_0021EB00(void*); extern void func_0021FE08(void*); extern u8 D_00363DE0[];
-void* func_0021FD90(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x429; *(void**)(s+0xC)=D_00363DE0; func_0021FE08(s); return s; }
+extern void func_0021EB00(void*); extern u8 D_00363DE0[];
+void* func_0021FD90(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x429; *(void**)(s+0xC)=D_00363DE0; func_0021FE08((s32)s); return s; }
 
 extern u8 D_00363E60[];
 extern void func_0021EB00(void*);
@@ -449,4 +449,21 @@ u32 func_0021CA40(const u8* text)
         hash = hash * 33 + folded;
     }
     return hash;
+}
+
+struct Pair_21FE08 { s32 first, second; };
+struct State_21FE08 { u8 pad[0x5C]; Pair_21FE08 pairs[0x43]; };
+void func_0021FE08(s32 self)
+{
+    u8* bytes = (u8*)self;
+    *(s32*)(bytes + 0x50) = -1;
+    *(f32*)(bytes + 0x54) = D_0036BBD8;
+    *(s32*)(bytes + 0x280) = -1;
+    *(s32*)(bytes + 0x284) = -1;
+    *(s32*)(bytes + 0x288) = -1;
+    State_21FE08* state = (State_21FE08*)self;
+    for (u32 i = 0; i < 0x43; ++i) {
+        state->pairs[i].first = -1;
+        state->pairs[i].second = -1;
+    }
 }
