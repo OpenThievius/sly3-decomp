@@ -6,6 +6,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 ## Draft #23 retained candidates
 
+| [`func_00242830`](../nonmatching/func_00242830.cpp) | Both regions differ in the vector copy and first counter update: temporary registers and scheduling differ. The remaining pool initialization follows the linked helper. Remains unlinked. |
+
 | [`func_0018CA08`](../nonmatching/func_0018CA08.cpp) | Entry packing and callback sequence are modeled. US comparison differs in the temporary registers and ordering of the packed stores; remains unlinked. |
 
 | [`func_00267970`](../nonmatching/func_00267970.cpp) | The indexed stores and branches match. US and PAL differ in three words: retail loads the final pointer into v0 and moves it to a0 in the call delay slot. Remains unlinked. |
