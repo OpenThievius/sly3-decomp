@@ -8,6 +8,10 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00226B78`](../nonmatching/func_00226B78.cpp) | Linked list query differs in 8 of 13 words in both regions. The loop lacks a load delay nop, shifting branch targets. Three loop forms did not resolve scheduling. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
 | [`func_001C70D8`](../nonmatching/func_001C70D8.cpp) | Three words differ in the prologue: the zero result is scheduled before the saved return address instead of in the branch delay slot. Both regions agree. Remains unlinked. |
 | [`func_002147B0`](../nonmatching/func_002147B0.cpp) | Four words differ in the prologue and argument moves. The two saved registers are swapped; the state branches and calls match in both regions. Remains unlinked. |
 
