@@ -291,3 +291,21 @@ void func_0021A450(u8* self, s32 value)
             func_0021A300(self);
     }
 }
+
+struct Group_217F10 {
+    u8 prefix[0x270];
+    struct Entry { s32 a, b, c, zero; u8 rest[0xC]; } entries[2][6];
+    u32 counts[2];
+};
+void func_00217F10(Group_217F10* self, s32 group, s32 a, s32 b, s32 c)
+{
+    u32 index = self->counts[group];
+    if (index < 6) {
+        self->counts[group] = index + 1;
+        Group_217F10::Entry* entry = &self->entries[group][index];
+        entry->a = a;
+        entry->b = b;
+        entry->c = c;
+        entry->zero = 0;
+    }
+}
