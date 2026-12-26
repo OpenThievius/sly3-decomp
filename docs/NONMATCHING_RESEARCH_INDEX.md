@@ -678,3 +678,11 @@ into `src/`.
 | [`func_00158648`](../nonmatching/func_00158648.cpp) | Callback setup uses different temporary registers. Remains unlinked. |
 | [`func_00257CF0`](../nonmatching/func_00257CF0.cpp) | Pointer loads use a different temporary register. Remains unlinked. |
 | [`func_00151B60`](../nonmatching/func_00151B60.cpp) | Mask construction and loop scheduling differ. Remains unlinked. |
+
+## Global readiness follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Branch layout and temporary register choices differ. Remains unlinked. |
+| [`func_00184A08`](../nonmatching/func_00184A08.cpp) | Global address construction and branch layout differ. Remains unlinked. |
+| [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Argument storage and callback setup are scheduled differently. Remains unlinked. |
