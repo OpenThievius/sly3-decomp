@@ -588,3 +588,9 @@ into `src/`.
 | [`func_0029CD88`](../nonmatching/func_0029CD88.cpp) | Float classification branches and mask loads differ. Remains unlinked. |
 | [`func_00273ED0`](../nonmatching/func_00273ED0.cpp) | Table deletion differs in count and stride register allocation. Remains unlinked. |
 | [`func_0023FE38`](../nonmatching/func_0023FE38.cpp) | Mask loads and loop branch scheduling differ. Remains unlinked. |
+
+## Range lookup candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002320A0`](../nonmatching/func_002320A0.cpp) | Pointer setup and loop scheduling differ. Remains unlinked. |
