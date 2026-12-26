@@ -458,3 +458,18 @@ void func_002572B8(u8* self) {
     *(void**)(self + 0x44) = func_001D2470(request);
     func_0017E208(&D_00475480, 0x405, 0x3A, 0, *(s32*)(self + 0x40), *(void**)(self + 0x44));
 }
+
+typedef long long Quad_255BD0 __attribute__((vector_size(16)));
+void func_00255BD0(u8 *self, s32 value, Quad_255BD0 data) {
+    *(s32 *)(self + 0x10d8) = value;
+    *(Quad_255BD0 *)(self + 0x10e0) = data;
+    u8 *p = (u8 *)func_002387A8(self + 0x29c, 0xc8);
+    if (p) {
+        s32 saved = *(s32 *)(self + 0x10d8);
+        if (saved && *(s32 *)(p + 0x30) == 14) {
+            u8 *q = *(u8 **)(p + 0x18);
+            *(s32 *)(q + 0x30) = saved;
+            *(Quad_255BD0 *)(q + 0x40) = *(Quad_255BD0 *)(self + 0x10e0);
+        }
+    }
+}
