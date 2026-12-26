@@ -112,6 +112,27 @@ void func_002417F8(char* p,f32 a,f32 b)
     }
 }
 
+extern void func_00237B70(s32, f32);
+void func_00241928(u8* self, f32 value) {
+    {
+        int i = 0;
+        while (i < *(int*)(self + 0x94)) {
+            int* items = *(int**)(self + 0x98);
+            int item = items[i];
+            if (func_0013B500(item, 0xB2)) func_00237B70(item, value);
+            ++i;
+        }
+    }
+    u8* node = *(u8**)(self + 0x54);
+    u8* end = *(u8**)(self + 0x60);
+    if (node != end) {
+        do {
+            if (func_0013B500((int)node, 0x2F)) func_00241928(node, value);
+            node = *(u8**)(node + 0x24);
+        } while (node != *(u8**)(self + 0x60));
+    }
+}
+
 void func_00241890(char *arg0, f32 fparg0, f32 fparg1)
 {
     for (s32 i = 0; i < *(s32 *)(arg0 + 0x94); i++) {
