@@ -2850,6 +2850,7 @@ func_001F4460	func_001F48D8	match
 func_001F4500	func_001F4978	match
 func_001F4618	func_001F4A90	match
 func_001F4630	func_001F4AA8	match
+func_001F4670	func_001F4AE8	match
 func_001F47C8	func_001F4C40	match
 func_001F48F8	func_001F4D70	match
 func_001F4900	func_001F4D78	match
