@@ -280,3 +280,17 @@ void func_0018C0F8(u8* self, s32 value, u8* item)
     void* entry = func_002485D8(&D_00474FF0, *(s32*)(self + 0x48), 0, item);
     func_00244F08(entry, item);
 }
+
+void func_0018CD20(char* self, s32 kind, u64 value)
+{
+    char* table = *(char**)(self + 0x18);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 0);
+    char* entry = *(char**)(self + 0xC);
+    *(char**)(self + 0xC) = entry + 0x10;
+    *(u64*)(entry + 8) = value;
+    *(u64*)entry = ((u64)kind << 60) | (1ULL << 58);
+    *(s32*)(self + 0x20) = (s32)kind;
+    *(char**)(self + 0x1C) = entry;
+    *(s32*)(self + 0x24) = 0;
+}
