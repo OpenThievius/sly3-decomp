@@ -466,3 +466,14 @@ s32 func_0018AE00()
         return 1;
     return func_0018ADB0();
 }
+
+extern s32 func_00238AD0(u8*);
+extern void func_0018BF48(u8*, s32);
+void func_0018BEE8(u8* self)
+{
+    u32 previous;
+    do {
+        previous = *(u32*)(self + 0x3C);
+        if (!previous && func_00238AD0(self)) func_0018BF48(self, 1);
+    } while (previous != *(u32*)(self + 0x3C));
+}
