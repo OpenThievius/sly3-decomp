@@ -2914,6 +2914,7 @@ func_001F3C80	func_001F40F8	match
 func_001F3CB8	func_001F4130	match
 func_001F3D10	func_001F4188	match
 func_001F4278	func_001F46F0	match
+func_001F4350	func_001F47C8	match
 func_001F43C0	func_001F4838	match
 func_001F43C8	func_001F4840	match
 func_001F43D0	func_001F4848	match
