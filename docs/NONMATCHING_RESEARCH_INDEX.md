@@ -104,7 +104,7 @@ word distances use each destination source window’s flags.
 
 | [`func_00279568`](../nonmatching/func_00279568.cpp) | Resolved and linked in `src/main/00278000.cpp`: forming the row base before indexing restores the retail address addition order. The earlier attempt remains for reference. |
 
-| [`func_001E1D88`](../nonmatching/func_001E1D88.cpp) | Both regions differ by one word: the indexed address addition uses the reverse operand order. The remaining instructions match. |
+| [`func_001E1D88`](../nonmatching/func_001E1D88.cpp) | Resolved and linked in `src/main/001E0000.cpp`: forming the key base before indexing restores the retail address addition order. The earlier attempt remains for reference. |
 
 | [`func_0018CAA0`](../nonmatching/func_0018CAA0.cpp) | Both regions differ in the order of the mask and shift for the second byte. The other instructions match. |
 | [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Mapping cases and default call match; GCC branches to the return on mode 12 while retail branches to the default call, then returns. Three instructions differ. |
