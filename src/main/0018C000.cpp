@@ -294,3 +294,25 @@ void func_0018CD20(char* self, s32 kind, u64 value)
     *(char**)(self + 0x1C) = entry;
     *(s32*)(self + 0x24) = 0;
 }
+
+struct Record_18F650 { u8 data[0x44]; };
+struct Key_18F650 {
+    s32 unused;
+    Record_18F650* first;
+    s32 middle;
+    Record_18F650* second;
+    s32 last;
+};
+s32 func_0018F650(Key_18F650* a, Key_18F650* b)
+{
+    s32 result = a->first - b->first;
+    if (result == 0) {
+        result = a->middle - b->middle;
+        if (result == 0) {
+            result = a->second - b->second;
+            if (result == 0)
+                result = a->last - b->last;
+        }
+    }
+    return result;
+}
