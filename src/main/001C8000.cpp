@@ -556,3 +556,19 @@ void func_001C9C58(u8* self)
     func_0023AAE8(*(u8**)(self + 0x198), (s32)self, -1, 0, (u8**)(self + 0x1C0));
     func_0023AAE8(*(u8**)(self + 0x258), *(s32*)(self + 0x254), 0x753, 0, (u8**)(self + 0x25C));
 }
+
+void func_001C9340(u8 *self, s32 enabled) {
+    if (enabled) {
+        s32 flags = *(s32 *)(self + 0x3C);
+        if ((flags ^ 1) & 1)
+            *(s32 *)flags |= 8;
+        else
+            *(s32 *)(self + 0x3C) = flags | 8;
+    } else {
+        s32 flags = *(s32 *)(self + 0x3C);
+        if ((flags ^ 1) & 1)
+            *(s32 *)flags &= -9;
+        else
+            *(s32 *)(self + 0x3C) = flags & -9;
+    }
+}
