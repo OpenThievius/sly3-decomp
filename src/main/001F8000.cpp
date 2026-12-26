@@ -298,3 +298,19 @@ s32 func_001FBFF0(u8* self, s32 value)
     }
     return result;
 }
+
+void func_0024AEF8(u8*, u8*, s32, u8*);
+u8* func_001FBF40(u8* output, u8* self)
+{
+    u32 entries[32];
+    u32 count = 0;
+    u8* node = *(u8**)(self + 0xD8);
+    while (node != 0 && count < 32)
+    {
+        s32 index = func_001FB5D8(self, (u32)node);
+        entries[count++] = (*(u32**)(*(u8**)(self + 0xD0) + 4))[index];
+        node = *(u8**)(node + 4);
+    }
+    func_0024AEF8(output, (u8*)count, 0x2002, (u8*)entries);
+    return output;
+}
