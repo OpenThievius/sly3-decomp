@@ -602,3 +602,20 @@ void func_001FECC0(u8* self, s32 next) {
         }
     }
 }
+
+
+extern void func_002BE8D0(void*, int);
+void func_001FC290(u8* self, s32 value, u32** output, void* context) {
+    u32 scratch[4];
+    if (func_001FC1F0((char*)self, value)) {
+        *(*output)++ = (u32)self;
+        u8* node = *(u8**)(self + 0x54);
+        while (node) {
+            u8* table = *(u8**)(node + 0xC);
+            typedef void (*Call)(void*, s32, u32**, void*);
+            (*(Call*)(table + 0xE4))(node + *(s16*)(table + 0xE0), value, output, context);
+            node = *(u8**)(node + 0x24);
+        }
+        func_002BE8D0(scratch, 2);
+    }
+}
