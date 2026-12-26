@@ -6,6 +6,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 ## Draft #23 retained candidates
 
+| [`func_00267970`](../nonmatching/func_00267970.cpp) | The indexed stores and branches match. US and PAL differ in three words: retail loads the final pointer into v0 and moves it to a0 in the call delay slot. Remains unlinked. |
+
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001FCAC8`](../nonmatching/func_001FCAC8.cpp) | Both regions differ in mask construction: the compiler uses a sign extended load and one fewer instruction. The dispatch sequence otherwise agrees. Remains unlinked. |
@@ -450,7 +452,7 @@ into `src/`.
 - `func_00242460` — Unlinked attempt. Load register and floating point scheduling differ.
 - `func_00259638` — Computes the wrapped phase difference divided by input[1]. Every load, branch, and arithmetic operation matches; retail has a nop between the divisor load and div.s, while GCC places div.s immediately afterward. This scheduling-only difference was not forced with a barrier.
 - `func_00264CB0` — No additional research note recorded.
-- `func_00267970` — Unlinked attempt. Indexed address computation differs.
+
 - `func_00271570` — Unlinked attempt. Final address register differs.
 - `func_00294400` — No additional research note recorded.
 - `func_0029CF88` — Near miss: body instructions match, but GCC saves/restores s0 with lq/sq at 0x10 while retail uses ld/sd at 0 and places ra at 0x10.
