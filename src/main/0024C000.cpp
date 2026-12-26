@@ -349,3 +349,17 @@ Vector_24F278 func_0024F318(u8* self,u8* object,f32 value)
     }
     return result;
 }
+
+void func_0024DFC8(void*,s32);
+void func_0023DD40(void*);
+void func_0024DF48(u8* self, s32 value, s32 notify)
+{
+    if (*(s32*)(self + 0x28C) != value || (notify && func_0024DB68(self))) {
+        *(s32*)(self + 0x28C)=value;
+        func_0024DCE0(self);
+        if (notify) {
+            func_0024DFC8(self,1);
+            func_0023DD40(self);
+        }
+    }
+}

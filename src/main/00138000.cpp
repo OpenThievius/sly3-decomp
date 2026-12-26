@@ -775,3 +775,23 @@ void func_0013B398(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_00296DB8(s32);
+void func_002A0480(s32);
+void func_0013B078(u8* self)
+{
+    switch (*(s32*)self) {
+    case 0:
+        if (*(s32*)(self+4)>=0) func_00296DB8(*(s32*)(self+4));
+        *(s32*)(self+4)=-1;
+        break;
+    case 1:
+        if (func_0013B1C0(self)) {
+            func_002A0480(0);
+            func_0013B298((s32*)self);
+        }
+        *(s32*)(self+8)=0;
+        break;
+    }
+    *(s32*)self=-1;
+}
