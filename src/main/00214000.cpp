@@ -180,6 +180,22 @@ void func_00215808(u8* self, s32 low, s32 high)
 
 
 void func_00215958(u8*);
+void func_00215870(u8* self, s32 low, s32 high)
+{
+    *(s32*)(self + 0x198) = low;
+    *(s32*)(self + 0x19C) = high;
+    s32 first = *(s32*)(self + 0x190);
+    s32 second = *(s32*)(self + 0x194);
+    s32 third = *(s32*)(self + 0x1A0);
+    s32 fourth = *(s32*)(self + 0x1A4);
+    *(s32*)(self + 0x190) = first < low ? first : low;
+    *(s32*)(self + 0x194) = second < high ? second : high;
+    *(s32*)(self + 0x1A0) = third < low ? third : low;
+    *(s32*)(self + 0x1A4) = fourth < high ? fourth : high;
+    func_00217F68(self, 0);
+    func_00217F68(self, 1);
+}
+
 void func_002158F0(u8* self, u8* next)
 {
     u8* old = *(u8**)(self + 0x1A8);
