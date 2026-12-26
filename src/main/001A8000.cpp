@@ -360,3 +360,18 @@ u32 func_001A8FB8(Values_1A8FB8* self, u32 mask, f32 limit) {
     }
     return result;
 }
+
+struct Values_1A9010 {
+    u8 pad0[0x1070];
+    f32 values[16];
+};
+extern f32 D_00322320;
+void func_001A9010(Values_1A9010* self, s32 mask)
+{
+    s32 i = 0;
+    s32 bit = 1;
+    for (; i < 16; ++i, bit *= 2) {
+        if (mask & bit)
+            self->values[i] = D_00322320;
+    }
+}
