@@ -317,3 +317,17 @@ void func_00279960(s32 self,Quad_00279960 value)
         *(Quad_00279960*)(address+data) = value;
     }
 }
+
+extern f32 D_0036BB98;
+void func_001C8168(u8*);
+void func_00278DD8(u8* self)
+{
+    func_001C8168(self);
+    s32 old;
+    do
+    {
+        old = *(s32*)(self + 0x40);
+        if (old == 1 && D_0036BB98 - *(f32*)(self + 0x44) > 180.0f)
+            func_00278E58((s32)self, 0);
+    } while (old != *(s32*)(self + 0x40));
+}
