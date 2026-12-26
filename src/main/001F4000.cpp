@@ -434,3 +434,25 @@ s32 func_001F5838(u8* self, s32 mode)
     }
     return func_001F57E0(self, mode);
 }
+
+void func_001D2898(void*, void*, s32, s32);
+void func_001F4670(s32 value, s32 enabled)
+{
+    if (enabled == func_001F4630(value)) return;
+    if (enabled != 0) {
+        s32 count = D_00475480.count;
+        if ((u32)count < 16) {
+            D_00475480.values[count] = value;
+            D_00475480.count = count + 1;
+        }
+    } else {
+        for (s32 i = 0; i < D_00475480.count; ++i) {
+            if (D_00475480.values[i] == value) {
+                func_001D2898(&D_00475480.values[i], &D_00475480.values[i + 1],
+                              (D_00475480.count - i - 1) * 4, i * 4);
+                --D_00475480.count;
+                return;
+            }
+        }
+    }
+}
