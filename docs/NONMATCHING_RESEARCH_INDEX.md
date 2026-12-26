@@ -668,3 +668,13 @@ into `src/`.
 | [`func_001B4210`](../nonmatching/func_001B4210.cpp) | Two flag load instructions use a different temporary register. Remains unlinked. |
 | [`func_0019F1B8`](../nonmatching/func_0019F1B8.cpp) | Saved registers and address arithmetic differ. Remains unlinked. |
 | `func_00287780` | Initial predicate layout differs in 35 words; no near miss retained. |
+
+## State helper follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00238A38`](../nonmatching/func_00238A38.cpp) | Loop has an extra branch delay instruction. Remains unlinked. |
+| [`func_0019CCB0`](../nonmatching/func_0019CCB0.cpp) | Prologue register saves and final store scheduling differ. Remains unlinked. |
+| [`func_00158648`](../nonmatching/func_00158648.cpp) | Callback setup uses different temporary registers. Remains unlinked. |
+| [`func_00257CF0`](../nonmatching/func_00257CF0.cpp) | Pointer loads use a different temporary register. Remains unlinked. |
+| [`func_00151B60`](../nonmatching/func_00151B60.cpp) | Mask construction and loop scheduling differ. Remains unlinked. |
