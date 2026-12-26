@@ -633,3 +633,20 @@ void func_00156768(s32 self, s32 force)
         func_001F4438(self, func_001F4458(self));
     }
 }
+
+extern s32 D_0036DBE0;
+void func_0021F5D0(void*, s32);
+void func_00154AB8(u8* self)
+{
+    if ((D_0036DBE0 ^ 2) == 0) {
+        u8* item = *(u8**)(self + 0x1450);
+        if (item != 0) {
+            u8* table = *(u8**)item;
+            typedef s32 (*Call)(void*);
+            s32 value = (*(Call*)(table + 0xC))(item + *(s16*)(table + 8));
+            func_0021F5D0((void*)value, 1);
+            func_001548E8(self, 0, value);
+            func_001F4438((s32)self, func_001F4458((s32)self));
+        }
+    }
+}
