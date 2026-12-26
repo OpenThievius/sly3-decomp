@@ -460,3 +460,16 @@ void func_00137738(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void* func_001D2470(void*);
+void func_00136DB8(u8* self, f32 a, f32 b, s32 value)
+{
+    s32 request[2];
+    request[0] = 0xC;
+    request[1] = 0x10;
+    u8* entry = (u8*)func_001D2470(request);
+    *(u8**)(self + 0xA0) = entry;
+    *(f32*)entry = a;
+    *(f32*)(entry + 4) = b;
+    *(s32*)(entry + 8) = value;
+}
