@@ -474,3 +474,19 @@ void func_0017CFC0(u8* self)
     void* value = func_00222410((void*)index);
     func_00271730(self,func_00150630(base,(s32)value));
 }
+
+void func_001C8168(u8*);
+extern f32 D_0036BB98;
+void func_0017D1D8(u8* self)
+{
+    func_001C8168(self);
+    f32 limit = D_0036BB98 - *(f32*)(self + 0x58);
+    f32 sum = *(f32*)(self + 0x4C);
+    sum += *(f32*)(self + 0x50);
+    sum += *(f32*)(self + 0x54);
+    if (sum < limit) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    }
+}
