@@ -409,3 +409,28 @@ void func_001F6830(u8* self, s32 mode, u8* data)
         t->call(self + t->offset, -1);
     }
 }
+
+s32 func_001F57E0(u8*, s32);
+s32 func_001F5838(u8* self, s32 mode)
+{
+    switch (mode)
+    {
+        case 0:
+#ifdef SLY3_PAL
+            return 0x25F;
+#else
+            return 0x264;
+#endif
+        case 8:
+            if (*(s32*)(self + 0x284))
+            {
+#ifdef SLY3_PAL
+                return 0x260;
+#else
+                return 0x265;
+#endif
+            }
+            break;
+    }
+    return func_001F57E0(self, mode);
+}

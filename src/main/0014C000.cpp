@@ -441,3 +441,11 @@ void func_0014DAE0(u8* self, s32 a, s32 b, s32 c)
         *(s32*)(p + 0x1C) = 0;
     }
 }
+
+extern void func_0014DC98(void*,s32);
+s32 func_0014DA98(u8* self,u8* other)
+{
+    if (!(*(s32*)(other+0x50)&2) || *(s32*)(self+0x164)!=5) return 0;
+    func_0014DC98(self,0);
+    return 1;
+}

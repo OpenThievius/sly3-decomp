@@ -371,3 +371,11 @@ void func_002621F0(u8* self)
     *(s32*)(self + 0x78) = 0;
     *(s32*)(self + 0x6C) = -1;
 }
+
+extern void func_00261050(void*,s32);
+extern void func_00261070(void*,s32);
+void func_00260FE8(u8* self)
+{
+    func_00261050(self,1);
+    if (*(s32*)(self + 0x68) == -1) func_00261070(self,1);
+}
