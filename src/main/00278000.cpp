@@ -353,3 +353,14 @@ void func_002793F0(u8* self)
     func_00279960(*(s32*)(self + 0x270), *(Quad_00279960*)(value + 0x30));
     *(s32*)(self + 0x274) = 0;
 }
+
+extern s32 func_002795C0(char*,char*);
+s32 func_00279568(char* self) {
+    if (!*(s32*)(self+0x298)) return 0;
+    s32 index=*(s32*)(self+0x278);
+    if (index<*(s32*)(self+0x54)) {
+        s32 *row=(s32*)(self+0x5c);
+        if (*(s32*)(self+0x27c)!=row[index*2]) return 0;
+    }
+    return func_002795C0(self,self+0x58+index*8);
+}
