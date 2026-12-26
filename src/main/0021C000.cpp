@@ -397,3 +397,27 @@ void func_0021DD58(char* self, s32 enabled)
     else
         func_001A9178((u8*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
 }
+
+void func_00261250();
+void func_0021E588(u8*);
+void func_0021E028(u8*);
+void func_0021E158(u8*);
+void func_0021E3B8(u8*);
+extern s32 D_0047A424;
+struct Pair_21E0C8 { s32 first; s32 second; };
+void func_0021E0C8(u8* self)
+{
+    func_00261250();
+    if (*(s32*)(self + 0x138) != -1) {
+        Pair_21E0C8 pair;
+        pair.first = D_0047A424;
+        pair.second = *(s32*)(*(u8**)(self + 0x13C) + 0x130);
+        if (pair.first != *(s32*)(self + 0x130) || pair.second != *(s32*)(self + 0x134)) {
+            *(Pair_21E0C8*)(self + 0x130) = pair;
+            func_0021E588(self);
+        }
+        func_0021E028(self);
+        func_0021E158(self);
+        func_0021E3B8(self);
+    }
+}
