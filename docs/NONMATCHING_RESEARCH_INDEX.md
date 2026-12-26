@@ -636,3 +636,20 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001F4498`](../nonmatching/func_001F4498.cpp) | An extra delay instruction follows the float conversion before the branch. Remains unlinked. |
+
+## Value and flag query candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001A90D8`](../nonmatching/func_001A90D8.cpp) | Branch layout and register allocation differ. Remains unlinked. |
+| [`func_00211F18`](../nonmatching/func_00211F18.cpp) | The 64-bit mask construction and branch layout differ; C is eight bytes longer. Remains unlinked. |
+
+## Dispatch and record candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The compiler uses different temporary registers and store scheduling; C is eight bytes longer. Remains unlinked. |
+| [`func_001D4658`](../nonmatching/func_001D4658.cpp) | The comparisons and return branches are scheduled differently. Remains unlinked. |
+| [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Adjacent state comparisons combine and change the branch layout. Remains unlinked. |
+| [`func_00210F60`](../nonmatching/func_00210F60.cpp) | The state dispatch branches and call layout differ. Remains unlinked. |
+| [`func_0023B978`](../nonmatching/func_0023B978.cpp) | The byte flag test lacks the retail sign extension instructions. Remains unlinked. |
