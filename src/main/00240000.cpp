@@ -475,3 +475,20 @@ void func_00240080(u8* self,u32 value)
         ++i;
     }
 }
+
+void func_00241460(u8* self, f32 value)
+{
+    if (value != 0.0f) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(u8*);
+        Call call = *(Call*)(table + 0x44);
+        call(self + *(s16*)(table + 0x40));
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) {
+            *(s32*)flags |= 2;
+        } else {
+            *(s32*)(self + 0x3C) = flags | 2;
+        }
+    }
+    *(f32*)(self + 0x108) = value;
+}
