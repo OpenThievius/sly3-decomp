@@ -352,3 +352,22 @@ void func_00260DD0(CopyState* self, s32 count, u32* values)
     void (*callback)(u8*) = *(void (**)(u8*))(desc + 0x1C4);
     callback((u8*)self + offset);
 }
+
+extern void func_00267860(void*);
+extern void func_00263080(void*, s32);
+void func_002621F0(u8* self)
+{
+    func_00267860(*(u8**)(self + 0x74));
+    if (*(u32*)(self + 0x9C))
+        func_00263080(self, -1);
+    u8* desc = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(desc + 0xB8);
+    void (*first)(u8*, s32) = *(void (**)(u8*, s32))(desc + 0xBC);
+    first(self + offset, 0);
+    desc = *(u8**)(self + 0xC);
+    offset = *(s16*)(desc + 0x18);
+    void (*second)(u8*, s32, s32, s32, s32, s32) = *(void (**)(u8*, s32, s32, s32, s32, s32))(desc + 0x1C);
+    second(self + offset, 6, 0, 0, 0, 0);
+    *(s32*)(self + 0x78) = 0;
+    *(s32*)(self + 0x6C) = -1;
+}
