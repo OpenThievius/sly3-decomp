@@ -251,3 +251,21 @@ void func_001F9820(State_1F9820* state, s32 a, s32 b)
     D_0036AEB0 = (s32)state;
     func_002936C0(D_00467BE0);
 }
+
+void func_001F9028(void*);
+void func_001F8FA8(u8* self, s32 a, s32 b)
+{
+    func_001F9028(self);
+    s32 n = *(s32*)(self + 0x1AC);
+    if (n < 32)
+    {
+        *(s32*)(self + 0x1AC) = n + 1;
+        u8* p = *(u8**)(self + 0x1B0) + n * 0x2C;
+        *(u8**)(self + 0x1B4) = p;
+        *(s32*)p = a;
+        *(s32*)(p + 4) = b;
+        *(s32*)(p + 0x14) = -1;
+        *(s32*)(p + 0x18) = -1;
+        *(s32*)(p + 0x1C) = 0;
+    }
+}
