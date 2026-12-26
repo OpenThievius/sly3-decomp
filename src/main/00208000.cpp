@@ -464,3 +464,19 @@ void func_0020B410(u8* self)
     D_004798E8=1;
     func_0023DCF0((char*)self);
 }
+
+typedef unsigned int Quad_20BC20 __attribute__((mode(TI)));
+extern Quad_20BC20 D_00325A00;
+extern Quad_20BC20 D_00317490[];
+void func_0020BC20(u8* self, Quad_20BC20 value, f32 scalar)
+{
+    *(f32*)(self + 0x14) = D_0036BB98;
+    *(f32*)(self + 0x18) = 1.0f;
+    *(f32*)(self + 0x20) = scalar;
+    *(Quad_20BC20*)(self + 0x30) = D_00325A00;
+    *(Quad_20BC20*)(self + 0x80) = value;
+    *(Quad_20BC20*)(self + 0x70) = value;
+    *(Quad_20BC20*)(self + 0x40) = D_00317490[0];
+    *(Quad_20BC20*)(self + 0x50) = D_00317490[1];
+    *(Quad_20BC20*)(self + 0x60) = D_00317490[2];
+}
