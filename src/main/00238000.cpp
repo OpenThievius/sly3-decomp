@@ -129,6 +129,29 @@ s32 func_00239CC0(s32 arg0) {
     return func_0011B0C0(&D_00479A08, arg0) == 0;
 }
 
+extern void func_00137B00(void*);
+extern void func_0011B028(void*, void*);
+extern s32 D_00479A08;
+void func_00239C20(void* arg)
+{
+    u8* self = (u8*)arg;
+    if (func_00239CC0((s32)self))
+        return;
+    void* active = *(void**)(self + 0x30);
+    if (active) {
+        *(s32*)(self + 0x30) = 0;
+        func_00137B00(active);
+    }
+    func_0011B028(*(u8**)(self + 0x24) + 0x58, self);
+    func_0011B028(&D_00479A08, self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Notify)(void*, s32, s32, s32, s32, s32);
+    (*(Notify*)(table + 0x1C))(self + *(s16*)(table + 0x18), 3, 0, 0, 0, 0);
+    table = *(u8**)(self + 0xC);
+    typedef void (*Finish)(void*);
+    (*(Finish*)(table + 0x14))(self + *(s16*)(table + 0x10));
+}
+
 s32 func_00239E50(char* self)
 {
 	return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x3C));
