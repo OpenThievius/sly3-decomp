@@ -39,8 +39,8 @@ void func_0021DD20(void) {
 
 }
 
-void func_0021DD30(s32 arg0) {
-    func_0011B0C0(&D_0046F540, arg0);
+s32 func_0021DD30(s32 arg0) {
+    return func_0011B0C0(&D_0046F540, arg0);
 }
 
 void func_0021E520(s32 arg0) {
@@ -368,4 +368,21 @@ void func_0021D8B0()
     func_0021EB48((char*)&D_0046FBE0);
     func_0021EB48((char*)&D_0046FC30);
     func_00222800((void*)&D_0046FC90);
+}
+
+void func_0011AF90(void*, void*);
+void func_0021DDC0(s32 ptr, s32 key)
+{
+    char* self = (char*)ptr;
+    if (func_0021DD30(ptr) != 0)
+    {
+        char* table = *(char**)(self + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x5C))(self + *(s16*)(table + 0x58));
+    }
+    s32 old = (s32)func_0021DC30(&D_0046F540, key);
+    func_0011AF90(&D_0046F540, self);
+    *(s32*)(self + 0x18) = key;
+    if (key != -1)
+        func_0021DC60(&D_0046F540, key, (u8*)old);
 }
