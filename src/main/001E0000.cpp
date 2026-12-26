@@ -112,3 +112,14 @@ s32 func_001E0CC0(char* self, s32 value)
     }
     return func_00153668(self, value);
 }
+
+extern void func_0024F068(char*,s32);
+void func_001E1D88(char* self,s32 value) {
+    func_0024F068(self,value);
+    char *rows=*(char**)(self+0x1b00);
+    if (rows) {
+        s32 *keys=(s32*)(rows+8);
+        s32 index=1-*(s32*)(self+0x1b04);
+        if (keys[index*16]==value) *(s32*)(self+0x1b00)=0;
+    }
+}
