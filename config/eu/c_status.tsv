@@ -2904,6 +2904,7 @@ func_001FBE30	func_001FC290	match
 func_001FBEA0	func_001FC300	match
 func_001FBEC0	func_001FC320	match
 func_001FBF08	func_001FC368	match
+func_001FBFF0	func_001FC450	match
 func_001FC060	func_001FC4C0	match
 func_001FC090	func_001FC4F0	match
 func_001FC0B8	func_001FC518	match
