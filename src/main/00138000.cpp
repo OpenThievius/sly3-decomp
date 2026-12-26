@@ -812,3 +812,15 @@ void func_0013BE38(char* self, s32 a, s32 b)
         call(item + offset, a, b);
     }
 }
+
+void func_001C7DC8(u8*);
+void func_00147E08(s32, s32, s32, void*, s32, s32, s32, void*);
+void func_00139848(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0x8C, 0, 0, 0, self + 0x88);
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0xAC, 0, 0, 0, self + 0xA8);
+}
