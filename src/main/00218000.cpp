@@ -339,3 +339,15 @@ s32 func_0021A720(void* ptr) {
     }
     return result;
 }
+
+extern f32 D_0047A2C8;
+extern f32 func_002A3EE8(f32, f32);
+extern f32 func_0011E3B8(f32);
+f32 func_00219000(u8* self)
+{
+    u8* table = *(u8**)(self + 0xc);
+    typedef f32* (*Fn)(void*);
+    f32* pair = (*(Fn*)(table + 0x124))(self + *(s16*)(table + 0x120));
+    f32 angle = func_002A3EE8(pair[1], pair[0]);
+    return func_0011E3B8(angle - (D_0047A2C8 + 3.1415927f));
+}

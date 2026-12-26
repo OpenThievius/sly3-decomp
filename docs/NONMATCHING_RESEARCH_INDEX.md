@@ -796,3 +796,12 @@ into `src/`.
 | [`func_0015CB98`](../nonmatching/func_0015CB98.cpp) | Initialization and flag updates agree in meaning. The 64-bit clear mask is materialized differently, shifting the final branch and store sequence. |
 | [`func_001A1500`](../nonmatching/func_001A1500.cpp) | Conditional call and float comparison are understood. The floating compare has a different nop placement and alternate source forms change branch layout. |
 | [`func_0018C888`](../nonmatching/func_0018C888.cpp) | Packet fields and shifts are understood. OR ordering changes saved registers and the final stores are scheduled differently. |
+
+## Event and list follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00131C98`](../nonmatching/func_00131C98.cpp) | Event cases and calls are understood. Branch likely scheduling and state pointer loads differ. |
+| [`func_00138898`](../nonmatching/func_00138898.cpp) | Callback sequence agrees; retail retains the original pointer in a stack slot and the frame differs. |
+| [`func_0019B4C0`](../nonmatching/func_0019B4C0.cpp) | Float test and conditional call agree. The compare nop and return branch layout differ. |
+| [`func_0015C420`](../nonmatching/func_0015C420.cpp) | Filtering and output count agree. Pointer allocation and loop scheduling differ across source forms. |
