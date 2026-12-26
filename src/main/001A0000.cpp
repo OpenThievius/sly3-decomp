@@ -697,3 +697,21 @@ void func_001A30A8(u8* self)
     }
     func_00118C30(self);
 }
+
+void func_001A2008(u8* self, s32 mode)
+{
+    switch (mode) {
+    case 0x33:
+        *(s32*)(self + 0xF0) = 0xFF;
+        break;
+    case 0x34:
+        *(s32*)(self + 0xF0) |= 1;
+        break;
+    case 0x36:
+        *(s32*)(self + 0xF0) |= 2;
+        break;
+    case 0x35:
+        *(s32*)(self + 0xF0) |= 4;
+        break;
+    }
+}
