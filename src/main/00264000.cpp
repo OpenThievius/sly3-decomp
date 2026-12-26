@@ -145,3 +145,43 @@ Entry_265D68* func_00265D68(Table_265D68* self, u16 key)
     }
     return 0;
 }
+
+extern void func_00264B18(u8*, s32);
+extern s32 func_00264BB0(u8*);
+extern f32 func_00264E78(char*, s32);
+f32 func_00264EB0(u8* self)
+{
+    f32 sum = 0.0f;
+    func_00264B18(self, 0);
+    s32 value;
+    while ((value = func_00264BB0(self)) != 0)
+        sum += func_00264E78((char*)self, value);
+    return sum;
+}
+
+struct Item_264DE0 { s32 index; s32 value; };
+struct Queue_264DE0 {
+    s32 start;
+    u8 pad[0x80];
+    f32 scale;
+    u8 rest[8];
+    f32 total;
+    s32 count;
+    Item_264DE0 items[1];
+};
+void func_00264DE0(Queue_264DE0* self, s32 index)
+{
+    Item_264DE0* src = &self->items[index];
+    Item_264DE0* dst = self->items;
+    Item_264DE0* end = &self->items[self->count];
+    s32 offset = src->index;
+    self->start += offset * 2;
+    while (src < end) {
+        *dst = *src;
+        dst->index -= offset;
+        ++src;
+        ++dst;
+    }
+    self->count -= index;
+    self->total = (f32)self->count * self->scale;
+}
