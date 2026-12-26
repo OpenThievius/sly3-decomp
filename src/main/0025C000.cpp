@@ -367,3 +367,26 @@ void func_0025F540(u8* output, s32, u8* self)
     }
     func_002717E0(output, value);
 }
+
+struct Entry_25D350 { s32 first, second, value, alternate; };
+s32 func_0025D350(void*, Entry_25D350* entries, s32 capacity, s32* count,
+                  s32 flag, s32 first, s32 second, s32 value)
+{
+    for (s32 i = 0; i < *count; ++i) {
+        Entry_25D350* entry = &entries[i];
+        if (entry->first != first || (entry->second != -1 && entry->second != second)) continue;
+        if (flag) entry->value = value;
+        else entry->alternate = value;
+        return 1;
+    }
+    s32 index = *count;
+    s32 next = index + 1;
+    if (next >= capacity) return 0;
+    *count = next;
+    Entry_25D350* entry = (Entry_25D350*)((u32)(index * 16) + (u32)entries);
+    entry->first = first;
+    entry->second = second;
+    if (flag) { entry->value = value; entry->alternate = -1; }
+    else { entry->value = -1; entry->alternate = value; }
+    return 1;
+}
