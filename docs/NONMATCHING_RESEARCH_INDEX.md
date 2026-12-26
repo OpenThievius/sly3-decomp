@@ -713,3 +713,9 @@ into `src/`.
 | [`func_0028FE90`](../nonmatching/func_0028FE90.cpp) | Temporary registers and branch scheduling differ. Remains unlinked. |
 | [`func_00238610`](../nonmatching/func_00238610.cpp) | Loop setup and saved register allocation differ. Remains unlinked. |
 | [`func_001B5C78`](../nonmatching/func_001B5C78.cpp) | Return and output flag scheduling differ. Remains unlinked. |
+
+## State copy follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001BD758`](../nonmatching/func_001BD758.cpp) | Global address and flag mask scheduling differ. Remains unlinked. |
