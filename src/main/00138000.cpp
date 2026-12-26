@@ -795,3 +795,20 @@ void func_0013B078(u8* self)
     }
     *(s32*)self=-1;
 }
+
+void func_0013BE38(char* self, s32 a, s32 b)
+{
+    typedef void (*Call)(void*, s32, s32);
+    char* object = *(char**)(self + 0xC);
+    (*(Call*)(object + 0x2C))(self + *(s16*)(object + 0x28), a, b);
+    char* node = *(char**)(self + 8);
+    while (node != 0)
+    {
+        char* item = *(char**)node;
+        node = *(char**)(node + 8);
+        char* info = *(char**)(item + 0xC);
+        s16 offset = *(s16*)(info + 0x28);
+        Call call = *(Call*)(info + 0x2C);
+        call(item + offset, a, b);
+    }
+}
