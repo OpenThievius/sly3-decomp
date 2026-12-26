@@ -192,3 +192,19 @@ void* func_002901E0(u8* p, u8* out)
     void* v=*(void**)(p+0x40);
     return v ? v : D_0034A160;
 }
+
+s32 func_00119178(void*);
+void func_00119340(void*, void*);
+void func_00290078(void*);
+s32 func_001190A8(void*);
+void func_001C9198(void*, s32);
+void func_00290438(u8* self, void* arg)
+{
+    s32 value = func_00119178(arg);
+    u8* table = *(u8**)(self + 0xC);
+    typedef s32 (*Call)(void*, s32);
+    *(s32*)(self + 0x40) = (*(Call*)(table + 0x1AC))(self + *(s16*)(table + 0x1A8), value);
+    func_00119340(arg, self + 0x50);
+    func_00290078(self);
+    func_001C9198(self, func_001190A8(arg));
+}
