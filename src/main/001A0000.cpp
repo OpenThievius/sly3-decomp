@@ -757,3 +757,15 @@ void func_001A03F8(u8* self, s32 clearExtra)
             func_00292034(self + 0x164 + i * 0x14, 0, 0x14);
     }
 }
+
+void func_001A0798(u8* self, int a, float* out, int b, int c)
+{
+    float value;
+    u8* table = *(u8**)(self + 0x24);
+    typedef void (*First)(void*, int, float*);
+    (*(First*)(table + 0x14))(self + *(short*)(table + 0x10), a, &value);
+    table = *(u8**)(self + 0x24);
+    typedef void (*Second)(void*, float, int, int, int);
+    (*(Second*)(table + 0x1c))(self + *(short*)(table + 0x18), value, a, b, c);
+    if (out) *out = value;
+}

@@ -787,3 +787,12 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001284D8`](../nonmatching/func_001284D8.cpp) | Calls and stack layout match; the initial stack tag store and argument move occur in the opposite order. |
+
+## Traversal and initialization follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00128788`](../nonmatching/func_00128788.cpp) | Stack value construction and traversal calls are understood. Loop exits and cleanup are scheduled differently; alternate loop forms also change register allocation. |
+| [`func_0015CB98`](../nonmatching/func_0015CB98.cpp) | Initialization and flag updates agree in meaning. The 64-bit clear mask is materialized differently, shifting the final branch and store sequence. |
+| [`func_001A1500`](../nonmatching/func_001A1500.cpp) | Conditional call and float comparison are understood. The floating compare has a different nop placement and alternate source forms change branch layout. |
+| [`func_0018C888`](../nonmatching/func_0018C888.cpp) | Packet fields and shifts are understood. OR ordering changes saved registers and the final stores are scheduled differently. |
