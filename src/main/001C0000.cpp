@@ -425,3 +425,32 @@ float func_001C9988(State_1C9988* self)
     }
     return result != 0 ? *result : -1.0f;
 }
+
+extern s32 D_00475480;
+extern s32 func_0017E1B8(s32 *, s32, s32, s32);
+extern s32 func_0023F3B8(s32, s32);
+extern void func_0023B978(s32, s32);
+struct Desc_1C2138 {
+    u8 pad[0x48];
+    s16 offset;
+    u16 pad2;
+    void (*call)(void *);
+};
+struct Item_1C2138 { u8 pad[12]; Desc_1C2138 *desc; };
+struct State_1C2138 { s32 id; Item_1C2138 *item; s32 other; s32 result; };
+void func_001C2138(u8 *key, u8 *record) {
+    State_1C2138 *state = (State_1C2138 *)record;
+    if (state->id != -1) {
+        Item_1C2138 *item = (Item_1C2138 *)func_0017E1B8(&D_00475480, 1, state->id, *(s32 *)key);
+        state->item = item;
+        if (item) {
+            Desc_1C2138 *desc = item->desc;
+            desc->call((u8 *)item + desc->offset);
+        }
+    }
+    if (state->other != -1) {
+        s32 result = func_0023F3B8(*(s32 *)key, state->other);
+        state->result = result;
+        if (result) func_0023B978(*(s32 *)key, result);
+    }
+}
