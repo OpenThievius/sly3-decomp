@@ -605,3 +605,17 @@ void func_001578C8(u8* self)
     u8* table=*(u8**)(result+0xc);
     (*(void (**)(void*))(table+0x44))(result+*(s16*)(table+0x40));
 }
+
+void func_001548E8(void*, s32, s32);
+void func_001546B8(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Callback)(u8*, s32, s32, s32, s32, s32);
+    Callback callback = *(Callback*)(table + 0x1C);
+    callback(self + *(s16*)(table + 0x18), 0x1D, 0, 0, 0, 0);
+    for (s32 i = 0; i < 3; ++i)
+    {
+        if (func_0021F410(*(s32*)(self + i * 0xC + 0x1250)) == 0)
+            func_001548E8(self, i, 0);
+    }
+}

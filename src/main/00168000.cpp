@@ -474,3 +474,27 @@ void func_00168568(Collection_00168568* self)
         func_001685C8(self->items[i]);
     }
 }
+
+s32 func_00169E88(s32*);
+s32 func_0011B028(s32*, s32);
+void func_00169D98(s32* self)
+{
+    if (func_00169E88(self) == 0)
+    {
+        u8* owner = (u8*)*self;
+        u8* old = *(u8**)(owner + 0x300);
+        func_0011B028((s32*)(owner + 0x300), (s32)self);
+        u8* next = *(u8**)((u8*)*self + 0x300);
+        if (next != old)
+        {
+            typedef void (*Callback)(u8*);
+            u8* table = *(u8**)((u8*)self + 0x1C);
+            (*(Callback*)(table + 0x14))((u8*)self + *(s16*)(table + 0x10));
+            if (next != 0)
+            {
+                table = *(u8**)(next + 0x1C);
+                (*(Callback*)(table + 0xC))(next + *(s16*)(table + 8));
+            }
+        }
+    }
+}

@@ -275,3 +275,19 @@ void func_0021B6C0(RatioState* self)
         else self->ratios[i] = 0.0f;
     }
 }
+
+s32 func_0021A710(void*);
+s32 func_0021A720(void*);
+void func_0021A300(void*);
+void func_0021A450(u8* self, s32 value)
+{
+    if (func_0021A710(self) != 0)
+    {
+        u8* other = *(u8**)(self + 0xA0);
+        if (other != 0 && *(s32*)(self + 0xAC) == 0 && value != *(s32*)(self + 0x40))
+            ++*(s32*)(other + 0x120);
+        s32 result = func_0021A720(self);
+        if (result == 0 || (*(s32*)(self + 0xAC) != 0 && result == 1))
+            func_0021A300(self);
+    }
+}
