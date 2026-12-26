@@ -529,3 +529,24 @@ void func_001C7848(u8* self)
         *slot = *(void**)(self + 0x24);
     func_0011B028(first, self);
 }
+
+void func_001C7CC8(u8* self, u8* other, s32 clear)
+{
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 4;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 4;
+    }
+    u8* parent = *(u8**)(self + 0x10);
+    if (parent != 0) {
+        if (other == self && clear == 0) {
+            func_001C74B0(self);
+            parent = *(u8**)(self + 0x10);
+        }
+        *(u8**)(self + 0x14) = *(u8**)(parent + 0x14);
+    } else if (clear != 0) {
+        *(u8**)(self + 0x14) = 0;
+        func_001C7470((void**)self);
+    }
+}
