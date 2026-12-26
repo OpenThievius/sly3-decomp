@@ -457,3 +457,21 @@ void func_0016FCF8(u8* self)
         func_00170410(self,entry,result);
     }
 }
+
+void func_002389A0();
+s32 func_00238AD0(u8*);
+s32 func_0016E6C0(s32, s32);
+void func_0016E650(u8* self)
+{
+    func_002389A0();
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x30);
+        if (state < 4) {
+            if (state >= 0) {
+                if (func_00238AD0(self) != 0)
+                    func_0016E6C0((s32)self, -1);
+            }
+        }
+    } while (state != *(s32*)(self + 0x30));
+}

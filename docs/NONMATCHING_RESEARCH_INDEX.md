@@ -471,3 +471,5 @@ into `src/`.
 - func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
 
 - func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
+
+- `func_0019E868` — State transition callback loop. GNU as -O1 makes both regional checks exact, but changes other linked code in the same window and the full US build differs. With the window's -O0 setting an extra nop shifts the loop. Retain the existing flags.
