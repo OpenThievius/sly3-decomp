@@ -320,3 +320,35 @@ void func_00262708(void* self, void* input)
     frame.values[5] = third[1];
     func_00262848(self, frame.values);
 }
+
+struct StatusData_260D10 { u8 pad[0x48]; s32 type; s32 unused; s32 start; s32 value; };
+struct StatusNode_260D10 { u8 pad[0x40]; StatusData_260D10* data; u8 unused[8]; StatusNode_260D10* parent; };
+extern StatusNode_260D10* D_004797A8;
+extern s32 D_0036C650;
+s32 func_00260D10()
+{
+    StatusNode_260D10* node = D_004797A8;
+    while (node) {
+        StatusData_260D10* data = node->data;
+        if (data->type) {
+            s32 value = data->type == 1 ? D_0036C650 - data->start : data->value;
+            if (value < 2) return 0;
+        }
+        node = node->parent;
+    }
+    return 1;
+}
+
+struct CopyState { u8 pad[0xBC]; u32 values[10]; };
+void func_00260DD0(CopyState* self, s32 count, u32* values)
+{
+    u32 i = 0;
+    while ((s32)i < count && i < 10) {
+        self->values[i] = *values++;
+        ++i;
+    }
+    u8* desc = *(u8**)((u8*)self + 0xC);
+    s16 offset = *(s16*)(desc + 0x1C0);
+    void (*callback)(u8*) = *(void (**)(u8*))(desc + 0x1C4);
+    callback((u8*)self + offset);
+}
