@@ -307,6 +307,22 @@ void func_001A0130(u8* a) { func_0019FF00(a, 1); func_00260E30(a); }
 extern s32 func_001A3150(void*, s32, s32);
 extern s32 func_00296F38(s32, s32, s32);
 
+extern s32 func_0013B500(u8*, s32);
+s32 func_001A3B28(u8* context, u8* node)
+{
+    if (*(u64*)(node + 0x18) & 0x10000)
+        return 0;
+    u8* object = *(u8**)(node + 4);
+    if (*(u64*)(*(u8**)(object + 0xDC) + 0x70) & 4)
+        return 0;
+    if (*(s32*)(context + 0x64)) {
+        if (func_0013B500(*(u8**)(node + 4), 0x6F))
+            return 0;
+    }
+    return !func_0013B500(*(u8**)(node + 4), 0x31);
+}
+
+
 s32 func_001A3018(void* self)
 {
     s32 value = *(s32*)((u8*)self + 0x38);

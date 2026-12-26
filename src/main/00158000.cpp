@@ -443,3 +443,21 @@ void func_001591E8(u8* self, s32 state)
         }
     }
 }
+
+extern s32 func_0013B500(u8*, s32);
+void func_0015C2B8(u8* self, u8* node)
+{
+    if (!node || !func_0013B500(node, 0x2F))
+        return;
+    u32 count = *(u32*)(self + 0x18);
+    if (count < 8) {
+        u8* slot = self + 0x1C + count * 8;
+        *(u8**)slot = node;
+        *(s32*)(slot + 4) = 1;
+        ++*(u32*)(self + 0x18);
+        u8* table = *(u8**)(self + 0xEC);
+        s16 offset = *(s16*)(table + 0x30);
+        void (*callback)(u8*) = *(void (**)(u8*))(table + 0x34);
+        callback(self + offset);
+    }
+}
