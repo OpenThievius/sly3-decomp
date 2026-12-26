@@ -618,3 +618,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00271E38`](../nonmatching/func_00271E38.cpp) | Constant loads and initialization stores differ in scheduling and register selection. Remains unlinked. |
+
+## Grouped record append candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00224ED0`](../nonmatching/func_00224ED0.cpp) | Grouped record stores and address calculations differ in scheduling. US and PAL each differ by 8 words; remains unlinked. |
