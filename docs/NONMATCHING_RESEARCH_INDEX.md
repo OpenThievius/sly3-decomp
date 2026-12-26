@@ -751,3 +751,11 @@ into `src/`.
 | [`func_00129148`](../nonmatching/func_00129148.cpp) | List traversal and calls match, but the initial store and saved context move are scheduled differently; the first node load uses a different temporary. |
 | [`func_001FDE70`](../nonmatching/func_001FDE70.cpp) | Initialization values and calls match, but the load and store after allocation are reordered and the final stores use different base registers. |
 | [`func_001A9E90`](../nonmatching/func_001A9E90.cpp) | The integer mapping is understood; GCC returns through a different branch layout and uses conditional moves. The nested form is retained for later work. |
+
+## State dispatch follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001C7130`](../nonmatching/func_001C7130.cpp) | Entry fields and call are understood. GCC adds a return register move and uses a different condition and load layout. |
+| [`func_0023A718`](../nonmatching/func_0023A718.cpp) | The conditional virtual calls are understood. GCC keeps the saved pointer in a register rather than the retail stack slot, reducing the frame. |
+| [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | The state result mapping is understood; nested branches differ in layout and add an instruction. |
