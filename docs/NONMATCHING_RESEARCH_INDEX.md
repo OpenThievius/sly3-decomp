@@ -458,3 +458,4 @@ into `src/`.
 - `func_001C8610` — Queries a registry when the flag is set. Both regions differ in three of 17 words: retail sign extends the loaded flag byte before masking; GCC masks first and then extends.
 - `func_00290078` — Clears a selection and notifies the registry when appropriate. Both regions differ in three of 22 words due to the same flag extension scheduling.
 - `func_0019F588` — Appends a bounded record. With the source window’s GNU assembler settings, both regions differ in 13 of 21 words: GCC inserts a nop after loading the float constant and stores that field before the other fields. The fifth argument is a float.
+- `func_00166C70` — Compares records by two integer keys and a float, then uses their position as a tie breaker. Both regional checks differ in 13 of 30 words: GCC emits a different floating branch and an extra instruction slot, shifting the final tie breaker.
