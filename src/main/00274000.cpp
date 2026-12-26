@@ -277,3 +277,28 @@ s32 func_00277510(void* unused,TypeNode_277510* node)
     }
     return 1;
 }
+
+extern void func_001FCB20(void*);
+struct Global_276F88 { char pad[0x44F4]; int count; };
+struct __attribute__((aligned(16))) Quad_276F88 { u32 words[4]; };
+void func_00276F88(u8* self) {
+    func_001FCB20(self);
+    typedef void (*Call1)(void*, int);
+    typedef void (*Call0)(void*);
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call1*)(table + 0x284))(self + *(s16*)(table + 0x280), -1);
+    table = *(u8**)(self + 0xC);
+    (*(Call0*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    if (*(s32*)(self + 0x40) > 0) {
+        u8* dest = *(u8**)(self + 0x44);
+        if (!*(u32*)(dest + 0x94)) {
+            *(Quad_276F88*)(dest + 0x00) = *(Quad_276F88*)(self + 0x190);
+            *(Quad_276F88*)(dest + 0x10) = *(Quad_276F88*)(self + 0x1A0);
+            *(Quad_276F88*)(dest + 0x20) = *(Quad_276F88*)(self + 0x1B0);
+            *(Quad_276F88*)(dest + 0x30) = *(Quad_276F88*)(self + 0x1C0);
+            int count = ((Global_276F88*)&D_00475480)->count + 1;
+            ((Global_276F88*)&D_00475480)->count = count;
+            *(s32*)(*(u8**)(self + 0x44) + 0xA4) = count;
+        }
+    }
+}
