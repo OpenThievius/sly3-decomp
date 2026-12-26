@@ -3738,7 +3738,9 @@ func_00260558	func_00260BC8	match
 func_00260640	func_00260CB0	match
 func_00260738	func_00260DA8	match
 func_00260CC8	func_00261338	match
+func_00260D10	func_00261380	match
 func_00260D78	func_002613E8	match
+func_00260DD0	func_00261440	match
 func_00260E30	func_002614A0	match
 func_00260EC8	func_00261538	match
 func_00261030	func_002616A0	match
