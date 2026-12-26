@@ -90,3 +90,14 @@ float func_00265DE0(char* self,unsigned short index)
     else entry=func_00265D68(self);
     return entry ? *(float*)((char*)entry+4) : *(float*)(self+0x18);
 }
+
+extern void func_00267608(u8*, s32, s32, u32*, u32*);
+void func_002675C0(u8* self, s32 value)
+{
+    if (*(u32*)(self + 0x28)) {
+        u32 first[4], second[4];
+        first[0] = 0x7F7F7F7F;
+        second[0] = 0xFFFFFFFF;
+        func_00267608(self, 0, value, first, second);
+    }
+}
