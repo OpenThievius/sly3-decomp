@@ -475,11 +475,11 @@ s32 func_0013B868(u8* self)
 
 
 extern s32 func_0013BEC8(s32, s32);
-void func_0013B500(u8* self, s32 value)
+s32 func_0013B500(u8* self, s32 value)
 {
     s16 offset = *(s16*)(*(u8**)(self + 0x0C) + 0x30);
     void* result = (*(void* (**)(u8*))(*(u8**)(self + 0x0C) + 0x34))(self + offset);
-    (void)func_0013BEC8(*(s32*)((u8*)result + 4), value);
+    return func_0013BEC8(*(s32*)((u8*)result + 4), value);
 }
 
 extern void func_0013B100(void*);

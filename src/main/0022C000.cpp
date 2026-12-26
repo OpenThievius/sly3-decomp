@@ -293,6 +293,22 @@ typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
 extern Quad_00250600 func_00250600(u8*);
 extern void func_001B7268(u8*,s32,s32,s32,f32);
 
+extern s32 func_0013B500(u8*, s32);
+extern void* func_002387A8(u8*, s32);
+extern void func_001F5CF0(u8*);
+void func_0022D2B0(u8* self)
+{
+    u8* state = *(u8**)(self + 0x15E0);
+    if (state && func_0013B500(*(u8**)(*(u8**)(state + 0x14)), 0x32)) {
+        state = *(u8**)(self + 0x15E0);
+        u8* object = *(u8**)(*(u8**)(state + 0x14));
+        void* result = func_002387A8(object + 0x29C, 0xE8);
+        if (result)
+            func_001F5CF0((u8*)result);
+    }
+}
+
+
 void func_0022D318(u8* self)
 {
     if (*(u32*)(self+0x15e0)) {
