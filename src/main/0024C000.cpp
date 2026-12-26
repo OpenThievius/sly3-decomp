@@ -363,3 +363,53 @@ void func_0024DF48(u8* self, s32 value, s32 notify)
         }
     }
 }
+
+void func_001F3BF8(u8*);
+s32 func_0028F068(s32, s32, s32);
+void func_0024DCF8(u8*, s32);
+void func_0023B978(void*, void*);
+void func_00238508(void*);
+void func_0024D9D8(u8* self)
+{
+    func_001F3BF8(self);
+    func_0028F068((s32)self, *(s32*)(self + 0x48), 1);
+    func_0028F068((s32)self, *(s32*)(self + 0x4C), 1);
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 0x20;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 0x20;
+    }
+    s32 key = *(s32*)(self + 0x294);
+    if (key != -1) {
+        s32 entry = func_0023F3B8(self, key);
+        *(s32*)(self + 0x298) = entry;
+        if (entry != 0) {
+            func_0024DCF8(self, entry);
+            func_0023B978(self, *(void**)(self + 0x298));
+        }
+    }
+    func_00238508(self + 0x29C);
+}
+
+void func_001F3C48(void*);
+extern f32 D_0036BB98;
+void func_0024DA88(u8* self)
+{
+    func_001F3C48(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef f32* (*Call)(u8*);
+    Call call = *(Call*)(table + 0x124);
+    f32* pair = call(self + *(s16*)(table + 0x120));
+    f32 value = func_002A3EE8(pair[1], pair[0]);
+    func_0024E878(self, value);
+    s32 flags = *(s32*)(self + 0x3C);
+    *(f32*)(self + 0x21C) = D_0036BB98;
+    *(s32*)(self + 0x218) = 0;
+    *(f32*)(self + 0x284) = D_0036BB98;
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 0x10;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 0x10;
+    }
+}
