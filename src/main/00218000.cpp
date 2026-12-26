@@ -263,3 +263,15 @@ void func_0021AD78(u8* self)
         if (*entry) func_0021AB48(self,entry);
     }
 }
+
+struct RatioData { u8 pad[0x190]; s32 values[2]; s32 counts[2]; };
+struct RatioState { u8 pad[0x128]; f32 ratios[2]; u8 rest[0xC]; RatioData* data; };
+void func_0021B6C0(RatioState* self)
+{
+    for (s32 i = 0; i < 2; ++i) {
+        RatioData* data = self->data;
+        if (data->counts[i] > 0)
+            self->ratios[i] = (f32)data->values[i] / (f32)data->counts[i];
+        else self->ratios[i] = 0.0f;
+    }
+}
