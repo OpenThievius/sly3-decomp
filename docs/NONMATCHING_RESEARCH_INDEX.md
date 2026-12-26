@@ -600,3 +600,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00185638`](../nonmatching/func_00185638.cpp) | Nested initialization loops differ in induction and scheduling; US is 16 bytes longer. Remains unlinked. |
+
+## Vector initialization candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001B7190`](../nonmatching/func_001B7190.cpp) | Global load and initialization stores use different registers and scheduling. Remains unlinked. |
