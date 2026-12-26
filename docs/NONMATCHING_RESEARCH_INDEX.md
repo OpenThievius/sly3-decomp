@@ -594,3 +594,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_002320A0`](../nonmatching/func_002320A0.cpp) | Pointer setup and loop scheduling differ. Remains unlinked. |
+
+## Grid initialization candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00185638`](../nonmatching/func_00185638.cpp) | Nested initialization loops differ in induction and scheduling; US is 16 bytes longer. Remains unlinked. |
