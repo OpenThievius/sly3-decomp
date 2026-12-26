@@ -600,3 +600,26 @@ void func_001F7CA8(u8* self) {
     *(f32*)(self + 0x1A0) = 4.0f;
     *(f32*)(self + 0x1A4) = 5.0f;
 }
+
+void func_001F4D38(u8* self, u8* next) {
+    u8* old = *(u8**)(self + 0x168);
+    if (old == next) return;
+    typedef void (*Call)(void*);
+    if (old) {
+        u8* table = *(u8**)(old + 0xC);
+        (*(Call*)(table + 0x1B4))(old + *(s16*)(table + 0x1B0));
+    }
+    *(u8**)(self + 0x168) = next;
+    if (next) {
+        *(u8**)(next + 0x13C) = self;
+        if (*(s32*)(self + 0x130) != -1) {
+            u8* current = *(u8**)(self + 0x168);
+            u8* table = *(u8**)(current + 0xC);
+            (*(Call*)(table + 0x1C4))(current + *(s16*)(table + 0x1C0));
+        } else {
+            u8* current = *(u8**)(self + 0x168);
+            u8* table = *(u8**)(current + 0xC);
+            (*(Call*)(table + 0x1B4))(current + *(s16*)(table + 0x1B0));
+        }
+    }
+}
