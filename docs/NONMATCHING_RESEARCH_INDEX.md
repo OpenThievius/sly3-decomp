@@ -428,4 +428,4 @@ into `src/`.
 
 ## Draft #23 retained candidate
 
-- `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in nine of 35 words: GCC uses v0 for the group and entry addresses where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Three source forms did not improve the score.
+- `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in six of 35 words: GCC uses v0 for the group address where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Passing the entry as the callback helper’s second argument reduced the distance from nine words.
