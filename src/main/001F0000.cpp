@@ -510,3 +510,32 @@ void func_001F3B50(u8* self)
     else
         *(s32*)(self+0x3C) = flags | 2;
 }
+
+typedef unsigned int Vec_1F3060 __attribute__((mode(TI)));
+extern void func_0022D708(void *);
+extern void func_001A0708(void *);
+extern void func_001C9118(void *, s32);
+extern Vec_1F3060 D_00317530;
+struct Table_1F3060 { u8 pad[8]; s16 offset; u16 pad2; u8 *(*call)(void *); };
+void func_001F3060(u8 *self) {
+    (void)func_0022D708(self);
+    u8 *entry = self + 0x1A8;
+    func_001A0708(self + 0x180);
+    func_001C9118(self, 2);
+    *(Vec_1F3060 *)(self + 0x1D0) = D_00317530;
+    *(s32 *)(self + 0x1E4) = 9;
+    *(f32 *)(self + 0x1E8) = 1.0f;
+    *(s32 *)(self + 0x1E0) = 8;
+    *(s32 *)(self + 0x1A0) = 1;
+    Table_1F3060 *table = *(Table_1F3060 **)(entry + 0x14);
+    *(u64 *)(table->call(entry + table->offset) + 0x28) |= 0x8000ULL << 45;
+    *(f32 *)entry = 1250.0f;
+    *(s32 *)(entry + 0x18) = -1;
+    table = *(Table_1F3060 **)(entry + 0x14);
+    u8 *result = table->call(entry + table->offset);
+    s32 flags = *(s32 *)(result + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32 *)flags &= -0x41;
+    else
+        *(s32 *)(result + 0x3C) = flags & -0x41;
+}

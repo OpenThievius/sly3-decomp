@@ -622,3 +622,17 @@ void func_0015D048(u8* self)
         func_0011B028((u8*)&D_00475480 + 0x473C, self);
     }
 }
+
+extern void func_0023AE08(void *);
+extern void func_0015BDF8(void *);
+
+void func_0015C6D0(u8 *self) {
+    func_0023AE08(self);
+    func_0015BDF8(self + 0x130);
+    *(s32 *)(self + 0x224) = -1;
+    s32 flags = *(s32 *)(self + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32 *)flags |= 2;
+    else
+        *(s32 *)(self + 0x3C) = flags | 2;
+}
