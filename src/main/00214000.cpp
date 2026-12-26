@@ -165,6 +165,20 @@ void func_002151E8(u8* self)
     func_00215388(self,result);
 }
 
+extern void func_00217F68(u8*, s32);
+void func_00215808(u8* self, s32 low, s32 high)
+{
+    s32 firstLimit = *(s32*)(self + 0x198);
+    s32 secondLimit = *(s32*)(self + 0x19C);
+    low = low < firstLimit ? low : firstLimit;
+    high = high < secondLimit ? high : secondLimit;
+    *(s32*)(self + 0x1A0) = low;
+    *(s32*)(self + 0x1A4) = high;
+    func_00217F68(self, 0);
+    func_00217F68(self, 1);
+}
+
+
 void func_00215958(u8*);
 void func_002158F0(u8* self, u8* next)
 {
