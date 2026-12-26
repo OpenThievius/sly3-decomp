@@ -517,3 +517,15 @@ void func_001C5A40(u8* self)
     if (!*(s32*)(self+0x14C) && *(s32*)(self+0xD0))
         D_0047A208 = 1;
 }
+
+void func_001C7500(u8*, void**, void**);
+void func_0011B028(void*, void*);
+void func_001C7848(u8* self)
+{
+    void* first;
+    void** slot;
+    func_001C7500(*(u8**)(self + 0x10), &first, (void**)&slot);
+    if (*slot == self)
+        *slot = *(void**)(self + 0x24);
+    func_0011B028(first, self);
+}
