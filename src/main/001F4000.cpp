@@ -584,3 +584,19 @@ void func_001F4748(u8* self, u8* value) {
         }
     }
 }
+
+extern void func_001F65F0(u8*);
+void func_001F7CA8(u8* self) {
+    func_001F65F0(self);
+    *(f32*)(self + 0x17C) = 45.0f;
+    *(f32*)(self + 0x18C) = 75.0f;
+    *(f32*)(self + 0x174) = 250.0f;
+    *(f32*)(self + 0x178) = 50.0f;
+    *(f32*)(self + 0x184) = 0.2f;
+    *(f32*)(self + 0x180) = 0.65f;
+    *(f32*)(self + 0x154) = 0.25f;
+    *(s32*)(self + 0x1AC) = 10;
+    *(s32*)(self + 0x1B0) = 20;
+    *(f32*)(self + 0x1A0) = 4.0f;
+    *(f32*)(self + 0x1A4) = 5.0f;
+}

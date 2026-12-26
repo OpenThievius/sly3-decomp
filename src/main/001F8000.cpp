@@ -377,3 +377,16 @@ void func_001FAF38(u8* self, s32 value)
     }
     func_002BE8D0(scratch, 2);
 }
+
+extern void func_001F65F0(u8*);
+void func_001F8CD0(u8* self) {
+    func_001F65F0(self);
+    *(f32*)(self + 0x17C) = 35.0f;
+    *(f32*)(self + 0x18C) = 40.0f;
+    *(f32*)(self + 0x174) = 250.0f;
+    *(f32*)(self + 0x178) = 50.0f;
+    *(f32*)(self + 0x184) = 0.6f;
+    *(f32*)(self + 0x180) = 0.75f;
+    *(f32*)(self + 0x1A0) = 8.0f;
+    *(f32*)(self + 0x1A4) = 10.0f;
+}
