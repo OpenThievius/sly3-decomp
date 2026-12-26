@@ -630,3 +630,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0020BE68`](../nonmatching/func_0020BE68.cpp) | Floating point register allocation and instruction scheduling differ. Remains unlinked. |
+
+## Fractional counter candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001F4498`](../nonmatching/func_001F4498.cpp) | An extra delay instruction follows the float conversion before the branch. Remains unlinked. |
