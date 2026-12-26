@@ -719,3 +719,12 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001BD758`](../nonmatching/func_001BD758.cpp) | Global address and flag mask scheduling differ. Remains unlinked. |
+
+## Record processing follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001DBDB8`](../nonmatching/func_001DBDB8.cpp) | Loop entry and branch scheduling differ. Remains unlinked. |
+| [`func_00255418`](../nonmatching/func_00255418.cpp) | Byte comparison loop and stack scheduling differ. Remains unlinked. |
+| [`func_001BDB50`](../nonmatching/func_001BDB50.cpp) | Mode branches and temporary registers differ. Remains unlinked. |
+| [`func_001EA940`](../nonmatching/func_001EA940.cpp) | Conditional branch layout and result scheduling differ. Remains unlinked. |
