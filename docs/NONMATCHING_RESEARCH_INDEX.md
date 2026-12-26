@@ -781,3 +781,9 @@ into `src/`.
 | [`func_0012DFF0`](../nonmatching/func_0012DFF0.cpp) | The scaled conversion is understood. Register allocation and floating point scheduling differ. |
 | [`func_001F42E8`](../nonmatching/func_001F42E8.cpp) | The predicate is understood; branch layout and result scheduling differ. |
 | [`func_001A5038`](../nonmatching/func_001A5038.cpp) | State dispatch and callback values are understood. Register allocation and branch layout differ. |
+
+## Stack value follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001284D8`](../nonmatching/func_001284D8.cpp) | Calls and stack layout match; the initial stack tag store and argument move occur in the opposite order. |
