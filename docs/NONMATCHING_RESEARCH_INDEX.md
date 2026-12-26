@@ -694,3 +694,14 @@ into `src/`.
 | [`func_0021DE60`](../nonmatching/func_0021DE60.cpp) | Register allocation and global address scheduling differ. Remains unlinked. |
 | [`func_0019D9B0`](../nonmatching/func_0019D9B0.cpp) | Saved argument registers and address arithmetic differ. Remains unlinked. |
 | [`func_001FE8C8`](../nonmatching/func_001FE8C8.cpp) | Mode branch layout differs from retail. Remains unlinked. |
+
+## State dispatch follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00239ED8`](../nonmatching/func_00239ED8.cpp) | Stack layout and virtual dispatch scheduling differ. Remains unlinked. |
+| [`func_00239F58`](../nonmatching/func_00239F58.cpp) | Saved registers and floating comparison scheduling differ. Remains unlinked. |
+| [`func_00239CE8`](../nonmatching/func_00239CE8.cpp) | Stack layout and dispatch scheduling differ. Remains unlinked. |
+| [`func_00239FE0`](../nonmatching/func_00239FE0.cpp) | Stack layout and dispatch scheduling differ. Remains unlinked. |
+| [`func_0024D6E8`](../nonmatching/func_0024D6E8.cpp) | Flag extraction and branch scheduling differ. Remains unlinked. |
+| [`func_00215958`](../nonmatching/func_00215958.cpp) | Mode branch layout differs. Remains unlinked. |
