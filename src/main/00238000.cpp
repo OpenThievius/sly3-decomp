@@ -834,3 +834,36 @@ void func_00239688(OwnerA_00239688 *self) {
         }
     }
 }
+
+void func_002385A8(u8* self)
+{
+    s32 index = *(s32*)(self + 4) - 1;
+    if (index >= 0) {
+        s32 offset = index * 4;
+        do {
+            --index;
+            u8* item = *(u8**)(self + offset + 8);
+            u8* table = *(u8**)(item + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x54))(item + *(s16*)(table + 0x50));
+            offset = index * 4;
+        } while (index >= 0);
+    }
+}
+
+void func_0023AB98(u8* self, s32 first, s32 second, s32 third, s32 fourth, u8** current)
+{
+    if (*current != 0) {
+        func_00239C20(*current);
+        u8* old = *current;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(old + 0xC);
+        table->invoke2(old + table->offset2);
+        *current = 0;
+    }
+    if (self != 0) {
+        u8* next = (u8*)func_002399F0((s32)self, first, second, third, fourth);
+        *current = next;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(next + 0xC);
+        table->invoke(next + table->offset);
+    }
+}

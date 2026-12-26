@@ -561,3 +561,19 @@ void func_001F5CF0(u8* self) {
         *(u8**)(self + 0x38) = 0;
     }
 }
+
+extern void func_001C7A00(void *, s32, s32);
+
+void func_001F4748(u8* self, u8* value) {
+    u8* old = *(u8**)(self + 0x144);
+    if (value != old) {
+        if (old)
+            func_00273ED0((s32)old, 0, self, 1);
+        *(u8**)(self + 0x144) = value;
+        if (value) {
+            *(s32*)(value + 0x124) = -1;
+            func_001C7A00(*(u8**)(self + 0x144), 0, 0);
+            func_00273E48(*(s32*)(self + 0x144), 0, self, 1);
+        }
+    }
+}
