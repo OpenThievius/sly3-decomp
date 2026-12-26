@@ -177,3 +177,32 @@ void func_0017AF50(s32* p)
         ++index;
     }
 }
+
+extern s32 D_00344EB0[], D_00344E88[], D_00344ED8[], D_00344E08[];
+s32 func_0017BF68(u8* self)
+{
+    s32 mode = *(s32*)(self + 0x140);
+    switch (mode) {
+    case 6: return D_00344E88[*(s32*)(self + 0x124)];
+    case 7: return D_00344EB0[*(s32*)(self + 0x124)];
+    case 10: return D_00344ED8[*(s32*)(self + 0x124)];
+    default: return D_00344E08[mode];
+    }
+}
+
+void func_0028FE20();
+void* func_001D24D0(void*, void*);
+u8* func_001507E0(u8*, u8*);
+void func_00179FE0(u8* self)
+{
+    func_0028FE20();
+    u32 request[2];
+    request[0] = *(s32*)(self + 0xD0) * 4;
+    request[1] = 0x10;
+    *(void**)(self + 0xD4) = func_001D24D0(request, *(void**)(self + 0xD4));
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i)
+    {
+        u8* result = func_001507E0((*(u8***)(self + 0xD4))[i], *(u8**)(self + 0x10));
+        (*(u8***)(self + 0xD4))[i] = result;
+    }
+}

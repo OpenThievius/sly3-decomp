@@ -431,3 +431,61 @@ void func_001855F0(u8* unused, s32 kind) {
     if (!*(s32*)(global + 0x4044))
         func_00289070(global, 0, *(s32*)(global + 0x4428), 0, 0x36B);
 }
+
+struct Lookup_185860 { u8 pad[0x88]; s32 rows[40][32]; };
+struct Key_185860 { u8 pad[0x18]; s32 value; };
+struct Result_185860 { s32 row, column; };
+s32* func_00185860(Lookup_185860* self, Key_185860* key, Result_185860* result)
+{
+    s32* row = self->rows[0];
+    for (s32 i = 0; i < 40; ++i, row += 32)
+    {
+        s32 j = 0;
+        s32* p = row;
+        for (; j < 32; ++j, ++p)
+        {
+            if (key->value == *p)
+            {
+                if (result)
+                {
+                    result->row = i;
+                    result->column = j;
+                }
+                return p;
+            }
+        }
+    }
+    if (result)
+    {
+        result->row = -1;
+        result->column = -1;
+    }
+    return 0;
+}
+
+s32 func_0025E150();
+s32 func_00185770(u8* table,u8* item)
+{
+    s32 group = func_0025E150();
+    if (group == -1) return 0;
+    s32 index = *(s32*)(item + 0x190);
+    if ((u32)group >= 0x28 || index < 0 || index >= 0x20) return -1;
+    u32 offset = (index * 4) + (group << 7);
+    return *(s32*)((u32)table + offset + 0x88);
+}
+
+void func_00186000(u8* self, s32 a, s32 key, s32 b, s32 c, s32 d)
+{
+    if (*(s32*)(self + 0x50) == 0) {
+        s32 count = *(s32*)(self + 0x98);
+        if (count < 0x20) {
+            *(s32*)(self + 0x98) = count + 1;
+            u8* entry = *(u8**)(self + 0x9C) + count * 0x14;
+            *(s32*)entry = a;
+            *(s32*)(entry + 4) = b;
+            *(s32*)(entry + 8) = func_00185980(key);
+            *(s32*)(entry + 0xC) = c;
+            *(s32*)(entry + 0x10) = d;
+        }
+    }
+}

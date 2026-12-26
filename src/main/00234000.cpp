@@ -505,3 +505,12 @@ void func_00238828(VisitList_238* self)
             break;
     }
 }
+
+s32 func_00237348(void*, void*);
+s32 func_00237BE0(u8* self, s32* key)
+{
+    s32 result = 0;
+    if (func_00237348(self, key) != 0 || *key == *(s32*)(self + 0x60))
+        result = 1;
+    return result;
+}

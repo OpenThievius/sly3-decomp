@@ -512,3 +512,19 @@ s32 func_001FC768(u8* self,s32 value)
     table->second(self + table->secondOffset,0x12,0,1,&local.ptr,0);
     return 1;
 }
+
+void* func_001FE840(u8* self, s32 key, s32 kind, s32 context)
+{
+    if (*(s32*)(self + 0xD8) != 0) return 0;
+    u8* node = *(u8**)(self + 0xE8);
+    while (node != 0) {
+        if (*(s32*)(node + 0x14) == key && *(s32*)(node + 0x60) == kind) {
+            return node;
+        }
+        node = *(u8**)(node + 0x80);
+    }
+    node = (u8*)func_001FE728(self, context);
+    *(s32*)(node + 0x14) = key;
+    *(s32*)(node + 0x60) = kind;
+    return node;
+}

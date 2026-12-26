@@ -263,3 +263,49 @@ void func_0021AD78(u8* self)
         if (*entry) func_0021AB48(self,entry);
     }
 }
+
+struct RatioData { u8 pad[0x190]; s32 values[2]; s32 counts[2]; };
+struct RatioState { u8 pad[0x128]; f32 ratios[2]; u8 rest[0xC]; RatioData* data; };
+void func_0021B6C0(RatioState* self)
+{
+    for (s32 i = 0; i < 2; ++i) {
+        RatioData* data = self->data;
+        if (data->counts[i] > 0)
+            self->ratios[i] = (f32)data->values[i] / (f32)data->counts[i];
+        else self->ratios[i] = 0.0f;
+    }
+}
+
+s32 func_0021A710(void*);
+s32 func_0021A720(void*);
+void func_0021A300(void*);
+void func_0021A450(u8* self, s32 value)
+{
+    if (func_0021A710(self) != 0)
+    {
+        u8* other = *(u8**)(self + 0xA0);
+        if (other != 0 && *(s32*)(self + 0xAC) == 0 && value != *(s32*)(self + 0x40))
+            ++*(s32*)(other + 0x120);
+        s32 result = func_0021A720(self);
+        if (result == 0 || (*(s32*)(self + 0xAC) != 0 && result == 1))
+            func_0021A300(self);
+    }
+}
+
+struct Group_217F10 {
+    u8 prefix[0x270];
+    struct Entry { s32 a, b, c, zero; u8 rest[0xC]; } entries[2][6];
+    u32 counts[2];
+};
+void func_00217F10(Group_217F10* self, s32 group, s32 a, s32 b, s32 c)
+{
+    u32 index = self->counts[group];
+    if (index < 6) {
+        self->counts[group] = index + 1;
+        Group_217F10::Entry* entry = &self->entries[group][index];
+        entry->a = a;
+        entry->b = b;
+        entry->c = c;
+        entry->zero = 0;
+    }
+}

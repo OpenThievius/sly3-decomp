@@ -368,3 +368,23 @@ void func_001C2058(u8* self)
         record += 0x10;
     }
 }
+
+struct Entry_1C10A0 {
+    s32 first;
+    u32 pad;
+    s32 second;
+    u32 rest[5];
+} __attribute__((aligned(16)));
+struct List_1C10A0 { u32 pad; s32 count; u32 rest[2]; Entry_1C10A0 entries[1]; };
+void func_001C10A0(List_1C10A0* self, s32 first, s32 second)
+{
+    Entry_1C10A0* out = self->entries;
+    Entry_1C10A0* end = self->entries + self->count;
+    for (Entry_1C10A0* in = self->entries; in < end; ++in) {
+        if ((!first || first != in->first) && (!second || second != in->second)) {
+            if (in != out) *out = *in;
+            ++out;
+        }
+    }
+    self->count = out - self->entries;
+}

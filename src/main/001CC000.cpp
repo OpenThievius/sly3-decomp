@@ -202,3 +202,43 @@ s32 func_001CEAA0(s32 value)
     }
     return result;
 }
+
+extern s32 D_00375240;
+s32 func_001D0658();
+s32 func_001D0410(u8*, s32);
+void func_001D0C08(void*, s32);
+void func_001D2100(void*);
+s32 func_001CFC10(u8* self)
+{
+    s32 result = func_001D0658();
+    if (result || (result = func_001D0410(self, *(s32*)(self + 0x13950))) != 0)
+    {
+        func_001D0D30(&D_003751D0, 3);
+#ifdef SLY3_PAL
+        func_001D0C08(&D_003751D0, 0x2E);
+#else
+        func_001D0C08(&D_003751D0, 0x30);
+#endif
+        func_001D2100(&D_00375240);
+    }
+    return result;
+}
+
+extern s32 func_001CF7B8(u8*);
+extern s32 func_001D0478(u8*, s32);
+s32 func_001CFC98(u8* self)
+{
+    s32 result = func_001D0658();
+    if (!result) result = func_001CF7B8(self);
+    if (!result) result = func_001D0478(self, *(s32*)(self + 0x13958));
+    if (result) func_001D0D30(&D_003751D0, 3);
+    return result;
+}
+s32 func_001CFB90(u8* self)
+{
+    s32 result = func_001D0658();
+    if (!result) result = func_001CF7B8(self);
+    if (!result) result = func_001D0410(self, *(s32*)(self + 0x13950));
+    if (result) func_001D0D30(&D_003751D0, 3);
+    return result;
+}

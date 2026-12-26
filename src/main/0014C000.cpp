@@ -423,3 +423,38 @@ s32 func_0014C778(void* unused,TypeNode_14C778* node)
     }
     return 1;
 }
+
+void func_0014DB68(void*);
+void func_0014DAE0(u8* self, s32 a, s32 b, s32 c)
+{
+    func_0014DB68(self);
+    s32 n = *(s32*)(self + 0x130);
+    if (n < 32)
+    {
+        *(s32*)(self + 0x130) = n + 1;
+        u8* p = *(u8**)(self + 0x134) + n * 0x2C;
+        *(u8**)(self + 0x138) = p;
+        *(s32*)p = a;
+        *(s32*)(p + 4) = b;
+        *(s32*)(p + 0x14) = c;
+        *(s32*)(p + 0x18) = -1;
+        *(s32*)(p + 0x1C) = 0;
+    }
+}
+
+extern void func_0014DC98(void*,s32);
+s32 func_0014DA98(u8* self,u8* other)
+{
+    if (!(*(s32*)(other+0x50)&2) || *(s32*)(self+0x164)!=5) return 0;
+    func_0014DC98(self,0);
+    return 1;
+}
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_0014D188(u8* self,u8* other)
+{
+    s32 value = func_0023E178(self,other);
+    if (**(s32**)(other + 0x14) == **(s32**)(*(u8**)(self + 0x1E8) + 0x14))
+        value = func_0013CD00(value, 1);
+    return value;
+}

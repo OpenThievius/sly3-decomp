@@ -153,3 +153,14 @@ s32 func_00233C90(u8* self)
     default: return 1;
     }
 }
+
+s64 func_00233CD0(u8* self, s32 row, s32 column)
+{
+    u8* base = (*(u8***)(self + 0xC))[row];
+    s64 flags = *(s64*)(base + 0x20);
+    s32 stride = func_00233C90(*(u8**)(self + 8));
+    u8* item = (*(u8***)(self + 0x10))[row * stride + column];
+    if (item)
+        flags |= *(s64*)(item + 0x18);
+    return flags;
+}

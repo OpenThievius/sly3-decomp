@@ -4,6 +4,42 @@ The remaining drafts were reviewed with the destination compiler flags and archi
 
 Tracked drafts remain in `nonmatching/`. Local draft recovery location on the maintainer’s machine is `~/.local/share/sly3-research/desktop-2026-12-18.tar.gz (member directory sly3-nonmatching-archive-2026-12-17/)`. The archived directory contains a SHA-256 manifest. Restore a draft locally when resuming work.
 
+## Draft #23 retained candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00226B78`](../nonmatching/func_00226B78.cpp) | Linked list query differs in 8 of 13 words in both regions. The loop lacks a load delay nop, shifting branch targets. Three loop forms did not resolve scheduling. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001C70D8`](../nonmatching/func_001C70D8.cpp) | Three words differ in the prologue: the zero result is scheduled before the saved return address instead of in the branch delay slot. Both regions agree. Remains unlinked. |
+| [`func_002147B0`](../nonmatching/func_002147B0.cpp) | Four words differ in the prologue and argument moves. The two saved registers are swapped; the state branches and calls match in both regions. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001FE0C0`](../nonmatching/func_001FE0C0.cpp) | Reference count and copy update reconstructed. Both regions differ in 13 of 38 words, mainly argument register and stack store scheduling. Five source forms did not resolve it. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00156B00`](../nonmatching/func_00156B00.cpp) | Transform updates and branches match. Ten of 38 words differ because the object and transform use swapped saved registers; four source forms did not resolve it. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0013B298`](../nonmatching/func_0013B298.cpp) | State updates and signed division match; three stores differ in scheduling. US and PAL each differ in 3 of 33 words. Remains unlinked. |
+| [`func_0013FDE8`](../nonmatching/func_0013FDE8.cpp) | State dispatch matches except for the initial zero-state branch destination. US and PAL each differ in one of 25 words. Remains unlinked. |
+| [`func_001C7F18`](../nonmatching/func_001C7F18.cpp) | Reverse callback traversal matches; collection loop scheduling adds a nop and shifts the branch. US and PAL each differ in 12 of 36 words with destination flags. Remains unlinked. |
+| [`func_00272FB0`](../nonmatching/func_00272FB0.cpp) | One of 32 words differs in the branch destination for the state query. The remaining instructions match in US and PAL; retained unlinked. |
+| [`func_001CEE48`](../nonmatching/func_001CEE48.cpp) | Four words move around the clear call and state store. The signed 16-bit offset is required; the best US comparison is 4 of 29 words. Remains unlinked. |
+| [`func_0013F290`](../nonmatching/func_0013F290.cpp) | The state query and mode branches match apart from two comparisons using a different temporary register. The best US comparison differs in 2 of 27 words. Remains unlinked. |
+| [`func_0025E6D0`](../nonmatching/func_0025E6D0.cpp) | The weighted nine-entry loop matches with a signed index. Seven words differ in the same quotient and clamp sequence as the adjacent lookup aggregations. |
+| [`func_0025E5E8`](../nonmatching/func_0025E5E8.cpp) | Both table lookups and their setup match. Using the clamp form from the adjacent aggregation reduced the difference from 25 to seven words; the remaining difference is in quotient and clamp scheduling. |
+| [`func_0025E510`](../nonmatching/func_0025E510.cpp) | The nine-entry lookup loop and early returns match. Seven words differ in the quotient and clamp scheduling; five further natural clamp forms did not improve the best result. The candidate remains unlinked. |
+| [`func_0013CC90`](../nonmatching/func_0013CC90.cpp) | Clears a state flag and dispatches through the object's callback table. The body matches; three entry instructions are scheduled differently. Five natural loop forms did not resolve the entry scheduling. |
+
+| [func_00177520](../nonmatching/func_00177520.cpp) | Initializes state fields and updates the tagged flags. With the source window flags, both regions differ in three of 37 words due to independent store scheduling. Remains unlinked. |
+
+| [func_0022F450](../nonmatching/func_0022F450.cpp) | State allocation and flag updates match except for five words in the second tagged flag update, which uses a different temporary register. Both regions remain unlinked. |
+
 ## Draft #22 retained candidates
 
 These candidates remain unlinked and do not count toward progress. The
@@ -416,3 +452,24 @@ into `src/`.
 - `func_0029CF88` — Near miss: body instructions match, but GCC saves/restores s0 with lq/sq at 0x10 while retail uses ld/sd at 0 and places ra at 0x10.
 - `func_002A8688` — The C is byte-identical except GCC schedules the mask constant load before the high-word shift; retail schedules the shift first.
 - `func_002A9248` — Unlinked attempt. Saved register stack layout differs.
+
+## Draft #23 retained candidate
+
+- `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in six of 35 words: GCC uses v0 for the group address where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Passing the entry as the callback helper’s second argument reduced the distance from nine words.
+- `func_0027FB30` — Reads a count, allocates a block of records and visits each record. The US and PAL checks differ in 12 of 41 words: the loop index and stream occupy s2 and s1 instead of s1 and s2. The calls, allocation and loop structure match.
+- `func_001857E8` — Stores a value in a bounded indexed table. Both regional checks differ in two of 29 words: GCC saves the base and value in s1 and s2 in the opposite order from retail. Grouping the index offsets gives the correct address computation.
+- `func_001FEA78` — Resolves pairs of registry entries and stores successful results. Both regions differ in 10 of 45 words: GCC swaps the saved self and index registers. Writing the mode condition with the nonzero case first matches the conditional move.
+- `func_001C8610` — Queries a registry when the flag is set. Both regions differ in three of 17 words: retail sign extends the loaded flag byte before masking; GCC masks first and then extends.
+- `func_00290078` — Clears a selection and notifies the registry when appropriate. Both regions differ in three of 22 words due to the same flag extension scheduling.
+- `func_0019F588` — Appends a bounded record. With the source window’s GNU assembler settings, both regions differ in 13 of 21 words: GCC inserts a nop after loading the float constant and stores that field before the other fields. The fifth argument is a float.
+- `func_00166C70` — Compares records by two integer keys and a float, then uses their position as a tie breaker. Both regional checks differ in 13 of 30 words: GCC emits a different floating branch and an extra instruction slot, shifting the final tie breaker.
+
+- `func_0025BD20` — Clears a list by repeatedly removing its head. Both regions differ in eight of 18 word positions: the compiled loop lacks the slot between the head reload and branch, shifting the epilogue. No artificial barrier was added.
+
+- `func_0028A7D0` — Finds a free entry and records its value. With the source window flags (`-Os -G0 -fno-exceptions -fno-rtti`), both regions differ in three of 18 words: the compiler initializes the entry pointer before the count branch. The loop and stores otherwise match.
+
+- func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
+
+- func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
+
+- `func_0019E868` — State transition callback loop. GNU as -O1 makes both regional checks exact, but changes other linked code in the same window and the full US build differs. With the window's -O0 setting an extra nop shifts the loop. Retain the existing flags.

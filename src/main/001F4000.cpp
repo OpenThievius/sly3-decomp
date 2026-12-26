@@ -409,3 +409,84 @@ void func_001F6830(u8* self, s32 mode, u8* data)
         t->call(self + t->offset, -1);
     }
 }
+
+s32 func_001F57E0(u8*, s32);
+s32 func_001F5838(u8* self, s32 mode)
+{
+    switch (mode)
+    {
+        case 0:
+#ifdef SLY3_PAL
+            return 0x25F;
+#else
+            return 0x264;
+#endif
+        case 8:
+            if (*(s32*)(self + 0x284))
+            {
+#ifdef SLY3_PAL
+                return 0x260;
+#else
+                return 0x265;
+#endif
+            }
+            break;
+    }
+    return func_001F57E0(self, mode);
+}
+
+void func_001D2898(void*, void*, s32, s32);
+void func_001F4670(s32 value, s32 enabled)
+{
+    if (enabled == func_001F4630(value)) return;
+    if (enabled != 0) {
+        s32 count = D_00475480.count;
+        if ((u32)count < 16) {
+            D_00475480.values[count] = value;
+            D_00475480.count = count + 1;
+        }
+    } else {
+        for (s32 i = 0; i < D_00475480.count; ++i) {
+            if (D_00475480.values[i] == value) {
+                func_001D2898(&D_00475480.values[i], &D_00475480.values[i + 1],
+                              (D_00475480.count - i - 1) * 4, i * 4);
+                --D_00475480.count;
+                return;
+            }
+        }
+    }
+}
+
+void func_001F7388(void*);
+extern f32 D_0036BB9C;
+struct TimerTable_1F7A20 {
+    u8 pad[0x280];
+    s16 offset;
+    u8 gap[2];
+    void (*change)(void*, s32);
+};
+void func_001F7A20(u8* self)
+{
+    func_001F7388(self);
+    if (*(s32*)(self + 0x130) == 0) {
+        f32 remaining = *(f32*)(self + 0x1A8) - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = remaining;
+        if (remaining <= 0.0f) {
+            TimerTable_1F7A20* table = *(TimerTable_1F7A20**)(self + 0xC);
+            table->change(self + table->offset, 4);
+        }
+    }
+}
+
+void func_001F7D50(u8* self)
+{
+    func_001F7388(self);
+    if (*(s32*)(self + 0x130) == 0) {
+        f32 remaining = *(f32*)(self + 0x1A8) - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = remaining;
+        if (remaining <= 0.0f) {
+            TimerTable_1F7A20* table = *(TimerTable_1F7A20**)(self + 0xC);
+            table->change(self + table->offset, 4);
+        }
+    }
+}

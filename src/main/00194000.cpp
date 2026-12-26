@@ -445,3 +445,16 @@ void func_00196FC0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 D_0036DC90;
+extern s32 D_0036DC98;
+extern s32 D_0036DCA0[];
+extern void func_00195688();
+void func_001956B8()
+{
+    s32 count = D_0036DC90;
+    D_0036DCA0[count] = D_0036DC98;
+    D_0036DCA0[1 - count] = -1;
+    D_0036DC90 = 1 - count;
+    func_00195688();
+}

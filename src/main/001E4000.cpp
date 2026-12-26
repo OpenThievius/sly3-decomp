@@ -7,7 +7,7 @@ s32 func_0023CE08();
 extern s32 D_00479B68;
 s32 func_0011AF60(s32 *, s32);
 s32 func_0023CEC0();
-s32 func_001E5FC8();
+s32 func_001E5FC8(u8*);
 void func_001E60A8(s32,s32);
 s32 func_001C78A0();
 extern s32 D_0047A26C;
@@ -115,7 +115,7 @@ void func_001E4EB0(s32 arg0) {
 
 void func_001E5D60(s32 arg0, s32 arg1)
 {
-    if (func_001E5FC8() == 0) {
+    if (func_001E5FC8((u8*)arg0) == 0) {
         func_0023FE38(arg0, arg1);
         return;
     }
@@ -123,7 +123,7 @@ void func_001E5D60(s32 arg0, s32 arg1)
 }
 
 void func_001E5DB8(s32 arg0, s32 arg1) {
-    if (func_001E5FC8() == 0) {
+    if (func_001E5FC8((u8*)arg0) == 0) {
         func_00240000(arg0, arg1);
         return;
     }
@@ -131,7 +131,7 @@ void func_001E5DB8(s32 arg0, s32 arg1) {
 }
 
 void func_001E5E48(s32 arg0, s32 arg1) {
-    if (func_001E5FC8() == 0) {
+    if (func_001E5FC8((u8*)arg0) == 0) {
         func_0023FEC0(arg0, arg1);
         return;
     }
@@ -140,20 +140,20 @@ void func_001E5E48(s32 arg0, s32 arg1) {
 
 void func_001E5EA0(s32 arg0, s32 arg1)
 {
-    if (func_001E5FC8() == 0) {
+    if (func_001E5FC8((u8*)arg0) == 0) {
         func_00240080(arg0, arg1);
         return;
     }
     *(s32 *)((char *)func_001E5F60(arg0, 5) + 4) = arg1;
 }
 
-s32 func_001E5FF8(void) {
-    return func_001E5FC8() == 0;
+s32 func_001E5FF8(u8* self) {
+    return func_001E5FC8(self) == 0;
 }
 
 s32 func_001E6018(char* self, s32 label)
 {
-    if (func_001E5FC8() == 0) {
+    if (func_001E5FC8((u8*)self) == 0) {
         return 0;
     }
     return *(s32*)(self + 0x144) + (*(s32*)(self + 0x13C) * 0x10);
@@ -356,4 +356,10 @@ void func_001E49B8(u8* self)
             if (!p || func_00138AC8((s32)p)) func_001E4900(self,0);
         }
     } while (*(u8**)(self + 0x1C64) != current);
+}
+
+s32 func_001E5FC8(u8* self)
+{
+    s32 index = *(s32*)(self + 0x13C);
+    return (index >= 0 && index < *(s32*)(self + 0x140)) || index == -1;
 }

@@ -775,3 +775,52 @@ void func_0013B398(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void func_00296DB8(s32);
+void func_002A0480(s32);
+void func_0013B078(u8* self)
+{
+    switch (*(s32*)self) {
+    case 0:
+        if (*(s32*)(self+4)>=0) func_00296DB8(*(s32*)(self+4));
+        *(s32*)(self+4)=-1;
+        break;
+    case 1:
+        if (func_0013B1C0(self)) {
+            func_002A0480(0);
+            func_0013B298((s32*)self);
+        }
+        *(s32*)(self+8)=0;
+        break;
+    }
+    *(s32*)self=-1;
+}
+
+void func_0013BE38(char* self, s32 a, s32 b)
+{
+    typedef void (*Call)(void*, s32, s32);
+    char* object = *(char**)(self + 0xC);
+    (*(Call*)(object + 0x2C))(self + *(s16*)(object + 0x28), a, b);
+    char* node = *(char**)(self + 8);
+    while (node != 0)
+    {
+        char* item = *(char**)node;
+        node = *(char**)(node + 8);
+        char* info = *(char**)(item + 0xC);
+        s16 offset = *(s16*)(info + 0x28);
+        Call call = *(Call*)(info + 0x2C);
+        call(item + offset, a, b);
+    }
+}
+
+void func_001C7DC8(u8*);
+void func_00147E08(s32, s32, s32, void*, s32, s32, s32, void*);
+void func_00139848(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0x8C, 0, 0, 0, self + 0x88);
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0xAC, 0, 0, 0, self + 0xA8);
+}

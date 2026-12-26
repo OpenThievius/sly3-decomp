@@ -344,3 +344,13 @@ void func_0025F398(void* self,s32 index)
     RegistryEntry_25F398* entry = (RegistryEntry_25F398*)list->entries[index];
     func_00271730((s32)self,func_00150630(&D_00475480,entry->id));
 }
+
+extern u8 D_00349B20[];
+extern void func_0025E348(void*, u32*, u32*, s32);
+s32 func_0025E4A0(u32 index, s32 key)
+{
+    if (index >= 9) return 0;
+    u32 a = 0, b = 0;
+    func_0025E348(D_00349B20 + index * 8, &a, &b, key);
+    return a != 0 && a == b;
+}

@@ -378,3 +378,18 @@ void func_0013DDE8(u8* self)
     }
     func_001BE220(self+0xf60);
 }
+
+void func_0023DD40(void*);
+void func_0013C388(void*,void*,void*,s32);
+void func_0013CD10(u8* self, u8* item)
+{
+    if (*(void**)(item + 0xDC)) {
+        func_0023DD40(item);
+        u8* node = *(u8**)(self + 0x44AC);
+        while (node) {
+            void* selected = *(void**)(item + 0xDC);
+            if (node != selected) func_0013C388(self, selected, node, 0);
+            node = *(u8**)(node + 0x48);
+        }
+    }
+}

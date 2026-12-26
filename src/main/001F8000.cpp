@@ -156,7 +156,7 @@ extern s32 D_0036AEB0;
 
 extern void func_001F7700(void*, s32);
 
-extern void func_001FBB08(s32, s32);
+extern s32 func_001FBB08(s32, s32);
 
 void func_001F8260(u8* a) { func_001F7700(a, 0); }
 
@@ -250,4 +250,88 @@ void func_001F9820(State_1F9820* state, s32 a, s32 b)
     state->b = b;
     D_0036AEB0 = (s32)state;
     func_002936C0(D_00467BE0);
+}
+
+void func_001F9028(void*);
+void func_001F8FA8(u8* self, s32 a, s32 b)
+{
+    func_001F9028(self);
+    s32 n = *(s32*)(self + 0x1AC);
+    if (n < 32)
+    {
+        *(s32*)(self + 0x1AC) = n + 1;
+        u8* p = *(u8**)(self + 0x1B0) + n * 0x2C;
+        *(u8**)(self + 0x1B4) = p;
+        *(s32*)p = a;
+        *(s32*)(p + 4) = b;
+        *(s32*)(p + 0x14) = -1;
+        *(s32*)(p + 0x18) = -1;
+        *(s32*)(p + 0x1C) = 0;
+    }
+}
+
+
+void* func_001FBE30(u8* self, s32 mode)
+{
+    u8* table = *(u8**)(self + 0xD0);
+    if (*(s32*)table != 1) return 0;
+    s32 value = func_001FBB08((s32)self, mode ? 1 : 2);
+    if (!value) return 0;
+    s32 index = func_001FB5D8(self, value);
+    return (*(void***)(*(u8**)(self + 0xD0) + 4))[index];
+}
+
+s32 func_001FBFF0(u8* self, s32 value)
+{
+    u8* table = *(u8**)(self + 0xD0);
+    if (*(s32*)table != 1) return 0;
+    s32 index = *(s32*)(table + 0xC);
+    s32 result = 0;
+    while (index < *(s32*)(table + 8))
+    {
+        if (value == (*(s32**)(table + 4))[index])
+        {
+            result = func_001FB600(self, index);
+            break;
+        }
+        ++index;
+    }
+    return result;
+}
+
+void func_0024AEF8(u8*, u8*, s32, u8*);
+u8* func_001FBF40(u8* output, u8* self)
+{
+    u32 entries[32];
+    u32 count = 0;
+    u8* node = *(u8**)(self + 0xD8);
+    while (node != 0 && count < 32)
+    {
+        s32 index = func_001FB5D8(self, (u32)node);
+        entries[count++] = (*(u32**)(*(u8**)(self + 0xD0) + 4))[index];
+        node = *(u8**)(node + 4);
+    }
+    func_0024AEF8(output, (u8*)count, 0x2002, (u8*)entries);
+    return output;
+}
+
+void func_001F7388(void*);
+extern f32 D_0036BB9C;
+struct TimerTable_1F7A20 {
+    u8 pad[0x280];
+    s16 offset;
+    u8 gap[2];
+    void (*change)(void*, s32);
+};
+void func_001F8E00(u8* self)
+{
+    func_001F7388(self);
+    if (*(s32*)(self + 0x130) == 0) {
+        f32 remaining = *(f32*)(self + 0x1A8) - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = remaining;
+        if (remaining <= 0.0f) {
+            TimerTable_1F7A20* table = *(TimerTable_1F7A20**)(self + 0xC);
+            table->change(self + table->offset, 4);
+        }
+    }
 }

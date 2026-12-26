@@ -320,3 +320,62 @@ void func_00262708(void* self, void* input)
     frame.values[5] = third[1];
     func_00262848(self, frame.values);
 }
+
+struct StatusData_260D10 { u8 pad[0x48]; s32 type; s32 unused; s32 start; s32 value; };
+struct StatusNode_260D10 { u8 pad[0x40]; StatusData_260D10* data; u8 unused[8]; StatusNode_260D10* parent; };
+extern StatusNode_260D10* D_004797A8;
+extern s32 D_0036C650;
+s32 func_00260D10()
+{
+    StatusNode_260D10* node = D_004797A8;
+    while (node) {
+        StatusData_260D10* data = node->data;
+        if (data->type) {
+            s32 value = data->type == 1 ? D_0036C650 - data->start : data->value;
+            if (value < 2) return 0;
+        }
+        node = node->parent;
+    }
+    return 1;
+}
+
+struct CopyState { u8 pad[0xBC]; u32 values[10]; };
+void func_00260DD0(CopyState* self, s32 count, u32* values)
+{
+    u32 i = 0;
+    while ((s32)i < count && i < 10) {
+        self->values[i] = *values++;
+        ++i;
+    }
+    u8* desc = *(u8**)((u8*)self + 0xC);
+    s16 offset = *(s16*)(desc + 0x1C0);
+    void (*callback)(u8*) = *(void (**)(u8*))(desc + 0x1C4);
+    callback((u8*)self + offset);
+}
+
+extern void func_00267860(void*);
+extern void func_00263080(void*, s32);
+void func_002621F0(u8* self)
+{
+    func_00267860(*(u8**)(self + 0x74));
+    if (*(u32*)(self + 0x9C))
+        func_00263080(self, -1);
+    u8* desc = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(desc + 0xB8);
+    void (*first)(u8*, s32) = *(void (**)(u8*, s32))(desc + 0xBC);
+    first(self + offset, 0);
+    desc = *(u8**)(self + 0xC);
+    offset = *(s16*)(desc + 0x18);
+    void (*second)(u8*, s32, s32, s32, s32, s32) = *(void (**)(u8*, s32, s32, s32, s32, s32))(desc + 0x1C);
+    second(self + offset, 6, 0, 0, 0, 0);
+    *(s32*)(self + 0x78) = 0;
+    *(s32*)(self + 0x6C) = -1;
+}
+
+extern void func_00261050(void*,s32);
+extern void func_00261070(void*,s32);
+void func_00260FE8(u8* self)
+{
+    func_00261050(self,1);
+    if (*(s32*)(self + 0x68) == -1) func_00261070(self,1);
+}

@@ -264,3 +264,55 @@ void func_0018C798(char* self)
         (*(Call*)(table+0xc))(self+*(s16*)(table+8),1);
     }
 }
+
+struct Dispatch_18C0F8 { u8 pad[0x2F0]; s16 offset; u16 pad2; void (*call)(u8*, s32, s32); };
+void* func_002485D8(void*, s32, s32, void*);
+void func_00244F08(void*, void*);
+void func_0018C0F8(u8* self, s32 value, u8* item)
+{
+    *(s32*)(self + 0x48) = value;
+    *(u8**)(self + 0x4C) = item;
+    if (item)
+    {
+        Dispatch_18C0F8* d = *(Dispatch_18C0F8**)(item + 0xC);
+        d->call(item + d->offset, 0x20, 0);
+    }
+    void* entry = func_002485D8(&D_00474FF0, *(s32*)(self + 0x48), 0, item);
+    func_00244F08(entry, item);
+}
+
+void func_0018CD20(char* self, s32 kind, u64 value)
+{
+    char* table = *(char**)(self + 0x18);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 0);
+    char* entry = *(char**)(self + 0xC);
+    *(char**)(self + 0xC) = entry + 0x10;
+    *(u64*)(entry + 8) = value;
+    *(u64*)entry = ((u64)kind << 60) | (1ULL << 58);
+    *(s32*)(self + 0x20) = (s32)kind;
+    *(char**)(self + 0x1C) = entry;
+    *(s32*)(self + 0x24) = 0;
+}
+
+struct Record_18F650 { u8 data[0x44]; };
+struct Key_18F650 {
+    s32 unused;
+    Record_18F650* first;
+    s32 middle;
+    Record_18F650* second;
+    s32 last;
+};
+s32 func_0018F650(Key_18F650* a, Key_18F650* b)
+{
+    s32 result = a->first - b->first;
+    if (result == 0) {
+        result = a->middle - b->middle;
+        if (result == 0) {
+            result = a->second - b->second;
+            if (result == 0)
+                result = a->last - b->last;
+        }
+    }
+    return result;
+}

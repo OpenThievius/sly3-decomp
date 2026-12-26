@@ -506,3 +506,14 @@ s32 func_001D4738(SelectState_D46* self)
         entry = (SelectEntry_D46*)((u8*)self+0x20+self->limit*0x1C);
     return entry->kind == D_003459F0;
 }
+
+void func_001D6900(u8* self, s32 index, s32 value, s32 extra)
+{
+    if (func_001D68F8(index) && index != 2 && index != 5)
+    {
+        u8* entry = self + 0x15C + index * 0xC;
+        *(s32*)entry = value;
+        if (extra != -1)
+            *(s32*)(entry + 8) = extra;
+    }
+}

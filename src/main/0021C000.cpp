@@ -39,8 +39,8 @@ void func_0021DD20(void) {
 
 }
 
-void func_0021DD30(s32 arg0) {
-    func_0011B0C0(&D_0046F540, arg0);
+s32 func_0021DD30(s32 arg0) {
+    return func_0011B0C0(&D_0046F540, arg0);
 }
 
 void func_0021E520(s32 arg0) {
@@ -368,4 +368,56 @@ void func_0021D8B0()
     func_0021EB48((char*)&D_0046FBE0);
     func_0021EB48((char*)&D_0046FC30);
     func_00222800((void*)&D_0046FC90);
+}
+
+void func_0011AF90(void*, void*);
+void func_0021DDC0(s32 ptr, s32 key)
+{
+    char* self = (char*)ptr;
+    if (func_0021DD30(ptr) != 0)
+    {
+        char* table = *(char**)(self + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x5C))(self + *(s16*)(table + 0x58));
+    }
+    s32 old = (s32)func_0021DC30(&D_0046F540, key);
+    func_0011AF90(&D_0046F540, self);
+    *(s32*)(self + 0x18) = key;
+    if (key != -1)
+        func_0021DC60(&D_0046F540, key, (u8*)old);
+}
+
+extern s32 D_0036E740;
+void func_001A9158(char*, s32);
+void func_001A9178(u8*, s32);
+void func_0021DD58(char* self, s32 enabled)
+{
+    if (enabled != 0)
+        func_001A9158((char*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+    else
+        func_001A9178((u8*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+}
+
+void func_00261250();
+void func_0021E588(u8*);
+void func_0021E028(u8*);
+void func_0021E158(u8*);
+void func_0021E3B8(u8*);
+extern s32 D_0047A424;
+struct Pair_21E0C8 { s32 first; s32 second; };
+void func_0021E0C8(u8* self)
+{
+    func_00261250();
+    if (*(s32*)(self + 0x138) != -1) {
+        Pair_21E0C8 pair;
+        pair.first = D_0047A424;
+        pair.second = *(s32*)(*(u8**)(self + 0x13C) + 0x130);
+        if (pair.first != *(s32*)(self + 0x130) || pair.second != *(s32*)(self + 0x134)) {
+            *(Pair_21E0C8*)(self + 0x130) = pair;
+            func_0021E588(self);
+        }
+        func_0021E028(self);
+        func_0021E158(self);
+        func_0021E3B8(self);
+    }
 }

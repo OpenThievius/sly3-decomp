@@ -41,7 +41,7 @@ s32 func_0015C178(s32, s32);
 s32 func_001FC8F8();
 void func_0015DB10(s32, s32);
 void func_0015E078(s32, s32);
-s32 func_0015FCF8(s32);
+void func_0015FCF8(s32);
 s32 func_0015FE68(s32);
 s32 func_001600F0(s32);
 s32 func_00161140(s32);
@@ -509,4 +509,58 @@ void func_0015F490(u8* self)
     *(f32*)(self+0x189C) = 3000.0f;
     *(f32*)(self+0x18A0) = 4000.0f;
     func_00162108(self+0x1884);
+}
+
+void func_0015EF88(char* self)
+{
+    s32 index = *(s32*)(self + 0x3C);
+    s32 value;
+    if (index < *(s32*)(self + 0x40))
+    {
+        s32 next = index + 1;
+        *(s32*)(self + 0x3C) = next;
+        value = *(s32*)(*(char**)(*(char**)(self + 0x38) + 0x48) + next * 12);
+    }
+    else
+    {
+        value = *(s32*)(*(char**)(*(char**)(self + 0x38) + 0x48) + index * 12);
+        *(s32*)(self + 0x3C) = index - 1;
+    }
+    switch (value)
+    {
+    case 0:
+        func_0015F050(self, 1);
+        break;
+    case 1:
+        func_0015F050(self, 2);
+        break;
+    }
+}
+
+s32 func_001A7A80(void*, s32, f32);
+void func_0015FCF8(s32 self)
+{
+    if (func_001A7A80((void*)func_0015F908((u8*)self), 16, 0.0f) != 0)
+    {
+        if (*(s32*)(self + 0x40) == 1)
+            func_0015FD58((void*)self, 0);
+        else
+            func_0015FD58((void*)self, 1);
+    }
+}
+
+void func_0015B6B0(void*, void*);
+void func_0015CE68(void* ptr)
+{
+    char* self = (char*)ptr;
+    char* object = *(char**)(self + 0x14);
+    typedef char* (*Query)(void*);
+    char* holder = (*(Query*)(object + 0xC))(self + *(s16*)(object + 8));
+    char* result = *(char**)(holder + 0x40);
+    s32 value = result != 0 ? *(s32*)(result + 0xA4) : 0;
+    if (*(s32*)(self + 0x18) < value)
+    {
+        *(s32*)(self + 0x18) = value;
+        func_0015B6B0(&D_00475480, self);
+    }
 }
