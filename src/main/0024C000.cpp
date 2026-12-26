@@ -413,3 +413,20 @@ void func_0024DA88(u8* self)
         *(s32*)(self + 0x3C) = flags | 0x10;
     }
 }
+
+void func_001F3B50(u8*);
+void func_0024F188(u8*, f32);
+void func_0023B5C0(u8*, s32);
+void func_002384F8(u8*, u8*);
+void func_0024D8A8(u8* self)
+{
+    func_001F3B50(self);
+    *(s32*)(self + 0x294) = -1;
+    *(f32*)(self + 0x290) = 1.0f;
+    *(f32*)(self + 0x210) = 1.0f;
+    func_0024F188(self, 1.0f);
+    func_0024E878(self, 0.0f);
+    func_0023B5C0(self, 1);
+    *(f32*)(self + 0x230) = 30.0f;
+    func_002384F8(self + 0x29C, self);
+}
