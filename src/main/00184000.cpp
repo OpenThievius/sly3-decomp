@@ -462,3 +462,14 @@ s32* func_00185860(Lookup_185860* self, Key_185860* key, Result_185860* result)
     }
     return 0;
 }
+
+s32 func_0025E150();
+s32 func_00185770(u8* table,u8* item)
+{
+    s32 group = func_0025E150();
+    if (group == -1) return 0;
+    s32 index = *(s32*)(item + 0x190);
+    if ((u32)group >= 0x28 || index < 0 || index >= 0x20) return -1;
+    u32 offset = (index * 4) + (group << 7);
+    return *(s32*)((u32)table + offset + 0x88);
+}

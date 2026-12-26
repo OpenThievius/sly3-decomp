@@ -156,7 +156,7 @@ extern s32 D_0036AEB0;
 
 extern void func_001F7700(void*, s32);
 
-extern void func_001FBB08(s32, s32);
+extern s32 func_001FBB08(s32, s32);
 
 void func_001F8260(u8* a) { func_001F7700(a, 0); }
 
@@ -268,4 +268,15 @@ void func_001F8FA8(u8* self, s32 a, s32 b)
         *(s32*)(p + 0x18) = -1;
         *(s32*)(p + 0x1C) = 0;
     }
+}
+
+
+void* func_001FBE30(u8* self, s32 mode)
+{
+    u8* table = *(u8**)(self + 0xD0);
+    if (*(s32*)table != 1) return 0;
+    s32 value = func_001FBB08((s32)self, mode ? 1 : 2);
+    if (!value) return 0;
+    s32 index = func_001FB5D8(self, value);
+    return (*(void***)(*(u8**)(self + 0xD0) + 4))[index];
 }

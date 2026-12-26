@@ -449,3 +449,12 @@ s32 func_0014DA98(u8* self,u8* other)
     func_0014DC98(self,0);
     return 1;
 }
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_0014D188(u8* self,u8* other)
+{
+    s32 value = func_0023E178(self,other);
+    if (**(s32**)(other + 0x14) == **(s32**)(*(u8**)(self + 0x1E8) + 0x14))
+        value = func_0013CD00(value, 1);
+    return value;
+}
