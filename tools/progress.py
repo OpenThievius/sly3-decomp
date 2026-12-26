@@ -3,6 +3,7 @@
 
     python3 tools/progress.py           # writes progress/<version>/report.json and the README table
     python3 tools/progress.py --check   # fails when either is out of date (CI)
+    python3 tools/progress.py --bytematch-output DIR  # writes per-function CI artifacts
 
 One report per version, in objdiff's report format, so that
 https://bytematch.dev/OpenThievius/sly3-decomp shows it: CI uploads
@@ -16,9 +17,9 @@ links it), and PAL's check of that C (config/eu/c_status.tsv, from
 tools/version_check.py), and what each part of the executable is
 (config/<version>/layout.tsv).
 
-Units follow that layout. Code units are the source files: one per 16 KiB
-window of game code (game/<window>, src/main/) and of the libraries
-(lib/<window>, src/lib/); a unit is complete when every function in it is.
+Committed code units follow the 16 KiB source windows. The CI artifacts use
+one unit per function (game/<function> and lib/<function>) so ByteMatch can
+display individual matches. Several functions can share a source file.
 Data units are the sections with bytes (data/<section>): they measure data,
 which comes from the disassembly until C can place it (docs/ROADMAP.md).
 Each unit is in one category, game, lib or data, and every category has its
@@ -102,10 +103,15 @@ def finish(m):
 CATEGORIES = {"game": "Game code", "lib": "Libraries", "data": "Data"}
 
 
-def report(key):
+def report(key, per_function=False):
     funcs = functions(key)
     done = finished(key)
     linked = key == versions.primary()
+    sources = version_check.defined_in_src() if per_function else {}
+    if per_function and not linked:
+        # PAL functions use their US counterpart's source file when paired.
+        sources = {eu: sources[us] for us, (eu, _, _) in version_check.read_status().items()
+                   if us in sources and eu != "-"}
     units = []
     for kind, name, start, end, category, folder in todo.layout(key):
         if kind == "data":
@@ -117,24 +123,33 @@ def report(key):
         windows = {}
         for f in funcs:
             if start <= f[1] < end:
-                windows.setdefault(todo.window_of(f[1]), []).append(f)
-        for window in sorted(windows):
-            members = windows[window]
-            m = measures(members, done, linked)
-            complete = linked and all(n in done for n, _, _ in members)
-            m["total_units"], m["complete_units"] = 1, 1 if complete else 0
-            meta = {"complete": complete, "progress_categories": [category]}
+                window = todo.window_of(f[1])
+                windows.setdefault(window, []).append(f)
+        for window, members in sorted(windows.items()):
             source = "%s/%08X.cpp" % (folder, window)
-            if (ROOT / source).exists():
-                meta["source_path"] = source
-            units.append((category, {
-                "name": "%s/%08X" % (name, window),
-                "measures": m,
-                "functions": [{"name": n, "size": str(s), "fuzzy_match_percent": 100.0 if n in done else 0.0,
-                               "address": str(a - members[0][1]), "metadata": {"virtual_address": str(a)}}
-                              for n, a, s in members],
-                "metadata": meta,
-            }))
+            groups = [[f] for f in members] if per_function else [members]
+            for group in groups:
+                n = group[0][0]
+                m = measures(group, done, linked)
+                complete = linked and all(fn in done for fn, _, _ in group)
+                m["total_units"], m["complete_units"] = 1, 1 if complete else 0
+                meta = {"complete": complete, "progress_categories": [category]}
+                if per_function:
+                    if n in sources:
+                        meta["source_path"] = sources[n].relative_to(ROOT).as_posix()
+                    unit_name = "%s/%s" % (name, n)
+                else:
+                    if (ROOT / source).exists():
+                        meta["source_path"] = source
+                    unit_name = "%s/%08X" % (name, window)
+                units.append((category, {
+                    "name": unit_name,
+                    "measures": m,
+                    "functions": [{"name": fn, "size": str(size), "fuzzy_match_percent": 100.0 if fn in done else 0.0,
+                                   "address": str(addr - group[0][1]), "metadata": {"virtual_address": str(addr)}}
+                                  for fn, addr, size in group],
+                    "metadata": meta,
+                }))
     placed = sum(len(u.get("functions", [])) for _, u in units)
     if placed != len(funcs):
         raise SystemExit("error: config/%s/layout.tsv places %d of %d functions" % (key, placed, len(funcs)))
@@ -177,13 +192,24 @@ def readme_table(reports):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--bytematch-output", type=Path, metavar="DIR",
+                      help="write per-function reports for ByteMatch CI artifacts")
     args = parser.parse_args(argv)
 
     problems = 0
     if version_check.check_current():
         problems += 1
     keys = [k for k, v in versions.versions().items() if v["role"] != "reference"]
+    if args.bytematch_output:
+        if problems:
+            return 1
+        for key in keys:
+            path = args.bytematch_output / key / "report.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report(key, per_function=True), separators=(",", ":")) + "\n")
+        return 0
     reports = {k: report(k) for k in keys}
     for key, r in reports.items():
         path = ROOT / "progress" / key / "report.json"

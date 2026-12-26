@@ -3,10 +3,10 @@
 # ByteMatch reads objdiff's report.json from an artifact named "<VERSION>_report",
 # from successful push runs on the default branch. This job does not build the
 # game: the compiler and the retail executable cannot be redistributed. The
-# reports are generated from committed tables (tools/progress.py) and committed
-# as progress/<version>/report.json; this job checks they are current, validates
-# them with objdiff and uploads them. They hold names, addresses and sizes: no
-# retail bytes. Adapted from OpenRAC's rac1-decomp.
+# window reports are committed as progress/<version>/report.json. This job
+# checks them and generates per-function reports for ByteMatch from the same
+# tables. The artifacts hold names, addresses and sizes: no retail bytes.
+# Adapted from OpenRAC's rac1-decomp.
 #
 # ByteMatch ingests successful push runs on the default branch. Manual
 # workflow_dispatch runs validate artifacts but do not update ByteMatch history.
@@ -42,13 +42,16 @@ jobs:
       - name: Check the committed reports are current
         run: python tools/progress.py --check
 
+      - name: Generate per-function ByteMatch reports
+        run: python tools/progress.py --bytematch-output "$RUNNER_TEMP/bytematch"
+
       - name: Validate the reports with objdiff
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/objdiff-cli" \
             https://github.com/encounter/objdiff/releases/download/v3.8.1/objdiff-cli-linux-x86_64
           echo "c8290281e82114bcc1a06ff73061110d3902a177822e750337de2537188e358f  $RUNNER_TEMP/objdiff-cli" | sha256sum --check
           chmod +x "$RUNNER_TEMP/objdiff-cli"
-          for r in progress/us/report.json progress/eu/report.json; do
+          for r in "$RUNNER_TEMP/bytematch/us/report.json" "$RUNNER_TEMP/bytematch/eu/report.json"; do
             "$RUNNER_TEMP/objdiff-cli" report changes "$r" "$r" -o "$RUNNER_TEMP/validation.json"
           done
 
@@ -66,12 +69,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SCUS_974.64_report
-          path: progress/us/report.json
+          path: ${{ runner.temp }}/bytematch/us/report.json
           if-no-files-found: error
 
       - name: Upload the PAL report
         uses: actions/upload-artifact@v4
         with:
           name: SCES_534.09_report
-          path: progress/eu/report.json
+          path: ${{ runner.temp }}/bytematch/eu/report.json
           if-no-files-found: error
