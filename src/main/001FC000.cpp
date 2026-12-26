@@ -584,3 +584,21 @@ void func_001FCB20(State_1FC8F8* self)
     }
     func_00242228(self);
 }
+
+extern float D_0036BB98;
+void func_001FECC0(u8* self, s32 next) {
+    s32 old = *(s32*)(self + 0xD0);
+    if (old != next) {
+        typedef void (*Call)(void*, int, int, int, int, int);
+        if (!old) {
+            u8* table = *(u8**)(self + 0xC);
+            (*(Call*)(table + 0x1C))(self + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+        }
+        *(s32*)(self + 0xD0) = next;
+        *(float*)(self + 0xD4) = D_0036BB98;
+        if (!next) {
+            u8* table = *(u8**)(self + 0xC);
+            (*(Call*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+        }
+    }
+}
