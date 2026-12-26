@@ -805,3 +805,11 @@ into `src/`.
 | [`func_00138898`](../nonmatching/func_00138898.cpp) | Callback sequence agrees; retail retains the original pointer in a stack slot and the frame differs. |
 | [`func_0019B4C0`](../nonmatching/func_0019B4C0.cpp) | Float test and conditional call agree. The compare nop and return branch layout differ. |
 | [`func_0015C420`](../nonmatching/func_0015C420.cpp) | Filtering and output count agree. Pointer allocation and loop scheduling differ across source forms. |
+
+## Iteration and transition follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E29B0`](../nonmatching/func_001E29B0.cpp) | Transition calls and values agree; the flag conversion and branch differ. |
+| [`func_00151C00`](../nonmatching/func_00151C00.cpp) | The loop body matches, but the prologue saves registers in a different order. |
+| [`func_001C0130`](../nonmatching/func_001C0130.cpp) | The visitor loop is understood; count and cursor occupy different saved registers. |

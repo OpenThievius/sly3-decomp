@@ -478,3 +478,17 @@ void func_00196B88(u8* self)
         *head = record;
     }
 }
+
+extern void func_0018C750(void*);
+extern void func_0018CA08(char*, s32, s32, s32);
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018C810(u8*, s32);
+void func_00195A98(s32 self, void* a, s32 b)
+{
+    u8 state[0x30];
+    func_0018C750(state);
+    func_00174538(state, self, a);
+    func_0018CA08((char*)state, 0, 1, 14);
+    func_0018CCC0(state, 0x4a, b);
+    func_0018C810(state, 1);
+}
