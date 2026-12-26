@@ -580,3 +580,27 @@ void func_00127730(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void* func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_00126060(void*, void*, void*);
+extern void* func_0012B3B0(void*, void*);
+struct StackBuild_126760 {
+    s16 tag;
+    u8 pad[14];
+    u8 buffer[0x600];
+    u8 value[0x10];
+};
+void* func_00126760(void* self, s32 unused, u8* source)
+{
+    StackBuild_126760 stack;
+    stack.tag = -1;
+    s32 type = *(s32*)(source + 0xc);
+    void* result = func_0017E208(D_00475480, type ? 0x401 : 0x405,
+                                *(s32*)(source + 4), type, 0x180, stack.buffer);
+    func_00126060(stack.value, result, stack.buffer);
+    func_0012B3B0(&stack, stack.value);
+    func_0012BC20(stack.value);
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
