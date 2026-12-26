@@ -505,3 +505,20 @@ void func_00189180(u8* self)
         func_0011E1F0(&D_004794D4, entry);
     }
 }
+
+extern void* func_00185A08(void*);
+void func_00188118(u8* self, s32 a, s32 key, s32 b, s32 c, s32 d)
+{
+    if (*(s32*)(self + 0x40) == 0) {
+        s32 count = *(s32*)(self + 0x98);
+        if (count < 0x20) {
+            *(s32*)(self + 0x98) = count + 1;
+            u8* entry = *(u8**)(self + 0x9C) + count * 0x14;
+            *(s32*)entry = a;
+            *(s32*)(entry + 4) = b;
+            *(s32*)(entry + 8) = (s32)func_00185A08((void*)key);
+            *(s32*)(entry + 0xC) = c;
+            *(s32*)(entry + 0x10) = d;
+        }
+    }
+}
