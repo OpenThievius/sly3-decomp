@@ -496,3 +496,26 @@ void func_0019B600(u8* self)
     func_0023BBE0(self);
     func_0019BB00(self, 0, 0);
 }
+
+extern s32 D_00475480;
+
+extern s32 func_0017E1B8(void*, int, int, void*);
+extern s32 func_0013B500(int, int);
+void func_0019B968(void* context, s32 count, u8* entries) {
+    if (count > 0) {
+        u8* cursor = entries;
+        s32 remaining = count;
+        do {
+            s32 key = *(s32*)cursor;
+            if (key != -1) {
+                s32 found = func_0017E1B8(&D_00475480, 4, key, context);
+                if (found) {
+                    if (func_0013B500(found, 0x82)) *(s32*)(cursor + 4) = found;
+                    else if (func_0013B500(found, 0x84)) *(s32*)(cursor + 8) = found;
+                }
+            }
+            --remaining;
+            cursor += 0x10;
+        } while (remaining != 0);
+    }
+}
