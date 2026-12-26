@@ -765,3 +765,10 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Calls and initialized values are understood. Integer constant loads and the global address load are scheduled differently among the float loads. Two source arrangements did not yield exact bytes. |
+
+## State copy follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E8C70`](../nonmatching/func_001E8C70.cpp) | Initialization values and flag update match in meaning. Constant stores are scheduled in a different order. |
+| [`func_001F49C8`](../nonmatching/func_001F49C8.cpp) | The indexed loop and calls are understood. GCC uses an extra saved register and a larger stack frame. |
