@@ -387,3 +387,15 @@ void func_0015B6B0(u8* self,u8* other)
     }
     func_0011AFC0(self+0x3E50,*(void**)(self+0x3E5C),other);
 }
+
+void func_0015B640(u8* self, u8* item)
+{
+    func_0015B580(self, item);
+    void* list = self + 0x3E50;
+    if (func_0011B0C0(list, item) != 0)
+    {
+        if (*(u8**)(self + 0x3E5C) == item)
+            *(void**)(self + 0x3E5C) = *(void**)(item + 4);
+        func_0011B028(list, item);
+    }
+}
