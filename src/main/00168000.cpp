@@ -547,3 +547,19 @@ void func_00168048(f32 value, s32 self, s32 unused, s32 third)
     f32 current = func_00167FE8(self);
     func_00168098(current, self, value, third);
 }
+
+extern s32 func_001F4AD0(s32 *, s32);
+extern s32 func_0017E1B8(s32 *, s32, s32, s32);
+void func_001682A8(u8 *self, s32 value) {
+    *(s32 *)(self + 0x41c) = value;
+    if (value == -1) {
+        *(s32 *)(self + 0x420) = 0;
+        func_00166548(self);
+        return;
+    }
+    if (value == 32)
+        *(s32 *)(self + 0x420) = func_001F4AD0((s32 *)&D_00475480, 0);
+    else
+        *(s32 *)(self + 0x420) = func_0017E1B8((s32 *)&D_00475480, 5, value, 0);
+    func_00168358(self, *(s32 *)(self + 0x420), *(Quad_00168330 *)(self + 0x430));
+}
