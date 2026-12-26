@@ -431,3 +431,34 @@ void func_001855F0(u8* unused, s32 kind) {
     if (!*(s32*)(global + 0x4044))
         func_00289070(global, 0, *(s32*)(global + 0x4428), 0, 0x36B);
 }
+
+struct Lookup_185860 { u8 pad[0x88]; s32 rows[40][32]; };
+struct Key_185860 { u8 pad[0x18]; s32 value; };
+struct Result_185860 { s32 row, column; };
+s32* func_00185860(Lookup_185860* self, Key_185860* key, Result_185860* result)
+{
+    s32* row = self->rows[0];
+    for (s32 i = 0; i < 40; ++i, row += 32)
+    {
+        s32 j = 0;
+        s32* p = row;
+        for (; j < 32; ++j, ++p)
+        {
+            if (key->value == *p)
+            {
+                if (result)
+                {
+                    result->row = i;
+                    result->column = j;
+                }
+                return p;
+            }
+        }
+    }
+    if (result)
+    {
+        result->row = -1;
+        result->column = -1;
+    }
+    return 0;
+}
