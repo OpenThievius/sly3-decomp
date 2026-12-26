@@ -386,3 +386,14 @@ void func_0021DDC0(s32 ptr, s32 key)
     if (key != -1)
         func_0021DC60(&D_0046F540, key, (u8*)old);
 }
+
+extern s32 D_0036E740;
+void func_001A9158(char*, s32);
+void func_001A9178(u8*, s32);
+void func_0021DD58(char* self, s32 enabled)
+{
+    if (enabled != 0)
+        func_001A9158((char*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+    else
+        func_001A9178((u8*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+}
