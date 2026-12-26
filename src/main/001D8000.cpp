@@ -493,3 +493,15 @@ void func_001D9D10(void* self)
     func_001D9EF0(self, -1, D_00317560);
     func_00252FC0(*(s32*)((u8*)self + 0x10), 0x3e);
 }
+
+struct Record_001DBD08 { u32 words[16]; };
+void func_001DBD08(u8* self, Record_001DBD08* record)
+{
+    if (record) {
+        u32 count = *(u32*)self;
+        if (count < 4) {
+            *(Record_001DBD08*)(self + 4 + count * 0x40) = *record;
+            *(u32*)self = count + 1;
+        }
+    }
+}
