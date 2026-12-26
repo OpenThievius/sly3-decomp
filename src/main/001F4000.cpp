@@ -197,9 +197,9 @@ void func_001F5B88(S_1F5B88* a0) { func_00238980(a0); func_001F6148(a0, -1, 0); 
 void func_001F66D8(u8* self, s32 a1) { func_0023F400(self, a1); u32 obj = *(u32*)(self + 0xC); s16 off = *(s16*)(obj + 0x1C0); obj = *(u32*)(obj + 0x1C4); ((Fn_1F66D8)obj)(self + off, a1, self + 0x160); }
 
 extern u8 D_0036E740[];
-void func_001F4AD0(s32 unused, s32 index)
+s32 func_001F4AD0(s32 unused, s32 index)
 {
-    func_001F4B30(D_0036E740 + index * 0x11C0);
+    return func_001F4B30(D_0036E740 + index * 0x11C0);
 }
 
 s32 func_001F4430(void*);
@@ -269,6 +269,13 @@ void func_001F43D0(u8* p,s32 value) { s32 v=*(s32*)(p+0x170); v=value<v?value:v;
 
 struct List_1F4630 { u8 pad[0x45E8]; s32 count; s32 values[32]; };
 extern List_1F4630 D_00475480;
+s32 func_001F4350(s32 self, s32 mode)
+{
+    if (mode != 1 && self == func_001F4AD0((s32)&D_00475480, 0)) return 1;
+    if (mode && self == func_001F4AD0((s32)&D_00475480, 1)) return 1;
+    return 0;
+}
+
 s32 func_001F4630(s32 value)
 {
     s32 i = D_00475480.count;
