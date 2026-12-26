@@ -2333,6 +2333,7 @@ func_001A7C58	func_001A7EF8	match
 func_001A7C60	func_001A7F00	match
 func_001A7C68	func_001A7F08	match
 func_001A8FB8	func_001A9258	match
+func_001A9010	func_001A92B0	match
 func_001A9058	func_001A92F8	match
 func_001A9098	func_001A9338	match
 func_001A9158	func_001A93F8	match
