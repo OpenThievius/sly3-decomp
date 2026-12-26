@@ -792,3 +792,24 @@ void func_00238508(Entries_238508* self) {
         self->entries[i] = func_001D2470(request);
     }
 }
+
+struct Desc_2395E8 {
+    unsigned char pad[0x78];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *, int, void *, void *);
+};
+struct Item_2395E8 { unsigned char pad[12]; Desc_2395E8 *desc; };
+struct Slot_2395E8 { Item_2395E8 *item; unsigned char pad[20]; };
+struct Owner_2395E8 { unsigned char pad[0x48]; int count; Slot_2395E8 *slots; };
+void func_002395E8(Owner_2395E8 *self, void *unused, void *arg, void *extra) {
+    for (int i = 0; i < self->count; ++i) {
+        Slot_2395E8 *slot = self->slots;
+        slot += i;
+        Item_2395E8 *item = slot->item;
+        if (item) {
+            Desc_2395E8 *desc = item->desc;
+            desc->call((char *)item + desc->offset, -1, arg, extra);
+        }
+    }
+}
