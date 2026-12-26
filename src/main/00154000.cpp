@@ -619,3 +619,17 @@ void func_001546B8(u8* self)
             func_001548E8(self, i, 0);
     }
 }
+
+extern s32 D_004BC230;
+s32 func_001F43F0(s32);
+s32 func_001F4458(s32);
+s32 func_00284828(void*, s32, s32);
+void func_00156768(s32 self, s32 force)
+{
+    if (func_001F43C8(self) == 0 || force != 0)
+    {
+        s32 value = func_00284828(&D_004BC230, self, func_001F43F0(self));
+        func_001F43D0(self, value);
+        func_001F4438(self, func_001F4458(self));
+    }
+}
