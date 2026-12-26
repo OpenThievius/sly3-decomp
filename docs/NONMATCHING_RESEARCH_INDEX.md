@@ -624,3 +624,9 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00224ED0`](../nonmatching/func_00224ED0.cpp) | Grouped record stores and address calculations differ in scheduling. US and PAL each differ by 8 words; remains unlinked. |
+
+## Float interpolation candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0020BE68`](../nonmatching/func_0020BE68.cpp) | Floating point register allocation and instruction scheduling differ. Remains unlinked. |
