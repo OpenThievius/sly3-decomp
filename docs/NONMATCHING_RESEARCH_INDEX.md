@@ -36,6 +36,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_0025E510`](../nonmatching/func_0025E510.cpp) | The nine-entry lookup loop and early returns match. Seven words differ in the quotient and clamp scheduling; five further natural clamp forms did not improve the best result. The candidate remains unlinked. |
 | [`func_0013CC90`](../nonmatching/func_0013CC90.cpp) | Clears a state flag and dispatches through the object's callback table. The body matches; three entry instructions are scheduled differently. Five natural loop forms did not resolve the entry scheduling. |
 
+| [func_00177520](../nonmatching/func_00177520.cpp) | Initializes state fields and updates the tagged flags. With the source window flags, both regions differ in three of 37 words due to independent store scheduling. Remains unlinked. |
+
 ## Draft #22 retained candidates
 
 These candidates remain unlinked and do not count toward progress. The
@@ -463,3 +465,5 @@ into `src/`.
 - `func_0025BD20` — Clears a list by repeatedly removing its head. Both regions differ in eight of 18 word positions: the compiled loop lacks the slot between the head reload and branch, shifting the epilogue. No artificial barrier was added.
 
 - `func_0028A7D0` — Finds a free entry and records its value. With the source window flags (`-Os -G0 -fno-exceptions -fno-rtti`), both regions differ in three of 18 words: the compiler initializes the entry pointer before the count branch. The loop and stores otherwise match.
+
+- func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
