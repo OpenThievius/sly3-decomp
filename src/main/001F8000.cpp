@@ -280,3 +280,21 @@ void* func_001FBE30(u8* self, s32 mode)
     s32 index = func_001FB5D8(self, value);
     return (*(void***)(*(u8**)(self + 0xD0) + 4))[index];
 }
+
+s32 func_001FBFF0(u8* self, s32 value)
+{
+    u8* table = *(u8**)(self + 0xD0);
+    if (*(s32*)table != 1) return 0;
+    s32 index = *(s32*)(table + 0xC);
+    s32 result = 0;
+    while (index < *(s32*)(table + 8))
+    {
+        if (value == (*(s32**)(table + 4))[index])
+        {
+            result = func_001FB600(self, index);
+            break;
+        }
+        ++index;
+    }
+    return result;
+}
