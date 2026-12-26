@@ -456,3 +456,37 @@ void func_001F4670(s32 value, s32 enabled)
         }
     }
 }
+
+void func_001F7388(void*);
+extern f32 D_0036BB9C;
+struct TimerTable_1F7A20 {
+    u8 pad[0x280];
+    s16 offset;
+    u8 gap[2];
+    void (*change)(void*, s32);
+};
+void func_001F7A20(u8* self)
+{
+    func_001F7388(self);
+    if (*(s32*)(self + 0x130) == 0) {
+        f32 remaining = *(f32*)(self + 0x1A8) - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = remaining;
+        if (remaining <= 0.0f) {
+            TimerTable_1F7A20* table = *(TimerTable_1F7A20**)(self + 0xC);
+            table->change(self + table->offset, 4);
+        }
+    }
+}
+
+void func_001F7D50(u8* self)
+{
+    func_001F7388(self);
+    if (*(s32*)(self + 0x130) == 0) {
+        f32 remaining = *(f32*)(self + 0x1A8) - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = remaining;
+        if (remaining <= 0.0f) {
+            TimerTable_1F7A20* table = *(TimerTable_1F7A20**)(self + 0xC);
+            table->change(self + table->offset, 4);
+        }
+    }
+}
