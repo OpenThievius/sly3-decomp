@@ -527,3 +527,17 @@ void func_002426C8(u8* self, s32 first, s32 second)
     Quad_242668 result = func_0011D3C0(matrix);
     func_002425D0(self, first, second, result);
 }
+
+void func_002427E0(u8* self, s32 id, Quad_242668 value,
+                   f32 x, f32 y, f32 z, f32 scale)
+{
+    u8* owner = *(u8**)(self + 0x24);
+    if (*(s16*)(owner + 0x98) != 0x11) return;
+    u8* record = *(u8**)(*(u8**)(owner + 0xA8) + 0x60);
+    *(s32*)(record + 8) = id;
+    *(f32*)(record + 0xC) = x;
+    *(f32*)(record + 0x10) = y;
+    *(f32*)(record + 0x14) = z;
+    *(f32*)(record + 0x18) = scale * 0.017453294f;
+    *(Quad_242668*)(record + 0x20) = value;
+}
