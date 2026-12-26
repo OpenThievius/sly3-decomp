@@ -772,3 +772,12 @@ into `src/`.
 | --- | --- |
 | [`func_001E8C70`](../nonmatching/func_001E8C70.cpp) | Initialization values and flag update match in meaning. Constant stores are scheduled in a different order. |
 | [`func_001F49C8`](../nonmatching/func_001F49C8.cpp) | The indexed loop and calls are understood. GCC uses an extra saved register and a larger stack frame. |
+
+## State argument and conversion follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00179E58`](../nonmatching/func_00179E58.cpp) | Argument packing and virtual call match; the stack frame and saved return address differ by 0x10. |
+| [`func_0012DFF0`](../nonmatching/func_0012DFF0.cpp) | The scaled conversion is understood. Register allocation and floating point scheduling differ. |
+| [`func_001F42E8`](../nonmatching/func_001F42E8.cpp) | The predicate is understood; branch layout and result scheduling differ. |
+| [`func_001A5038`](../nonmatching/func_001A5038.cpp) | State dispatch and callback values are understood. Register allocation and branch layout differ. |
