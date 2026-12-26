@@ -424,6 +424,24 @@ void func_00158CE8(u8* self, s32 state)
     }
 }
 
+void func_001599E0(u8* self, int state) {
+    int old = *(int*)(self + 0x30);
+    if (state != old) {
+        switch (old) {
+        case 2: case 3: case 4: func_00238A38(self); break;
+        }
+        *(int*)(self + 0x30) = state;
+        *(float*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2: case 3: case 4:
+            func_002389C0(self);
+            *(int*)(self + 0x3C) = 1;
+            break;
+        case -1: func_00238AB8(self); break;
+        }
+    }
+}
+
 void func_001591E8(u8* self, s32 state)
 {
     s32 old = *(s32*)(self + 0x30);
