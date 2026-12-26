@@ -813,3 +813,10 @@ into `src/`.
 | [`func_001E29B0`](../nonmatching/func_001E29B0.cpp) | Transition calls and values agree; the flag conversion and branch differ. |
 | [`func_00151C00`](../nonmatching/func_00151C00.cpp) | The loop body matches, but the prologue saves registers in a different order. |
 | [`func_001C0130`](../nonmatching/func_001C0130.cpp) | The visitor loop is understood; count and cursor occupy different saved registers. |
+
+## State setup follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001EFE58`](../nonmatching/func_001EFE58.cpp) | Initialization values agree, but float constant allocation and store order differ. |
+| [`func_002535F0`](../nonmatching/func_002535F0.cpp) | The call sequence agrees; register saves and prologue scheduling differ. |

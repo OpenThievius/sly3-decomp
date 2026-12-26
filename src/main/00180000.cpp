@@ -457,3 +457,15 @@ void func_00182E68(u8* self,u32* first,u32* second)
     func_001748B8(self);
     func_00174550(self,first,second);
 }
+
+extern s32 func_00180A88(void*, void*);
+extern void func_0018CD20(char*, s32, u64);
+void func_00180D80(u8* self, u8* state)
+{
+    s32 result = func_00180A88(self, state);
+    func_0018CA08((char*)state, 6, 1, 14);
+    if (result) func_0018CCC0(state, 0x3f, 0);
+    func_0018CCC0(state, 6, *(s64*)(self + 0x50));
+    func_0018CCC0(state, 0, 0x1d6);
+    func_0018CD20((char*)state, 5, 0x43431);
+}
