@@ -101,3 +101,31 @@ void func_002675C0(u8* self, s32 value)
         func_00267608(self, 0, value, first, second);
     }
 }
+
+struct Entry_266F20 { u8 pad[16]; s32 key; };
+struct Table_266F20 { u16 count; u16 pad; Entry_266F20* entries; u8 rest[0x20]; void* active; };
+extern void func_00266FA0(Table_266F20*, s32);
+void func_00266F20(Table_266F20* self, s32 key)
+{
+    if (!self->active) return;
+    s32 index = 0;
+    if (key != 0x37B) {
+        while (index < self->count && key != self->entries[index].key) ++index;
+        if (index >= self->count) index = 0;
+    }
+    func_00266FA0(self, index);
+}
+
+extern u8 D_00317FC0[];
+extern void func_00267860(u8*);
+extern void func_00267110(u8*, s32, s32, u8*, u32*, u32*, f32);
+void func_00266FA0(u8* self, s32 index)
+{
+    if (!*(u32*)(self + 0x28)) return;
+    if (*(s16*)(*(u8**)(self + 8) + 8) >= 0)
+        func_00267860(self);
+    u32 first[4], second[4];
+    first[0] = 0x7F7F7F7F;
+    second[0] = 0xFFFFFFFF;
+    func_00267110(self, index, 0, D_00317FC0, first, second, 0.0f);
+}
