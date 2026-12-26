@@ -316,3 +316,13 @@ void func_001519C8(void* self, void* stream)
         func_00150AE8(self, record, record->flags & 0x2580, stream);
     }
 }
+
+extern s32 D_0036BC10;
+extern s32 func_00169150(void *, s32);
+s32 func_00151D10(s32 count, s32 *values) {
+    if (!count) return 1;
+    for (s32 i = 0; i < count; ++i) {
+        if (func_00169150(&D_0036BC10, values[i])) return 1;
+    }
+    return 0;
+}
