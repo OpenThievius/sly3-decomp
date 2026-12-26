@@ -385,3 +385,24 @@ void func_00273BB0(u8* self)
     *(u8**)(self + 0x130) = D_0034A040;
     func_001C9118(self, 1);
 }
+
+struct Entry_273F68 { s32 key, type, value; };
+s32 func_00273F68(u8* self, s32 key, s32 type)
+{
+    s32 count = *(s32*)(self + 0x168);
+    s32 best = 0x7FFFFFFF;
+    Entry_273F68* found = 0;
+    for (s32 i = 0; i < count; ++i)
+    {
+        Entry_273F68* entry = (Entry_273F68*)(self + 0x16C + i * 0xC);
+        if (entry->key && entry->key != key && entry->type && entry->type != type)
+            continue;
+        s32 score = (entry->key != key) + (entry->type != type ? 2 : 0);
+        if (score < best)
+        {
+            best = score;
+            found = entry;
+        }
+    }
+    return found ? found->value != 0 : -1;
+}
