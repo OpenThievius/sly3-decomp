@@ -151,6 +151,22 @@ int func_00185980(int bit)
     return (int)(1UL << bit);
 }
 
+extern s32 func_0017E1B8(s32, s32, s32, s32);
+extern void func_00189078(s32, s32, s32);
+void func_00185908(s32 self, s32 count, s32* items, s32 context)
+{
+    if (count > 0) {
+        s32* cursor = items;
+        s32 remaining = count;
+        do {
+            s32 found = func_0017E1B8((s32)&D_00475480, 0x105, cursor[0], context);
+            if (found) func_00189078(found, cursor[1], context);
+            --remaining;
+            cursor += 2;
+        } while (remaining != 0);
+    }
+}
+
 s32 func_001859A8(s32 count, s32 *items)
 {
     s32 *cursor;
