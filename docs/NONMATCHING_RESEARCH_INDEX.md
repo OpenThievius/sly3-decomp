@@ -425,3 +425,7 @@ into `src/`.
 - `func_0029CF88` — Near miss: body instructions match, but GCC saves/restores s0 with lq/sq at 0x10 while retail uses ld/sd at 0 and places ra at 0x10.
 - `func_002A8688` — The C is byte-identical except GCC schedules the mask constant load before the high-word shift; retail schedules the shift first.
 - `func_002A9248` — Unlinked attempt. Saved register stack layout differs.
+
+## Draft #23 retained candidate
+
+- `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in nine of 35 words: GCC uses v0 for the group and entry addresses where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Three source forms did not improve the score.
