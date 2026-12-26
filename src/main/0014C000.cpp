@@ -423,3 +423,21 @@ s32 func_0014C778(void* unused,TypeNode_14C778* node)
     }
     return 1;
 }
+
+void func_0014DB68(void*);
+void func_0014DAE0(u8* self, s32 a, s32 b, s32 c)
+{
+    func_0014DB68(self);
+    s32 n = *(s32*)(self + 0x130);
+    if (n < 32)
+    {
+        *(s32*)(self + 0x130) = n + 1;
+        u8* p = *(u8**)(self + 0x134) + n * 0x2C;
+        *(u8**)(self + 0x138) = p;
+        *(s32*)p = a;
+        *(s32*)(p + 4) = b;
+        *(s32*)(p + 0x14) = c;
+        *(s32*)(p + 0x18) = -1;
+        *(s32*)(p + 0x1C) = 0;
+    }
+}
