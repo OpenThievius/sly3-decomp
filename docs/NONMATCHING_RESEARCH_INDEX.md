@@ -453,3 +453,4 @@ into `src/`.
 
 - `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in six of 35 words: GCC uses v0 for the group address where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Passing the entry as the callback helper’s second argument reduced the distance from nine words.
 - `func_0027FB30` — Reads a count, allocates a block of records and visits each record. The US and PAL checks differ in 12 of 41 words: the loop index and stream occupy s2 and s1 instead of s1 and s2. The calls, allocation and loop structure match.
+- `func_001857E8` — Stores a value in a bounded indexed table. Both regional checks differ in two of 29 words: GCC saves the base and value in s1 and s2 in the opposite order from retail. Grouping the index offsets gives the correct address computation.
