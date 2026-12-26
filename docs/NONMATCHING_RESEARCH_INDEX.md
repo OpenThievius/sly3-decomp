@@ -743,3 +743,11 @@ into `src/`.
 | --- | --- |
 | [`func_001A18F0`](../nonmatching/func_001A18F0.cpp) | Saved registers differ across the two helper calls. Remains unlinked. |
 | [`func_001E7C30`](../nonmatching/func_001E7C30.cpp) | Floating branch layout and alignment differ. Remains unlinked. |
+
+## State helper follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00129148`](../nonmatching/func_00129148.cpp) | List traversal and calls match, but the initial store and saved context move are scheduled differently; the first node load uses a different temporary. |
+| [`func_001FDE70`](../nonmatching/func_001FDE70.cpp) | Initialization values and calls match, but the load and store after allocation are reordered and the final stores use different base registers. |
+| [`func_001A9E90`](../nonmatching/func_001A9E90.cpp) | The integer mapping is understood; GCC returns through a different branch layout and uses conditional moves. The nested form is retained for later work. |
