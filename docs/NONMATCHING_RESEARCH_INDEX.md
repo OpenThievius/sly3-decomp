@@ -8,6 +8,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00272FB0`](../nonmatching/func_00272FB0.cpp) | One of 32 words differs in the branch destination for the state query. The remaining instructions match in US and PAL; retained unlinked. |
 | [`func_001CEE48`](../nonmatching/func_001CEE48.cpp) | Four words move around the clear call and state store. The signed 16-bit offset is required; the best US comparison is 4 of 29 words. Remains unlinked. |
 | [`func_0013F290`](../nonmatching/func_0013F290.cpp) | The state query and mode branches match apart from two comparisons using a different temporary register. The best US comparison differs in 2 of 27 words. Remains unlinked. |
 | [`func_0025E6D0`](../nonmatching/func_0025E6D0.cpp) | The weighted nine-entry loop matches with a signed index. Seven words differ in the same quotient and clamp sequence as the adjacent lookup aggregations. |
