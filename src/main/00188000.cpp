@@ -477,3 +477,31 @@ void func_0018BEE8(u8* self)
         if (!previous && func_00238AD0(self)) func_0018BF48(self, 1);
     } while (previous != *(u32*)(self + 0x3C));
 }
+
+void func_00189300(s32, s32, s32, s32);
+void func_00189500(s32, s32, s32, s32);
+s32 func_0011B0F0(void*);
+s32 func_0011B028(s32*, void*);
+void func_0011E1F0(s32*, void*);
+extern s32 D_004794D4;
+void func_00189180(u8* self)
+{
+    while (func_0011B0F0(self + 8) == 0) {
+        u8* entry = *(u8**)(self + 8);
+        *(s32*)(self + 0x14) = *(s32*)(entry + 0x14);
+        s32 kind = *(s32*)entry;
+        switch (kind) {
+        case 0:
+            func_00189300(*(s32*)(entry + 4), *(s32*)(entry + 8),
+                          *(s32*)(entry + 0xC), *(s32*)(entry + 0x10));
+            break;
+        case 1:
+            func_00189500(*(s32*)(entry + 4), *(s32*)(entry + 8),
+                          *(s32*)(entry + 0xC), *(s32*)(entry + 0x10));
+            break;
+        }
+        *(s32*)(self + 0x14) = 0;
+        func_0011B028((s32*)(self + 8), entry);
+        func_0011E1F0(&D_004794D4, entry);
+    }
+}
