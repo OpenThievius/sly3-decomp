@@ -185,3 +185,33 @@ void func_00264DE0(Queue_264DE0* self, s32 index)
     self->count -= index;
     self->total = (f32)self->count * self->scale;
 }
+
+struct TrimItem { s32 index; s32 value; };
+struct TrimState {
+    u16* start;
+    u16* cursor;
+    u8 pad[0x7C];
+    f32 scale;
+    u8 pad2[8];
+    f32 total;
+    s32 count;
+    TrimItem items[1];
+};
+extern void func_00264B18(u8*, s32);
+extern s32 func_00264BB0(u8*);
+void func_00264D00(TrimState* self, s32 limit)
+{
+    func_00264B18((u8*)self, 0);
+    TrimItem* item = self->items + 1;
+    TrimItem* end = self->items + self->count;
+    s32 i = 0;
+    while (i < limit) {
+        if (!func_00264BB0((u8*)self)) break;
+        s32 position = (self->cursor - self->start) - 1;
+        if (item < end && item->index <= position) ++item;
+        ++i;
+    }
+    self->count = item - self->items;
+    self->total = (f32)self->count * self->scale;
+    *self->cursor = 0;
+}
