@@ -548,3 +548,19 @@ void func_0015FCF8(s32 self)
             func_0015FD58((void*)self, 1);
     }
 }
+
+void func_0015B6B0(void*, void*);
+void func_0015CE68(void* ptr)
+{
+    char* self = (char*)ptr;
+    char* object = *(char**)(self + 0x14);
+    typedef char* (*Query)(void*);
+    char* holder = (*(Query*)(object + 0xC))(self + *(s16*)(object + 8));
+    char* result = *(char**)(holder + 0x40);
+    s32 value = result != 0 ? *(s32*)(result + 0xA4) : 0;
+    if (*(s32*)(self + 0x18) < value)
+    {
+        *(s32*)(self + 0x18) = value;
+        func_0015B6B0(&D_00475480, self);
+    }
+}
