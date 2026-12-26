@@ -705,3 +705,11 @@ into `src/`.
 | [`func_00239FE0`](../nonmatching/func_00239FE0.cpp) | Stack layout and dispatch scheduling differ. Remains unlinked. |
 | [`func_0024D6E8`](../nonmatching/func_0024D6E8.cpp) | Flag extraction and branch scheduling differ. Remains unlinked. |
 | [`func_00215958`](../nonmatching/func_00215958.cpp) | Mode branch layout differs. Remains unlinked. |
+
+## Pool traversal follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0028FE90`](../nonmatching/func_0028FE90.cpp) | Temporary registers and branch scheduling differ. Remains unlinked. |
+| [`func_00238610`](../nonmatching/func_00238610.cpp) | Loop setup and saved register allocation differ. Remains unlinked. |
+| [`func_001B5C78`](../nonmatching/func_001B5C78.cpp) | Return and output flag scheduling differ. Remains unlinked. |
