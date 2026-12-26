@@ -225,3 +225,19 @@ void func_001405D8(u8* self)
     else
         *(s32*)(self + 0x4B0) = 1;
 }
+
+extern f32 D_0036BB98;
+void func_001434A8(u8*, s32);
+void func_00143AB8(u8* self)
+{
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x2C0);
+        if (state < 3) {
+            if (state >= 0) {
+                if (*(f32*)(self + 0x2D4) < D_0036BB98 - *(f32*)(self + 0x2C8))
+                    func_001434A8(self, 3);
+            }
+        }
+    } while (state != *(s32*)(self + 0x2C0));
+}
