@@ -41,7 +41,7 @@ s32 func_0015C178(s32, s32);
 s32 func_001FC8F8();
 void func_0015DB10(s32, s32);
 void func_0015E078(s32, s32);
-s32 func_0015FCF8(s32);
+void func_0015FCF8(s32);
 s32 func_0015FE68(s32);
 s32 func_001600F0(s32);
 s32 func_00161140(s32);
@@ -534,5 +534,17 @@ void func_0015EF88(char* self)
     case 1:
         func_0015F050(self, 2);
         break;
+    }
+}
+
+s32 func_001A7A80(void*, s32, f32);
+void func_0015FCF8(s32 self)
+{
+    if (func_001A7A80((void*)func_0015F908((u8*)self), 16, 0.0f) != 0)
+    {
+        if (*(s32*)(self + 0x40) == 1)
+            func_0015FD58((void*)self, 0);
+        else
+            func_0015FD58((void*)self, 1);
     }
 }
