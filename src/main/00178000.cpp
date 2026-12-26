@@ -177,3 +177,15 @@ void func_0017AF50(s32* p)
         ++index;
     }
 }
+
+extern s32 D_00344EB0[], D_00344E88[], D_00344ED8[], D_00344E08[];
+s32 func_0017BF68(u8* self)
+{
+    s32 mode = *(s32*)(self + 0x140);
+    switch (mode) {
+    case 6: return D_00344E88[*(s32*)(self + 0x124)];
+    case 7: return D_00344EB0[*(s32*)(self + 0x124)];
+    case 10: return D_00344ED8[*(s32*)(self + 0x124)];
+    default: return D_00344E08[mode];
+    }
+}
