@@ -2971,6 +2971,7 @@ func_001FE200	func_001FE660	match
 func_001FE238	func_001FE698	match
 func_001FE670	func_001FEAD0	match
 func_001FE6B0	func_001FEB10	match
+func_001FE840	func_001FECA0	match
 func_001FE950	func_001FEDB0	match
 func_001FEA08	func_001FEE68	match
 func_001FEB30	func_001FEF90	match
