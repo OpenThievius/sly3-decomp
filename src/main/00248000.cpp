@@ -483,3 +483,22 @@ void func_00249128(f32 value, s32 unused0, s32 unused1, void* context)
         func_00246230(entry, result, context);
     }
 }
+
+struct DescB_0024BD80 {
+    unsigned char pad[0x48];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *);
+};
+struct ItemB_0024BD80 { unsigned char pad[12]; DescB_0024BD80 *desc; };
+struct SlotB_0024BD80 { unsigned char pad[0xf0]; ItemB_0024BD80 *item; };
+struct OwnerB_0024BD80 { unsigned char pad[0x30]; int count; SlotB_0024BD80 *slots[1]; };
+void func_0024BD80(OwnerB_0024BD80 *self) {
+    for (int i = 0; i < self->count; ++i) {
+        ItemB_0024BD80 *item = self->slots[i]->item;
+        if (item) {
+            DescB_0024BD80 *desc = item->desc;
+            desc->call((char *)item + desc->offset);
+        }
+    }
+}

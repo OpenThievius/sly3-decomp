@@ -813,3 +813,24 @@ void func_002395E8(Owner_2395E8 *self, void *unused, void *arg, void *extra) {
         }
     }
 }
+
+struct DescA_00239688 {
+    unsigned char pad[0x80];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *, int);
+};
+struct ItemA_00239688 { unsigned char pad[12]; DescA_00239688 *desc; };
+struct SlotA_00239688 { ItemA_00239688 *item; unsigned char pad[20]; };
+struct OwnerA_00239688 { unsigned char pad[0x48]; int count; SlotA_00239688 *slots; };
+void func_00239688(OwnerA_00239688 *self) {
+    for (int i = 0; i < self->count; ++i) {
+        SlotA_00239688 *slot = self->slots;
+        slot += i;
+        ItemA_00239688 *item = slot->item;
+        if (item) {
+            DescA_00239688 *desc = item->desc;
+            desc->call((char *)item + desc->offset, -1);
+        }
+    }
+}
