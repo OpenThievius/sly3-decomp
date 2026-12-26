@@ -162,6 +162,29 @@ s32 func_0017AEB8(Entries_0017AE78* self)
     return 0;
 }
 
+struct Slot_17AF08 {
+    u8 pad0[8];
+    s32 active;
+};
+struct State_17AF08 {
+    u8 pad0[0x4C];
+    Slot_17AF08* slots;
+    s32 index;
+};
+void func_0017AF08(State_17AF08* self)
+{
+    s32 i = self->index - 1;
+    while (i >= 0) {
+        Slot_17AF08* slot = (Slot_17AF08*)((u8*)self->slots + i * 12);
+        if (slot->active) {
+            self->index = i;
+            break;
+        }
+        --i;
+    }
+}
+
+
 void func_0017AF50(s32* p)
 {
     s32 index = p[20] + 1;
