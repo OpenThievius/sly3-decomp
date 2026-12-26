@@ -38,6 +38,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | [func_00177520](../nonmatching/func_00177520.cpp) | Initializes state fields and updates the tagged flags. With the source window flags, both regions differ in three of 37 words due to independent store scheduling. Remains unlinked. |
 
+| [func_0022F450](../nonmatching/func_0022F450.cpp) | State allocation and flag updates match except for five words in the second tagged flag update, which uses a different temporary register. Both regions remain unlinked. |
+
 ## Draft #22 retained candidates
 
 These candidates remain unlinked and do not count toward progress. The
@@ -467,3 +469,5 @@ into `src/`.
 - `func_0028A7D0` — Finds a free entry and records its value. With the source window flags (`-Os -G0 -fno-exceptions -fno-rtti`), both regions differ in three of 18 words: the compiler initializes the entry pointer before the count branch. The loop and stores otherwise match.
 
 - func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
+
+- func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
