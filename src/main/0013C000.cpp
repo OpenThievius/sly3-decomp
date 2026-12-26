@@ -393,3 +393,20 @@ void func_0013CD10(u8* self, u8* item)
         }
     }
 }
+
+extern u8 D_00342C80[];
+extern void func_00153D40(void *, void *);
+
+void func_0013EC70(char *self, char *other) {
+    s32 state = *(s32 *)(self + 0x1520);
+    if (state && state != 0x12 && state != 0xB && *(s32 *)(self + 0x50C))
+        *(f32 *)(self + 0x1154) = D_0036BB98;
+    func_00153D40(self, other);
+    *(s32 *)(other + 0x70) = 4;
+    *(u8 **)(other + 0x74) = D_00342C80;
+    s32 count = *(s32 *)(self + 0x1520);
+    if (count < 8) {
+        if (count >= 5)
+            *(s32 *)(other + 0x6C) |= 1;
+    }
+}
