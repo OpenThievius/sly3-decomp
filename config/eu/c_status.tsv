@@ -2887,9 +2887,12 @@ func_001F6830	func_001F6CA8	match
 func_001F7568	func_001F79E0	match
 func_001F7700	func_001F7B78	match
 func_001F7748	func_001F7BC0	match
+func_001F7A20	func_001F7E98	match
 func_001F7C70	func_001F80E8	match
+func_001F7D50	func_001F81C8	match
 func_001F7FA8	func_001F8420	match
 func_001F8260	func_001F86D8	match
+func_001F8E00	func_001F9278	match
 func_001F8FA8	func_001F9420	match
 func_001F9028	func_001F94A0	match
 func_001F9030	func_001F94A8	match
