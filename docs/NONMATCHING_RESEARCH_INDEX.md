@@ -653,3 +653,10 @@ into `src/`.
 | [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Adjacent state comparisons combine and change the branch layout. Remains unlinked. |
 | [`func_00210F60`](../nonmatching/func_00210F60.cpp) | The state dispatch branches and call layout differ. Remains unlinked. |
 | [`func_0023B978`](../nonmatching/func_0023B978.cpp) | The byte flag test lacks the retail sign extension instructions. Remains unlinked. |
+
+## Predicate and initialization candidates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | Two prologue instructions are scheduled in the opposite order. Remains unlinked. |
+| [`func_001F69F8`](../nonmatching/func_001F69F8.cpp) | Result branches and return scheduling differ. Remains unlinked. |
