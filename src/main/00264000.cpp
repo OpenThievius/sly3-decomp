@@ -81,13 +81,15 @@ s32 func_00267270(u8* p)
     return 0;
 }
 
-extern void* func_00265D68(char*);
+struct Entry_265D68 { u16 key; u8 rest[10]; };
+struct Table_265D68 { u8 pad[12]; s32 count; Entry_265D68* entries; };
+extern Entry_265D68* func_00265D68(Table_265D68*, u16);
 float func_00265DE0(char* self,unsigned short index)
 {
     void* entry;
     if (index<256)
         entry=*(void**)(*(char**)(self+0x14)+index*4);
-    else entry=func_00265D68(self);
+    else entry=func_00265D68((Table_265D68*)self, index);
     return entry ? *(float*)((char*)entry+4) : *(float*)(self+0x18);
 }
 
@@ -128,4 +130,18 @@ void func_00266FA0(u8* self, s32 index)
     first[0] = 0x7F7F7F7F;
     second[0] = 0xFFFFFFFF;
     func_00267110(self, index, 0, D_00317FC0, first, second, 0.0f);
+}
+
+Entry_265D68* func_00265D68(Table_265D68* self, u16 key)
+{
+    s32 low = 0;
+    s32 high = self->count - 1;
+    while (low <= high) {
+        s32 mid = (high + low) / 2;
+        s32 diff = key - self->entries[mid].key;
+        if (!diff) return &self->entries[mid];
+        if (diff > 0) low = mid + 1;
+        else high = mid - 1;
+    }
+    return 0;
 }
