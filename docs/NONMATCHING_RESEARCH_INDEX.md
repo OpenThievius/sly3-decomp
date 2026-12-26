@@ -606,3 +606,15 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001B7190`](../nonmatching/func_001B7190.cpp) | Global load and initialization stores use different registers and scheduling. Remains unlinked. |
+
+## Scalar ratio candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002376F0`](../nonmatching/func_002376F0.cpp) | Floating division and load scheduling differ. Remains unlinked. |
+
+## Scalar initialization candidate
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00271E38`](../nonmatching/func_00271E38.cpp) | Constant loads and initialization stores differ in scheduling and register selection. Remains unlinked. |
