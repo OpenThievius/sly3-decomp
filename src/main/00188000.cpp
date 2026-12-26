@@ -538,3 +538,32 @@ s32 func_0018B658(s32 index)
     if (!base) return 0;
     return base + index * 0x14;
 }
+
+extern void func_00238AE8(void*);
+extern u8* func_00238690(void*, s32);
+void func_0018BF48(u8* self, s32 state) {
+    if (state != *(s32*)(self + 0x3C)) {
+        func_00238AE8(self + 0x18);
+        *(s32*)(self + 0x3C) = state;
+        *(f32*)(self + 0x40) = D_0036BB98;
+        switch (state) {
+        case 0: {
+            u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29C, 0xC9);
+            *(s32*)(entry + 0x38) = *(s32*)(self + 0x30);
+            *(s32*)(entry + 0x3C) = 0x11;
+            u8* table = *(u8**)(entry + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+            break;
+        }
+        case 1: {
+            u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29C, 0xCA);
+            *(s32*)(entry + 0x38) = *(s32*)(self + 0x30);
+            u8* table = *(u8**)(entry + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x44))(entry + *(s16*)(table + 0x40));
+            break;
+        }
+        }
+    }
+}

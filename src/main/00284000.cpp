@@ -278,3 +278,27 @@ void func_00285220(void* self)
     if (key != -1)
         func_00271730(self, (u16*)func_00150630(&D_00475480, key));
 }
+
+extern void func_001F3C80(void*);
+extern void func_00286360(void*, s32);
+
+
+struct Global_285748 { char pad[0x44F4]; int count; };
+
+struct __attribute__((aligned(16))) Quad_285748 { u32 words[4]; };
+void func_00285748(u8* self) {
+    func_001F3C80(self);
+    func_00286360(self, -1);
+    if (*(int*)(self + 0x40) > 0) {
+        u8* dest = *(u8**)(self + 0x44);
+        if (!*(u32*)(dest + 0x94)) {
+            *(Quad_285748*)(dest + 0x00) = *(Quad_285748*)(self + 0x3E0);
+            *(Quad_285748*)(dest + 0x10) = *(Quad_285748*)(self + 0x3F0);
+            *(Quad_285748*)(dest + 0x20) = *(Quad_285748*)(self + 0x400);
+            *(Quad_285748*)(dest + 0x30) = *(Quad_285748*)(self + 0x410);
+            int count = ((Global_285748*)&D_00475480)->count + 1;
+            ((Global_285748*)&D_00475480)->count = count;
+            *(int*)(*(u8**)(self + 0x44) + 0xA4) = count;
+        }
+    }
+}
