@@ -37,3 +37,19 @@ void* func_001BD718(void* self, void* out)
     *(s32*)out = 0;
     return result;
 }
+
+s32 func_0025CDD0(s32);
+s32 func_001BBC28(u8* self, u8* other)
+{
+    if (func_0025CDD0(**(s32**)(self + 4)) == 0)
+        return 0;
+    s32 count = *(s32*)self;
+    for (s32 i = 0; i < count; ++i)
+    {
+        s32* entries = *(s32**)(self + 4);
+        u8* item = *(u8**)(other + 4);
+        if (entries[i] == *(s32*)(item + 0xDC))
+            return 0;
+    }
+    return 1;
+}
