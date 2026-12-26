@@ -473,3 +473,19 @@ void func_00136DB8(u8* self, f32 a, f32 b, s32 value)
     *(f32*)(entry + 4) = b;
     *(s32*)(entry + 8) = value;
 }
+
+extern s32 func_0017E1B8(s32 *, s32, s32, s32);
+struct Desc_136FC8 { u8 pad[0x178]; s16 offset; u16 pad2; s32 (*call)(void *, s32); };
+struct Item_136FC8 { u8 pad[12]; Desc_136FC8 *desc; };
+void func_00136FC8(s32 key, s32 mode, s32 *record, Item_136FC8 **out, s32 *result) {
+    if (mode)
+        *out = (Item_136FC8 *)func_0017E1B8((s32 *)D_00475480, 1, record[1], mode);
+    else
+        *out = (Item_136FC8 *)func_0017E1B8((s32 *)D_00475480, 4, record[1], key);
+    if (!*out) {
+        *result = 0;
+    } else {
+        Desc_136FC8 *desc = (*out)->desc;
+        *result = desc->call((u8 *)*out + desc->offset, record[0]);
+    }
+}
