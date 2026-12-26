@@ -759,3 +759,9 @@ into `src/`.
 | [`func_001C7130`](../nonmatching/func_001C7130.cpp) | Entry fields and call are understood. GCC adds a return register move and uses a different condition and load layout. |
 | [`func_0023A718`](../nonmatching/func_0023A718.cpp) | The conditional virtual calls are understood. GCC keeps the saved pointer in a register rather than the retail stack slot, reducing the frame. |
 | [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | The state result mapping is understood; nested branches differ in layout and add an instruction. |
+
+## Initialization follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Calls and initialized values are understood. Integer constant loads and the global address load are scheduled differently among the float loads. Two source arrangements did not yield exact bytes. |
