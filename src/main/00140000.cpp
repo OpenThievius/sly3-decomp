@@ -241,3 +241,29 @@ void func_00143AB8(u8* self)
         }
     } while (state != *(s32*)(self + 0x2C0));
 }
+
+typedef long long Quad_141500 __attribute__((vector_size(16)));
+s32 func_0023C660();
+Quad_141500 func_0011D3C0(s32);
+void func_00141580(u8*);
+void func_001451C8(u8*);
+void func_00145AC0(u8*);
+void func_00145E40(u8*);
+void func_00145ED8(u8*);
+void func_00146058(u8*);
+void func_00146360(u8*);
+void func_00141500(u8* self)
+{
+    func_0023C660();
+    u8* table = *(u8**)(self + 0xC);
+    typedef s32 (*Call)(void*);
+    s32 value = (*(Call*)(table + 0x124))(self + *(s16*)(table + 0x120));
+    *(Quad_141500*)(self + 0x1E0) = func_0011D3C0(value);
+    func_00141580(self);
+    func_001451C8(self);
+    func_00145AC0(self);
+    func_00145E40(self);
+    func_00145ED8(self);
+    func_00146058(self);
+    func_00146360(self);
+}
