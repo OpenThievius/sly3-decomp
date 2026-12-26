@@ -455,3 +455,5 @@ into `src/`.
 - `func_0027FB30` — Reads a count, allocates a block of records and visits each record. The US and PAL checks differ in 12 of 41 words: the loop index and stream occupy s2 and s1 instead of s1 and s2. The calls, allocation and loop structure match.
 - `func_001857E8` — Stores a value in a bounded indexed table. Both regional checks differ in two of 29 words: GCC saves the base and value in s1 and s2 in the opposite order from retail. Grouping the index offsets gives the correct address computation.
 - `func_001FEA78` — Resolves pairs of registry entries and stores successful results. Both regions differ in 10 of 45 words: GCC swaps the saved self and index registers. Writing the mode condition with the nonzero case first matches the conditional move.
+- `func_001C8610` — Queries a registry when the flag is set. Both regions differ in three of 17 words: retail sign extends the loaded flag byte before masking; GCC masks first and then extends.
+- `func_00290078` — Clears a selection and notifies the registry when appropriate. Both regions differ in three of 22 words due to the same flag extension scheduling.
