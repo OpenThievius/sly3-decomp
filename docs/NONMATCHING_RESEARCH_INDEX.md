@@ -6,6 +6,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 ## Draft #23 retained candidates
 
+| [`func_00181330`](../nonmatching/func_00181330.cpp) | State initialization matches except for two color stores at offsets 0x164 and 0x168, which swap positions between the main sequence and call delay slot. Nine store orders did not resolve scheduling. Remains unlinked. |
+
 | [`func_0022B090`](../nonmatching/func_0022B090.cpp) | Transition callbacks and stores match in US except for the boolean calculation: GCC uses xori and andi where retail uses andi and sltiu. PAL remains unverified as exact. Remains unlinked. |
 
 | [`func_00242830`](../nonmatching/func_00242830.cpp) | Both regions differ in the vector copy and first counter update: temporary registers and scheduling differ. The remaining pool initialization follows the linked helper. Remains unlinked. |
