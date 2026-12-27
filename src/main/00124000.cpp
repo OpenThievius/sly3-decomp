@@ -604,3 +604,24 @@ void* func_00126760(void* self, s32 unused, u8* source)
     func_0012BC20(&stack);
     return self;
 }
+
+extern void* func_001D2770(void*);
+extern void func_00127220(void*, void*);
+extern void func_0021C338(void*, void*, void*, void*);
+extern void func_001D2798(void*, int);
+extern u8 D_004793C8[], D_00468D30[];
+struct Multi_1272E8 { s16 tag; u8 pad[14]; u8 a[16], b[16], c[16]; };
+void* func_001272E8(void* self, int unused, u8* source)
+{
+    Multi_1272E8 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_00127220(*(void**)(source + 4), stack.b);
+    func_0021C338(stack.c, D_004793C8, stack.b, D_00468D30);
+    func_0012B3B0(&stack, stack.c);
+    func_0012BC20(stack.c);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
