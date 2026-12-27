@@ -954,3 +954,9 @@ into `src/`.
 | --- | --- |
 | [`func_0014E9F0`](../nonmatching/func_0014E9F0.cpp) | Object selection and cleanup agree; saved registers and branch scheduling differ. |
 | [`func_0014D8D0`](../nonmatching/func_0014D8D0.cpp) | Mode and state dispatch agree; branch layout and register allocation differ. |
+
+## State callback follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0014C0B8`](../nonmatching/func_0014C0B8.cpp) | State callback agrees; saved register allocation and call scheduling differ. |
