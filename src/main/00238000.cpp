@@ -867,3 +867,42 @@ void func_0023AB98(u8* self, s32 first, s32 second, s32 third, s32 fourth, u8** 
         table->invoke(next + table->offset);
     }
 }
+
+typedef void (*Call0_0023A678)(void*);
+typedef void (*Call2_0023A678)(void*, void*, void*);
+struct Guard_0023A678 {
+    u8* self;
+    ~Guard_0023A678() {
+        u8* table = *(u8**)(self + 0xC);
+        Call0_0023A678 call = *(Call0_0023A678*)(table + 0x14);
+        call(self + *(s16*)(table + 0x10));
+    }
+};
+extern void func_0013BE38(char*, s32, s32);
+void func_0023A678(u8* self, void* arg, void* context)
+{
+    Guard_0023A678 guard;
+    guard.self = self;
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call0_0023A678*)(table + 0xC))(self + *(s16*)(table + 8));
+    u8* child = *(u8**)(self + 0x28);
+    if (child) {
+        table = *(u8**)(child + 0xC);
+        (*(Call2_0023A678*)(table + 0x2C))(child + *(s16*)(table + 0x28), arg, context);
+    }
+    func_0013BE38((char*)self, (s32)arg, (s32)context);
+}
+
+extern s32 func_0023A640(s32);
+extern void func_0023A428(u8*, s32);
+void func_0023A718(u8* self, s32 mode, s32 state)
+{
+    if (mode == 4 && state == *(s32*)(self + 0x30)) {
+        Guard_0023A678 guard;
+        guard.self = self;
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call0_0023A678*)(table + 0xC))(self + *(s16*)(table + 8));
+        func_0023A640((s32)self);
+        func_0023A428(self, 0);
+    }
+}
