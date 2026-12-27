@@ -921,3 +921,10 @@ into `src/`.
 | --- | --- |
 | [`func_002BA638`](../nonmatching/func_002BA638.cpp) | Iterator index and callback agree; load and delay slot scheduling differ. |
 | [`func_0025E2B8`](../nonmatching/func_0025E2B8.cpp) | Key construction and cleanup agree; the compiler saves an extra register and uses a larger stack frame. |
+
+## Callback state follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0021B720`](../nonmatching/func_0021B720.cpp) | State selection and pair updates agree; branch layout and register scheduling differ. |
+| [`func_001F5BF8`](../nonmatching/func_001F5BF8.cpp) | Mode dispatch agrees; branch layout and argument scheduling differ. |
