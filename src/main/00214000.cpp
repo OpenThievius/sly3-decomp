@@ -237,3 +237,14 @@ void func_002155F0(u8* self)
             func_00215388(self, -1);
     }
 }
+
+extern s32 D_00325CA0[];
+extern void func_00239CE8(void*, s32);
+void func_00217D50(void*, float value, u8* self, s32 index)
+{
+    *(float*)(self + 0x14) = value;
+    *(s32*)(self + 0x10) = index;
+    void* target = *(void**)(self + 8);
+    if (target && index >= 0)
+        func_00239CE8(target, D_00325CA0[index]);
+}
