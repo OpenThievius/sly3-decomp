@@ -2144,6 +2144,7 @@ func_001960F8	func_001963B0	match
 func_001961D0	func_00196480	match
 func_00196228	func_001964D8	match
 func_00196260	func_00196510	match
+func_00196818	func_00196AB8	match
 func_00196880	func_00196B20	match
 func_00196A10	func_00196CB0	match
 func_00196A70	func_00196D10	match
