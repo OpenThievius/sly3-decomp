@@ -940,3 +940,10 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001FE550`](../nonmatching/func_001FE550.cpp) | Callback traversal agrees; saved registers and prologue scheduling differ. |
+
+## Reset and comparison follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001D5E08`](../nonmatching/func_001D5E08.cpp) | Reset logic agrees; range checks and store scheduling differ. |
+| [`func_001D6658`](../nonmatching/func_001D6658.cpp) | The floating point calculation agrees; a compare delay slot differs. |
