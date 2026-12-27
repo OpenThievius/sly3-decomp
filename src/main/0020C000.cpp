@@ -280,3 +280,16 @@ void func_0020F7D8(u8* self)
         func_0012F4F8(*(void**)(self + 0x1D4), value);
     }
 }
+
+extern s32 func_001FE728(void*, s32);
+extern void func_00202D30(char*, s32);
+bool func_0020E4B0(u8* self)
+{
+    u8* object = (u8*)func_001FE728(*(void**)(self + 0xF4), 1);
+    *(s32*)(object + 0x14) = *(s32*)(*(u8**)(self + 0x10) + 0x14);
+    func_00202D30((char*)object, (s32)self);
+    *(s32*)(object + 0x60) = *(s32*)(*(u8**)(self + 0x10) + 0x60);
+    u8* table = *(u8**)(self + 0xE8);
+    (*(void (**)(u8*))(table + 0x34))(self + *(s16*)(table + 0x30));
+    return true;
+}
