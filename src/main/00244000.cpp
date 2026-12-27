@@ -478,3 +478,13 @@ void func_00247B38(u8* self)
         func_00291D30(0x524B5553, 12, 0, 0, 0, 0, 0, (s32)func_00246DF8, (s64)(s32)self);
     }
 }
+
+void func_00244E78(u8* self, s32 value)
+{
+    s32 index = value % 0x168;
+    if (index < 0) index += 0x168;
+    if (index != *(s32*)(self + 0x14)) {
+        *(s32*)(self + 0x14) = index;
+        func_00245320(self, 0x20, 0x20);
+    }
+}
