@@ -475,3 +475,21 @@ void func_00167960(float value, void* self)
         (*(Call*)(table + 0x1bc))(p + *(short*)(table + 0x1b8));
     }
 }
+
+void func_001FC8F8(void *);
+void func_00290078(void *);
+void func_00165AB0(u8 *self)
+{
+    func_001FC8F8(self);
+    *(v2l *)(self + 0x50) = *(v2l *)(self + 0x2B0);
+    *(v2l *)(self + 0x60) = *(v2l *)(self + 0x2C0);
+    *(v2l *)(self + 0x70) = *(v2l *)(self + 0x2D0);
+    *(v2l *)(self + 0x80) = *(v2l *)(self + 0x2E0);
+    func_00290078(self);
+    func_00167960(*(f32 *)(self + 0x2F0), self);
+    if (!*(s32 *)(self + 0x2A4)) {
+        u8 *table = *(u8 **)(self + 0xC);
+        typedef void (*Call)(void *);
+        (*(Call *)(table + 0x1C4))(self + *(s16 *)(table + 0x1C0));
+    }
+}
