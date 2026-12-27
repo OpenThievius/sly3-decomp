@@ -469,3 +469,12 @@ void func_00245D40(u8* self)
     else
         func_00291000(*(s32*)(self + 0x44));
 }
+
+extern void func_00291D30(s32, s32, s32, s32, s32, s32, s32, s32, u64);
+void func_00247B38(u8* self)
+{
+    if (!*(s32*)(self + 0xA0)) {
+        *(s32*)(self + 0xA0) = 1;
+        func_00291D30(0x524B5553, 12, 0, 0, 0, 0, 0, (s32)func_00246DF8, (s64)(s32)self);
+    }
+}
