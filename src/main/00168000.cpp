@@ -563,3 +563,13 @@ void func_001682A8(u8 *self, s32 value) {
         *(s32 *)(self + 0x420) = func_0017E1B8((s32 *)&D_00475480, 5, value, 0);
     func_00168358(self, *(s32 *)(self + 0x420), *(Quad_00168330 *)(self + 0x430));
 }
+
+extern s32 func_0011E9F0(f32, f32, f32);
+s32 func_0016B078(u8* self)
+{
+    s32 result = 0;
+    if (*(f32*)(self + 0x28) < 0.0f ||
+        func_0011E9F0(*(f32*)(self + 0xBC), *(f32*)(self + 0x28), 0.01f))
+        result = 1;
+    return result;
+}
