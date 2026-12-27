@@ -947,3 +947,10 @@ into `src/`.
 | --- | --- |
 | [`func_001D5E08`](../nonmatching/func_001D5E08.cpp) | Reset logic agrees; range checks and store scheduling differ. |
 | [`func_001D6658`](../nonmatching/func_001D6658.cpp) | The floating point calculation agrees; a compare delay slot differs. |
+
+## Object selection follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0014E9F0`](../nonmatching/func_0014E9F0.cpp) | Object selection and cleanup agree; saved registers and branch scheduling differ. |
+| [`func_0014D8D0`](../nonmatching/func_0014D8D0.cpp) | Mode and state dispatch agree; branch layout and register allocation differ. |
