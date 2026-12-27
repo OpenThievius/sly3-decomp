@@ -53,3 +53,16 @@ s32 func_001BBC28(u8* self, u8* other)
     }
     return 1;
 }
+
+typedef unsigned int Quad_001BB6D0 __attribute__((mode(TI)));
+struct State_001BB6D0 { void* a; void* b; void* c; u32 pad; Quad_001BB6D0 value; };
+extern void func_001B5370(void*, void*, Quad_001BB6D0*, Quad_001BB6D0*);
+extern void func_001BB228(void*, Quad_001BB6D0, void*, Quad_001BB6D0, Quad_001BB6D0, s32, f32*, s32, s32);
+f32 func_001BB6D0(State_001BB6D0* self)
+{
+    Quad_001BB6D0 a, b;
+    f32 result;
+    func_001B5370(self->a, self->c, &a, &b);
+    func_001BB228(self->b, self->value, self->c, a, b, 0, &result, 0, 0);
+    return result;
+}
