@@ -2916,6 +2916,7 @@ func_001EF5A0	func_001EFA18	match
 func_001EF5B0	func_001EFA28	match
 func_001EF6E0	func_001EFB58	match
 func_001EF818	func_001EFC90	match
+func_001EF838	func_001EFCB0	match
 func_001EF910	func_001EFD88	match
 func_001EFC10	func_001F0088	match
 func_001EFC88	func_001F0100	match
