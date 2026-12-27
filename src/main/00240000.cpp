@@ -562,3 +562,11 @@ void func_002427E0(u8* self, s32 id, Quad_242668 value,
     *(f32*)(record + 0x18) = scale * 0.017453294f;
     *(Quad_242668*)(record + 0x20) = value;
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00241100(void* a, s32 b, s32 c, s32 d, void* target)
+{
+    func_00240CB0(target, 0, a, b, c, d, D_00317560, D_00317560, 0);
+}

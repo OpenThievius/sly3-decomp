@@ -512,3 +512,12 @@ void func_00256410(s32 ptr, void* arg)
     }
     self->entries[self->count++] = value;
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00255AE0(void* self, void* target)
+{
+    func_00240CB0(target, 0, self, 0x40000, 0x32, 1,
+                  D_00317560, D_00317560, 0);
+}
