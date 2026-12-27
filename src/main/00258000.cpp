@@ -386,3 +386,19 @@ void func_002595D8(u8* self)
     if (!func_00259628(self))
         func_00137588(0, 0, 0, self + 0x24, 0.0f, 1.0f);
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern float D_0036BB98;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00259CA8(u8* self, s32 state)
+{
+    if (*(s32*)(self + 4) != state) {
+        *(s32*)(self + 4) = state;
+        *(float*)(self + 8) = D_0036BB98;
+        if (state == 2) {
+            void* p = *(void**)self;
+            func_00240CB0(p, 0, p, 0x4000, 0, 0, D_00317560, D_00317560, 0);
+        }
+    }
+}
