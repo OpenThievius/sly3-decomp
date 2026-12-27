@@ -445,3 +445,59 @@ void func_00196FC0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern s32 D_0036DC90;
+extern s32 D_0036DC98;
+extern s32 D_0036DCA0[];
+extern void func_00195688();
+void func_001956B8()
+{
+    s32 count = D_0036DC90;
+    D_0036DCA0[count] = D_0036DC98;
+    D_0036DCA0[1 - count] = -1;
+    D_0036DC90 = 1 - count;
+    func_00195688();
+}
+
+s32 func_00196B18(s32);
+struct Record_196B88 { s32 size; s32 rounded; Record_196B88* next; };
+void func_00196B88(u8* self)
+{
+    if ((*(s32*)(self + 4) & 0x7F) != 0) {
+        s32 index = *(s32*)(self + 0x2C);
+        *(s32*)(self + 0x2C) = index + 1;
+        Record_196B88* record = (Record_196B88*)(self + 0x30 + index * 0xC);
+        record->size = *(s32*)(self + 4);
+        s32 size = (*(s32*)(self + 4) + 0x7F) & ~0x7F;
+        *(s32*)(self + 4) = size;
+        record->rounded = size;
+        s32 bucket = func_00196B18(size - record->size);
+        Record_196B88** heads = (Record_196B88**)(self + 0xC);
+        Record_196B88** head = heads + bucket;
+        record->next = *head;
+        *head = record;
+    }
+}
+
+extern void func_0018C750(void*);
+extern void func_0018CA08(char*, s32, s32, s32);
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018C810(u8*, s32);
+void func_00195A98(s32 self, void* a, s32 b)
+{
+    u8 state[0x30];
+    func_0018C750(state);
+    func_00174538(state, self, a);
+    func_0018CA08((char*)state, 0, 1, 14);
+    func_0018CCC0(state, 0x4a, b);
+    func_0018C810(state, 1);
+}
+
+extern void func_00196768(u8*, void*, float, float);
+void func_00196818(s32 address, float first, float second)
+{
+    u8* self = (u8*)address;
+    func_00196880(self, first, second);
+    func_00196768(self, self + 0x58, first, second);
+    func_00196768(self, self + 0x80, first, second);
+}

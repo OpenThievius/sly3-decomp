@@ -151,7 +151,9 @@ extern s32 D_004D2D60;
 extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 extern s32* func_0011E100(s32*, s32, s32, s32);
-extern s32 D_004BC230;
+struct Entry_284658 { u8 pad[0x9C]; f32 x9C, xA0; };
+struct Manager_284658 { u8 pad[0x14]; Entry_284658* entry; u8 rest[0x7CBC]; s32 state; };
+extern Manager_284658 D_004BC230;
 extern u8* func_00283740(u8*);
 extern void func_002BFDB0(s32*, s32);
 
@@ -197,7 +199,7 @@ void func_002852C0(s32 arg0, s32 arg1) {
                 func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
             }
         } else {
-            func_002BFDB0(&D_004BC230, 2);
+            func_002BFDB0((s32*)&D_004BC230, 2);
         }
     }
 }
@@ -241,4 +243,62 @@ void func_002855B8(u8* self)
         func_0023AAE8(result,self,-1,0,self+0x2DC);
     if (*(void**)(self+0x2E4))
         func_0013BD00(*(void**)(self+0x2E4),self);
+}
+
+void func_00284658(u8* self)
+{
+    u8* object = *(u8**)(self + 0x14);
+    s32 state = -1;
+    if (object)
+        state = *(s32*)(object + 0x50);
+    if (state == 0 && D_004BC230.state == 1)
+        func_00284DC8(&D_004BC230, 3);
+}
+
+extern void* func_00150630(void*, s32);
+extern void* func_00271730(void*, u16*);
+void func_00285220(void* self)
+{
+    s32 key = -1;
+    if (D_004BC230.state == 6) {
+        Entry_284658* entry = D_004BC230.entry;
+        if (entry->xA0 != 0.0f)
+#ifdef SLY3_PAL
+            key = 0x1E8;
+#else
+            key = 0x1ED;
+#endif
+        else if (entry->x9C != 0.0f)
+#ifdef SLY3_PAL
+            key = 0x1EC;
+#else
+            key = 0x1F1;
+#endif
+    }
+    if (key != -1)
+        func_00271730(self, (u16*)func_00150630(&D_00475480, key));
+}
+
+extern void func_001F3C80(void*);
+extern void func_00286360(void*, s32);
+
+
+struct Global_285748 { char pad[0x44F4]; int count; };
+
+struct __attribute__((aligned(16))) Quad_285748 { u32 words[4]; };
+void func_00285748(u8* self) {
+    func_001F3C80(self);
+    func_00286360(self, -1);
+    if (*(int*)(self + 0x40) > 0) {
+        u8* dest = *(u8**)(self + 0x44);
+        if (!*(u32*)(dest + 0x94)) {
+            *(Quad_285748*)(dest + 0x00) = *(Quad_285748*)(self + 0x3E0);
+            *(Quad_285748*)(dest + 0x10) = *(Quad_285748*)(self + 0x3F0);
+            *(Quad_285748*)(dest + 0x20) = *(Quad_285748*)(self + 0x400);
+            *(Quad_285748*)(dest + 0x30) = *(Quad_285748*)(self + 0x410);
+            int count = ((Global_285748*)&D_00475480)->count + 1;
+            ((Global_285748*)&D_00475480)->count = count;
+            *(int*)(*(u8**)(self + 0x44) + 0xA4) = count;
+        }
+    }
 }

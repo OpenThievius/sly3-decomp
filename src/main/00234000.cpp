@@ -505,3 +505,42 @@ void func_00238828(VisitList_238* self)
             break;
     }
 }
+
+s32 func_00237348(void*, void*);
+s32 func_00237BE0(u8* self, s32* key)
+{
+    s32 result = 0;
+    if (func_00237348(self, key) != 0 || *key == *(s32*)(self + 0x60))
+        result = 1;
+    return result;
+}
+
+void func_00237B70(u8* self, float value)
+{
+    *(float*)(self + 0x78) = value;
+    if (1.0f <= value) {
+        func_002378C0(self, 2);
+    } else {
+        *(s32*)(self + 0x64) = -1;
+        func_002378C0(self, 0);
+    }
+    func_00237220(self, (s32)*(float*)(self + 0x74));
+}
+
+extern s32 D_00479DA4;
+extern void func_002BF1C8(s32, s32);
+void* func_00235F80(s32 id)
+{
+    if (id == -1) return 0;
+    s32 state;
+    u8* node = (u8*)D_00479DA4;
+    while (node && !*(s32*)(node + 0x34)) {
+        if (*(s32*)(node + 0x14) == id) {
+            func_002BF1C8((s32)&state, 2);
+            return node;
+        }
+        node = *(u8**)(node + 0x44);
+    }
+    func_002BF1C8((s32)&state, 2);
+    return 0;
+}

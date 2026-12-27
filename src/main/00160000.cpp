@@ -453,3 +453,51 @@ void func_00161C60(u8* self, s32 state) {
         func_00162698(self + 0x1884, 0);
     }
 }
+
+s32 func_002533C0(void*, s32);
+s32 func_001F4458(void*);
+void func_001F4438(void*, s32);
+void func_00161BE0(u8* self)
+{
+    if (func_002533C0(self, 0x42) != 0) {
+        u8* item = *(u8**)(self + 0x18AC);
+        if (item != 0) {
+            u8* table = *(u8**)item;
+            typedef s32 (*Call)(void*);
+            s32 value = (*(Call*)(table + 0xC))(item + *(s16*)(table + 8));
+            func_001F4438(self, func_001F4458(self));
+            func_00161C60(self, value);
+        }
+    }
+}
+
+s32 func_001BADF8(void *, void *, f32);
+s32 func_00160960(void *, s32, s32);
+void func_00161140(u8 *self)
+{
+    if (*(s32 *)(self + 0x30) == 14) return;
+    if (!func_001BADF8(*(void **)(self + 0x10), self + 0x74, *(f32 *)(self + 0x34)))
+        return;
+    if (*(s32 *)(self + 0x30) == 5)
+        func_00160960(self, -1, 0);
+    func_00160960(self, 5, 0);
+}
+
+extern u8 D_00320BE0[], D_00320BF0[];
+extern s32 func_0025E098(void*);
+extern void* func_001505D0(s32);
+void* func_00162A88(u8* self)
+{
+    s32 empty = 0;
+    if (!self || *(s32*)(self + 4) == *(s32*)(self + 0x3C))
+        empty = 1;
+    void* result;
+    if (empty)
+        result = D_00320BE0;
+    else {
+        s32 index = func_0025E098(self);
+        if (index == -1) result = D_00320BF0;
+        else result = func_001505D0(index);
+    }
+    return result;
+}

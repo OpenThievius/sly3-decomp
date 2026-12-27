@@ -21,7 +21,7 @@ struct State_001A6CA8
 s32 func_001A4CD0(s32, s32);
 s32 func_00238978();
 s32 func_001A5038(s32, s32);
-s32 func_001A5810(s32, s32);
+void func_001A5810(s32, s32);
 s32 func_00238980();
 s32 func_001A59C8(s32, s32);
 void func_001A5B58(s32, s32);
@@ -438,4 +438,45 @@ void func_001A6B00(u8* self, u8* next)
         ((Call)*(u32*)(t + 0xC))(next + *(s16*)(t + 8));
     }
     *(s32*)(self + 0x48) = 1;
+}
+
+extern void func_002389A0();
+extern s32 func_00238AA8(void*);
+extern s32 func_00238AD0(u8*);
+void func_001A56E0(u8* self)
+{
+    func_002389A0();
+    s32 previous;
+    do {
+        if (func_00238AA8(self)) return;
+        previous = *(s32*)(self + 0x30);
+        if (!previous && func_00238AD0(self)) func_001A5810((s32)self, -1);
+    } while (previous != *(s32*)(self + 0x30));
+}
+
+extern void func_00238AE8(void*);
+extern void func_00238AB8(void*);
+extern u8* func_00238690(void*, s32);
+extern f32 D_0036BB98;
+void func_001A5810(s32 address, s32 index)
+{
+    u8* self = (u8*)address;
+    if (index == *(s32*)(self + 0x30)) return;
+    func_00238AE8(self + 0x18);
+    if (!*(s32*)(self + 0x30)) {
+        *(s32*)(*(u8**)(self + 0x10) + 0x10CC) = 0;
+    }
+    *(s32*)(self + 0x30) = index;
+    *(f32*)(self + 0x34) = D_0036BB98;
+    if (index != -1) {
+        if (index != 0) return;
+        u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29C, 0xC9);
+        *(s32*)(entry + 0x3C) = 0x24;
+        *(s32*)(entry + 0x38) = *(s32*)(self + 0x38);
+        u8* table = *(u8**)(entry + 0xC);
+        (*(void (**)(u8*))(table + 0x44))(entry + *(s16*)(table + 0x40));
+        *(s32*)(*(u8**)(self + 0x10) + 0x10CC) = 1;
+    } else {
+        func_00238AB8(self);
+    }
 }

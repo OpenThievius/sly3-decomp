@@ -410,3 +410,23 @@ void func_00281250(char* self)
         node=*(char**)(node+8);
     }
 }
+
+void func_001C7340(void *);
+struct Global_2830D0 { u8 pad[0x4034]; s32 count; };
+void func_002830D0(u8 *self)
+{
+    func_001C7340(self);
+    *(s32 *)(self + 0x64) = 2;
+    *(s32 *)(self + 0x88) = 1;
+    *(f32 *)(self + 0x80) = 1.0f;
+    *(f32 *)(self + 0x90) = 1.0f;
+    *(s32 *)(self + 0x8C) = -1;
+    *(s32 *)(self + 0x48) = -1;
+    *(s32 *)(self + 0x58) = -1;
+    *(s32 *)(self + 0x5C) = -1;
+    *(s32 *)(self + 0x60) = -1;
+    *(s32 *)(self + 0x6C) = -1;
+    *(s32 *)(self + 0x40) = -1;
+    *(s32 *)(self + 0x44) = -1;
+    ++((Global_2830D0 *)&D_00475480)->count;
+}

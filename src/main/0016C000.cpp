@@ -457,3 +457,36 @@ void func_0016FCF8(u8* self)
         func_00170410(self,entry,result);
     }
 }
+
+void func_002389A0();
+s32 func_00238AD0(u8*);
+s32 func_0016E6C0(s32, s32);
+void func_0016E650(u8* self)
+{
+    func_002389A0();
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x30);
+        if (state < 4) {
+            if (state >= 0) {
+                if (func_00238AD0(self) != 0)
+                    func_0016E6C0((s32)self, -1);
+            }
+        }
+    } while (state != *(s32*)(self + 0x30));
+}
+
+void func_0016D0C0(u8* self)
+{
+    func_0016C980(self);
+    func_001854C8((u8*)&D_0036C700, 0xF, *(void**)(self + 0x10));
+    void* second = *(void**)(*(u8**)(self + 0x30) + 0x14);
+    void* first = *(void**)(*(u8**)(self + 0x10) + 0x10D0);
+    func_001703C8(first, second, 2);
+    u8* object = *(u8**)(*(u8**)(self + 0x10) + 0x1148);
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table + 0x44))(object + *(s16*)(table + 0x40));
+    }
+}

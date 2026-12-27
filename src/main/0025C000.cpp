@@ -344,3 +344,71 @@ void func_0025F398(void* self,s32 index)
     RegistryEntry_25F398* entry = (RegistryEntry_25F398*)list->entries[index];
     func_00271730((s32)self,func_00150630(&D_00475480,entry->id));
 }
+
+extern u8 D_00349B20[];
+extern void func_0025E348(void*, u32*, u32*, s32);
+s32 func_0025E4A0(u32 index, s32 key)
+{
+    if (index >= 9) return 0;
+    u32 a = 0, b = 0;
+    func_0025E348(D_00349B20 + index * 8, &a, &b, key);
+    return a != 0 && a == b;
+}
+
+extern u8 D_00327EF8[];
+void func_0025F540(u8* output, s32, u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Call)(u8*);
+    u8* value = (*(Call*)(table + 0x1BC))(self + *(s16*)(table + 0x1B8));
+    if (!value) {
+        func_002717E0(output, D_00327EF8);
+        return;
+    }
+    func_002717E0(output, value);
+}
+
+struct Entry_25D350 { s32 first, second, value, alternate; };
+s32 func_0025D350(void*, Entry_25D350* entries, s32 capacity, s32* count,
+                  s32 flag, s32 first, s32 second, s32 value)
+{
+    for (s32 i = 0; i < *count; ++i) {
+        Entry_25D350* entry = &entries[i];
+        if (entry->first != first || (entry->second != -1 && entry->second != second)) continue;
+        if (flag) entry->value = value;
+        else entry->alternate = value;
+        return 1;
+    }
+    s32 index = *count;
+    s32 next = index + 1;
+    if (next >= capacity) return 0;
+    *count = next;
+    Entry_25D350* entry = (Entry_25D350*)((u32)(index * 16) + (u32)entries);
+    entry->first = first;
+    entry->second = second;
+    if (flag) { entry->value = value; entry->alternate = -1; }
+    else { entry->value = -1; entry->alternate = value; }
+    return 1;
+}
+
+struct Alloc_0025EC70 {
+    s32 size;
+    s32 alignment;
+    Alloc_0025EC70* init(s32 n, s32 a) { size = n; alignment = a; return this; }
+};
+extern void* func_001D2538(void*);
+extern void* func_001D27F0(s32);
+extern void* func_002BF8A0(void*, s32, void*, void*);
+extern u8 D_00349C60[], D_00349C80[], D_0036B118[];
+void func_0025EC70(u8* self)
+{
+    if (*(void**)(self + 0x4FB0)) return;
+    Alloc_0025EC70 params;
+    u8* data = (u8*)func_001D2538(params.init(0x68, 0x10));
+    *(void**)(self + 0x4FB0) = data;
+    void* obj = func_001D27F0(20);
+    *(void**)(data + 0x64) = func_002BF8A0(obj, 7, D_00349C60, D_0036B118);
+    data = *(u8**)(self + 0x4FB0);
+    obj = func_001D27F0(20);
+    *(void**)(data + 0x60) = func_002BF8A0(obj, 10, D_00349C80, D_0036B118);
+}

@@ -153,3 +153,46 @@ s32 func_00233C90(u8* self)
     default: return 1;
     }
 }
+
+s64 func_00233CD0(u8* self, s32 row, s32 column)
+{
+    u8* base = (*(u8***)(self + 0xC))[row];
+    s64 flags = *(s64*)(base + 0x20);
+    s32 stride = func_00233C90(*(u8**)(self + 8));
+    u8* item = (*(u8***)(self + 0x10))[row * stride + column];
+    if (item)
+        flags |= *(s64*)(item + 0x18);
+    return flags;
+}
+
+extern s32 func_0023C580(u8*);
+extern void func_001C8970(void*, s32, s32*, s32);
+typedef unsigned int Quad_232360 __attribute__((mode(TI)));
+extern void func_0023ED58(void*, Quad_232360);
+extern void func_0023EBF8(void*, s32);
+extern void func_0023EC98(void*, s32);
+extern s32 D_003496B8;
+extern Quad_232360 D_00317560;
+void func_00232360(u8* self)
+{
+    (void)func_0023C580(self);
+    func_001C8970(self, 6, &D_003496B8, 0);
+    func_0023ED58(self, D_00317560);
+    func_0023EBF8(self, 1);
+    func_0023EC98(self, 1);
+}
+
+struct Node_00239A10;
+struct List_00239A10;
+extern void func_001FC968(u8*, s32);
+extern void func_00137588(s32, s32, s32, void*, float, float);
+extern Node_00239A10* func_00239A10(List_00239A10*, s32);
+void func_002323C8(u8* self, s32 value)
+{
+    func_001FC968(self, value);
+    *(s32*)(self + 0x174) = *(s32*)(self + 0x170);
+    func_00137588(*(s32*)(self + 0x134), *(s32*)(self + 0x130), 8, self + 0x138, 0.0f, 0.0f);
+    *(s32*)(self + 0x144) = (s32)func_00239A10(*(List_00239A10**)(self + 0x140), (s32)self);
+    *(float*)(self + 0x17C) = 0.0f;
+    func_00232A38((s32)self, 0);
+}

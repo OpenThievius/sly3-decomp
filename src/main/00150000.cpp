@@ -303,3 +303,56 @@ u8* func_001507E0(u8* self, u8* other)
     ((Call)*(u32*)(t + 0x164))(result + *(s16*)(t + 0x160), self);
     return result;
 }
+
+extern s32 func_00119178(void*);
+extern void func_00150AE8(void*, void*, s32, void*);
+struct Record_1519C8 { s32 first, flags; u8 rest[0x20]; };
+extern Record_1519C8 D_0032CA80[];
+void func_001519C8(void* self, void* stream)
+{
+    s32 index;
+    while ((index = func_00119178(stream)) >= 0) {
+        Record_1519C8* record = &D_0032CA80[index];
+        func_00150AE8(self, record, record->flags & 0x2580, stream);
+    }
+}
+
+extern s32 D_0036BC10;
+extern s32 func_00169150(void *, s32);
+s32 func_00151D10(s32 count, s32 *values) {
+    if (!count) return 1;
+    for (s32 i = 0; i < count; ++i) {
+        if (func_00169150(&D_0036BC10, values[i])) return 1;
+    }
+    return 0;
+}
+
+extern s32 func_0025E188(u8*);
+extern s32 func_0025E150();
+extern s32 func_001569B8(u8*);
+extern void func_001853D8(void*);
+extern s32 func_002459F8(s32);
+extern void func_00244F08(s32, s32);
+extern s32 func_001F4A80(u8*);
+extern void func_00168670(s32, s32);
+struct Root_1528E0 { u8 pad[0x4FA4]; s32 flag; };
+void func_001528E0(u8* self)
+{
+    if (func_0025E188(self) == 1 && func_0025E150() == 0x23) return;
+    if (func_001569B8(self)) return;
+    if (!((Root_1528E0*)D_00475480)->flag) func_001853D8(D_00475480);
+    func_00244F08(func_002459F8(0x2A), 0);
+    func_00168670(func_001F4A80(self), 0);
+}
+
+extern void func_0023E108(u8*);
+extern void func_001BAC20(void*);
+extern void func_001B56F0(void*);
+extern void func_001BF990(void*);
+void func_00153498(u8* self)
+{
+    func_0023E108(self);
+    if (*(s32*)(self + 0x33C) != -1) func_001BAC20(self + 0x320);
+    if (*(s32*)(self + 0x50C) != -1) func_001B56F0(self + 0x500);
+    if (*(s32*)(self + 0x1014) != -1) func_001BF990(self + 0x1010);
+}

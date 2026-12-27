@@ -37,3 +37,32 @@ void* func_001BD718(void* self, void* out)
     *(s32*)out = 0;
     return result;
 }
+
+s32 func_0025CDD0(s32);
+s32 func_001BBC28(u8* self, u8* other)
+{
+    if (func_0025CDD0(**(s32**)(self + 4)) == 0)
+        return 0;
+    s32 count = *(s32*)self;
+    for (s32 i = 0; i < count; ++i)
+    {
+        s32* entries = *(s32**)(self + 4);
+        u8* item = *(u8**)(other + 4);
+        if (entries[i] == *(s32*)(item + 0xDC))
+            return 0;
+    }
+    return 1;
+}
+
+typedef unsigned int Quad_001BB6D0 __attribute__((mode(TI)));
+struct State_001BB6D0 { void* a; void* b; void* c; u32 pad; Quad_001BB6D0 value; };
+extern void func_001B5370(void*, void*, Quad_001BB6D0*, Quad_001BB6D0*);
+extern void func_001BB228(void*, Quad_001BB6D0, void*, Quad_001BB6D0, Quad_001BB6D0, s32, f32*, s32, s32);
+f32 func_001BB6D0(State_001BB6D0* self)
+{
+    Quad_001BB6D0 a, b;
+    f32 result;
+    func_001B5370(self->a, self->c, &a, &b);
+    func_001BB228(self->b, self->value, self->c, a, b, 0, &result, 0, 0);
+    return result;
+}

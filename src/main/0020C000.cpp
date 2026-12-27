@@ -221,3 +221,75 @@ void func_0020FE60(u8* self, s32 mode, u8* data)
         break;
     }
 }
+
+s32 func_0023C660();
+s32 func_001A7A80(void*, s32, f32);
+void* func_002459F8(s32);
+void func_00244F08(void*, s32);
+void* func_001F4A80(u8*);
+void func_00168670(void*, s32);
+void func_0020FC58(u8*);
+void func_0020FA10(u8*);
+void func_0020EE58(u8* self)
+{
+    func_0023C660();
+    s32 state = *(s32*)(self + 0x1CC);
+    if (state < 2) {
+        if (state >= 0) return;
+    }
+    if (func_001A7A80(*(void**)(self + 0x134), 0x200, 0.15f) != 0) {
+        func_00244F08(func_002459F8(0x2A), 0);
+        func_00168670(func_001F4A80(self), 0);
+    }
+    func_0020FC58(self);
+    func_0020FA10(self);
+}
+
+typedef unsigned int Quad_20D750 __attribute__((mode(TI)));
+extern Quad_20D750 D_00325A30, D_00325A40;
+void func_0020D750(u8* self)
+{
+    func_0020BC20(self);
+    *(f32*)(self + 0x18) = 0.5f;
+    *(Quad_20D750*)(self + 0x30) = D_00325A30;
+    *(Quad_20D750*)(self + 0x20) = D_00325A40;
+}
+
+extern f32 D_00325A20[];
+extern f32 func_0011E940(f32, f32);
+extern void func_0020BC78(void*);
+void func_0020CD18(u8* self, f32* input)
+{
+    func_0020BDA8();
+    f32 scale = func_0011E940(D_00325A20[0], D_00325A20[1]);
+    *(f32*)(self + 0x18) *= scale;
+    *(f32*)(self + 0xF0) = input[0];
+    *(f32*)(self + 0xF4) = input[1];
+    *(f32*)(self + 0xF8) = input[2];
+    func_0020BC78(self);
+}
+
+extern void func_0023D338(void*);
+extern Quad_0020F798 func_0011D3C0(s32);
+
+void func_0020F7D8(u8* self)
+{
+    func_0023D338(self);
+    if (*(void**)(self + 0x1D4) != 0) {
+        Quad_0020F798 value = func_0011D3C0(*(s32*)(self + 0x4C));
+        func_0012F4F8(*(void**)(self + 0x1D4), value);
+    }
+}
+
+extern s32 func_001FE728(void*, s32);
+extern void func_00202D30(char*, s32);
+bool func_0020E4B0(u8* self)
+{
+    u8* object = (u8*)func_001FE728(*(void**)(self + 0xF4), 1);
+    *(s32*)(object + 0x14) = *(s32*)(*(u8**)(self + 0x10) + 0x14);
+    func_00202D30((char*)object, (s32)self);
+    *(s32*)(object + 0x60) = *(s32*)(*(u8**)(self + 0x10) + 0x60);
+    u8* table = *(u8**)(self + 0xE8);
+    (*(void (**)(u8*))(table + 0x34))(self + *(s16*)(table + 0x30));
+    return true;
+}

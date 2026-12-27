@@ -580,3 +580,118 @@ void func_00127730(s32 arg0, s32 arg1) {
         }
     }
 }
+
+extern void* func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_00126060(void*, void*, void*);
+extern void* func_0012B3B0(void*, void*);
+struct StackBuild_126760 {
+    s16 tag;
+    u8 pad[14];
+    u8 buffer[0x600];
+    u8 value[0x10];
+};
+void* func_00126760(void* self, s32 unused, u8* source)
+{
+    StackBuild_126760 stack;
+    stack.tag = -1;
+    s32 type = *(s32*)(source + 0xc);
+    void* result = func_0017E208(D_00475480, type ? 0x401 : 0x405,
+                                *(s32*)(source + 4), type, 0x180, stack.buffer);
+    func_00126060(stack.value, result, stack.buffer);
+    func_0012B3B0(&stack, stack.value);
+    func_0012BC20(stack.value);
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
+
+extern void* func_001D2770(void*);
+extern void func_00127220(void*, void*);
+extern void func_0021C338(void*, void*, void*, void*);
+extern void func_001D2798(void*, int);
+extern u8 D_004793C8[], D_00468D30[];
+struct Multi_1272E8 { s16 tag; u8 pad[14]; u8 a[16], b[16], c[16]; };
+void* func_001272E8(void* self, int unused, u8* source)
+{
+    Multi_1272E8 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_00127220(*(void**)(source + 4), stack.b);
+    func_0021C338(stack.c, D_004793C8, stack.b, D_00468D30);
+    func_0012B3B0(&stack, stack.c);
+    func_0012BC20(stack.c);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
+
+extern void func_0021C528(void*, void*, void*, void*, void*);
+void* func_00127398(void* self, s32 unused, u8* source)
+{
+    Multi_1272E8 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_00127220(*(void**)(source + 4), stack.b);
+    func_0021C528(stack.c, D_004793C8, stack.b, source + 8, D_00468D30);
+    func_0012B3B0(&stack, stack.c);
+    func_0012BC20(stack.c);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
+
+typedef long long Quad_126808 __attribute__((vector_size(16)));
+extern void func_0025CF18(void*, Quad_126808, Quad_126808, s32, s32, s32*, s32*);
+extern void func_0025D240(s32, s32, s32*, s32*);
+struct Multi_126808 { s16 tag; u8 pad[14]; u8 a[16], b[16]; s32 c[4]; };
+void* func_00126808(void* self, s32 unused, u8* source)
+{
+    Multi_126808 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_0025CF18(D_00475480, *(Quad_126808*)*(void**)(source + 4),
+                 *(Quad_126808*)*(void**)(source + 0xc), 0, 0,
+                 &stack.c[0], &stack.c[1]);
+    func_0025D240(stack.c[0], stack.c[1], &stack.c[2], &stack.c[3]);
+    func_00126060(stack.b, (void*)stack.c[2], (void*)stack.c[3]);
+    func_0012B3B0(&stack, stack.b);
+    func_0012BC20(stack.b);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
+
+extern void func_0025D0D8(void*, Quad_126808, s32, s32, f32, s32*, s32*);
+void* func_001268E0(void* self, s32 unused, u8* source)
+{
+    Multi_126808 stack;
+    stack.tag = -1;
+    f32 value;
+    if (*(s16*)(source + 8) == 0x13)
+        value = (f32)*(s32*)(source + 0xc);
+    else value = *(f32*)(source + 0xc);
+    func_001D2770(stack.a);
+    func_0025D0D8(D_00475480, *(Quad_126808*)*(void**)(source + 4),
+                  0, 0, value, &stack.c[0], &stack.c[1]);
+    func_0025D240(stack.c[0], stack.c[1], &stack.c[2], &stack.c[3]);
+    func_00126060(stack.b, (void*)stack.c[2], (void*)stack.c[3]);
+    func_0012B3B0(&stack, stack.b);
+    func_0012BC20(stack.b);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
+
+struct Output_1258F8 { s16 type; s16 pad; s32 remainder; };
+struct Input_1258F8 { s32 pad; s32 numerator; s32 pad2; s32 divisor; };
+Output_1258F8* func_001258F8(Output_1258F8* out, s32, Input_1258F8* input)
+{
+    s32 remainder = input->numerator % input->divisor;
+    out->type = 0x13;
+    out->remainder = remainder;
+    return out;
+}

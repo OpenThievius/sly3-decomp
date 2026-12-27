@@ -317,3 +317,50 @@ void func_00279960(s32 self,Quad_00279960 value)
         *(Quad_00279960*)(address+data) = value;
     }
 }
+
+extern f32 D_0036BB98;
+void func_001C8168(u8*);
+void func_00278DD8(u8* self)
+{
+    func_001C8168(self);
+    s32 old;
+    do
+    {
+        old = *(s32*)(self + 0x40);
+        if (old == 1 && D_0036BB98 - *(f32*)(self + 0x44) > 180.0f)
+            func_00278E58((s32)self, 0);
+    } while (old != *(s32*)(self + 0x40));
+}
+
+struct Dispatch_2793F0 {
+    u8 pad[0x120];
+    s16 offset;
+    u16 pad122;
+    u8* (*invoke)(u8*);
+};
+
+extern void func_00279450(u8*, s32);
+struct Entry_2793F0 { u8* item; u32 other; };
+struct State_2793F0 { u8 pad[0x58]; Entry_2793F0 entries[1]; };
+
+void func_002793F0(u8* self)
+{
+    func_00279450(self, 0);
+    s32 index = *(s32*)(self + 0x278) - 1;
+    u8* item = ((State_2793F0*)self)->entries[index].item;
+    Dispatch_2793F0* table = *(Dispatch_2793F0**)(item + 0xC);
+    u8* value = table->invoke(item + table->offset);
+    func_00279960(*(s32*)(self + 0x270), *(Quad_00279960*)(value + 0x30));
+    *(s32*)(self + 0x274) = 0;
+}
+
+extern s32 func_002795C0(char*,char*);
+s32 func_00279568(char* self) {
+    if (!*(s32*)(self+0x298)) return 0;
+    s32 index=*(s32*)(self+0x278);
+    if (index<*(s32*)(self+0x54)) {
+        s32 *row=(s32*)(self+0x5c);
+        if (*(s32*)(self+0x27c)!=row[index*2]) return 0;
+    }
+    return func_002795C0(self,self+0x58+index*8);
+}

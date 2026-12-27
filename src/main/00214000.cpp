@@ -165,7 +165,37 @@ void func_002151E8(u8* self)
     func_00215388(self,result);
 }
 
+extern void func_00217F68(u8*, s32);
+void func_00215808(u8* self, s32 low, s32 high)
+{
+    s32 firstLimit = *(s32*)(self + 0x198);
+    s32 secondLimit = *(s32*)(self + 0x19C);
+    low = low < firstLimit ? low : firstLimit;
+    high = high < secondLimit ? high : secondLimit;
+    *(s32*)(self + 0x1A0) = low;
+    *(s32*)(self + 0x1A4) = high;
+    func_00217F68(self, 0);
+    func_00217F68(self, 1);
+}
+
+
 void func_00215958(u8*);
+void func_00215870(u8* self, s32 low, s32 high)
+{
+    *(s32*)(self + 0x198) = low;
+    *(s32*)(self + 0x19C) = high;
+    s32 first = *(s32*)(self + 0x190);
+    s32 second = *(s32*)(self + 0x194);
+    s32 third = *(s32*)(self + 0x1A0);
+    s32 fourth = *(s32*)(self + 0x1A4);
+    *(s32*)(self + 0x190) = first < low ? first : low;
+    *(s32*)(self + 0x194) = second < high ? second : high;
+    *(s32*)(self + 0x1A0) = third < low ? third : low;
+    *(s32*)(self + 0x1A4) = fourth < high ? fourth : high;
+    func_00217F68(self, 0);
+    func_00217F68(self, 1);
+}
+
 void func_002158F0(u8* self, u8* next)
 {
     u8* old = *(u8**)(self + 0x1A8);
@@ -181,4 +211,40 @@ void func_002158F0(u8* self, u8* next)
     if (next != 0)
         *(u8**)(next + 0x13C) = self;
     func_00215958(self);
+}
+
+extern void func_0023EDD8();
+extern s32 func_0013B500(void*, s32);
+extern void func_00214DA8(void*, s32, void*, s32, void*);
+void func_00214F88(u8* self, u8* other, void* context)
+{
+    func_0023EDD8();
+    if (*(s32*)(self + 0x564) && (u32)self < (u32)other &&
+        func_0013B500(other, 0x58)) {
+        s32 count = *(s32*)(other + 0x564);
+        if (count)
+            func_00214DA8(*(void**)(self + 0x560), *(s32*)(self + 0x564),
+                          *(void**)(other + 0x560), count, context);
+    }
+}
+
+extern f32 D_0036BB98;
+extern void func_00215388(u8*, s32);
+void func_002155F0(u8* self)
+{
+    if (*(s32*)(self + 0x4F4) != -1) {
+        if (*(f32*)(self + 0x4FC) < D_0036BB98 - *(f32*)(self + 0x4F8))
+            func_00215388(self, -1);
+    }
+}
+
+extern s32 D_00325CA0[];
+extern void func_00239CE8(void*, s32);
+void func_00217D50(void*, float value, u8* self, s32 index)
+{
+    *(float*)(self + 0x14) = value;
+    *(s32*)(self + 0x10) = index;
+    void* target = *(void**)(self + 8);
+    if (target && index >= 0)
+        func_00239CE8(target, D_00325CA0[index]);
 }

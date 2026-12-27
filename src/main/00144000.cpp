@@ -305,3 +305,37 @@ void func_00145138(u8* self, s32 mode, u8* data)
         break;
     }
 }
+
+typedef unsigned int Quad_1473A0 __attribute__((mode(TI)));
+extern void func_00169C90(void*, u32, u32);
+extern u8 D_003530F8[], D_00342D60[], D_00317560[];
+u8* func_001473A0(u8* self, u32 a, u32 b, void* value)
+{
+    func_00169C90(self, a, b);
+    *(s32*)(self + 8) = 9;
+    *(u8**)(self + 0x1C) = D_003530F8;
+    *(void**)(self + 0x20) = value;
+    *(Quad_1473A0*)(self + 0x30) = *(Quad_1473A0*)D_00342D60;
+    *(Quad_1473A0*)(self + 0x40) = *(Quad_1473A0*)D_00317560;
+    return self;
+}
+
+struct __attribute__((aligned(16))) Vector_145080 { float x, y, z, w; };
+extern void* func_001FBE30(s32, s32);
+extern void func_001C8FB0(void*, s32);
+extern void func_00212770(void*, void*);
+extern void func_0014CB98(void*, float);
+extern void func_0014D1F0(void*, void*);
+bool func_00145080(u8* self, s32 other, s32 value, Vector_145080 vector, float scale)
+{
+    if (!*(s32*)(self + 0x47C)) return false;
+    void* object = func_001FBE30(other, 0);
+    if (!object) return false;
+    func_001C8FB0(object, *(s32*)(self + 0x47C));
+    *(s32*)(*(u8**)(self + 0x240) + 0x50) = value;
+    *(Vector_145080*)(*(u8**)(self + 0x240) + 0x40) = vector;
+    func_00212770(*(u8**)(self + 0x240), object);
+    func_0014CB98(object, scale);
+    func_0014D1F0(object, self);
+    return true;
+}

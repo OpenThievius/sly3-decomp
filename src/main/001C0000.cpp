@@ -368,3 +368,99 @@ void func_001C2058(u8* self)
         record += 0x10;
     }
 }
+
+struct Entry_1C10A0 {
+    s32 first;
+    u32 pad;
+    s32 second;
+    u32 rest[5];
+} __attribute__((aligned(16)));
+struct List_1C10A0 { u32 pad; s32 count; u32 rest[2]; Entry_1C10A0 entries[1]; };
+void func_001C10A0(List_1C10A0* self, s32 first, s32 second)
+{
+    Entry_1C10A0* out = self->entries;
+    Entry_1C10A0* end = self->entries + self->count;
+    for (Entry_1C10A0* in = self->entries; in < end; ++in) {
+        if ((!first || first != in->first) && (!second || second != in->second)) {
+            if (in != out) *out = *in;
+            ++out;
+        }
+    }
+    self->count = out - self->entries;
+}
+
+typedef long long Vec_1C04E8 __attribute__((vector_size(16)));
+extern void func_00292034(void*, s32, s32);
+
+void func_001C04E8(u8* self, Vec_1C04E8 value)
+{
+    Vec_1C04E8 buffer[2];
+    func_00292034(buffer, 0, 0x20);
+    buffer[1] = value;
+    func_001C0538((s32)self, (s32)buffer);
+}
+
+struct Dispatch_1C9988 {
+    u8 pad0[0xD0];
+    s16 adjustment;
+    u16 pad1;
+    float* (*query)(void*);
+};
+
+struct State_1C9988 {
+    u8 pad0[0xC];
+    Dispatch_1C9988* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+float func_001C9988(State_1C9988* self)
+{
+    float* result;
+    if (self->flags & 0x1000000000000000ULL) {
+        Dispatch_1C9988* dispatch = self->dispatch;
+        result = dispatch->query((u8*)self + dispatch->adjustment);
+    } else {
+        result = 0;
+    }
+    return result != 0 ? *result : -1.0f;
+}
+
+extern s32 D_00475480;
+extern s32 func_0017E1B8(s32 *, s32, s32, s32);
+extern s32 func_0023F3B8(s32, s32);
+extern void func_0023B978(s32, s32);
+struct Desc_1C2138 {
+    u8 pad[0x48];
+    s16 offset;
+    u16 pad2;
+    void (*call)(void *);
+};
+struct Item_1C2138 { u8 pad[12]; Desc_1C2138 *desc; };
+struct State_1C2138 { s32 id; Item_1C2138 *item; s32 other; s32 result; };
+void func_001C2138(u8 *key, u8 *record) {
+    State_1C2138 *state = (State_1C2138 *)record;
+    if (state->id != -1) {
+        Item_1C2138 *item = (Item_1C2138 *)func_0017E1B8(&D_00475480, 1, state->id, *(s32 *)key);
+        state->item = item;
+        if (item) {
+            Desc_1C2138 *desc = item->desc;
+            desc->call((u8 *)item + desc->offset);
+        }
+    }
+    if (state->other != -1) {
+        s32 result = func_0023F3B8(*(s32 *)key, state->other);
+        state->result = result;
+        if (result) func_0023B978(*(s32 *)key, result);
+    }
+}
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, s32*);
+extern void func_002514D8(s32, s32);
+void func_001C01A8(void* self, s32 value)
+{
+    s32 entries[32];
+    s32 count = func_0017E208(self, 0x105, 0x3A, 0, 0x20, entries);
+    for (s32 i = 0; i < count; ++i)
+        func_002514D8(entries[i], value);
+}

@@ -218,3 +218,23 @@ void* func_00122740(u8* a, s32 unused, u8* b)
     *(s32*)(a + 4) = enabled;
     return a;
 }
+
+struct Shared_00123868 { void* first; void* second; void* dst1; void* dst2; };
+struct __attribute__((aligned(16))) Value_00123868 { s32 type; s32 data[3]; };
+extern Shared_00123868 D_0036B128;
+extern void func_0012B3B0(void*, void*);
+extern void func_001296F0(void*, void*, void*);
+extern void func_0012BC20(void*);
+s32 func_00123868(void** a, void** b)
+{
+    Value_00123868 value;
+    func_0012B3B0(D_0036B128.dst1, *a);
+    func_0012B3B0(D_0036B128.dst2, *b);
+    func_001296F0(&value, D_0036B128.first, D_0036B128.second);
+    if (value.data[0]) {
+        func_0012BC20(&value);
+        return -1;
+    }
+    func_0012BC20(&value);
+    return 1;
+}

@@ -633,3 +633,14 @@ s32 func_00174CA0(s32* a, s32* b)
         return -1;
     return (*b - *a) >> 4;
 }
+
+s32 func_00175070(s32);
+s32 func_00175008(s32 value)
+{
+    if (value == -1)
+        return -1;
+    s32 state = func_00175070(value);
+    if (state == 0 || state == 9)
+        return -1;
+    return value % 16;
+}

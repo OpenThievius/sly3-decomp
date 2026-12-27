@@ -322,3 +322,27 @@ s32 func_0014BB50(s32 key)
     func_002BC468((s32)scratch, 2);
     return 0;
 }
+
+void* func_0011E118(void*);
+void func_0011E1F0(void*, void*);
+void func_0011AF60(void*, void*);
+void* func_00149550(u8* self, s32 mode, void* value)
+{
+    if (*(s32*)(self + 0x4888) == 0) return 0;
+    void* list = self + 0x487C;
+    u8* item = (u8*)func_0011E118(list);
+    if (item == 0) return 0;
+    if (mode == 2)
+    {
+        void* other = func_0011E118(self + 0x4894);
+        *(void**)(item + 0x1088) = other;
+        if (other == 0)
+        {
+            func_0011E1F0(list, item);
+            return 0;
+        }
+    }
+    *(void**)(item + 0x108C) = value;
+    func_0011AF60(value, item);
+    return item;
+}

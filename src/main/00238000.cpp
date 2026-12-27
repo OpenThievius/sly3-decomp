@@ -129,6 +129,29 @@ s32 func_00239CC0(s32 arg0) {
     return func_0011B0C0(&D_00479A08, arg0) == 0;
 }
 
+extern void func_00137B00(void*);
+extern void func_0011B028(void*, void*);
+extern s32 D_00479A08;
+void func_00239C20(void* arg)
+{
+    u8* self = (u8*)arg;
+    if (func_00239CC0((s32)self))
+        return;
+    void* active = *(void**)(self + 0x30);
+    if (active) {
+        *(s32*)(self + 0x30) = 0;
+        func_00137B00(active);
+    }
+    func_0011B028(*(u8**)(self + 0x24) + 0x58, self);
+    func_0011B028(&D_00479A08, self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Notify)(void*, s32, s32, s32, s32, s32);
+    (*(Notify*)(table + 0x1C))(self + *(s16*)(table + 0x18), 3, 0, 0, 0, 0);
+    table = *(u8**)(self + 0xC);
+    typedef void (*Finish)(void*);
+    (*(Finish*)(table + 0x14))(self + *(s16*)(table + 0x10));
+}
+
 s32 func_00239E50(char* self)
 {
 	return func_00239B80(*(s32*)(self + 0x24), *(s32*)(self + 0x3C));
@@ -682,4 +705,204 @@ void func_00238060(u8* self)
         node += 12;
     }
     *(u8**)(self + 0x54) = *(u8**)(self + 0x50);
+}
+
+void func_001C7DC8(u8*);
+s32 func_0017E1B8(s32*, s32, s32, s32);
+void func_00239708(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    s32* item = *(s32**)(self + 0x64);
+    if (item != 0) {
+        s32 result = func_0017E1B8(&D_00475480, 4, item[0], (s32)self);
+        func_002399C8((s32)self, result, (*(s32**)(self + 0x64))[1],
+                       (*(s32**)(self + 0x64))[2]);
+    }
+}
+
+void func_00238908(u8* self)
+{
+    s32 index = *(s32*)(self + 4) - 1;
+    if (index >= 0) {
+        s32 offset = index * 4;
+        do {
+            --index;
+            u8* item = *(u8**)(self + offset + 8);
+            u8* table = *(u8**)(item + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x7C))(item + *(s16*)(table + 0x78));
+            offset = index * 4;
+        } while (index >= 0);
+    }
+}
+
+struct Dispatch_23AAE8 {
+    u8 pad[8];
+    s16 offset;
+    u16 padA;
+    void (*invoke)(u8*);
+    s16 offset2;
+    u16 pad12;
+    void (*invoke2)(u8*);
+};
+
+extern void func_00239C20(void*);
+
+void func_0023AAE8(u8* self, s32 first, s32 second, s32 third, u8** current)
+{
+    if (*current != 0) {
+        func_00239C20(*current);
+        u8* old = *current;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(old + 0xC);
+        table->invoke2(old + table->offset2);
+        *current = 0;
+    }
+    if (self != 0) {
+        u8* next = (u8*)func_002399C8((s32)self, first, second, third);
+        *current = next;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(next + 0xC);
+        table->invoke(next + table->offset);
+    }
+}
+
+typedef unsigned int Value_23ED58 __attribute__((mode(TI)));
+extern s32 func_0028F068(s32, s32, s32);
+
+void func_0023ED58(char* self, Value_23ED58 value)
+{
+    if (*(char**)(self + 0xD8) != 0) {
+        char* state = *(char**)(self + 0x48);
+        if (*(s32*)(state + 0x90) == 0 && *(s16*)(state + 0x98) != 2)
+            func_0028F068((s32)self, (s32)state, 1);
+        *(Value_23ED58*)(*(char**)(self + 0xD8) + 0x80) = value;
+        func_0023E228(self);
+    }
+}
+
+extern s32 func_001158A0();
+struct Entries_238508 { u32 pad[2]; void* entries[8]; };
+void func_00238508(Entries_238508* self) {
+    for (u32 i = 0; i < 8; ++i) {
+        s32 request[2];
+        request[0] = func_001158A0();
+        request[1] = 16;
+        self->entries[i] = func_001D2470(request);
+    }
+}
+
+struct Desc_2395E8 {
+    unsigned char pad[0x78];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *, int, void *, void *);
+};
+struct Item_2395E8 { unsigned char pad[12]; Desc_2395E8 *desc; };
+struct Slot_2395E8 { Item_2395E8 *item; unsigned char pad[20]; };
+struct Owner_2395E8 { unsigned char pad[0x48]; int count; Slot_2395E8 *slots; };
+void func_002395E8(Owner_2395E8 *self, void *unused, void *arg, void *extra) {
+    for (int i = 0; i < self->count; ++i) {
+        Slot_2395E8 *slot = self->slots;
+        slot += i;
+        Item_2395E8 *item = slot->item;
+        if (item) {
+            Desc_2395E8 *desc = item->desc;
+            desc->call((char *)item + desc->offset, -1, arg, extra);
+        }
+    }
+}
+
+struct DescA_00239688 {
+    unsigned char pad[0x80];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *, int);
+};
+struct ItemA_00239688 { unsigned char pad[12]; DescA_00239688 *desc; };
+struct SlotA_00239688 { ItemA_00239688 *item; unsigned char pad[20]; };
+struct OwnerA_00239688 { unsigned char pad[0x48]; int count; SlotA_00239688 *slots; };
+void func_00239688(OwnerA_00239688 *self) {
+    for (int i = 0; i < self->count; ++i) {
+        SlotA_00239688 *slot = self->slots;
+        slot += i;
+        ItemA_00239688 *item = slot->item;
+        if (item) {
+            DescA_00239688 *desc = item->desc;
+            desc->call((char *)item + desc->offset, -1);
+        }
+    }
+}
+
+void func_002385A8(u8* self)
+{
+    s32 index = *(s32*)(self + 4) - 1;
+    if (index >= 0) {
+        s32 offset = index * 4;
+        do {
+            --index;
+            u8* item = *(u8**)(self + offset + 8);
+            u8* table = *(u8**)(item + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x54))(item + *(s16*)(table + 0x50));
+            offset = index * 4;
+        } while (index >= 0);
+    }
+}
+
+void func_0023AB98(u8* self, s32 first, s32 second, s32 third, s32 fourth, u8** current)
+{
+    if (*current != 0) {
+        func_00239C20(*current);
+        u8* old = *current;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(old + 0xC);
+        table->invoke2(old + table->offset2);
+        *current = 0;
+    }
+    if (self != 0) {
+        u8* next = (u8*)func_002399F0((s32)self, first, second, third, fourth);
+        *current = next;
+        Dispatch_23AAE8* table = *(Dispatch_23AAE8**)(next + 0xC);
+        table->invoke(next + table->offset);
+    }
+}
+
+typedef void (*Call0_0023A678)(void*);
+typedef void (*Call2_0023A678)(void*, void*, void*);
+struct Guard_0023A678 {
+    u8* self;
+    ~Guard_0023A678() {
+        u8* table = *(u8**)(self + 0xC);
+        Call0_0023A678 call = *(Call0_0023A678*)(table + 0x14);
+        call(self + *(s16*)(table + 0x10));
+    }
+};
+extern void func_0013BE38(char*, s32, s32);
+void func_0023A678(u8* self, void* arg, void* context)
+{
+    Guard_0023A678 guard;
+    guard.self = self;
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call0_0023A678*)(table + 0xC))(self + *(s16*)(table + 8));
+    u8* child = *(u8**)(self + 0x28);
+    if (child) {
+        table = *(u8**)(child + 0xC);
+        (*(Call2_0023A678*)(table + 0x2C))(child + *(s16*)(table + 0x28), arg, context);
+    }
+    func_0013BE38((char*)self, (s32)arg, (s32)context);
+}
+
+extern s32 func_0023A640(s32);
+extern void func_0023A428(u8*, s32);
+void func_0023A718(u8* self, s32 mode, s32 state)
+{
+    if (mode == 4 && state == *(s32*)(self + 0x30)) {
+        Guard_0023A678 guard;
+        guard.self = self;
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call0_0023A678*)(table + 0xC))(self + *(s16*)(table + 8));
+        func_0023A640((s32)self);
+        func_0023A428(self, 0);
+    }
 }

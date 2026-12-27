@@ -4,7 +4,8 @@
 
 
 s32 func_001EB4C8(s32);
-s32 func_001ECBB8(s32);
+typedef unsigned int Quad_1ECBB8 __attribute__((mode(TI)));
+s32 func_001ECBB8(s32, Quad_1ECBB8, Quad_1ECBB8*);
 s32 func_001EB7A0(s32);
 s32 func_001EBCD0(s32);
 void func_001EF6E0(s32,s32);
@@ -35,8 +36,8 @@ s32 func_001ED170(s32 arg0) {
     return func_001EB4C8(arg0 + 0xD0) != 0;
 }
 
-void func_001ED190(s32 arg0) {
-    func_001ECBB8(arg0 + 0xD0);
+void func_001ED190(s32 arg0, Quad_1ECBB8 value, Quad_1ECBB8* out) {
+    func_001ECBB8(arg0 + 0xD0, value, out);
 }
 
 void func_001ED1B0(s32 arg0) {
@@ -170,6 +171,16 @@ extern void func_00238970(void*);
 extern void func_00252E40(void*, s32);
 
 extern f32 D_00324E60;
+
+void func_001EF838(u8* self)
+{
+    func_00238970(self);
+    f32 value = D_00324E60;
+    *(s32*)(self + 0x38) = -1;
+    *(f32*)(self + 0x34) = value;
+    *(f32*)(self + 0x30) = value;
+    func_00252E40(*(void**)(self + 0x10), 0x32);
+}
 
 extern u8 D_00475480[];
 
@@ -410,4 +421,49 @@ Quad_001EE7F8 func_001EE7F8(u8* p)
         } else out=*(Quad_001EE7F8*)(p+0x10);
     }
     return out;
+}
+
+extern f32 D_00324E68, D_00324E6C, D_0036BB98;
+extern f32 func_0011E940(f32, f32);
+void func_001EFC10(u8* self)
+{
+    if (*(f32*)(self + 0x30) < D_00324E68)
+        return;
+    u8* object = *(u8**)(self + 0x10);
+    f32 value = *(f32*)(object + 0x308);
+    if (value == D_00324E68) {
+        *(f32*)(self + 0x30) = D_00324E68;
+    } else {
+        f32 base = D_0036BB98;
+        f32 result = func_0011E940(value, *(f32*)(object + 0x30C));
+        *(f32*)(self + 0x30) = base + result;
+    }
+}
+
+void func_001EFC88(u8* self)
+{
+    if (*(f32*)(self + 0x34) < D_00324E6C)
+        return;
+    u8* object = *(u8**)(self + 0x10);
+    f32 value = *(f32*)(object + 0x310);
+    if (value == D_00324E6C) {
+        *(f32*)(self + 0x34) = D_00324E6C;
+    } else {
+        f32 base = D_0036BB98;
+        f32 result = func_0011E940(value, *(f32*)(object + 0x314));
+        *(f32*)(self + 0x34) = base + result;
+    }
+}
+
+extern void* func_001EB5B0(s32, s32, Quad_1ECBB8);
+extern Quad_1ECBB8 func_001EC188(void*, Quad_1ECBB8);
+
+s32 func_001ECBB8(s32 self, Quad_1ECBB8 value, Quad_1ECBB8* out)
+{
+    void* item = func_001EB5B0(self, *(s32*)(self + 0x14), value);
+    if (item == 0) {
+        return 0;
+    }
+    *out = func_001EC188(item, value);
+    return 1;
 }

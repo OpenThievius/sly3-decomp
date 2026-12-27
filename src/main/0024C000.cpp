@@ -349,3 +349,106 @@ Vector_24F278 func_0024F318(u8* self,u8* object,f32 value)
     }
     return result;
 }
+
+void func_0024DFC8(void*,s32);
+void func_0023DD40(void*);
+void func_0024DF48(u8* self, s32 value, s32 notify)
+{
+    if (*(s32*)(self + 0x28C) != value || (notify && func_0024DB68(self))) {
+        *(s32*)(self + 0x28C)=value;
+        func_0024DCE0(self);
+        if (notify) {
+            func_0024DFC8(self,1);
+            func_0023DD40(self);
+        }
+    }
+}
+
+void func_001F3BF8(u8*);
+s32 func_0028F068(s32, s32, s32);
+void func_0024DCF8(u8*, s32);
+void func_0023B978(void*, void*);
+void func_00238508(void*);
+void func_0024D9D8(u8* self)
+{
+    func_001F3BF8(self);
+    func_0028F068((s32)self, *(s32*)(self + 0x48), 1);
+    func_0028F068((s32)self, *(s32*)(self + 0x4C), 1);
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 0x20;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 0x20;
+    }
+    s32 key = *(s32*)(self + 0x294);
+    if (key != -1) {
+        s32 entry = func_0023F3B8(self, key);
+        *(s32*)(self + 0x298) = entry;
+        if (entry != 0) {
+            func_0024DCF8(self, entry);
+            func_0023B978(self, *(void**)(self + 0x298));
+        }
+    }
+    func_00238508(self + 0x29C);
+}
+
+void func_001F3C48(void*);
+extern f32 D_0036BB98;
+void func_0024DA88(u8* self)
+{
+    func_001F3C48(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef f32* (*Call)(u8*);
+    Call call = *(Call*)(table + 0x124);
+    f32* pair = call(self + *(s16*)(table + 0x120));
+    f32 value = func_002A3EE8(pair[1], pair[0]);
+    func_0024E878(self, value);
+    s32 flags = *(s32*)(self + 0x3C);
+    *(f32*)(self + 0x21C) = D_0036BB98;
+    *(s32*)(self + 0x218) = 0;
+    *(f32*)(self + 0x284) = D_0036BB98;
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 0x10;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 0x10;
+    }
+}
+
+void func_001F3B50(u8*);
+void func_0024F188(u8*, f32);
+void func_0023B5C0(u8*, s32);
+void func_002384F8(u8*, u8*);
+void func_0024D8A8(u8* self)
+{
+    func_001F3B50(self);
+    *(s32*)(self + 0x294) = -1;
+    *(f32*)(self + 0x290) = 1.0f;
+    *(f32*)(self + 0x210) = 1.0f;
+    func_0024F188(self, 1.0f);
+    func_0024E878(self, 0.0f);
+    func_0023B5C0(self, 1);
+    *(f32*)(self + 0x230) = 30.0f;
+    func_002384F8(self + 0x29C, self);
+}
+
+struct Dispatch_24C118 {
+    u8 pad[0x74];
+    s32 count;
+    s32 entries[12];
+    s32 pad2;
+    s32 target;
+};
+extern s32 D_00349370[];
+
+extern void func_00262540(s32, s32, s32);
+void func_0024C118(void* ptr)
+{
+    Dispatch_24C118* self = (Dispatch_24C118*)ptr;
+    for (s32 i = 0; i < self->count; ++i) {
+        s32 value = D_00349370[i];
+        if (func_0024D6B0((void*)self->entries[i]))
+            func_00262540(self->target, 0x3C1, value);
+        else
+            func_00262540(self->target, 0x3C2, value);
+    }
+}

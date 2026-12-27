@@ -2,7 +2,7 @@
 #include "common.h"
 
 void func_00288A48(s32, s32);
-s32 func_002894C8(s32, s32);
+void func_002894C8(s32, s32);
 void func_0028B030(s32, s32);
 s32 func_0017E1B8(s32 *, s32, s32, s32);
 s32 func_00288C58(void *, s32);
@@ -295,4 +295,105 @@ u8* func_0028AFC0(u8* self,s32 mode)
             func_0028AD48(self,slot,0);
     }
     return slot;
+}
+
+void func_0028AF48(u8* self)
+{
+    if (*(u32*)(self + 0x690) < 8) {
+        u8* slot = self + 0x698 + *(s32*)(self + 0x690) * 0x54;
+        *(f32*)(slot + 0x20) = 1.0f;
+        *(f32*)(slot + 0x24) = 1.0f;
+        *(s32*)(self + 0x694) = *(s32*)(self + 0x690);
+        ++*(s32*)(self + 0x690);
+        u8* result = (u8*)func_0028A480(self, 0, 2);
+        *(s32*)(result + 0x10) = 0;
+        *(Quad_28A558*)(result + 0x20) = D_00317530;
+    }
+}
+
+typedef unsigned int Quad_28B500 __attribute__((mode(TI)));
+extern Quad_28B500 func_0028B440(Quad_28B500, Quad_28B500);
+extern void func_0028B640(void*, s32, s32, Quad_28B500);
+extern void func_00291E8C(void*, void*, s32);
+
+void* func_0028B500(void* out, s32 first, s32 second,
+                    Quad_28B500 left, Quad_28B500 right)
+{
+    Quad_28B500 matrix[4];
+    Quad_28B500 value = func_0028B440(left, right);
+    func_0028B640(matrix, first, second, value);
+    func_00291E8C(out, matrix, 0x40);
+    return out;
+}
+
+extern s32 D_004C4080, D_004C4110, D_004C4090;
+extern void *func_00117DD0(void *, s32, s32);
+extern void func_00288BA8(void *);
+extern void func_002C01F8(void *, s32);
+
+void func_002894C8(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+
+    if (arg1 == 0xFFFF) {
+        if (arg0 != 0) {
+            func_00117DD0(&D_004C4080, 0x18, (s32)&D_004C4110);
+            func_00288BA8(&D_004C4090);
+            temp_v0 = D_0036AE78 + 1;
+            D_0036AE78 = temp_v0;
+            if (temp_v0 == 1) {
+                func_0011E100(&D_004D2AD8, 0x10, 0x800, 0x10);
+            }
+            temp_v0_2 = D_0036AE7C + 1;
+            D_0036AE7C = temp_v0_2;
+            if (temp_v0_2 == 1) {
+                func_0011E100(&D_004D2BB0, 0x18, 0x400, 0x10);
+            }
+            temp_v0_3 = D_0036AE80 + 1;
+            D_0036AE80 = temp_v0_3;
+            if (temp_v0_3 == 1) {
+                func_0011E100(&D_004D2C88, 0x18, 0x100, 0x10);
+            }
+            temp_v0_4 = D_0036AE84 + 1;
+            D_0036AE84 = temp_v0_4;
+            if (temp_v0_4 == 1) {
+                func_0011E100(&D_004D2D60, 0x1C, 0x400, 0x10);
+            }
+            temp_v0_5 = D_0036AE88 + 1;
+            D_0036AE88 = temp_v0_5;
+            if (temp_v0_5 == 1) {
+                func_0011E100(&D_004D2E38, 0xC, 0x100, 0x10);
+            }
+            temp_v0_6 = D_0036AE8C + 1;
+            D_0036AE8C = temp_v0_6;
+            if (temp_v0_6 == 1) {
+                func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
+            }
+        } else {
+            func_002C01F8(&D_004C4090, 2);
+        }
+    }
+}
+
+extern void func_00169E40(void*);
+extern void func_0011CAE0(void*, f32, f32);
+extern void func_00287000(void*);
+extern void func_00166548(void*);
+void func_00288488(u8* self)
+{
+    func_00169E40(self);
+    u8 temp[0x30];
+    func_0011CAE0(temp, *(f32*)(self + 0x2C), 0.0f);
+    typedef void (*Fn)(void*, void*);
+    u8* table = *(u8**)(*(u8**)(self + 0x28) + 0xC);
+    (*(Fn*)(table + 0x11C))(*(u8**)(self + 0x28) + *(s16*)(table + 0x118), temp);
+    func_00287000(*(void**)(self + 0x28));
+    *(f32*)(*(u8**)(self + 0x28) + 0x2C4) = *(f32*)(self + 0x30);
+    *(f32*)(self + 0x4C) = *(f32*)(self + 0x2C);
+    *(f32*)(self + 0x50) = *(f32*)(self + 0x30);
+    func_00166548(*(void**)self);
 }

@@ -870,3 +870,35 @@ void func_0027F258(void* self,Quad_27F258 value)
     Quad_27F258 result=func_001C9428(0,self,value);
     func_0027F298(self,result);
 }
+
+struct __attribute__((packed)) Pair_27 { u64 value; };
+extern Pair_27 D_00329460;
+extern void func_001F3B50(u8*);
+void func_0027CBE0(u8* self)
+{
+    func_001F3B50(self);
+    *(Pair_27*)(self + 0x1BC) = D_00329460;
+    *(f32*)(self + 0x1CC) = *(f32*)(self + 0x1C0);
+    *(f32*)(self + 0x1B4) = -1.5f;
+    *(f32*)(self + 0x1B8) = 1.5f;
+    *(f32*)(self + 0x1AC) = -0.7f;
+    *(f32*)(self + 0x1B0) = 0.7f;
+    *(s32*)(self + 0x1DC) = 1;
+    *(s32*)(self + 0x1E4) = 1;
+    *(u8**)(self + 0x1E0) = self;
+}
+
+extern s32 func_00119C90(u8*, s32, Quad_27F258);
+void func_0027E988(u8* self, Quad_27F258 value) {
+    Quad_27F258 result = func_001C9428(0, self, value);
+    s32 state = func_00119C90(*(u8**)(self + 0xE4), 0x7FFFFFFF, result);
+    func_0027E9D8(self, state != 0);
+}
+
+extern s32 func_00119BE8(u8*, s32, Quad_27F258, Quad_27F258, s32, void*);
+s32 func_0027F310(u8* self, Quad_27F258 first, Quad_27F258 second) {
+    u8 scratch[0x60] __attribute__((aligned(16)));
+    Quad_27F258 a = func_001C9428(0, self, first);
+    Quad_27F258 b = func_001C9428(0, self, second);
+    return func_00119BE8(*(u8**)(self + 0xDC), 0x7FFFFFFF, a, b, 1, scratch) > 0;
+}

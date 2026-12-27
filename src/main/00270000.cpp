@@ -385,3 +385,59 @@ void func_00273BB0(u8* self)
     *(u8**)(self + 0x130) = D_0034A040;
     func_001C9118(self, 1);
 }
+
+struct Entry_273F68 { s32 key, type, value; };
+s32 func_00273F68(u8* self, s32 key, s32 type)
+{
+    s32 count = *(s32*)(self + 0x168);
+    s32 best = 0x7FFFFFFF;
+    Entry_273F68* found = 0;
+    for (s32 i = 0; i < count; ++i)
+    {
+        Entry_273F68* entry = (Entry_273F68*)(self + 0x16C + i * 0xC);
+        if (entry->key && entry->key != key && entry->type && entry->type != type)
+            continue;
+        s32 score = (entry->key != key) + (entry->type != type ? 2 : 0);
+        if (score < best)
+        {
+            best = score;
+            found = entry;
+        }
+    }
+    return found ? found->value != 0 : -1;
+}
+
+struct KeyEntry_273E48 { s32 a, b, c; };
+struct Table_273E48 { u8 pad[0x168]; s32 count; KeyEntry_273E48 entries[4]; };
+void func_00273E48(Table_273E48* self, s32 a, s32 b, s32 c)
+{
+    for (s32 i = 0; i < self->count; ++i) {
+        KeyEntry_273E48* entry = &self->entries[i];
+        if (entry->a == a && entry->b == b && entry->c == c) return;
+    }
+    if ((u32)self->count < 4) {
+        KeyEntry_273E48* entry = &self->entries[self->count++];
+        entry->a = a;
+        entry->b = b;
+        entry->c = c;
+    }
+}
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_00272FB0(u8* self, u8* item, s32 value)
+{
+    if (item == *(u8**)(self + 0x10)) {
+        s32 mode = *(s32*)(self + 4);
+        if (mode != -1) {
+            if (mode < 3) {
+                if (func_0013B500((s32)item, 0x33)) {
+                    if (*(s32*)(item + 0x33C) == 0x13)
+                        return func_0013CD00(value, 3);
+                }
+            } else {
+                return func_0013CD00(value, 3);
+            }
+        }
+    }
+    return value;
+}

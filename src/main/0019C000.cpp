@@ -212,3 +212,18 @@ void func_0019C048(u8* self)
     func_0019BF70(self);
     func_0019B968(self,7,self+0x1F8);
 }
+
+typedef long long Quad_19F238 __attribute__((vector_size(16)));
+extern void func_0023E290(void*);
+extern void func_0022F798(int, void*, void*);
+extern void func_0023E940(void*, Quad_19F238, f32);
+void func_0019F238(u8* self) {
+    Quad_19F238 values[2];
+    func_0023E290(self);
+    for (s32 i = 0; i < *(s32*)(self + 0x1F4); ++i) {
+        u8* entry = self + 0x1F8 + i * 0x30;
+        func_0022F798(*(s32*)(entry + 0x24), &values[0], &values[1]);
+        func_0023E940(self, values[0], *(f32*)(entry + 0x20));
+        func_0023E940(self, values[1], *(f32*)(entry + 0x20));
+    }
+}

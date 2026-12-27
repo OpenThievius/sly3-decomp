@@ -474,3 +474,56 @@ void func_0017CFC0(u8* self)
     void* value = func_00222410((void*)index);
     func_00271730(self,func_00150630(base,(s32)value));
 }
+
+void func_001C8168(u8*);
+extern f32 D_0036BB98;
+void func_0017D1D8(u8* self)
+{
+    func_001C8168(self);
+    f32 limit = D_0036BB98 - *(f32*)(self + 0x58);
+    f32 sum = *(f32*)(self + 0x4C);
+    sum += *(f32*)(self + 0x50);
+    sum += *(f32*)(self + 0x54);
+    if (sum < limit) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    }
+}
+
+void func_0017CBB0(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (entry && *(s32*)(entry + 0x40) != -1)
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(entry + 0x40)));
+}
+
+void func_0017CC20(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (entry)
+        func_00271730(self, func_00150630(&D_00475480, *(s32*)(entry + 0x44)));
+}
+
+extern void func_00271780(void*, void*);
+void func_0017CB18(void* self)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    if (!current) return;
+    u8* entry = (u8*)func_0017C6C8((State_17C6C8*)current);
+    if (!entry) return;
+    s32 state = *(s32*)(entry + 0x50);
+#ifdef SLY3_PAL
+    const s32 activeKey = 0x7D, idleKey = 0x80;
+#else
+    const s32 activeKey = 0x7F, idleKey = 0x82;
+#endif
+    if (state == 1)
+        func_00271780(self, (void*)func_00150630(&D_00475480, activeKey));
+    else if (state == 0)
+        func_00271780(self, (void*)func_00150630(&D_00475480, idleKey));
+}

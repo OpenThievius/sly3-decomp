@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
-s32 func_0028FFD8();
+void func_0028FFD8(s32);
 void func_00290560(s32,s32);
 s32 func_002914C0(s32, s32, s32, s32, s32);
 s32 func_00291290(s32, s32, s32);
@@ -48,7 +48,7 @@ void func_00290F50(s32 p0, s32 p1);
 void func_00291CA8(s32 p0,s32 p1,s32 p2,s32 p3,s32 p4,s32 p5,s32 p6);
 void func_00290E98(s32 p0, s32 p1);
 s32 func_002900D0(s32 arg0) {
-    func_0028FFD8();
+    func_0028FFD8(arg0);
     return arg0 + 0x90;
 }
 
@@ -191,4 +191,51 @@ void* func_002901E0(u8* p, u8* out)
     }
     void* v=*(void**)(p+0x40);
     return v ? v : D_0034A160;
+}
+
+s32 func_00119178(void*);
+void func_00119340(void*, void*);
+void func_00290078(void*);
+s32 func_001190A8(void*);
+void func_001C9198(void*, s32);
+void func_00290438(u8* self, void* arg)
+{
+    s32 value = func_00119178(arg);
+    u8* table = *(u8**)(self + 0xC);
+    typedef s32 (*Call)(void*, s32);
+    *(s32*)(self + 0x40) = (*(Call*)(table + 0x1AC))(self + *(s16*)(table + 0x1A8), value);
+    func_00119340(arg, self + 0x50);
+    func_00290078(self);
+    func_001C9198(self, func_001190A8(arg));
+}
+
+extern s32 D_0034A260;
+extern s32 D_0034A264;
+extern void func_00293BC8(void*, void*);
+
+void func_00290C00(s32* buffer, s32 count)
+{
+    D_0034A264 = count;
+    D_0034A260 = (s32)buffer;
+    buffer[count + 1] = 0;
+    buffer[0] = 0;
+    func_00293BC8(buffer, (u8*)buffer + 3);
+    buffer += count + 1;
+    func_00293BC8(buffer, (u8*)buffer + 3);
+}
+
+
+extern u8 D_00475480[];
+extern void func_0015ADA0(u8*, u8*);
+
+void func_00290078(u8* self)
+{
+    if (*(s32*)(self + 0x44) != -1) {
+        s64 flags = (s32)self[0x2F];
+        *(s32*)(self + 0x44) = -1;
+        if (((s32)flags & 1) != 0) {
+            if (*(s32*)(self + 0x10) == 0)
+                func_0015ADA0(D_00475480, *(u8**)(self + 0x14));
+        }
+    }
 }

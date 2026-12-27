@@ -1,6 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
 
+extern s32 func_0011B0C0(s32*, s32);
+extern s32 D_00479278;
+s32 func_001C8610(u8* self)
+{
+    s32 result = 0;
+    s64 flags = (s32)self[0x2F];
+    if (((s32)flags & 1) != 0)
+        result = func_0011B0C0(&D_00479278, *(s32*)(self + 0x14)) != 0;
+    return result;
+}
+
+extern void func_0015ADA0(u8*, u8*);
+extern s32 D_00475480;
+void func_001C90B0(u8* self, f32 value)
+{
+    *(f32*)(self + 0x34) = value;
+    s64 flags = (s32)self[0x2F];
+    if (((s32)flags & 1) && !*(u32*)(self + 0x10))
+        func_0015ADA0((u8*)&D_00475480, *(u8**)(self + 0x14));
+}
+
 
 s32 func_001C8B58(u8* self, s32 value)
 {
@@ -435,5 +456,140 @@ void func_001C93A8(u8* self)
         ((Callback_1C93)*(u32*)(table+0xF4))(self+*(s16*)(table+0xF0),0);
         table = *(u8**)(self+0xC);
         ((Callback_1C93)*(u32*)(table+0xEC))(self+*(s16*)(table+0xE8),0);
+    }
+}
+
+void func_001C88D8(u8* self, s32 value)
+{
+    u8** entries;
+    u8* table = *(u8**)(self + 0xC);
+    typedef s32 (*Collect)(u8*, u8***);
+    s32 count = (*(Collect*)(table + 0x10C))(self + *(s16*)(table + 0x108), &entries);
+    for (s32 i = 0; i < count; i++) {
+        u8* item = entries[i];
+        u8* info = *(u8**)(item + 0xC);
+        typedef void (*Call)(u8*, s32);
+        (*(Call*)(info + 0x154))(item + *(s16*)(info + 0x150), value);
+    }
+}
+
+extern void func_001F4548();
+extern void func_001CAC30(u8*, s32);
+void func_001CAAC0(u8* self, s32 value)
+{
+    func_001F4548();
+    if (value == -1) {
+        s32 mode = *(s32*)(self + 0x1B4);
+        if (mode < 6) {
+            if (mode >= 4) {
+                func_001CAC30(self, 5);
+                return;
+            }
+        }
+        func_001CAC30(self, 0);
+    }
+}
+
+struct Dispatch_1C8658 {
+    u8 pad0[0xD0];
+    s16 adjustment;
+    u16 pad1;
+    s32 (*query)(void*);
+};
+
+struct State_1C8658 {
+    u8 pad0[0xC];
+    Dispatch_1C8658* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+extern s32 D_00479310;
+extern s32 func_0011B0C0(s32*, s32);
+
+s32 func_001C8658(State_1C8658* self)
+{
+    s32 result;
+    if (self->flags & 0x1000000000000000ULL) {
+        Dispatch_1C8658* dispatch = self->dispatch;
+        result = dispatch->query((u8*)self + dispatch->adjustment);
+    } else {
+        result = 0;
+    }
+    return result != 0 ? func_0011B0C0(&D_00479310, result) : 0;
+}
+
+extern void func_001F3C48(void*);
+extern void func_00239FE0(void*, s32);
+extern f32 D_003237C4;
+
+void func_001C9D10(u8* self)
+{
+    func_001F3C48(self);
+    func_001CAC30(self, -1);
+    func_001CAC30(self, 0);
+    f32 initial = D_003237C4;
+    void* state = *(void**)(self + 0x25C);
+#ifdef SLY3_PAL
+    *(s32*)(self + 0x20C) = 0;
+    *(s32*)(self + 0x210) = 0;
+#endif
+    *(s32*)(self + 0x1D0) = 1;
+    *(f32*)(self + 0x1D4) = initial;
+    if (state != 0)
+        func_00239FE0(state, 0x753);
+}
+
+extern void func_001F3B50(u8*);
+extern void func_001CB008(u8*);
+extern f32 D_003237C0;
+
+void func_001C9BF0(u8* self)
+{
+    func_001F3B50(self);
+    f32 initial = D_003237C0;
+    *(s32*)(self + 0x1B4) = -1;
+    *(s32*)(self + 0x1C4) = -1;
+    *(s32*)(self + 0x1E0) = -1;
+    *(s32*)(self + 0x1D0) = 1;
+    *(f32*)(self + 0x1D4) = initial;
+    func_001CB008(self);
+    func_001CAF70(self, 0x55, 0x14, 0x4B);
+}
+
+extern void func_001F3BF8(u8*);
+extern s32 func_001C8970(void*, s32, s32*, s32);
+extern s32 D_00345860;
+extern void* func_00130078(void*, void*, void*, void*, void*, v2l_001C85A8);
+extern void func_0023AAE8(u8*, s32, s32, s32, u8**);
+
+void func_001C9C58(u8* self)
+{
+    func_001F3BF8(self);
+    func_001C8970(self, 9, &D_00345860, 0);
+    u8* matrix = *(u8**)(*(u8**)(self + 0x190) + 0x4C);
+    *(v2l_001C85A8*)(self + 0x220) = *(v2l_001C85A8*)matrix;
+    *(v2l_001C85A8*)(self + 0x230) = *(v2l_001C85A8*)(matrix + 0x10);
+    *(v2l_001C85A8*)(self + 0x240) = *(v2l_001C85A8*)(matrix + 0x20);
+    u8* owner = *(u8**)(self + 0x194);
+    void* result = func_00130078(owner, *(void**)(owner + 0x4C), 0, (void*)8, (void*)2, D_00317560);
+    *(void**)(self + 0x250) = result;
+    func_0023AAE8(*(u8**)(self + 0x198), (s32)self, -1, 0, (u8**)(self + 0x1C0));
+    func_0023AAE8(*(u8**)(self + 0x258), *(s32*)(self + 0x254), 0x753, 0, (u8**)(self + 0x25C));
+}
+
+void func_001C9340(u8 *self, s32 enabled) {
+    if (enabled) {
+        s32 flags = *(s32 *)(self + 0x3C);
+        if ((flags ^ 1) & 1)
+            *(s32 *)flags |= 8;
+        else
+            *(s32 *)(self + 0x3C) = flags | 8;
+    } else {
+        s32 flags = *(s32 *)(self + 0x3C);
+        if ((flags ^ 1) & 1)
+            *(s32 *)flags &= -9;
+        else
+            *(s32 *)(self + 0x3C) = flags & -9;
     }
 }

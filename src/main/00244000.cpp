@@ -458,3 +458,33 @@ s32 func_00244B68()
     *(f32*)(p+0xc) = 1.0f;
     return (s32)p;
 }
+
+extern void func_00291218(s32, s32, s32, s32);
+extern void func_00291000(s32);
+void func_00245D40(u8* self)
+{
+    f32 value = *(f32*)(self + 0x54);
+    if (value > 0.0f)
+        func_00291218(*(s32*)(self + 0x44), -4, (s32)(value * 240.0f), 2);
+    else
+        func_00291000(*(s32*)(self + 0x44));
+}
+
+extern void func_00291D30(s32, s32, s32, s32, s32, s32, s32, s32, u64);
+void func_00247B38(u8* self)
+{
+    if (!*(s32*)(self + 0xA0)) {
+        *(s32*)(self + 0xA0) = 1;
+        func_00291D30(0x524B5553, 12, 0, 0, 0, 0, 0, (s32)func_00246DF8, (s64)(s32)self);
+    }
+}
+
+void func_00244E78(u8* self, s32 value)
+{
+    s32 index = value % 0x168;
+    if (index < 0) index += 0x168;
+    if (index != *(s32*)(self + 0x14)) {
+        *(s32*)(self + 0x14) = index;
+        func_00245320(self, 0x20, 0x20);
+    }
+}

@@ -517,3 +517,49 @@ void func_001C5A40(u8* self)
     if (!*(s32*)(self+0x14C) && *(s32*)(self+0xD0))
         D_0047A208 = 1;
 }
+
+void func_001C7500(u8*, void**, void**);
+void func_0011B028(void*, void*);
+void func_001C7848(u8* self)
+{
+    void* first;
+    void** slot;
+    func_001C7500(*(u8**)(self + 0x10), &first, (void**)&slot);
+    if (*slot == self)
+        *slot = *(void**)(self + 0x24);
+    func_0011B028(first, self);
+}
+
+void func_001C7CC8(u8* self, u8* other, s32 clear)
+{
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 4;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 4;
+    }
+    u8* parent = *(u8**)(self + 0x10);
+    if (parent != 0) {
+        if (other == self && clear == 0) {
+            func_001C74B0(self);
+            parent = *(u8**)(self + 0x10);
+        }
+        *(u8**)(self + 0x14) = *(u8**)(parent + 0x14);
+    } else if (clear != 0) {
+        *(u8**)(self + 0x14) = 0;
+        func_001C7470((void**)self);
+    }
+}
+
+s32 func_001F43C8(void *);
+s32 func_001C4018(u8 *self)
+{
+    u8 *object = *(u8 **)self;
+    u8 *table = *(u8 **)(object + 0xC);
+    typedef s32 (*Call)(void *);
+    s32 value = (*(Call *)(table + 0x324))(object + *(s16 *)(table + 0x320));
+    if (value != 3)
+        return *(s32 *)(self + 0x18) == 1;
+    if (func_001F43C8(*(void **)self) <= 0) return 2;
+    return *(s32 *)(self + 4) != 7;
+}

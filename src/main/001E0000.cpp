@@ -92,3 +92,34 @@ yes:
 no:
     return 0;
 }
+
+s32 func_00153668(char*, s32);
+s32 func_001B5DD8(char*, s32);
+s32 func_001E0CC0(char* self, s32 value)
+{
+    s32 mode = *(s32*)(self + 0x1520);
+    switch (mode)
+    {
+    case 16:
+    case 23:
+        return 1;
+    case 21:
+        if (value == 0x4000) return 1;
+        break;
+    case 14:
+        if (func_001B5DD8(self + 0x500, value) != 0) return 1;
+        break;
+    }
+    return func_00153668(self, value);
+}
+
+extern void func_0024F068(char*,s32);
+void func_001E1D88(char* self,s32 value) {
+    func_0024F068(self,value);
+    char *rows=*(char**)(self+0x1b00);
+    if (rows) {
+        s32 *keys=(s32*)(rows+8);
+        s32 index=1-*(s32*)(self+0x1b04);
+        if (keys[index*16]==value) *(s32*)(self+0x1b00)=0;
+    }
+}

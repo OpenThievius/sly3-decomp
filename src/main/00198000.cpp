@@ -482,3 +482,76 @@ void func_0019A030(u8* self)
             func_00199118(self, entry, 0, 0);
     }
 }
+
+extern s32 D_00475480;
+extern void func_0019F5F8(s32, u8*);
+extern void func_0023BBE0(void*);
+extern void func_0019BB00(void*, s32, s32);
+void func_0019B600(u8* self)
+{
+    s32 active = 1;
+    if (*(f32*)(self + 0x1D4) == 0.0f) active = 0;
+    if (active)
+        func_0019F5F8((s32)&D_00475480, self);
+    func_0023BBE0(self);
+    func_0019BB00(self, 0, 0);
+}
+
+extern s32 D_00475480;
+
+extern s32 func_0017E1B8(void*, int, int, void*);
+extern s32 func_0013B500(int, int);
+void func_0019B968(void* context, s32 count, u8* entries) {
+    if (count > 0) {
+        u8* cursor = entries;
+        s32 remaining = count;
+        do {
+            s32 key = *(s32*)cursor;
+            if (key != -1) {
+                s32 found = func_0017E1B8(&D_00475480, 4, key, context);
+                if (found) {
+                    if (func_0013B500(found, 0x82)) *(s32*)(cursor + 4) = found;
+                    else if (func_0013B500(found, 0x84)) *(s32*)(cursor + 8) = found;
+                }
+            }
+            --remaining;
+            cursor += 0x10;
+        } while (remaining != 0);
+    }
+}
+
+void func_0023AC58(void *);
+void func_00137628(void *);
+void func_00137588(void *, void *, void *, void *, f32, f32);
+void func_0023AAE8(void *, void *, s32, s32, void *);
+void func_0019BA10(u8 *self, u8 *other)
+{
+    func_0023AC58(self + 0x1A0);
+    func_00137628(self + 0x19C);
+    if (other) {
+        func_00137588(*(void **)(other + 4), self, *(void **)(other + 0xC),
+                       self + 0x19C, 0.0f, 1.0f);
+        func_0023AAE8(*(void **)(other + 8), self, -1,
+                       *(s32 *)(other + 0xC), self + 0x1A0);
+    }
+}
+
+extern void func_0024AEF8(void*, s32, s32, void*);
+extern void func_002534C0(s32, void*, s32, s32);
+extern void func_0012BC20(void*);
+struct State_198490 {
+    u8 pad[0x4C];
+    s32 id, first, second;
+};
+void func_00198490(State_198490* self)
+{
+    if (self->id != -1) {
+        s32 local[4];
+        func_0024AEF8(local, 1, 0x100F, &self->id);
+        func_002534C0(*(s32*)((u8*)self + 0x10), local, self->first, self->second);
+        self->second = 0;
+        self->id = -1;
+        self->first = -1;
+        func_0012BC20(local);
+    }
+}

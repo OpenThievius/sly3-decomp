@@ -293,6 +293,22 @@ typedef unsigned int Quad_00250600 __attribute__((mode(TI)));
 extern Quad_00250600 func_00250600(u8*);
 extern void func_001B7268(u8*,s32,s32,s32,f32);
 
+extern s32 func_0013B500(u8*, s32);
+extern void* func_002387A8(u8*, s32);
+extern void func_001F5CF0(u8*);
+void func_0022D2B0(u8* self)
+{
+    u8* state = *(u8**)(self + 0x15E0);
+    if (state && func_0013B500(*(u8**)(*(u8**)(state + 0x14)), 0x32)) {
+        state = *(u8**)(self + 0x15E0);
+        u8* object = *(u8**)(*(u8**)(state + 0x14));
+        void* result = func_002387A8(object + 0x29C, 0xE8);
+        if (result)
+            func_001F5CF0((u8*)result);
+    }
+}
+
+
 void func_0022D318(u8* self)
 {
     if (*(u32*)(self+0x15e0)) {
@@ -403,4 +419,36 @@ void func_0022D3E8(u8* self)
         case 5: func_001C2870(self+0xe40); break;
         case 7: func_0013A9E0(self+0x10d0); break;
     }
+}
+
+typedef unsigned int Value_22F2E0 __attribute__((mode(TI)));
+extern void* func_001C9A50(s32);
+extern u8* func_002BF168(void*);
+extern void func_0022EA88(void*, Value_22F2E0, void*, void*, void*, void*, void*);
+
+u8* func_0022F2E0(void* owner, Value_22F2E0 value)
+{
+    u8* result = func_002BF168(func_001C9A50(0x50));
+    func_0022EA88(owner, value, 0, result + 0x20, result + 0x30,
+                  result + 0x44, result + 0x40);
+    *(void**)(result + 0x48) = owner;
+    return result;
+}
+
+extern s32 func_001B5C78(void*, s32*);
+extern s32 func_001C4088(void*, s32*);
+extern s32 func_001BD718(void*, s32*);
+extern void func_0024DF48(u8*, s32, s32);
+void func_0022D080(u8* self)
+{
+    s32 value = 0;
+    s32 result;
+    switch (*(s32*)(self + 0x1470)) {
+    case 4: result = func_001B5C78(self + 0x500, &value); break;
+    case 5: result = func_001C4088(self + 0xE40, &value); break;
+    case 3: result = func_001BD718(self + 0x320, &value); break;
+    default: result = 0; break;
+    }
+    if (!result) result = *(s32*)(self + 0x298);
+    func_0024DF48(self, result, value);
 }

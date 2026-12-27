@@ -423,3 +423,96 @@ s32 func_0014C778(void* unused,TypeNode_14C778* node)
     }
     return 1;
 }
+
+void func_0014DB68(void*);
+void func_0014DAE0(u8* self, s32 a, s32 b, s32 c)
+{
+    func_0014DB68(self);
+    s32 n = *(s32*)(self + 0x130);
+    if (n < 32)
+    {
+        *(s32*)(self + 0x130) = n + 1;
+        u8* p = *(u8**)(self + 0x134) + n * 0x2C;
+        *(u8**)(self + 0x138) = p;
+        *(s32*)p = a;
+        *(s32*)(p + 4) = b;
+        *(s32*)(p + 0x14) = c;
+        *(s32*)(p + 0x18) = -1;
+        *(s32*)(p + 0x1C) = 0;
+    }
+}
+
+extern void func_0014DC98(void*,s32);
+s32 func_0014DA98(u8* self,u8* other)
+{
+    if (!(*(s32*)(other+0x50)&2) || *(s32*)(self+0x164)!=5) return 0;
+    func_0014DC98(self,0);
+    return 1;
+}
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_0014D188(u8* self,u8* other)
+{
+    s32 value = func_0023E178(self,other);
+    if (**(s32**)(other + 0x14) == **(s32**)(*(u8**)(self + 0x1E8) + 0x14))
+        value = func_0013CD00(value, 1);
+    return value;
+}
+
+typedef u32 Quad_14D388 __attribute__((mode(TI)));
+extern Quad_14D388 D_00317570;
+extern void func_0023AE08();
+void func_0014D388(u8* self)
+{
+    func_0023AE08();
+    s32 link = *(s32*)(self + 0x3C);
+    *(s32*)(self + 0x144) = -1;
+    *(Quad_14D388*)(self + 0x150) = D_00317570;
+    *(s32*)(self + 0x164) = -1;
+    if ((link ^ 1) & 1)
+        *(s32*)link |= 2;
+    else
+        *(s32*)(self + 0x3C) = link | 2;
+}
+
+struct Request_14F1C8 {
+    void* type;
+    s32 tag;
+    s32 count;
+    s32 value;
+    s32 limit;
+};
+
+extern void* func_002BC4B8(void*);
+extern s32 func_0014EF98(void*, s32, Request_14F1C8*);
+extern u8 D_00353C48[];
+
+s32 func_0014F1C8(void* self, s32 count, s32 tag)
+{
+    if (count != 0) {
+        Request_14F1C8 request;
+        func_002BC4B8(&request);
+        request.type = D_00353C48;
+        request.tag = tag;
+        request.limit = count;
+        request.count = count;
+        request.value = 0;
+        return func_0014EF98(self, count, &request);
+    }
+    return 0;
+}
+
+extern s32 func_001C8658(void*);
+void func_0014DC08(u8* self)
+{
+    if (*(s32*)(self + 0x164) != 5) return;
+    void* object = *(void**)(self + 0x13C);
+    s32 value = *(s32*)(self + 0x138);
+    *(void**)(self + 0x13C) = 0;
+    func_0014DC98((s32)self, 0);
+    if (object && func_001C8658(object)) {
+        *(void**)(self + 0x13C) = object;
+        *(s32*)(self + 0x138) = value;
+        func_0014DC98((s32)self, 1);
+    }
+}

@@ -349,3 +349,49 @@ s32 func_001A9370(u8* self, s32 index)
     }
     return 0;
 }
+
+struct Values_1A8FB8 { u32 pad[0x41C]; f32 values[16]; };
+u32 func_001A8FB8(Values_1A8FB8* self, u32 mask, f32 limit) {
+    u32 result = 0;
+    f32 base = D_0036BB98;
+    for (s32 i = 0, bit = 1; i < 16; ++i, bit <<= 1) {
+        if ((mask & bit) && base - self->values[i] <= limit)
+            result |= bit;
+    }
+    return result;
+}
+
+struct Values_1A9010 {
+    u8 pad0[0x1070];
+    f32 values[16];
+};
+extern f32 D_00322320;
+void func_001A9010(Values_1A9010* self, s32 mask)
+{
+    s32 i = 0;
+    s32 bit = 1;
+    for (; i < 16; ++i, bit *= 2) {
+        if (mask & bit)
+            self->values[i] = D_00322320;
+    }
+}
+
+typedef unsigned int Quad_1ABA10 __attribute__((mode(TI)));
+struct State_1ABA10 {
+    u8 pad[0x19A4];
+    s32 count;
+    u8 pad2[8];
+    Quad_1ABA10 entries[16];
+};
+extern void func_0023E290(void*);
+extern void func_0023E940(void*, Quad_1ABA10, f32);
+void func_001ABA10(State_1ABA10* self)
+{
+    func_0023E290(self);
+    s32 i = 0;
+    if (self->count > 0) do {
+        Quad_1ABA10* p = self->entries + i;
+        func_0023E940(self, *p, *(f32*)((u8*)self + 0x1AAC));
+        ++i;
+    } while (i < self->count);
+}

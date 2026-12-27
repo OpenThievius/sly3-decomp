@@ -7,7 +7,7 @@ struct State_00256720
     u32 count;
 };
 void func_00256720(State_00256720*, s32);
-s32 func_00256788(void*);
+void func_00256788(void*);
 s32 func_001C8BF0();
 s32 func_00254FE0(s32);
 s32 func_00238828(s32);
@@ -30,7 +30,7 @@ s32 func_00254BB8(s32, s32);
 s32 func_00238888(s32);
 s32 func_0024E2A8(s32);
 s32 func_00241AD8(s32);
-s32 func_00256410(s32, void *);
+void func_00256410(s32, void *);
 s32 func_00256470(s32, void *);
 s32 func_00254C00(s32, s32);
 
@@ -339,6 +339,25 @@ void func_00257FC0(u8* self, s32 index, s32 value) {
 }
 
 extern s32 func_002533C0(void*, s32);
+extern s32 func_0016D840(void*, s32);
+void func_00255908(u8* self)
+{
+    if (func_002533C0(self, 0x29) || func_002533C0(self, 0x25))
+    {
+        void* p = func_002387A8(self + 0x29C, 0xD9);
+        func_0016D840(p, 1);
+    }
+}
+
+void func_00255A40(u8* self)
+{
+    if (func_002533C0(self, 0x29) || func_002533C0(self, 0x26))
+    {
+        void* p = func_002387A8(self + 0x29C, 0xD9);
+        func_0016D840(p, 3);
+    }
+}
+
 s32 func_00255A98(u8* self) {
     if (func_002533C0(self, 0x2A)) {
         return *(s32*)((u8*)func_002387A8(self + 0x29C, 0xDA) + 0x58);
@@ -444,4 +463,80 @@ void func_00257F50(u8* self)
     *(s32**)(self + 0x17C4) = (s32*)func_001D2470(size);
     for (s32 i = 0; i < 6; ++i)
         (*(s32**)(self + 0x17C4))[i] = -1;
+}
+
+extern void func_001C7DC8(u8*);
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+void func_002572B8(u8* self) {
+    func_001C7DC8(self);
+    s32 count = func_0017E208(&D_00475480, 0x605, 0x3A, 0, 0, 0);
+    s32 request[2];
+    request[0] = count * 4;
+    request[1] = 16;
+    *(s32*)(self + 0x40) = count;
+    *(void**)(self + 0x44) = func_001D2470(request);
+    func_0017E208(&D_00475480, 0x405, 0x3A, 0, *(s32*)(self + 0x40), *(void**)(self + 0x44));
+}
+
+typedef long long Quad_255BD0 __attribute__((vector_size(16)));
+void func_00255BD0(u8 *self, s32 value, Quad_255BD0 data) {
+    *(s32 *)(self + 0x10d8) = value;
+    *(Quad_255BD0 *)(self + 0x10e0) = data;
+    u8 *p = (u8 *)func_002387A8(self + 0x29c, 0xc8);
+    if (p) {
+        s32 saved = *(s32 *)(self + 0x10d8);
+        if (saved && *(s32 *)(p + 0x30) == 14) {
+            u8 *q = *(u8 **)(p + 0x18);
+            *(s32 *)(q + 0x30) = saved;
+            *(Quad_255BD0 *)(q + 0x40) = *(Quad_255BD0 *)(self + 0x10e0);
+        }
+    }
+}
+
+struct Entries_256788 {
+    u8 pad[0x1034];
+    s32 ids[8];
+    s32 count;
+    void* results[8];
+    s32 resultCount;
+};
+extern s32 D_00475480;
+extern void* func_0017E1B8(void*, s32, s32, void*);
+void func_00256788(void* ptr)
+{
+    Entries_256788* self = (Entries_256788*)ptr;
+    self->resultCount = 0;
+    for (s32 i = 0; i < self->count; ++i) {
+        void* p = func_0017E1B8(&D_00475480, 4, self->ids[i], self);
+        if (p)
+            self->results[self->resultCount++] = p;
+    }
+}
+
+struct Entries_256410 {
+    f32 value;
+    u8 pad[0x24];
+    s32 count;
+    s32 entries[1];
+};
+extern f32 D_0036BB98;
+extern void func_002566F0(void*, s32);
+void func_00256410(s32 ptr, void* arg)
+{
+    Entries_256410* self = (Entries_256410*)ptr;
+    s32 value = (s32)arg;
+    if (!self->count) {
+        self->value = D_0036BB98;
+        func_002566F0(self, 0);
+    }
+    self->entries[self->count++] = value;
+}
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00255AE0(void* self, void* target)
+{
+    func_00240CB0(target, 0, self, 0x40000, 0x32, 1,
+                  D_00317560, D_00317560, 0);
 }

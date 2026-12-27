@@ -475,11 +475,11 @@ s32 func_0013B868(u8* self)
 
 
 extern s32 func_0013BEC8(s32, s32);
-void func_0013B500(u8* self, s32 value)
+s32 func_0013B500(u8* self, s32 value)
 {
     s16 offset = *(s16*)(*(u8**)(self + 0x0C) + 0x30);
     void* result = (*(void* (**)(u8*))(*(u8**)(self + 0x0C) + 0x34))(self + offset);
-    (void)func_0013BEC8(*(s32*)((u8*)result + 4), value);
+    return func_0013BEC8(*(s32*)((u8*)result + 4), value);
 }
 
 extern void func_0013B100(void*);
@@ -774,4 +774,86 @@ void func_0013B398(s32 arg0, s32 arg1) {
             func_0011E100(&D_004D2F10, 0x18, 0x100, 0x10);
         }
     }
+}
+
+void func_00296DB8(s32);
+void func_002A0480(s32);
+void func_0013B078(u8* self)
+{
+    switch (*(s32*)self) {
+    case 0:
+        if (*(s32*)(self+4)>=0) func_00296DB8(*(s32*)(self+4));
+        *(s32*)(self+4)=-1;
+        break;
+    case 1:
+        if (func_0013B1C0(self)) {
+            func_002A0480(0);
+            func_0013B298((s32*)self);
+        }
+        *(s32*)(self+8)=0;
+        break;
+    }
+    *(s32*)self=-1;
+}
+
+void func_0013BE38(char* self, s32 a, s32 b)
+{
+    typedef void (*Call)(void*, s32, s32);
+    char* object = *(char**)(self + 0xC);
+    (*(Call*)(object + 0x2C))(self + *(s16*)(object + 0x28), a, b);
+    char* node = *(char**)(self + 8);
+    while (node != 0)
+    {
+        char* item = *(char**)node;
+        node = *(char**)(node + 8);
+        char* info = *(char**)(item + 0xC);
+        s16 offset = *(s16*)(info + 0x28);
+        Call call = *(Call*)(info + 0x2C);
+        call(item + offset, a, b);
+    }
+}
+
+void func_001C7DC8(u8*);
+void func_00147E08(s32, s32, s32, void*, s32, s32, s32, void*);
+void func_00139848(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0x8C, 0, 0, 0, self + 0x88);
+    func_00147E08(*(s32*)(self + 0x10), 0xC, 2, self + 0xAC, 0, 0, 0, self + 0xA8);
+}
+
+extern s32 func_0021F410(s32);
+s32 func_00139928(u8* self)
+{
+    s32 count = *(s32*)(self + 0xF4);
+    if (!count) return 1;
+    for (s32 i = 0; i < count; ++i) {
+        s32* entries = *(s32**)(self + 0xF8);
+        if (func_0021F410(entries[i])) return 1;
+        count = *(s32*)(self + 0xF4);
+    }
+    return 0;
+}
+
+extern void func_0024B330(void*, void*, s32, s32, void*, void*);
+extern void func_0012BC20(void*);
+extern void* func_001D24D0(void*, void*);
+struct Alloc_001397D0 {
+    s32 size;
+    s32 alignment;
+    Alloc_001397D0* init(s32 n, s32 a) { size = n; alignment = a; return this; }
+};
+void func_001397D0(u8* self, void* list)
+{
+    void* entries[16];
+    s32 temp[4];
+    Alloc_001397D0 params;
+    s32 count;
+    func_0024B330(temp, list, 0x1040, 0x10, &count, entries);
+    func_0012BC20(temp);
+    *(s32*)(self + 0xF4) = count;
+    *(void**)(self + 0xF8) = func_001D24D0(params.init(count * 4, 0x10), entries);
 }

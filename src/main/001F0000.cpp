@@ -510,3 +510,64 @@ void func_001F3B50(u8* self)
     else
         *(s32*)(self+0x3C) = flags | 2;
 }
+
+typedef unsigned int Vec_1F3060 __attribute__((mode(TI)));
+extern void func_0022D708(void *);
+extern void func_001A0708(void *);
+extern void func_001C9118(void *, s32);
+extern Vec_1F3060 D_00317530;
+struct Table_1F3060 { u8 pad[8]; s16 offset; u16 pad2; u8 *(*call)(void *); };
+void func_001F3060(u8 *self) {
+    (void)func_0022D708(self);
+    u8 *entry = self + 0x1A8;
+    func_001A0708(self + 0x180);
+    func_001C9118(self, 2);
+    *(Vec_1F3060 *)(self + 0x1D0) = D_00317530;
+    *(s32 *)(self + 0x1E4) = 9;
+    *(f32 *)(self + 0x1E8) = 1.0f;
+    *(s32 *)(self + 0x1E0) = 8;
+    *(s32 *)(self + 0x1A0) = 1;
+    Table_1F3060 *table = *(Table_1F3060 **)(entry + 0x14);
+    *(u64 *)(table->call(entry + table->offset) + 0x28) |= 0x8000ULL << 45;
+    *(f32 *)entry = 1250.0f;
+    *(s32 *)(entry + 0x18) = -1;
+    table = *(Table_1F3060 **)(entry + 0x14);
+    u8 *result = table->call(entry + table->offset);
+    s32 flags = *(s32 *)(result + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32 *)flags &= -0x41;
+    else
+        *(s32 *)(result + 0x3C) = flags & -0x41;
+}
+
+extern s32 func_001B5C78(void*, s32*);
+extern s32 func_001C4088(void*, s32*);
+extern s32 func_001BD718(void*, s32*);
+extern void func_0024DF48(u8*, s32, s32);
+void func_001F0E98(u8* self)
+{
+    s32 value = 0;
+    s32 result;
+    switch (*(s32*)(self + 0x1470)) {
+    case 6: result = func_001B5C78(self + 0x500, &value); break;
+    case 7: result = func_001C4088(self + 0xE40, &value); break;
+    case 5: result = func_001BD718(self + 0x320, &value); break;
+    default: result = 0; break;
+    }
+    if (!result) result = *(s32*)(self + 0x298);
+    func_0024DF48(self, result, value);
+}
+
+extern void func_0024AEF8(u8*, u8*, s32, u8*);
+u8* func_001F1EF8(u8* self, u8* other)
+{
+    s32 values[6];
+    s32 count = 0;
+    s32 start = *(s32*)(other + 0x498);
+    s32 end = *(s32*)(other + 0x494);
+    for (s32 i = start; i < end; ++i) {
+        values[count++] = *(s32*)(other + 0x414 + i * 0x10);
+    }
+    func_0024AEF8(self, (u8*)count, 6, (u8*)values);
+    return self;
+}

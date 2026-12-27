@@ -112,6 +112,27 @@ void func_002417F8(char* p,f32 a,f32 b)
     }
 }
 
+extern void func_00237B70(s32, f32);
+void func_00241928(u8* self, f32 value) {
+    {
+        int i = 0;
+        while (i < *(int*)(self + 0x94)) {
+            int* items = *(int**)(self + 0x98);
+            int item = items[i];
+            if (func_0013B500(item, 0xB2)) func_00237B70(item, value);
+            ++i;
+        }
+    }
+    u8* node = *(u8**)(self + 0x54);
+    u8* end = *(u8**)(self + 0x60);
+    if (node != end) {
+        do {
+            if (func_0013B500((int)node, 0x2F)) func_00241928(node, value);
+            node = *(u8**)(node + 0x24);
+        } while (node != *(u8**)(self + 0x60));
+    }
+}
+
 void func_00241890(char *arg0, f32 fparg0, f32 fparg1)
 {
     for (s32 i = 0; i < *(s32 *)(arg0 + 0x94); i++) {
@@ -474,4 +495,78 @@ void func_00240080(u8* self,u32 value)
         if (*(u32*)(node+0x10)==value) func_0023B978(self,node);
         ++i;
     }
+}
+
+void func_00241460(u8* self, f32 value)
+{
+    if (value != 0.0f) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(u8*);
+        Call call = *(Call*)(table + 0x44);
+        call(self + *(s16*)(table + 0x40));
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) {
+            *(s32*)flags |= 2;
+        } else {
+            *(s32*)(self + 0x3C) = flags | 2;
+        }
+    }
+    *(f32*)(self + 0x108) = value;
+}
+
+struct __attribute__((packed)) Pair_241B18 { u64 value; };
+extern u8* func_00241AD8();
+void func_00241B18(void* unused, s32 value, Pair_241B18* source)
+{
+    u8* object = func_00241AD8();
+    *(s32*)(object + 0x10) = value;
+    if (source)
+        *(Pair_241B18*)(object + 0x14) = *source;
+}
+
+typedef unsigned int Quad_242668 __attribute__((mode(TI)));
+extern Quad_242668 func_0028E910(s32, s32, Quad_242668);
+extern void func_002425D0(void*, s32, s32, Quad_242668);
+
+void func_00242668(u8* self, s32 first, s32 second, Quad_242668 value)
+{
+    Quad_242668 result = func_0028E910(0, *(s32*)(*(u8**)(self + 0x24) + 0xA0), value);
+    func_002425D0(self, first, second, result);
+}
+
+extern void func_0028EA00(void*, s32, s32);
+extern Quad_242668 func_0011D3C0(void*);
+
+void func_002426C8(u8* self, s32 first, s32 second)
+{
+    Quad_242668 matrix[3];
+    Quad_242668 temporary[3];
+    func_0028EA00(temporary, 0, *(s32*)(*(u8**)(self + 0x24) + 0xA0));
+    matrix[0] = temporary[0];
+    matrix[1] = temporary[1];
+    matrix[2] = temporary[2];
+    Quad_242668 result = func_0011D3C0(matrix);
+    func_002425D0(self, first, second, result);
+}
+
+void func_002427E0(u8* self, s32 id, Quad_242668 value,
+                   f32 x, f32 y, f32 z, f32 scale)
+{
+    u8* owner = *(u8**)(self + 0x24);
+    if (*(s16*)(owner + 0x98) != 0x11) return;
+    u8* record = *(u8**)(*(u8**)(owner + 0xA8) + 0x60);
+    *(s32*)(record + 8) = id;
+    *(f32*)(record + 0xC) = x;
+    *(f32*)(record + 0x10) = y;
+    *(f32*)(record + 0x14) = z;
+    *(f32*)(record + 0x18) = scale * 0.017453294f;
+    *(Quad_242668*)(record + 0x20) = value;
+}
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_00241100(void* a, s32 b, s32 c, s32 d, void* target)
+{
+    func_00240CB0(target, 0, a, b, c, d, D_00317560, D_00317560, 0);
 }

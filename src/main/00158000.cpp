@@ -387,3 +387,95 @@ void func_0015B6B0(u8* self,u8* other)
     }
     func_0011AFC0(self+0x3E50,*(void**)(self+0x3E5C),other);
 }
+
+void func_0015B640(u8* self, u8* item)
+{
+    func_0015B580(self, item);
+    void* list = self + 0x3E50;
+    if (func_0011B0C0(list, item) != 0)
+    {
+        if (*(u8**)(self + 0x3E5C) == item)
+            *(void**)(self + 0x3E5C) = *(void**)(item + 4);
+        func_0011B028(list, item);
+    }
+}
+
+extern void func_00238A38(u8*);
+extern void func_002389C0(u8*);
+extern void func_00238AB8(u8*);
+extern f32 D_0036BB98;
+void func_00158CE8(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x30);
+    if (state != old) {
+        if (old == 2)
+            func_00238A38(self);
+        *(s32*)(self + 0x30) = state;
+        *(f32*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2:
+            func_002389C0(self);
+            *(s32*)(self + 0x3C) = 1;
+            break;
+        case -1:
+            func_00238AB8(self);
+            break;
+        }
+    }
+}
+
+void func_001599E0(u8* self, int state) {
+    int old = *(int*)(self + 0x30);
+    if (state != old) {
+        switch (old) {
+        case 2: case 3: case 4: func_00238A38(self); break;
+        }
+        *(int*)(self + 0x30) = state;
+        *(float*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2: case 3: case 4:
+            func_002389C0(self);
+            *(int*)(self + 0x3C) = 1;
+            break;
+        case -1: func_00238AB8(self); break;
+        }
+    }
+}
+
+void func_001591E8(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x30);
+    if (state != old) {
+        if (old == 2)
+            func_00238A38(self);
+        *(s32*)(self + 0x30) = state;
+        *(f32*)(self + 0x34) = D_0036BB98;
+        switch (state) {
+        case 2:
+            func_002389C0(self);
+            *(s32*)(self + 0x3C) = 1;
+            break;
+        case -1:
+            func_00238AB8(self);
+            break;
+        }
+    }
+}
+
+extern s32 func_0013B500(u8*, s32);
+void func_0015C2B8(u8* self, u8* node)
+{
+    if (!node || !func_0013B500(node, 0x2F))
+        return;
+    u32 count = *(u32*)(self + 0x18);
+    if (count < 8) {
+        u8* slot = self + 0x1C + count * 8;
+        *(u8**)slot = node;
+        *(s32*)(slot + 4) = 1;
+        ++*(u32*)(self + 0x18);
+        u8* table = *(u8**)(self + 0xEC);
+        s16 offset = *(s16*)(table + 0x30);
+        void (*callback)(u8*) = *(void (**)(u8*))(table + 0x34);
+        callback(self + offset);
+    }
+}

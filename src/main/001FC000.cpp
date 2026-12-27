@@ -512,3 +512,125 @@ s32 func_001FC768(u8* self,s32 value)
     table->second(self + table->secondOffset,0x12,0,1,&local.ptr,0);
     return 1;
 }
+
+void* func_001FE840(u8* self, s32 key, s32 kind, s32 context)
+{
+    if (*(s32*)(self + 0xD8) != 0) return 0;
+    u8* node = *(u8**)(self + 0xE8);
+    while (node != 0) {
+        if (*(s32*)(node + 0x14) == key && *(s32*)(node + 0x60) == kind) {
+            return node;
+        }
+        node = *(u8**)(node + 0x80);
+    }
+    node = (u8*)func_001FE728(self, context);
+    *(s32*)(node + 0x14) = key;
+    *(s32*)(node + 0x60) = kind;
+    return node;
+}
+
+void func_001FC338(void* unused, s32 value, s32 count, u8** entries)
+{
+    for (s32 i = 0; i < count; ++i) {
+        u8* object = entries[i];
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*, s32);
+        (*(Call*)(table + 0xEC))(object + *(s16*)(table + 0xE8), value);
+    }
+}
+
+struct Dispatch_1FC8F8 {
+    u8 pad[0x20];
+    s16 adjustment;
+    u16 pad1;
+    void (*notify)(void*, s32, void*);
+};
+
+struct State_1FC8F8 {
+    u8 pad[0xC];
+    Dispatch_1FC8F8* dispatch;
+    u8 pad1[0x18];
+    u64 flags;
+};
+
+extern void func_001C9198(void*, s32);
+
+void func_001FC8F8(State_1FC8F8* self, u8* other)
+{
+    self->flags |= 0x0800000000000000ULL;
+    if (other && (self->flags & 0x0040000000000000ULL) == 0) {
+        func_001C9198(self, other[0x2C]);
+    }
+    Dispatch_1FC8F8* dispatch = self->dispatch;
+    dispatch->notify((u8*)self + dispatch->adjustment, 2, self);
+}
+
+extern void func_001FCAC8(State_1FC8F8*);
+extern void func_00240DB0(State_1FC8F8*);
+extern void func_00241460(State_1FC8F8*, f32);
+extern void func_0023C750(void*, s32);
+extern void func_00242228(State_1FC8F8*);
+
+void func_001FCB20(State_1FC8F8* self)
+{
+    func_001FCAC8(self);
+    func_00240DB0(self);
+    *(f32*)((u8*)self + 0x104) = 1.0f;
+    func_00241460(self, 0.0f);
+    u8* parent = *(u8**)((u8*)self + 0xD8);
+    s32 value = parent != 0 ? *(s32*)(parent + 0xDC) : 0;
+    if (value != 0) {
+        func_0023C750(self, 0);
+    }
+    func_00242228(self);
+}
+
+extern float D_0036BB98;
+void func_001FECC0(u8* self, s32 next) {
+    s32 old = *(s32*)(self + 0xD0);
+    if (old != next) {
+        typedef void (*Call)(void*, int, int, int, int, int);
+        if (!old) {
+            u8* table = *(u8**)(self + 0xC);
+            (*(Call*)(table + 0x1C))(self + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+        }
+        *(s32*)(self + 0xD0) = next;
+        *(float*)(self + 0xD4) = D_0036BB98;
+        if (!next) {
+            u8* table = *(u8**)(self + 0xC);
+            (*(Call*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+        }
+    }
+}
+
+
+extern void func_002BE8D0(void*, int);
+void func_001FC290(u8* self, s32 value, u32** output, void* context) {
+    u32 scratch[4];
+    if (func_001FC1F0((char*)self, value)) {
+        *(*output)++ = (u32)self;
+        u8* node = *(u8**)(self + 0x54);
+        while (node) {
+            u8* table = *(u8**)(node + 0xC);
+            typedef void (*Call)(void*, s32, u32**, void*);
+            (*(Call*)(table + 0xE4))(node + *(s16*)(table + 0xE0), value, output, context);
+            node = *(u8**)(node + 0x24);
+        }
+        func_002BE8D0(scratch, 2);
+    }
+}
+
+extern void func_001C7DC8(u8*);
+void func_001FE5E0(u8* self)
+{
+    func_001C7DC8(self);
+    if (!*(s32*)(self + 0xD8)) {
+        u8* table = *(u8**)(self + 0xC);
+        (*(void (**)(u8*))(table + 0x4C))(self + *(s16*)(table + 0x48));
+    }
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); i++) {
+        u8* obj = (*(u8***)(self + 0xD4))[i];
+        u8* table = *(u8**)(obj + 0x18);
+        (*(void (**)(u8*))(table + 0x14))(obj + *(s16*)(table + 0x10));
+    }
+}

@@ -8,7 +8,7 @@ struct Link_0011AFC0 { void* first; u32 pad4; s32 offset; };
 s32 func_00117F48(s32, s32);
 void func_00118308(s32, s32);
 void func_00118A90(s32, s32);
-s32 func_00118CD8();
+s32 func_00118CD8(void*, s32, void*);
 void func_00119A90(s32, s32);
 void func_00119FA0(s32, s32);
 void func_0011A120(s32, s32);
@@ -102,8 +102,8 @@ void func_00118C30(void* p)
 	*(int*)((char*)p + 0x1C) = 0;
 }
 
-void func_00118DA0(void) {
-    func_00118CD8();
+void func_00118DA0(void* self, s32 size, void* dest) {
+    func_00118CD8(self, size, dest);
 }
 
 struct State_118DC0
@@ -1183,4 +1183,33 @@ u32 func_0011BF50(const u8* text)
         hash = hash * 33 + folded;
     }
     return hash;
+}
+
+struct Stream_00118CD8 { u8 pad[4]; u8* cursor; s32 available; };
+extern void* func_001D2898(void*, void*, u32);
+s32 func_00118CD8(void* ptr, s32 size, void* output)
+{
+    Stream_00118CD8* self = (Stream_00118CD8*)ptr;
+    u8* dest = (u8*)output;
+    s32 remaining = size;
+    if (self->available < 0)
+        return 0;
+    while (remaining > 0)
+    {
+        func_00118C50((State_00118C50*)self);
+        s32 available = self->available;
+        if (!available) {
+            self->available = -1;
+            break;
+        }
+        s32 n = remaining < available ? remaining : available;
+        if (dest) {
+            func_001D2898(dest, self->cursor, n);
+            dest += n;
+        }
+        remaining -= n;
+        self->cursor += n;
+        self->available -= n;
+    }
+    return size - remaining;
 }

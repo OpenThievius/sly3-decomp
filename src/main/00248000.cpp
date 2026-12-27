@@ -470,3 +470,56 @@ void* func_0024AD00(void* self, u8* p, s32 index, s32 arg)
         func_0012C650((s32)self, *(s32*)(p + 4), index, arg);
     return self;
 }
+
+extern s32 func_002489A0(List_2489A0*);
+extern void func_00246190(s32, s32, f32);
+extern void func_00246230(s32, s32, void*);
+void func_00249128(f32 value, s32 unused0, s32 unused1, void* context)
+{
+    s32 result = func_002489A0((List_2489A0*)&D_00474FF0);
+    s32 entry = *(s32*)((u8*)&D_00474FF0 + 0x238);
+    if (entry) {
+        func_00246190(entry, result, value);
+        func_00246230(entry, result, context);
+    }
+}
+
+struct DescB_0024BD80 {
+    unsigned char pad[0x48];
+    short offset;
+    unsigned short pad2;
+    void (*call)(void *);
+};
+struct ItemB_0024BD80 { unsigned char pad[12]; DescB_0024BD80 *desc; };
+struct SlotB_0024BD80 { unsigned char pad[0xf0]; ItemB_0024BD80 *item; };
+struct OwnerB_0024BD80 { unsigned char pad[0x30]; int count; SlotB_0024BD80 *slots[1]; };
+void func_0024BD80(OwnerB_0024BD80 *self) {
+    for (int i = 0; i < self->count; ++i) {
+        ItemB_0024BD80 *item = self->slots[i]->item;
+        if (item) {
+            DescB_0024BD80 *desc = item->desc;
+            desc->call((char *)item + desc->offset);
+        }
+    }
+}
+
+struct State_2480C8 { u8 pad[0x23C]; s32 entries[3]; s32 target; };
+extern void func_00241928(s32, f32);
+extern void func_00239CE8(s32, s32);
+void func_002480C8(void* ptr, u8* input)
+{
+    State_2480C8* self = (State_2480C8*)ptr;
+    s32 index = *(s16*)(input + 2);
+    if (index != -1) {
+        s32 entry = self->entries[index];
+        if (entry) {
+            if (index == 3)
+                func_00241928(self->target, *(f32*)(input + 4));
+            else {
+                s32 value = *(s32*)(input + 4);
+                if (value != -1)
+                    func_00239CE8(entry, value);
+            }
+        }
+    }
+}

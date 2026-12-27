@@ -22,7 +22,7 @@ void func_0021EE50(s32);
 
 s32 func_001C0130(s32 *);
 s32 func_0021F510();
-s32 func_0021FE08(s32);
+void func_0021FE08(s32);
 
 void func_0021D750(void) {
     func_0021D618(1, 0xFFFF);
@@ -39,8 +39,8 @@ void func_0021DD20(void) {
 
 }
 
-void func_0021DD30(s32 arg0) {
-    func_0011B0C0(&D_0046F540, arg0);
+s32 func_0021DD30(s32 arg0) {
+    return func_0011B0C0(&D_0046F540, arg0);
 }
 
 void func_0021E520(s32 arg0) {
@@ -182,8 +182,8 @@ void func_0021E558(s32 self)
     func_00260E30(self);
 }
 
-extern void func_0021EB00(void*); extern void func_0021FE08(void*); extern u8 D_00363DE0[];
-void* func_0021FD90(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x429; *(void**)(s+0xC)=D_00363DE0; func_0021FE08(s); return s; }
+extern void func_0021EB00(void*); extern u8 D_00363DE0[];
+void* func_0021FD90(u8* s) { func_0021EB00(s); *(s32*)(s+0x30)=0x429; *(void**)(s+0xC)=D_00363DE0; func_0021FE08((s32)s); return s; }
 
 extern u8 D_00363E60[];
 extern void func_0021EB00(void*);
@@ -368,4 +368,102 @@ void func_0021D8B0()
     func_0021EB48((char*)&D_0046FBE0);
     func_0021EB48((char*)&D_0046FC30);
     func_00222800((void*)&D_0046FC90);
+}
+
+void func_0011AF90(void*, void*);
+void func_0021DDC0(s32 ptr, s32 key)
+{
+    char* self = (char*)ptr;
+    if (func_0021DD30(ptr) != 0)
+    {
+        char* table = *(char**)(self + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x5C))(self + *(s16*)(table + 0x58));
+    }
+    s32 old = (s32)func_0021DC30(&D_0046F540, key);
+    func_0011AF90(&D_0046F540, self);
+    *(s32*)(self + 0x18) = key;
+    if (key != -1)
+        func_0021DC60(&D_0046F540, key, (u8*)old);
+}
+
+extern s32 D_0036E740;
+void func_001A9158(char*, s32);
+void func_001A9178(u8*, s32);
+void func_0021DD58(char* self, s32 enabled)
+{
+    if (enabled != 0)
+        func_001A9158((char*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+    else
+        func_001A9178((u8*)&D_0036E740 + *(s32*)(self + 0x18) * 0x11C0, (s32)self);
+}
+
+void func_00261250();
+void func_0021E588(u8*);
+void func_0021E028(u8*);
+void func_0021E158(u8*);
+void func_0021E3B8(u8*);
+extern s32 D_0047A424;
+struct Pair_21E0C8 { s32 first; s32 second; };
+void func_0021E0C8(u8* self)
+{
+    func_00261250();
+    if (*(s32*)(self + 0x138) != -1) {
+        Pair_21E0C8 pair;
+        pair.first = D_0047A424;
+        pair.second = *(s32*)(*(u8**)(self + 0x13C) + 0x130);
+        if (pair.first != *(s32*)(self + 0x130) || pair.second != *(s32*)(self + 0x134)) {
+            *(Pair_21E0C8*)(self + 0x130) = pair;
+            func_0021E588(self);
+        }
+        func_0021E028(self);
+        func_0021E158(self);
+        func_0021E3B8(self);
+    }
+}
+
+extern void func_0021C208(s32, s32, void*);
+extern s32 D_00348BB0[];
+
+s32 func_0021C2E0(s32 first, s32 second, s32 base)
+{
+    s32 view[4];
+    func_0021C208(first, second, view);
+    u8* record = (u8*)view[0];
+    s32 stride = view[1];
+    return base + (*(u16*)(record + 4) + stride * D_00348BB0[*(s8*)(record + 2)]);
+}
+
+extern u8 D_0032A691[];
+
+u32 func_0021CA40(const u8* text)
+{
+    u32 hash = 0;
+    while (*text) {
+        u32 ch = *text;
+        u32 folded = ch - 32;
+        ++text;
+        if (!(D_0032A691[ch] & 2)) {
+            folded = ch;
+        }
+        hash = hash * 33 + folded;
+    }
+    return hash;
+}
+
+struct Pair_21FE08 { s32 first, second; };
+struct State_21FE08 { u8 pad[0x5C]; Pair_21FE08 pairs[0x43]; };
+void func_0021FE08(s32 self)
+{
+    u8* bytes = (u8*)self;
+    *(s32*)(bytes + 0x50) = -1;
+    *(f32*)(bytes + 0x54) = D_0036BBD8;
+    *(s32*)(bytes + 0x280) = -1;
+    *(s32*)(bytes + 0x284) = -1;
+    *(s32*)(bytes + 0x288) = -1;
+    State_21FE08* state = (State_21FE08*)self;
+    for (u32 i = 0; i < 0x43; ++i) {
+        state->pairs[i].first = -1;
+        state->pairs[i].second = -1;
+    }
 }

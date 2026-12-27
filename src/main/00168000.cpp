@@ -11,6 +11,31 @@ void func_00169E28(u8* self)
 }
 typedef long long Quad_00169460 __attribute__((vector_size(16)));
 void func_00168E88(s32,s32);
+struct Record_169500 {
+    u8 pad0[8];
+    s32 value;
+    u8 padC[4];
+    s32 key;
+    u8 pad14[0x58];
+};
+struct Table_169500 {
+    u8 pad0[0x462C];
+    s32 count;
+    Record_169500* entries;
+};
+extern Table_169500 D_00475480;
+void func_00169500(s32 self, s32 key, s32 value)
+{
+    for (s32 i = 0; i < D_00475480.count; ++i) {
+        Record_169500* entry = &D_00475480.entries[i];
+        if (entry->key == key) {
+            entry->value = value;
+            break;
+        }
+    }
+}
+
+
 void func_00169558(s32,s32);
 void func_00169AA0(s32,s32);
 s32 func_0011E118(s32 *);
@@ -473,4 +498,92 @@ void func_00168568(Collection_00168568* self)
     for (s32 i = 0; i < self->count; ++i) {
         func_001685C8(self->items[i]);
     }
+}
+
+s32 func_00169E88(s32*);
+s32 func_0011B028(s32*, s32);
+void func_00169D98(s32* self)
+{
+    if (func_00169E88(self) == 0)
+    {
+        u8* owner = (u8*)*self;
+        u8* old = *(u8**)(owner + 0x300);
+        func_0011B028((s32*)(owner + 0x300), (s32)self);
+        u8* next = *(u8**)((u8*)*self + 0x300);
+        if (next != old)
+        {
+            typedef void (*Callback)(u8*);
+            u8* table = *(u8**)((u8*)self + 0x1C);
+            (*(Callback*)(table + 0x14))((u8*)self + *(s16*)(table + 0x10));
+            if (next != 0)
+            {
+                table = *(u8**)(next + 0x1C);
+                (*(Callback*)(table + 0xC))(next + *(s16*)(table + 8));
+            }
+        }
+    }
+}
+
+extern f32 D_0036BB98;
+extern void func_002413E0(u8*, f32);
+extern void func_002412C8(u8*, f32);
+void func_00169A30(u8* self)
+{
+    u8* object = *(u8**)(self + 0x13C);
+    *(f32*)(self + 0x144) = D_0036BB98;
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(u8*);
+        (*(Call*)(table + 0x44))(object + *(s16*)(table + 0x40));
+        func_002413E0(*(u8**)(self + 0x13C), 1.0f);
+        func_002412C8(*(u8**)(self + 0x13C), 0.6f);
+    }
+}
+
+extern f32 func_00167FE8(s32);
+extern void func_00168098(f32, s32, f32, s32);
+void func_00168048(f32 value, s32 self, s32 unused, s32 third)
+{
+    f32 current = func_00167FE8(self);
+    func_00168098(current, self, value, third);
+}
+
+extern s32 func_001F4AD0(s32 *, s32);
+extern s32 func_0017E1B8(s32 *, s32, s32, s32);
+void func_001682A8(u8 *self, s32 value) {
+    *(s32 *)(self + 0x41c) = value;
+    if (value == -1) {
+        *(s32 *)(self + 0x420) = 0;
+        func_00166548(self);
+        return;
+    }
+    if (value == 32)
+        *(s32 *)(self + 0x420) = func_001F4AD0((s32 *)&D_00475480, 0);
+    else
+        *(s32 *)(self + 0x420) = func_0017E1B8((s32 *)&D_00475480, 5, value, 0);
+    func_00168358(self, *(s32 *)(self + 0x420), *(Quad_00168330 *)(self + 0x430));
+}
+
+extern s32 func_0011E9F0(f32, f32, f32);
+s32 func_0016B078(u8* self)
+{
+    s32 result = 0;
+    if (*(f32*)(self + 0x28) < 0.0f ||
+        func_0011E9F0(*(f32*)(self + 0xBC), *(f32*)(self + 0x28), 0.01f))
+        result = 1;
+    return result;
+}
+
+typedef unsigned int Quad_16AE90 __attribute__((mode(TI)));
+extern Quad_16AE90 func_0016A750(u8*);
+extern Quad_16AE90 func_0016A7E8(u8*);
+void func_0016AE90(u8* self)
+{
+    *(Quad_16AE90*)(self + 0x30) = func_0016A750(self);
+    *(Quad_16AE90*)(self + 0x40) = func_0016A7E8(self);
+    float value = *(float*)(self + 0x28);
+    if (value >= 0.0f) *(float*)(self + 0xBC) = value;
+    *(Quad_16AE90*)(self + 0x60) = *(Quad_16AE90*)(self + 0x90);
+    *(Quad_16AE90*)(self + 0x70) = *(Quad_16AE90*)(self + 0xA0);
+    *(float*)(self + 0x80) = *(float*)(self + 0xB0);
 }
