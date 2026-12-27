@@ -513,3 +513,14 @@ void func_00185DB0(u8* self, s32 second, s32 count, s32 start, s32 fourth)
     for (s32 i = 0; i < count; ++i)
         func_00185C30(self, start + i * 0x1C, second, fourth);
 }
+
+extern void func_0022EA88(void*, s32, s32, s32, s32, s32, void*);
+extern float func_0022DFD8(void*);
+extern void func_00184728(u8*);
+void func_001846C8(u8* self, s32 value)
+{
+    void* object = *(void**)(self + 0x40);
+    func_0022EA88(object, value, 0, 0, 0, 0, self + 0x70);
+    float limit = func_0022DFD8(*(void**)(self + 0x40));
+    if (*(float*)(self + 0x70) < limit) func_00184728(self);
+}
