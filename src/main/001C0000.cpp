@@ -454,3 +454,13 @@ void func_001C2138(u8 *key, u8 *record) {
         if (result) func_0023B978(*(s32 *)key, result);
     }
 }
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, s32*);
+extern void func_002514D8(s32, s32);
+void func_001C01A8(void* self, s32 value)
+{
+    s32 entries[32];
+    s32 count = func_0017E208(self, 0x105, 0x3A, 0, 0x20, entries);
+    for (s32 i = 0; i < count; ++i)
+        func_002514D8(entries[i], value);
+}
