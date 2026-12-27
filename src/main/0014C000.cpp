@@ -501,3 +501,18 @@ s32 func_0014F1C8(void* self, s32 count, s32 tag)
     }
     return 0;
 }
+
+extern s32 func_001C8658(void*);
+void func_0014DC08(u8* self)
+{
+    if (*(s32*)(self + 0x164) != 5) return;
+    void* object = *(void**)(self + 0x13C);
+    s32 value = *(s32*)(self + 0x138);
+    *(void**)(self + 0x13C) = 0;
+    func_0014DC98((s32)self, 0);
+    if (object && func_001C8658(object)) {
+        *(void**)(self + 0x13C) = object;
+        *(s32*)(self + 0x138) = value;
+        func_0014DC98((s32)self, 1);
+    }
+}
