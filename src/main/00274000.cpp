@@ -302,3 +302,15 @@ void func_00276F88(u8* self) {
         }
     }
 }
+
+typedef unsigned int Quad_274A50 __attribute__((mode(TI)));
+extern void func_00273AB0(void*, void*, Quad_274A50*, s32);
+extern void func_0022EEA0(void*, Quad_274A50, s32, s32, s32, s32, float, void*);
+void func_00274A50(u8* self, void* value)
+{
+    u8* object = *(u8**)(self + 0x20);
+    if (!object || !*(s32*)(object + 0x108)) return;
+    Quad_274A50 result;
+    func_00273AB0(*(void**)(self + 0x24), value, &result, 0);
+    func_0022EEA0(*(void**)(object + 0x108), result, 0, 0, 0, 0, *(float*)(self + 0xC8), self + 0xC8);
+}
