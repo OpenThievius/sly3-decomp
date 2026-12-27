@@ -339,6 +339,25 @@ void func_00257FC0(u8* self, s32 index, s32 value) {
 }
 
 extern s32 func_002533C0(void*, s32);
+extern s32 func_0016D840(void*, s32);
+void func_00255908(u8* self)
+{
+    if (func_002533C0(self, 0x29) || func_002533C0(self, 0x25))
+    {
+        void* p = func_002387A8(self + 0x29C, 0xD9);
+        func_0016D840(p, 1);
+    }
+}
+
+void func_00255A40(u8* self)
+{
+    if (func_002533C0(self, 0x29) || func_002533C0(self, 0x26))
+    {
+        void* p = func_002387A8(self + 0x29C, 0xD9);
+        func_0016D840(p, 3);
+    }
+}
+
 s32 func_00255A98(u8* self) {
     if (func_002533C0(self, 0x2A)) {
         return *(s32*)((u8*)func_002387A8(self + 0x29C, 0xDA) + 0x58);
