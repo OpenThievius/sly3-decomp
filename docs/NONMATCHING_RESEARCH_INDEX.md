@@ -960,3 +960,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0014C0B8`](../nonmatching/func_0014C0B8.cpp) | State callback agrees; saved register allocation and call scheduling differ. |
+
+## Limit selection follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001F3720`](../nonmatching/func_001F3720.cpp) | Limit calculation agrees; floating point selection and branch scheduling differ. |
