@@ -933,7 +933,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00198490`](../nonmatching/func_00198490.cpp) | Resource reset agrees; the three stores are scheduled in a different order. |
 
 ## Callback traversal follow-up
 
