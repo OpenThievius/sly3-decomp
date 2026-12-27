@@ -972,3 +972,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001DC3B8`](../nonmatching/func_001DC3B8.cpp) | Cleanup and polling agree; the loop has an extra load delay nop. |
+
+## Time conversion follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002412C8`](../nonmatching/func_002412C8.cpp) | The time conversion agrees; the floating point divide lacks a delay nop. |
