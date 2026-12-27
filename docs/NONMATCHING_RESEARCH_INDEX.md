@@ -914,3 +914,10 @@ into `src/`.
 | [`func_00178200`](../nonmatching/func_00178200.cpp) | State transitions agree; conditional branch scheduling differs. |
 | [`func_00173E00`](../nonmatching/func_00173E00.cpp) | Mode selection agrees; the selected pointer uses a different register. |
 | [`func_00235EC8`](../nonmatching/func_00235EC8.cpp) | Registry traversal agrees; a load delay and branch offsets differ. |
+
+## Iterator and key cleanup follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002BA638`](../nonmatching/func_002BA638.cpp) | Iterator index and callback agree; load and delay slot scheduling differ. |
+| [`func_0025E2B8`](../nonmatching/func_0025E2B8.cpp) | Key construction and cleanup agree; the compiler saves an extra register and uses a larger stack frame. |
