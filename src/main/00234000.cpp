@@ -526,3 +526,21 @@ void func_00237B70(u8* self, float value)
     }
     func_00237220(self, (s32)*(float*)(self + 0x74));
 }
+
+extern s32 D_00479DA4;
+extern void func_002BF1C8(s32, s32);
+void* func_00235F80(s32 id)
+{
+    if (id == -1) return 0;
+    s32 state;
+    u8* node = (u8*)D_00479DA4;
+    while (node && !*(s32*)(node + 0x34)) {
+        if (*(s32*)(node + 0x14) == id) {
+            func_002BF1C8((s32)&state, 2);
+            return node;
+        }
+        node = *(u8**)(node + 0x44);
+    }
+    func_002BF1C8((s32)&state, 2);
+    return 0;
+}
