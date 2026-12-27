@@ -410,3 +410,22 @@ void func_0013EC70(char *self, char *other) {
             *(s32 *)(other + 0x6C) |= 1;
     }
 }
+
+extern void func_0013C7D0(u8*);
+extern void func_001D2770(void*);
+extern void func_0013C9D0(u8*, int*, void*, int);
+extern void func_0013CBD8(u8*);
+extern void func_0013CC90(u8*, int, void*);
+extern void func_001D2798(void*, int);
+void func_0013C958(u8* self)
+{
+    u8 buffer[0xc00];
+    int local[4];
+    func_0013C780(self);
+    func_0013C7D0(self);
+    func_001D2770(local);
+    func_0013C9D0(self, &local[1], buffer, 0x300);
+    func_0013CBD8(self);
+    func_0013CC90(self, local[1], buffer);
+    func_001D2798(local, 2);
+}
