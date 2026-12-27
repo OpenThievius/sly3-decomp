@@ -68,6 +68,21 @@ void func_002BA690(s32 arg0, s32 arg1) {
     }
 }
 
+void func_002BA840(s32, s32);
+void func_002BA780(void** slot, void* value)
+{
+    if (value)
+        ++*(u16*)((u8*)value + 2);
+    void* previous = *slot;
+    if (previous) {
+        s16* count = (s16*)((u8*)previous + 2);
+        --*count;
+        if (!*count)
+            func_002BA840((s32)previous, 3);
+    }
+    *slot = value;
+}
+
 void func_002BA840(s32 arg0, s32 arg1) {
     func_002BA8F8(arg0 + 0xC, 2);
     func_002B3B90(arg0);
