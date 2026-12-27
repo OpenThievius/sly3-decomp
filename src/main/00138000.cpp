@@ -837,3 +837,23 @@ s32 func_00139928(u8* self)
     }
     return 0;
 }
+
+extern void func_0024B330(void*, void*, s32, s32, void*, void*);
+extern void func_0012BC20(void*);
+extern void* func_001D24D0(void*, void*);
+struct Alloc_001397D0 {
+    s32 size;
+    s32 alignment;
+    Alloc_001397D0* init(s32 n, s32 a) { size = n; alignment = a; return this; }
+};
+void func_001397D0(u8* self, void* list)
+{
+    void* entries[16];
+    s32 temp[4];
+    Alloc_001397D0 params;
+    s32 count;
+    func_0024B330(temp, list, 0x1040, 0x10, &count, entries);
+    func_0012BC20(temp);
+    *(s32*)(self + 0xF4) = count;
+    *(void**)(self + 0xF8) = func_001D24D0(params.init(count * 4, 0x10), entries);
+}
