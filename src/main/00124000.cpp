@@ -625,3 +625,41 @@ void* func_001272E8(void* self, int unused, u8* source)
     func_0012BC20(&stack);
     return self;
 }
+
+extern void func_0021C528(void*, void*, void*, void*, void*);
+void* func_00127398(void* self, s32 unused, u8* source)
+{
+    Multi_1272E8 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_00127220(*(void**)(source + 4), stack.b);
+    func_0021C528(stack.c, D_004793C8, stack.b, source + 8, D_00468D30);
+    func_0012B3B0(&stack, stack.c);
+    func_0012BC20(stack.c);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
+
+typedef long long Quad_126808 __attribute__((vector_size(16)));
+extern void func_0025CF18(void*, Quad_126808, Quad_126808, s32, s32, s32*, s32*);
+extern void func_0025D240(s32, s32, s32*, s32*);
+struct Multi_126808 { s16 tag; u8 pad[14]; u8 a[16], b[16]; s32 c[4]; };
+void* func_00126808(void* self, s32 unused, u8* source)
+{
+    Multi_126808 stack;
+    stack.tag = -1;
+    func_001D2770(stack.a);
+    func_0025CF18(D_00475480, *(Quad_126808*)*(void**)(source + 4),
+                 *(Quad_126808*)*(void**)(source + 0xc), 0, 0,
+                 &stack.c[0], &stack.c[1]);
+    func_0025D240(stack.c[0], stack.c[1], &stack.c[2], &stack.c[3]);
+    func_00126060(stack.b, (void*)stack.c[2], (void*)stack.c[3]);
+    func_0012B3B0(&stack, stack.b);
+    func_0012BC20(stack.b);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
