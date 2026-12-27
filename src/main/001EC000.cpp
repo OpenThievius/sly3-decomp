@@ -172,6 +172,16 @@ extern void func_00252E40(void*, s32);
 
 extern f32 D_00324E60;
 
+void func_001EF838(u8* self)
+{
+    func_00238970(self);
+    f32 value = D_00324E60;
+    *(s32*)(self + 0x38) = -1;
+    *(f32*)(self + 0x34) = value;
+    *(f32*)(self + 0x30) = value;
+    func_00252E40(*(void**)(self + 0x10), 0x32);
+}
+
 extern u8 D_00475480[];
 
 extern void func_001C7340();

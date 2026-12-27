@@ -383,7 +383,6 @@ into `src/`.
 - `func_001C9340` — Near miss after two conditional forms. The function sets or clears bit 3 in either the owner's +0x3C value or the word pointed to by the argument, depending on whether the selected value is zero and its low bit. Both forms preserve behavior but differ in outer branch-likely layout and operand registers from retail.
 - `func_001D2470` — Unlinked attempt. Global count uses a packed flag update in retail.
 - `func_001EB750` — Float comparison delay slots differ after two forms.
-- `func_001EF838` — Unlinked attempt. Global load and float store scheduling differ.
 - `func_001F5838` — Unlinked attempt. Branch and constant scheduling differ.
 - `func_001FE9B8` — Mode selection branches differ after two forms.
 - `func_00205888` — Callback registers and float compare scheduling differ.
