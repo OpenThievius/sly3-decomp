@@ -892,3 +892,31 @@ void func_0012BED0(s32 arg0, s32 arg1) {
         }
     }
 }
+
+void* func_001286A0(void* self, void* arg, void* context)
+{
+    Stack_00128610 stack;
+    stack.type = -1;
+    u8* descriptor = *(u8**)((u8*)arg + 4);
+    u8* source = *(u8**)(descriptor + 0xC);
+    u8* nested = *(u8**)(source + 0xC);
+    void* deeper = *(void**)(nested + 0xC);
+    func_001296F0(stack.local, source, context);
+    func_0012B3B0(&stack, stack.local);
+    func_0012BC20(stack.local);
+    if (*(s32*)((u8*)&stack + 4) == 1) {
+        func_001296F0(stack.local, nested, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+    } else if (deeper) {
+        func_001296F0(stack.local, deeper, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+    } else {
+        func_0012BC20(&stack);
+        func_0012BDD8(&stack, 0x22);
+    }
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
