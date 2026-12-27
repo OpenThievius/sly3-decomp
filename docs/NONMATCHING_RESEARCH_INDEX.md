@@ -870,3 +870,9 @@ into `src/`.
 | [`func_00226700`](../nonmatching/func_00226700.cpp) | Reset condition agrees; the compiler uses a different argument register and branch layout. |
 | [`func_001977A0`](../nonmatching/func_001977A0.cpp) | List search and cleanup agree; the loop differs by a nop and branch offsets. |
 | [`func_001C78A0`](../nonmatching/func_001C78A0.cpp) | Flag update and callbacks agree in meaning; result handling and branches differ. |
+
+## Random range follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0011E8F0`](../nonmatching/func_0011E8F0.cpp) | Range and remainder agree in meaning; both builds calculate the range with a different pair of instructions. |
