@@ -636,3 +636,21 @@ void func_0015C6D0(u8 *self) {
     else
         *(s32 *)(self + 0x3C) = flags | 2;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void* func_002387A8(void*, s32);
+extern void func_0019A2D0(void*, void*);
+void func_0015F6A0(u8* self, s32 value)
+{
+    s32 event[4];
+    func_00292034(event, 0, 0x10);
+    void* p = func_002387A8(self + 0x29C, 0xC8);
+    if (value) {
+        event[0] = 13;
+        event[1] = value;
+        func_0019A2D0(p, event);
+    } else if (func_002387A8(self + 0x29C, 0xDD)) {
+        event[0] = 1;
+        func_0019A2D0(p, event);
+    }
+}
