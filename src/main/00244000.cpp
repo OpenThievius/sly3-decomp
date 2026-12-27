@@ -458,3 +458,14 @@ s32 func_00244B68()
     *(f32*)(p+0xc) = 1.0f;
     return (s32)p;
 }
+
+extern void func_00291218(s32, s32, s32, s32);
+extern void func_00291000(s32);
+void func_00245D40(u8* self)
+{
+    f32 value = *(f32*)(self + 0x54);
+    if (value > 0.0f)
+        func_00291218(*(s32*)(self + 0x44), -4, (s32)(value * 240.0f), 2);
+    else
+        func_00291000(*(s32*)(self + 0x44));
+}

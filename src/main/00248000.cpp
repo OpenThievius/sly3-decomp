@@ -502,3 +502,24 @@ void func_0024BD80(OwnerB_0024BD80 *self) {
         }
     }
 }
+
+struct State_2480C8 { u8 pad[0x23C]; s32 entries[3]; s32 target; };
+extern void func_00241928(s32, f32);
+extern void func_00239CE8(s32, s32);
+void func_002480C8(void* ptr, u8* input)
+{
+    State_2480C8* self = (State_2480C8*)ptr;
+    s32 index = *(s16*)(input + 2);
+    if (index != -1) {
+        s32 entry = self->entries[index];
+        if (entry) {
+            if (index == 3)
+                func_00241928(self->target, *(f32*)(input + 4));
+            else {
+                s32 value = *(s32*)(input + 4);
+                if (value != -1)
+                    func_00239CE8(entry, value);
+            }
+        }
+    }
+}
