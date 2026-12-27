@@ -978,3 +978,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_002412C8`](../nonmatching/func_002412C8.cpp) | The time conversion agrees; the floating point divide lacks a delay nop. |
+
+## Initializer assembler settings
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E8438`](../nonmatching/func_001E8438.cpp) | Exact with GNU assembler O1, but that file-wide setting breaks func_001EB750; the required O0 adds delay nops. |
