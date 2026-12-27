@@ -966,3 +966,10 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001F3720`](../nonmatching/func_001F3720.cpp) | Limit calculation agrees; floating point selection and branch scheduling differ. |
+
+## Setup and cleanup scheduling
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00196818`](../nonmatching/func_00196818.cpp) | State setup agrees; two prologue instructions are scheduled in the opposite order. |
+| [`func_001DC3B8`](../nonmatching/func_001DC3B8.cpp) | Cleanup and polling agree; the loop has an extra load delay nop. |
