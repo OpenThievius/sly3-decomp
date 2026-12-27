@@ -769,3 +769,18 @@ void func_001A0798(u8* self, int a, float* out, int b, int c)
     (*(Second*)(table + 0x1c))(self + *(short*)(table + 0x18), value, a, b, c);
     if (out) *out = value;
 }
+
+void func_0025D3F8(void *, s32, void *, void *, s32);
+void func_00185908(void *, s32, void *, void *);
+void func_00225EE8(void *, s32);
+void func_001A20F8(u8 *self, s32 value)
+{
+    *(s32 *)(self + 0x11C) = value;
+    func_0025D3F8(&D_00475480, *(s32 *)(self + 0x128), self + 0x12C, self, 1);
+    func_00185908(&D_0036C700, *(s32 *)(self + 0x16C), self + 0x170, self);
+    u8 *table = *(u8 **)(self + 0xC);
+    typedef void (*Call)(void *, s32, s32, s32, s32, s32);
+    (*(Call *)(table + 0x1C))(self + *(s16 *)(table + 0x18), 5, 0, 0, 0, 0);
+    if (*(void **)(self + 0x124))
+        func_00225EE8(*(void **)(self + 0x124), value);
+}
