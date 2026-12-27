@@ -784,3 +784,26 @@ void func_001A20F8(u8 *self, s32 value)
     if (*(void **)(self + 0x124))
         func_00225EE8(*(void **)(self + 0x124), value);
 }
+
+extern void func_002389A0(void*);
+extern s32 func_00238AD0(void*);
+extern void func_001A59C8(void*, s32);
+void func_001A5960(u8* self)
+{
+    func_002389A0(self);
+    do {
+        s32 state = *(s32*)(self + 0x34);
+        if (!state && func_00238AD0(self)) func_001A59C8(self, -1);
+        if (state == *(s32*)(self + 0x34)) return;
+    } while (1);
+}
+
+void func_001A39E0(u8* self)
+{
+    func_002389A0(self);
+    do {
+        s32 state = *(s32*)(self + 0x38);
+        if (!state && func_00238AD0(self)) func_001A3860(self, -1);
+        if (state == *(s32*)(self + 0x38)) return;
+    } while (1);
+}
