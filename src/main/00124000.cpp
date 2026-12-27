@@ -685,3 +685,13 @@ void* func_001268E0(void* self, s32 unused, u8* source)
     func_0012BC20(&stack);
     return self;
 }
+
+struct Output_1258F8 { s16 type; s16 pad; s32 remainder; };
+struct Input_1258F8 { s32 pad; s32 numerator; s32 pad2; s32 divisor; };
+Output_1258F8* func_001258F8(Output_1258F8* out, s32, Input_1258F8* input)
+{
+    s32 remainder = input->numerator % input->divisor;
+    out->type = 0x13;
+    out->remainder = remainder;
+    return out;
+}
