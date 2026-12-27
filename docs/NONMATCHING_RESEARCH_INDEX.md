@@ -828,3 +828,10 @@ into `src/`.
 | [`func_00123F98`](../nonmatching/func_00123F98.cpp) | Conversion and cleanup agree; source and temporary register saves differ. |
 | [`func_00123EF0`](../nonmatching/func_00123EF0.cpp) | The two conversions agree in meaning; register allocation differs. |
 | [`func_00123E48`](../nonmatching/func_00123E48.cpp) | The three conversions agree in meaning; register allocation differs. |
+
+## State transition follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001D8ED0`](../nonmatching/func_001D8ED0.cpp) | Transition and callback sequence are understood; saved registers and branch layout differ. |
+| [`func_00203F38`](../nonmatching/func_00203F38.cpp) | Initialization agrees; constant loading and the store around the final call are scheduled differently. |
