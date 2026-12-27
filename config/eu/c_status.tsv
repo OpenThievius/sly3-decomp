@@ -3842,6 +3842,7 @@ func_00255BD0	func_00256238	match
 func_00256278	func_002568E0	match
 func_002562D8	func_00256940	match
 func_00256318	func_00256980	match
+func_00256410	func_00256A78	match
 func_00256470	func_00256AD8	match
 func_002564C8	func_00256B30	match
 func_002566F0	func_00256D58	match
