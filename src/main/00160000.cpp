@@ -470,3 +470,15 @@ void func_00161BE0(u8* self)
         }
     }
 }
+
+s32 func_001BADF8(void *, void *, f32);
+s32 func_00160960(void *, s32, s32);
+void func_00161140(u8 *self)
+{
+    if (*(s32 *)(self + 0x30) == 14) return;
+    if (!func_001BADF8(*(void **)(self + 0x10), self + 0x74, *(f32 *)(self + 0x34)))
+        return;
+    if (*(s32 *)(self + 0x30) == 5)
+        func_00160960(self, -1, 0);
+    func_00160960(self, 5, 0);
+}
