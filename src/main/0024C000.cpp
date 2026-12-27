@@ -430,3 +430,25 @@ void func_0024D8A8(u8* self)
     *(f32*)(self + 0x230) = 30.0f;
     func_002384F8(self + 0x29C, self);
 }
+
+struct Dispatch_24C118 {
+    u8 pad[0x74];
+    s32 count;
+    s32 entries[12];
+    s32 pad2;
+    s32 target;
+};
+extern s32 D_00349370[];
+
+extern void func_00262540(s32, s32, s32);
+void func_0024C118(void* ptr)
+{
+    Dispatch_24C118* self = (Dispatch_24C118*)ptr;
+    for (s32 i = 0; i < self->count; ++i) {
+        s32 value = D_00349370[i];
+        if (func_0024D6B0((void*)self->entries[i]))
+            func_00262540(self->target, 0x3C1, value);
+        else
+            func_00262540(self->target, 0x3C2, value);
+    }
+}
