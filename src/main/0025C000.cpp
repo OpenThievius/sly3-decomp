@@ -390,3 +390,25 @@ s32 func_0025D350(void*, Entry_25D350* entries, s32 capacity, s32* count,
     else { entry->value = -1; entry->alternate = value; }
     return 1;
 }
+
+struct Alloc_0025EC70 {
+    s32 size;
+    s32 alignment;
+    Alloc_0025EC70* init(s32 n, s32 a) { size = n; alignment = a; return this; }
+};
+extern void* func_001D2538(void*);
+extern void* func_001D27F0(s32);
+extern void* func_002BF8A0(void*, s32, void*, void*);
+extern u8 D_00349C60[], D_00349C80[], D_0036B118[];
+void func_0025EC70(u8* self)
+{
+    if (*(void**)(self + 0x4FB0)) return;
+    Alloc_0025EC70 params;
+    u8* data = (u8*)func_001D2538(params.init(0x68, 0x10));
+    *(void**)(self + 0x4FB0) = data;
+    void* obj = func_001D27F0(20);
+    *(void**)(data + 0x64) = func_002BF8A0(obj, 7, D_00349C60, D_0036B118);
+    data = *(u8**)(self + 0x4FB0);
+    obj = func_001D27F0(20);
+    *(void**)(data + 0x60) = func_002BF8A0(obj, 10, D_00349C80, D_0036B118);
+}
