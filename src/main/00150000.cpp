@@ -344,3 +344,15 @@ void func_001528E0(u8* self)
     func_00244F08(func_002459F8(0x2A), 0);
     func_00168670(func_001F4A80(self), 0);
 }
+
+extern void func_0023E108(u8*);
+extern void func_001BAC20(void*);
+extern void func_001B56F0(void*);
+extern void func_001BF990(void*);
+void func_00153498(u8* self)
+{
+    func_0023E108(self);
+    if (*(s32*)(self + 0x33C) != -1) func_001BAC20(self + 0x320);
+    if (*(s32*)(self + 0x50C) != -1) func_001B56F0(self + 0x500);
+    if (*(s32*)(self + 0x1014) != -1) func_001BF990(self + 0x1010);
+}

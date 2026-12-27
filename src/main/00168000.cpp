@@ -573,3 +573,17 @@ s32 func_0016B078(u8* self)
         result = 1;
     return result;
 }
+
+typedef unsigned int Quad_16AE90 __attribute__((mode(TI)));
+extern Quad_16AE90 func_0016A750(u8*);
+extern Quad_16AE90 func_0016A7E8(u8*);
+void func_0016AE90(u8* self)
+{
+    *(Quad_16AE90*)(self + 0x30) = func_0016A750(self);
+    *(Quad_16AE90*)(self + 0x40) = func_0016A7E8(self);
+    float value = *(float*)(self + 0x28);
+    if (value >= 0.0f) *(float*)(self + 0xBC) = value;
+    *(Quad_16AE90*)(self + 0x60) = *(Quad_16AE90*)(self + 0x90);
+    *(Quad_16AE90*)(self + 0x70) = *(Quad_16AE90*)(self + 0xA0);
+    *(float*)(self + 0x80) = *(float*)(self + 0xB0);
+}
