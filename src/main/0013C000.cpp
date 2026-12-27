@@ -469,3 +469,20 @@ void func_0013F1C8(u8* self)
     if (!result) result = *(s32*)(self + 0x298);
     func_0024DF48(self, result, value);
 }
+
+extern void func_0013E510(void*, s32);
+void func_0013FDE8(u8* self)
+{
+    do
+    {
+        s32 state = *(s32*)(self + 0x1924);
+        if (state)
+        {
+            if (state == 1 && *(s32*)(self + 0x218))
+                func_0013E510(self, 0);
+        }
+        s32 next = *(s32*)(self + 0x1924);
+        if (next == state || next == -1)
+            return;
+    } while (1);
+}
