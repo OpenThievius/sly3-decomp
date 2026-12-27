@@ -987,3 +987,9 @@ into `src/`.
 | [`func_001D5320`](../nonmatching/func_001D5320.cpp) | State result initialization differs in 6 of 29 US words: branch form and temporary registers. PAL check cannot resolve D_00345AB0 in the current map. Remains unlinked. |
 
 | [`func_002811F0`](../nonmatching/func_002811F0.cpp) | Linked list removal and callback are modeled. US and PAL differ in 18 of 24 words, chiefly the link register and loop branches. Remains unlinked. |
+
+## Dispatch argument layout
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001F48A0`](../nonmatching/func_001F48A0.cpp) | The two argument values and their pointers occupy the expected stack slots. Both regions differ in 11 of 21 words: descriptor registers and the order of stores and loads differ. The best form computes the adjusted object before the call. Remains unlinked. |
