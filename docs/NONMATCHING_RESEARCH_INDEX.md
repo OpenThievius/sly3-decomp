@@ -854,3 +854,11 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001A9568`](../nonmatching/func_001A9568.cpp) | Query logic agrees; branch layout and materialization of the global offset differ. |
+
+## Status traversal follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00226700`](../nonmatching/func_00226700.cpp) | Reset condition agrees; the compiler uses a different argument register and branch layout. |
+| [`func_001977A0`](../nonmatching/func_001977A0.cpp) | List search and cleanup agree; the loop differs by a nop and branch offsets. |
+| [`func_001C78A0`](../nonmatching/func_001C78A0.cpp) | Flag update and callbacks agree in meaning; result handling and branches differ. |
