@@ -492,3 +492,12 @@ void func_00195A98(s32 self, void* a, s32 b)
     func_0018CCC0(state, 0x4a, b);
     func_0018C810(state, 1);
 }
+
+extern void func_00196768(u8*, void*, float, float);
+void func_00196818(s32 address, float first, float second)
+{
+    u8* self = (u8*)address;
+    func_00196880(self, first, second);
+    func_00196768(self, self + 0x58, first, second);
+    func_00196768(self, self + 0x80, first, second);
+}

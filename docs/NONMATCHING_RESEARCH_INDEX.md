@@ -971,5 +971,4 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00196818`](../nonmatching/func_00196818.cpp) | State setup agrees; two prologue instructions are scheduled in the opposite order. |
 | [`func_001DC3B8`](../nonmatching/func_001DC3B8.cpp) | Cleanup and polling agree; the loop has an extra load delay nop. |
