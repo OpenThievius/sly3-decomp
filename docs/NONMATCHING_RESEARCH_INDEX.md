@@ -876,3 +876,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0011E8F0`](../nonmatching/func_0011E8F0.cpp) | Range and remainder agree in meaning; both builds calculate the range with a different pair of instructions. |
+
+## Range adjustment follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E66D8`](../nonmatching/func_001E66D8.cpp) | Remainder adjustment agrees in meaning; branch direction and instruction ordering differ on US and PAL. |
