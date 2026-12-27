@@ -8,6 +8,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_001CF058`](../nonmatching/func_001CF058.cpp) | Initialization stores and the -1 value are scheduled differently; the candidate remains unlinked. |
 | [`func_00219F70`](../nonmatching/func_00219F70.cpp) | State insertion matches apart from a store and move swapping order and the operands of an address addition. Remains unlinked. |
 | [`func_002577A0`](../nonmatching/func_002577A0.cpp) | Ratio calculation is modeled; loop scheduling and branch targets differ. Remains unlinked. |
 
