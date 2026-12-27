@@ -619,3 +619,18 @@ void func_001FC290(u8* self, s32 value, u32** output, void* context) {
         func_002BE8D0(scratch, 2);
     }
 }
+
+extern void func_001C7DC8(u8*);
+void func_001FE5E0(u8* self)
+{
+    func_001C7DC8(self);
+    if (!*(s32*)(self + 0xD8)) {
+        u8* table = *(u8**)(self + 0xC);
+        (*(void (**)(u8*))(table + 0x4C))(self + *(s16*)(table + 0x48));
+    }
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); i++) {
+        u8* obj = (*(u8***)(self + 0xD4))[i];
+        u8* table = *(u8**)(obj + 0x18);
+        (*(void (**)(u8*))(table + 0x14))(obj + *(s16*)(table + 0x10));
+    }
+}
