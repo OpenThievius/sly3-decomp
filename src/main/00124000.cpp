@@ -663,3 +663,25 @@ void* func_00126808(void* self, s32 unused, u8* source)
     func_0012BC20(&stack);
     return self;
 }
+
+extern void func_0025D0D8(void*, Quad_126808, s32, s32, f32, s32*, s32*);
+void* func_001268E0(void* self, s32 unused, u8* source)
+{
+    Multi_126808 stack;
+    stack.tag = -1;
+    f32 value;
+    if (*(s16*)(source + 8) == 0x13)
+        value = (f32)*(s32*)(source + 0xc);
+    else value = *(f32*)(source + 0xc);
+    func_001D2770(stack.a);
+    func_0025D0D8(D_00475480, *(Quad_126808*)*(void**)(source + 4),
+                  0, 0, value, &stack.c[0], &stack.c[1]);
+    func_0025D240(stack.c[0], stack.c[1], &stack.c[2], &stack.c[3]);
+    func_00126060(stack.b, (void*)stack.c[2], (void*)stack.c[3]);
+    func_0012B3B0(&stack, stack.b);
+    func_0012BC20(stack.b);
+    func_0012AF00(self, &stack);
+    func_001D2798(stack.a, 2);
+    func_0012BC20(&stack);
+    return self;
+}
