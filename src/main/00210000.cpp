@@ -475,3 +475,24 @@ void func_00210E58(u8* self, s32 value)
     else
         *(s32*)(self + 0x1C) = 3;
 }
+
+extern u8 D_00468D30[];
+void func_002BC010(void *, void *, void *);
+void func_0012BC20(void *);
+s32 func_00210DE0(u8 *self)
+{
+    s32 state = *(s32 *)(self + 0x1C);
+    switch (state) {
+    case 2: return 1;
+    case 1: {
+        u8 *object = *(u8 **)(self + 0x20);
+        if (!object || !*(s32 *)object) return 0;
+        s32 local[2];
+        func_002BC010(local, object, D_00468D30);
+        s32 value = local[1];
+        func_0012BC20(local);
+        return value ^ 1;
+    }
+    default: return 0;
+    }
+}
