@@ -3790,6 +3790,7 @@ func_00252A78	func_002530E0	match	rodata
 func_00252D80	func_002533E8	match
 func_00252DE0	func_00253448	match
 func_002533C0	func_00253A28	match
+func_00253400	func_00253A68	match
 func_00253468	func_00253AD0	match
 func_00253690	func_00253CF8	match
 func_00253728	func_00253D90	match
