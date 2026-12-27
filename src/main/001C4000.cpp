@@ -550,3 +550,16 @@ void func_001C7CC8(u8* self, u8* other, s32 clear)
         func_001C7470((void**)self);
     }
 }
+
+s32 func_001F43C8(void *);
+s32 func_001C4018(u8 *self)
+{
+    u8 *object = *(u8 **)self;
+    u8 *table = *(u8 **)(object + 0xC);
+    typedef s32 (*Call)(void *);
+    s32 value = (*(Call *)(table + 0x324))(object + *(s16 *)(table + 0x320));
+    if (value != 3)
+        return *(s32 *)(self + 0x18) == 1;
+    if (func_001F43C8(*(void **)self) <= 0) return 2;
+    return *(s32 *)(self + 4) != 7;
+}
