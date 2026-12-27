@@ -638,3 +638,14 @@ s32 func_001F4830(u8* self)
     func_0012BC20(&input);
     return result;
 }
+
+typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317560;
+extern s32 func_002533C0(void*, s32);
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, v2l, v2l, s32);
+void func_001F60E8(u8* self)
+{
+    if (func_002533C0(self, 0x41))
+        func_00240CB0(self, *(s32*)(self + 0x288), self, 0x200, 10, 0,
+                      D_00317560, D_00317560, 0);
+}
