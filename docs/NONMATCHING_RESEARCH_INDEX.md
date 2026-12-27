@@ -8,6 +8,11 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
+| [`func_00128860`](../nonmatching/func_00128860.cpp) | Linked value traversal has different loop exits and cleanup branches. Remains unlinked. |
+| [`func_00123AE8`](../nonmatching/func_00123AE8.cpp) | Reference cleanup differs in register allocation and is two instructions longer in US. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
 | [`func_0025BD68`](../nonmatching/func_0025BD68.cpp) | Resource traversal is one instruction shorter in US: the loop lacks the nop after the callback. Alternate loop forms did not restore it. Remains unlinked. |
 
 | [`func_001ABA10`](../nonmatching/func_001ABA10.cpp) | Entry traversal and callback match apart from the two saved register stores swapping order in the prologue. US and PAL each differ in 2 of 27 words. Remains unlinked. |
