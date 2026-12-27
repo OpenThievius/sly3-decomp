@@ -848,3 +848,9 @@ into `src/`.
 | --- | --- |
 | [`func_001EA298`](../nonmatching/func_001EA298.cpp) | Conditional setup and constants agree; the compiler saves the input pointer and schedules the store differently. |
 | [`func_001C9290`](../nonmatching/func_001C9290.cpp) | List traversal agrees; the flag mask uses a different equivalent shift instruction. |
+
+## State query follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001A9568`](../nonmatching/func_001A9568.cpp) | Query logic agrees; branch layout and materialization of the global offset differ. |
