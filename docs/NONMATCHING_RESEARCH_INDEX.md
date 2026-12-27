@@ -928,3 +928,9 @@ into `src/`.
 | --- | --- |
 | [`func_0021B720`](../nonmatching/func_0021B720.cpp) | State selection and pair updates agree; branch layout and register scheduling differ. |
 | [`func_001F5BF8`](../nonmatching/func_001F5BF8.cpp) | Mode dispatch agrees; branch layout and argument scheduling differ. |
+
+## Resource reset follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00198490`](../nonmatching/func_00198490.cpp) | Resource reset agrees; the three stores are scheduled in a different order. |
