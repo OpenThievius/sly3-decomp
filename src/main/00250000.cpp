@@ -352,3 +352,14 @@ s32 func_00251368(void* self)
     } while (++index == 0);
     return 0;
 }
+
+extern s32 func_00252C48(Copy_002533C0*, void*);
+extern void func_0024AEF8(void*, s32, s32, void*);
+void* func_00253400(void* self, u8* source)
+{
+    u8 state[0x120];
+    Copy_002533C0 value = *(Copy_002533C0*)(source + 0x2f4);
+    s32 result = func_00252C48(&value, state);
+    func_0024AEF8(self, result, 0x100f, state);
+    return self;
+}

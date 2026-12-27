@@ -820,3 +820,11 @@ into `src/`.
 | --- | --- |
 | [`func_001EFE58`](../nonmatching/func_001EFE58.cpp) | Initialization values agree, but float constant allocation and store order differ. |
 | [`func_002535F0`](../nonmatching/func_002535F0.cpp) | The call sequence agrees; register saves and prologue scheduling differ. |
+
+## Conversion loop follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00123F98`](../nonmatching/func_00123F98.cpp) | Conversion and cleanup agree; source and temporary register saves differ. |
+| [`func_00123EF0`](../nonmatching/func_00123EF0.cpp) | The two conversions agree in meaning; register allocation differs. |
+| [`func_00123E48`](../nonmatching/func_00123E48.cpp) | The three conversions agree in meaning; register allocation differs. |
