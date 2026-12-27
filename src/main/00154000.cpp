@@ -14,7 +14,7 @@ void func_001573B0(s32, s32);
 s32 func_001B40F0(void *, s32, s32, s32);
 s32 func_0013B500(s32, s32);
 void *func_002387A8(s32, s32);
-s32 func_00155E30(s32, s32);
+void func_00155E30(s32, s32);
 void *func_00185720(s32 *, s32);
 extern s32 D_0036C700;
 s32 func_00156900(void *);
@@ -684,4 +684,24 @@ void func_00155270(u8* self, s32 value, u8* object) {
         *(s32*)(self + 0x1218) = 1;
         func_00155308(self);
     }
+}
+
+extern s32 func_0014DBA0(void*);
+extern void func_00155ED8(void*, s32);
+extern void* func_001FBE30(s32, s32);
+extern void func_0014DBB8(void*, s32);
+extern void func_0014DC98(void*, s32);
+extern s32 D_0047A2CC;
+void func_00155E30(s32 address, s32 key)
+{
+    u8* self = (u8*)address;
+    void* current = *(void**)(self + 0x127C);
+    if (current && func_0014DBA0(current) == key) return;
+    func_00155ED8(self, 5);
+    if (key == -1 || !D_0047A2CC) return;
+    u8* object = (u8*)func_001FBE30(D_0047A2CC, 1);
+    func_0014DBB8(object, key);
+    *(u8**)(object + 0x140) = self;
+    func_0014DC98(object, 6);
+    func_0014DC98(object, 4);
 }
