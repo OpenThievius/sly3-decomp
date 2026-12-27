@@ -447,3 +447,25 @@ void func_0013D480(char *self)
     func_0017E760(self + 0x1830, self, *(s32 *)(self + 0x1760), self + 0x1660);
     func_00155190(self, 0x2E);
 }
+
+extern s32 func_001B5C78(void*, s32*);
+extern s32 func_001C4088(void*, s32*);
+extern s32 func_001BD718(void*, s32*);
+extern void func_0024DF48(u8*, s32, s32);
+void func_0013F1C8(u8* self)
+{
+    s32 value = 0;
+    s32 result;
+    switch (*(s32*)(self + 0x1520)) {
+    case 3: result = func_001B5C78(self + 0x500, &value); break;
+    case 4: result = func_001C4088(self + 0xE40, &value); break;
+    case 2: result = func_001BD718(self + 0x320, &value); break;
+    case 8:
+        result = 0;
+        if (!*(s32*)(self + 0x1820)) result = *(s32*)(self + 0x1828);
+        break;
+    default: result = 0; break;
+    }
+    if (!result) result = *(s32*)(self + 0x298);
+    func_0024DF48(self, result, value);
+}

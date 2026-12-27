@@ -434,3 +434,21 @@ u8* func_0022F2E0(void* owner, Value_22F2E0 value)
     *(void**)(result + 0x48) = owner;
     return result;
 }
+
+extern s32 func_001B5C78(void*, s32*);
+extern s32 func_001C4088(void*, s32*);
+extern s32 func_001BD718(void*, s32*);
+extern void func_0024DF48(u8*, s32, s32);
+void func_0022D080(u8* self)
+{
+    s32 value = 0;
+    s32 result;
+    switch (*(s32*)(self + 0x1470)) {
+    case 4: result = func_001B5C78(self + 0x500, &value); break;
+    case 5: result = func_001C4088(self + 0xE40, &value); break;
+    case 3: result = func_001BD718(self + 0x320, &value); break;
+    default: result = 0; break;
+    }
+    if (!result) result = *(s32*)(self + 0x298);
+    func_0024DF48(self, result, value);
+}
