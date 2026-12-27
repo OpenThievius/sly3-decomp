@@ -326,3 +326,21 @@ s32 func_00151D10(s32 count, s32 *values) {
     }
     return 0;
 }
+
+extern s32 func_0025E188(u8*);
+extern s32 func_0025E150();
+extern s32 func_001569B8(u8*);
+extern void func_001853D8(void*);
+extern s32 func_002459F8(s32);
+extern void func_00244F08(s32, s32);
+extern s32 func_001F4A80(u8*);
+extern void func_00168670(s32, s32);
+struct Root_1528E0 { u8 pad[0x4FA4]; s32 flag; };
+void func_001528E0(u8* self)
+{
+    if (func_0025E188(self) == 1 && func_0025E150() == 0x23) return;
+    if (func_001569B8(self)) return;
+    if (!((Root_1528E0*)D_00475480)->flag) func_001853D8(D_00475480);
+    func_00244F08(func_002459F8(0x2A), 0);
+    func_00168670(func_001F4A80(self), 0);
+}
