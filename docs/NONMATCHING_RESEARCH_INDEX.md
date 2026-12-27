@@ -379,7 +379,6 @@ into `src/`.
 - `func_001C8610` — Unlinked attempt. Flag load extension differs.
 - `func_001C8768` — Near miss after two quick forms. This searches the primary value at +0x18, then linked nodes from +0x38 for a node whose +0x10 owner is self and whose +8 value equals the argument. Both forms compile the predicate but produce longer loops and different likely-branch direction/layout than retail.
 - `func_001C8B88` — No additional research note recorded.
-- `func_001C90B0` — Unlinked attempt. Flag load extension differs.
 - `func_001C9340` — Near miss after two conditional forms. The function sets or clears bit 3 in either the owner's +0x3C value or the word pointed to by the argument, depending on whether the selected value is zero and its low bit. Both forms preserve behavior but differ in outer branch-likely layout and operand registers from retail.
 - `func_001D2470` — Unlinked attempt. Global count uses a packed flag update in retail.
 - `func_001EB750` — Float comparison delay slots differ after two forms.
@@ -484,7 +483,6 @@ into `src/`.
 - `func_001857E8` — Stores a value in a bounded indexed table. Both regional checks differ in two of 29 words: GCC saves the base and value in s1 and s2 in the opposite order from retail. Grouping the index offsets gives the correct address computation.
 - `func_001FEA78` — Resolves pairs of registry entries and stores successful results. Both regions differ in 10 of 45 words: GCC swaps the saved self and index registers. Writing the mode condition with the nonzero case first matches the conditional move.
 - `func_001C8610` — Queries a registry when the flag is set. Both regions differ in three of 17 words: retail sign extends the loaded flag byte before masking; GCC masks first and then extends.
-- `func_00290078` — Clears a selection and notifies the registry when appropriate. Both regions differ in three of 22 words due to the same flag extension scheduling.
 - `func_0019F588` — Appends a bounded record. With the source window’s GNU assembler settings, both regions differ in 13 of 21 words: GCC inserts a nop after loading the float constant and stores that field before the other fields. The fifth argument is a float.
 - `func_00166C70` — Compares records by two integer keys and a float, then uses their position as a tie breaker. Both regional checks differ in 13 of 30 words: GCC emits a different floating branch and an extra instruction slot, shifting the final tie breaker.
 
