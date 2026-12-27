@@ -519,3 +519,19 @@ void func_0019B968(void* context, s32 count, u8* entries) {
         } while (remaining != 0);
     }
 }
+
+void func_0023AC58(void *);
+void func_00137628(void *);
+void func_00137588(void *, void *, void *, void *, f32, f32);
+void func_0023AAE8(void *, void *, s32, s32, void *);
+void func_0019BA10(u8 *self, u8 *other)
+{
+    func_0023AC58(self + 0x1A0);
+    func_00137628(self + 0x19C);
+    if (other) {
+        func_00137588(*(void **)(other + 4), self, *(void **)(other + 0xC),
+                       self + 0x19C, 0.0f, 1.0f);
+        func_0023AAE8(*(void **)(other + 8), self, -1,
+                       *(s32 *)(other + 0xC), self + 0x1A0);
+    }
+}
