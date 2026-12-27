@@ -896,3 +896,11 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00139740`](../nonmatching/func_00139740.cpp) | Initialization agrees; constant loading and several stores are scheduled differently on both versions. |
+
+## State and list scheduling follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0023A070`](../nonmatching/func_0023A070.cpp) | State transition logic agrees; branch and register scheduling differ. |
+| [`func_0011AE28`](../nonmatching/func_0011AE28.cpp) | List removal and iterator updates agree; loop and branch scheduling differ. |
+| [`func_0014BFB0`](../nonmatching/func_0014BFB0.cpp) | Initialization agrees; constant registers and store scheduling differ. |
