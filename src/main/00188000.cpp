@@ -567,3 +567,18 @@ void func_0018BF48(u8* self, s32 state) {
         }
     }
 }
+
+extern void func_00238978(void*);
+extern s32 func_001FC0B8(void*, void*);
+extern void func_001FC060(void*, void*);
+void func_0018B700(u8* self)
+{
+    func_00238978(self);
+    func_0018BB20(self, 0);
+    func_0018BF48(self, 0);
+    void* object = func_001FC118(*(void**)(self + 0x10));
+    if (object && !func_001FC0B8(object, *(void**)(self + 0x10))) {
+        func_001FC060(object, *(void**)(self + 0x10));
+        *(s32*)(self + 0x74) = 1;
+    }
+}
