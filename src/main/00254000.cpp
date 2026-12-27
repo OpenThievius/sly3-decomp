@@ -30,7 +30,7 @@ s32 func_00254BB8(s32, s32);
 s32 func_00238888(s32);
 s32 func_0024E2A8(s32);
 s32 func_00241AD8(s32);
-s32 func_00256410(s32, void *);
+void func_00256410(s32, void *);
 s32 func_00256470(s32, void *);
 s32 func_00254C00(s32, s32);
 
@@ -492,4 +492,23 @@ void func_00256788(void* ptr)
         if (p)
             self->results[self->resultCount++] = p;
     }
+}
+
+struct Entries_256410 {
+    f32 value;
+    u8 pad[0x24];
+    s32 count;
+    s32 entries[1];
+};
+extern f32 D_0036BB98;
+extern void func_002566F0(void*, s32);
+void func_00256410(s32 ptr, void* arg)
+{
+    Entries_256410* self = (Entries_256410*)ptr;
+    s32 value = (s32)arg;
+    if (!self->count) {
+        self->value = D_0036BB98;
+        func_002566F0(self, 0);
+    }
+    self->entries[self->count++] = value;
 }
