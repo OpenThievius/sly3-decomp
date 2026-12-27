@@ -131,3 +131,19 @@ void func_0028FF10(u8* self, Quad_28FF10 value)
     *(f32*)(matrix + 0x3C) = 1.0f;
     func_00290078(self);
 }
+
+void func_001C7340(void *);
+void func_00292034(void *, s32, s32);
+void func_0028FD70(u8 *self)
+{
+    func_001C7340(self);
+    if (*(u8 **)(self + 0x10))
+        *(s32 *)(self + 0x40) = *(s32 *)(*(u8 **)(self + 0x10) + 0x50);
+    u8 *block = self + 0x50;
+    func_00292034(block, 0, 0x40);
+    *(f32 *)(block + 0x3C) = 1.0f;
+    *(f32 *)(block + 0x28) = 1.0f;
+    *(f32 *)(block + 0x14) = 1.0f;
+    *(f32 *)block = 1.0f;
+    *(s32 *)(self + 0x44) = -1;
+}
