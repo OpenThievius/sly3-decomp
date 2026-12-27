@@ -984,3 +984,5 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001E8438`](../nonmatching/func_001E8438.cpp) | Exact with GNU assembler O1, but that file-wide setting breaks func_001EB750; the required O0 adds delay nops. |
+
+| [`func_001A4318`](../nonmatching/func_001A4318.cpp) | State threshold update is exact in US with GNU assembler `-O0`; the default assembler omits the nop after `mtc1`. Switching the whole source file to GNU breaks existing `func_001A7890`, so this remains unlinked. |
