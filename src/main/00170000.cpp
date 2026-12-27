@@ -1012,3 +1012,16 @@ void func_00173E48(u8* self, Quad_173E48 value, u8* object, u8** current)
         table->invoke(next + table->offset);
     }
 }
+
+void func_00173EE8(u8* self, s32 mode, Quad_173E48 value, u8* object, u8** current)
+{
+    if (mode) {
+        if (mode != 1)
+            self = 0;
+        else
+            self = *(u8**)(self + 0x47AC);
+    } else {
+        self = *(u8**)(self + 0x47A8);
+    }
+    func_00173E48(self, value, object, current);
+}
