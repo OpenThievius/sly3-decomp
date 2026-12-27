@@ -6,6 +6,8 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 ## Draft #23 retained candidates
 
+| [`func_001ABA10`](../nonmatching/func_001ABA10.cpp) | Entry traversal and callback match apart from the two saved register stores swapping order in the prologue. US and PAL each differ in 2 of 27 words. Remains unlinked. |
+
 | [`func_00277EB0`](../nonmatching/func_00277EB0.cpp) | The callback and state update match except for two prologue instructions swapping the saved floating register store and the object move. US and PAL each differ in 2 of 26 words. Remains unlinked. |
 
 | [`func_00244E08`](../nonmatching/func_00244E08.cpp) | Scaled state comparison and update match in US except for one extra instruction slot; PAL differs in 11 of 28 words. Retain the float conversion and revisit scheduling. Remains unlinked. |
