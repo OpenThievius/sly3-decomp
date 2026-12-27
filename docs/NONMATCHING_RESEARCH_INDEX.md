@@ -904,3 +904,13 @@ into `src/`.
 | [`func_0023A070`](../nonmatching/func_0023A070.cpp) | State transition logic agrees; branch and register scheduling differ. |
 | [`func_0011AE28`](../nonmatching/func_0011AE28.cpp) | List removal and iterator updates agree; loop and branch scheduling differ. |
 | [`func_0014BFB0`](../nonmatching/func_0014BFB0.cpp) | Initialization agrees; constant registers and store scheduling differ. |
+
+## Interpolation and dispatch follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001C5630`](../nonmatching/func_001C5630.cpp) | Interpolation agrees; the division delay and branch offset differ. |
+| [`func_001C8F58`](../nonmatching/func_001C8F58.cpp) | Initialization agrees; a floating point delay differs. |
+| [`func_00178200`](../nonmatching/func_00178200.cpp) | State transitions agree; conditional branch scheduling differs. |
+| [`func_00173E00`](../nonmatching/func_00173E00.cpp) | Mode selection agrees; the selected pointer uses a different register. |
+| [`func_00235EC8`](../nonmatching/func_00235EC8.cpp) | Registry traversal agrees; a load delay and branch offsets differ. |
