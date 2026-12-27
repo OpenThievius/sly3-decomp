@@ -876,3 +876,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0011E8F0`](../nonmatching/func_0011E8F0.cpp) | Range and remainder agree in meaning; both builds calculate the range with a different pair of instructions. |
+
+## Initializer scheduling follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00139740`](../nonmatching/func_00139740.cpp) | Initialization agrees; constant loading and several stores are scheduled differently on both versions. |
