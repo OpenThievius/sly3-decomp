@@ -181,3 +181,18 @@ void func_00232360(u8* self)
     func_0023EBF8(self, 1);
     func_0023EC98(self, 1);
 }
+
+struct Node_00239A10;
+struct List_00239A10;
+extern void func_001FC968(u8*, s32);
+extern void func_00137588(s32, s32, s32, void*, float, float);
+extern Node_00239A10* func_00239A10(List_00239A10*, s32);
+void func_002323C8(u8* self, s32 value)
+{
+    func_001FC968(self, value);
+    *(s32*)(self + 0x174) = *(s32*)(self + 0x170);
+    func_00137588(*(s32*)(self + 0x134), *(s32*)(self + 0x130), 8, self + 0x138, 0.0f, 0.0f);
+    *(s32*)(self + 0x144) = (s32)func_00239A10(*(List_00239A10**)(self + 0x140), (s32)self);
+    *(float*)(self + 0x17C) = 0.0f;
+    func_00232A38((s32)self, 0);
+}
