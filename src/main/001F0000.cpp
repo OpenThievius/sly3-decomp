@@ -557,3 +557,17 @@ void func_001F0E98(u8* self)
     if (!result) result = *(s32*)(self + 0x298);
     func_0024DF48(self, result, value);
 }
+
+extern void func_0024AEF8(u8*, u8*, s32, u8*);
+u8* func_001F1EF8(u8* self, u8* other)
+{
+    s32 values[6];
+    s32 count = 0;
+    s32 start = *(s32*)(other + 0x498);
+    s32 end = *(s32*)(other + 0x494);
+    for (s32 i = start; i < end; ++i) {
+        values[count++] = *(s32*)(other + 0x414 + i * 0x10);
+    }
+    func_0024AEF8(self, (u8*)count, 6, (u8*)values);
+    return self;
+}
