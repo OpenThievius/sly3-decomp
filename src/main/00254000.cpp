@@ -7,7 +7,7 @@ struct State_00256720
     u32 count;
 };
 void func_00256720(State_00256720*, s32);
-s32 func_00256788(void*);
+void func_00256788(void*);
 s32 func_001C8BF0();
 s32 func_00254FE0(s32);
 s32 func_00238828(s32);
@@ -471,5 +471,25 @@ void func_00255BD0(u8 *self, s32 value, Quad_255BD0 data) {
             *(s32 *)(q + 0x30) = saved;
             *(Quad_255BD0 *)(q + 0x40) = *(Quad_255BD0 *)(self + 0x10e0);
         }
+    }
+}
+
+struct Entries_256788 {
+    u8 pad[0x1034];
+    s32 ids[8];
+    s32 count;
+    void* results[8];
+    s32 resultCount;
+};
+extern s32 D_00475480;
+extern void* func_0017E1B8(void*, s32, s32, void*);
+void func_00256788(void* ptr)
+{
+    Entries_256788* self = (Entries_256788*)ptr;
+    self->resultCount = 0;
+    for (s32 i = 0; i < self->count; ++i) {
+        void* p = func_0017E1B8(&D_00475480, 4, self->ids[i], self);
+        if (p)
+            self->results[self->resultCount++] = p;
     }
 }
