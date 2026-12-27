@@ -841,3 +841,10 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0015D810`](../nonmatching/func_0015D810.cpp) | State and float threshold agree; branch layout differs across source forms. |
+
+## Callback and list follow-up
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001EA298`](../nonmatching/func_001EA298.cpp) | Conditional setup and constants agree; the compiler saves the input pointer and schedules the store differently. |
+| [`func_001C9290`](../nonmatching/func_001C9290.cpp) | List traversal agrees; the flag mask uses a different equivalent shift instruction. |
