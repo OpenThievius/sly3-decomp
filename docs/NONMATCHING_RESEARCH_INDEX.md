@@ -312,7 +312,7 @@ into `src/`.
 
 ## Low priority nonmatching — retirement candidates (113)
 
-- `func_001054C0` — Near miss: the 0x10-byte temporary copied to the by-value Quad argument is understood. Two natural layouts either omit retail's 0x70-byte frame or grow it to 0x80; the larger form also reverses the temporary pointer used for the Quad call. Parked after two attempts.
+- [`func_001054C0`](../nonmatching/func_001054C0.cpp) — The 0x70-byte frame and Quad argument now agree. US and PAL differ in two of 34 words: the first argument move and boolean conversion exchange order.
 - `func_0010EDC8` — Near miss: The frame and calls match; the stack sentinel and local value stores are scheduled in a different order.
 - `func_00117EC0` — Two natural return layouts calculate the aligned end and update the state, but GCC places the empty-input return at a different branch target and adds one instruction. Retail branches to the return delay slot. Stop here unless the control-flow source model changes.
 - `func_00119128` — Signed-byte queue dequeue with an empty-queue refill helper. Three forms reproduce the work but GCC uses a normal branch (or moves the helper) and keeps count in v0; retail uses bgtzl, with the pointer load in its delay slot and the count in v1. Stop without a different natural model.
