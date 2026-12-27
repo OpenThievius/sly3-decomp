@@ -623,3 +623,18 @@ void func_001F4D38(u8* self, u8* next) {
         }
     }
 }
+
+struct Input_1F4830 { s16 kind; s16 pad; s32 value; };
+extern void func_0012BC20(void*);
+s32 func_001F4830(u8* self)
+{
+    Input_1F4830 input;
+    input.kind = 0x15;
+    input.value = 1;
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Fn)(void*, s32, s32, s32, s32, void*);
+    (*(Fn*)(table + 0x1C))(self + *(s16*)(table + 0x18), 16, 0, 0, 0, &input);
+    s32 result = input.kind == 0x15 ? input.value : 1;
+    func_0012BC20(&input);
+    return result;
+}

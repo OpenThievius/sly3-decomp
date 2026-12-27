@@ -493,3 +493,16 @@ void func_00165AB0(u8 *self)
         (*(Call *)(table + 0x1C4))(self + *(s16 *)(table + 0x1C0));
     }
 }
+
+extern void func_001D2898(void*, void*, s32);
+void func_00167DD8(u8* arg0, u8* arg1)
+{
+    u8* base = func_00167DA8(arg0, arg1);
+    u8* p = base;
+    for (s32 i = 2; i >= 0; --i) {
+        u8* entry = *(u8**)p;
+        p += 4;
+        if (entry)
+            func_001D2898(entry + 4, base + 0x10, 0x40);
+    }
+}
