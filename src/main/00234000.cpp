@@ -514,3 +514,15 @@ s32 func_00237BE0(u8* self, s32* key)
         result = 1;
     return result;
 }
+
+void func_00237B70(u8* self, float value)
+{
+    *(float*)(self + 0x78) = value;
+    if (1.0f <= value) {
+        func_002378C0(self, 2);
+    } else {
+        *(s32*)(self + 0x64) = -1;
+        func_002378C0(self, 0);
+    }
+    func_00237220(self, (s32)*(float*)(self + 0x74));
+}
