@@ -705,3 +705,23 @@ void func_00155E30(s32 address, s32 key)
     func_0014DC98(object, 6);
     func_0014DC98(object, 4);
 }
+
+extern void func_001C7DC8(void*);
+extern void func_0015BE30(void*);
+extern void* func_001D2470(s32*);
+extern f32 func_002407D8(void*);
+extern void func_0015D100(void*);
+void func_0015CCE8(u8* self)
+{
+    func_001C7DC8(self);
+    func_0015BE30(self + 0x120);
+    if (*(s32*)(self + 0x244))
+    {
+        s32 params[2];
+        params[0] = 0x100;
+        params[1] = 0x10;
+        *(void**)(self + 0x240) = func_001D2470(params);
+    }
+    *(f32*)(self + 0x210) = func_002407D8(self + 0xE0);
+    func_0015D100(self);
+}
