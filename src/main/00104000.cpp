@@ -1523,3 +1523,52 @@ void* func_00107CC0(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x40);
     return self;
 }
+
+struct Record_4_00104000 { u32 words[4]; };
+typedef unsigned int Quad_00104C90 __attribute__((mode(TI)));
+extern Record_4_00104000 D_0031E7C0;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*, void*, void*);
+extern void func_00257E98(void*, Quad_00104C90, Quad_00104C90, Quad_00104C90, void*);
+
+void* func_00104C90(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x60];
+    *(Record_4_00104000*)stack = D_0031E7C0;
+    func_0024B2B8(stack + 0x50, 4, arg, stack, stack + 0x10, stack + 0x20, stack + 0x30, stack + 0x40);
+    func_0012BC20(stack + 0x50);
+    func_0012BDD8(stack + 0x50, 0x22);
+    func_00257E98(context, *(Quad_00104C90*)(stack + 0x10), *(Quad_00104C90*)(stack + 0x20), *(Quad_00104C90*)(stack + 0x30), stack + 0x40);
+    func_0012AF00(self, stack + 0x50);
+    func_0012BC20(stack + 0x50);
+    return self;
+}
+
+extern Record_4_00104000 D_0031E828;
+extern void func_0015C610(void*, s32, s32, s32, s32);
+
+void* func_00106010(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Record_4_00104000*)stack = D_0031E828;
+    func_0024B2B8(stack + 0x10, 4, arg, stack, stack + 0x20, stack + 0x24, stack + 0x28, stack + 0x2C);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_0015C610((u8*)context + 0x130, *(s32*)(stack + 0x20), *(s32*)(stack + 0x24), *(s32*)(stack + 0x28), *(s32*)(stack + 0x2C));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+
+void* func_001065F0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Record_4_00104000*)stack = D_0031E828;
+    func_0024B2B8(stack + 0x10, 4, arg, stack, stack + 0x20, stack + 0x24, stack + 0x28, stack + 0x2C);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_0015C610((u8*)context + 0x120, *(s32*)(stack + 0x20), *(s32*)(stack + 0x24), *(s32*)(stack + 0x28), *(s32*)(stack + 0x2C));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
