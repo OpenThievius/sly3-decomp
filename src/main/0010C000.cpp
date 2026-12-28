@@ -971,3 +971,22 @@ void* func_0010EC68(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+extern Pair_10EB28 D_0031EA30;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_0010CCB8(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_10EB28*)stack = D_0031EA30;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    *(s32*)((u8*)context + 0xE4) = *(s32*)(stack + 0x20);
+    *(s32*)((u8*)context + 0xE8) = *(s32*)(stack + 0x24);
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}

@@ -1355,3 +1355,22 @@ void* func_00105548(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x20);
     return self;
 }
+
+extern Pair_Record_04000 D_0031E878;
+extern void func_001FD320(void*, void*, float);
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00107610(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_04000*)stack = D_0031E878;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x10, stack + 0x30);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_001FD320(context, stack + 0x10, *(float*)(stack + 0x30));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
