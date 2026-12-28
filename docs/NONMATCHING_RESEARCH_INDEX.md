@@ -1011,3 +1011,10 @@ These attempts remain unlinked and do not count toward progress.
 | [`func_00105698`](../nonmatching/func_00105698.cpp) | Nested integer callback: both regions differ in two of 48 words, with the same initial instruction swap. |
 | [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | Allocation and copy agree; US and PAL differ in 13 of 40 words, chiefly saved registers and scheduling. Remains unlinked. |
 | [`func_00101DF0`](../nonmatching/func_00101DF0.cpp) | Nested callback is two of 53 words out in both regions: the object and result argument moves exchange positions. Remains unlinked. |
+
+## Library allocation requests
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in three of 45 words: the allocation alignment constant and the size store use a different register order. Remains unlinked. |
+| [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same three word scheduling difference in both regions. Remains unlinked. |
