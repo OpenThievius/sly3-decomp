@@ -24,8 +24,8 @@ extern void func_00154B48(void*, s32);
 extern s32 func_00154DA0(void*);
 extern s32 func_00154ED0(void*);
 extern void func_0012B2F0(void*, s32);
-extern void func_0012B270(void*, s32);
-extern void func_0012B768(void*, s32);
+extern void* func_0012B270(void*, s32);
+extern void* func_0012B768(void*, s32);
 extern void func_00154D40(void*, s32);
 extern s32 func_00154EE0(void*);
 extern void func_00154BA8(void*, s32);
@@ -1291,6 +1291,25 @@ void* func_0010A3F8(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x20);
     func_0012BDD8(stack + 0x20, 0x22);
     func_00281930(context, *(s32*)(stack + 0x30), *(Quad_0010A3F8*)(stack + 0x10));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
+
+struct Triple_Record_00108000 { u32 first, second, third; };
+
+extern Triple_Record_00108000 D_0031E9A8;
+typedef unsigned int Quad_0010AB00 __attribute__((mode(TI)));
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*, void*);
+extern s32 func_00173E00(void*, s32, Quad_0010AB00, s32);
+extern void* func_0012AF00(void*, void*);
+extern void func_0012BC20(void*);
+void* func_0010AB00(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Triple_Record_00108000*)stack = D_0031E9A8;
+    func_0024B2B8(stack + 0x20, 3, arg, stack, stack + 0x30, stack + 0x10, stack + 0x34);
+    func_0012B768(stack + 0x20, func_00173E00(context, *(s32*)(stack + 0x30), *(Quad_0010AB00*)(stack + 0x10), *(s32*)(stack + 0x34)));
     func_0012AF00(self, stack + 0x20);
     func_0012BC20(stack + 0x20);
     return self;
