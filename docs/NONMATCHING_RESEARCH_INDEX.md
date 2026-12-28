@@ -1030,3 +1030,9 @@ into their delay slots. All remain unlinked.
 - [`func_002BBA78`](../nonmatching/func_002BBA78.cpp)
 - [`func_002BBAE8`](../nonmatching/func_002BBAE8.cpp)
 - [`func_002BBB58`](../nonmatching/func_002BBB58.cpp)
+
+## State record initialization
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002126C8`](../nonmatching/func_002126C8.cpp) | US and PAL differ in 9 of 28 words: the two record pointers and several stores are scheduled differently. Remains unlinked. |
