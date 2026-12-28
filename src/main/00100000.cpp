@@ -997,3 +997,155 @@ void* func_001003F8(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+extern Pair_Record_00000 D_0031E648;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_002417F8(void*, float, float);
+extern void* func_0012AF00(void*, void*);
+void* func_001013A0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_00000*)stack = D_0031E648;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_002417F8(context, *(float*)(stack + 0x20), *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E648;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00241890(void*, float, float);
+extern void* func_0012AF00(void*, void*);
+void* func_00101448(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_00000*)stack = D_0031E648;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_00241890(context, *(float*)(stack + 0x20), *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E648;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00237DD8(void*, float, float);
+extern void* func_0012AF00(void*, void*);
+void* func_00101A18(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_00000*)stack = D_0031E648;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_00237DD8(context, *(float*)(stack + 0x20), *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E648;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00245100(void*, float, float);
+extern void* func_0012AF00(void*, void*);
+void* func_00102300(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_00000*)stack = D_0031E648;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_00245100(context, *(float*)(stack + 0x20), *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E700;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00248A78(void*, s32, s32, float);
+extern void* func_0012AF00(void*, void*);
+void* func_00102A58(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_00000*)stack = D_0031E700;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_00248A78(context, *(s32*)(stack + 0x20), 0, *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E608;
+extern void func_0013B690(void*, s32, void*);
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_001004A0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_00000*)stack = D_0031E608;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_0013B690(context, *(s32*)(stack + 0x30), stack + 0x10);
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E610;
+extern void func_0013B6F0(void*, s32, void*);
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00100558(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_00000*)stack = D_0031E610;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_0013B6F0(context, *(s32*)(stack + 0x30), stack + 0x10);
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
+
+extern Pair_Record_00000 D_0031E658;
+extern void func_00241B18(void*, s32, void*);
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00101790(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_00000*)stack = D_0031E658;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_00241B18(context, *(s32*)(stack + 0x30), stack + 0x10);
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}

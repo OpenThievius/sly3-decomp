@@ -6,7 +6,7 @@ extern void func_0012BC20(void*);
 extern void func_0012BDD8(void*, s32);
 extern void* func_0012B768(void*, s32);
 extern void* func_0012AF00(void*, void*);
-extern void func_0012B2F0(void*, s32);
+extern void* func_0012B2F0(void*, s32);
 extern s32 func_002542C8(void*, s32);
 extern void func_002542E8(void*);
 extern void func_00254320(void*, s32);
@@ -1315,5 +1315,43 @@ void* func_001055E8(void* self, void* context, s32, void* arg)
     func_0012B768(stack + 0x10, func_002399C8(context, *(s32*)(stack + 0x20), *(s32*)(stack + 0x24), *(s32*)(stack + 0x28)));
     func_0012AF00(self, stack + 0x10);
     func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_04000 D_0031E648;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00256C98(void*, float, float);
+extern void* func_0012AF00(void*, void*);
+void* func_00105418(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_04000*)stack = D_0031E648;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_00256C98(context, *(float*)(stack + 0x20), *(float*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+extern Pair_Record_04000 D_0031E720;
+typedef unsigned int Quad_00105548 __attribute__((mode(TI)));
+extern s32 func_0027F390(void*, Quad_00105548, float);
+extern void* func_0012B2F0(void*, s32);
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00105548(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_04000*)stack = D_0031E720;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x10, stack + 0x30);
+    func_0012B2F0(stack + 0x20, func_0027F390(context, *(Quad_00105548*)(stack + 0x10), *(float*)(stack + 0x30)) != 0);
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
     return self;
 }
