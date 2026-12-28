@@ -11,6 +11,23 @@ void func_0019B2C8(s32, s32);
 s32 func_0019C570(s32, s32);
 extern void func_0019B668(void*);
 
+extern s32 D_00475480;
+struct Packed_0019BB00 { u64 value; } __attribute__((packed));
+extern u8 D_00321F40[];
+extern void* func_0015DC68(u8*, void*, u64, void*);
+extern void func_0015DD68(void*, s32, u8*, u64, s32);
+void func_0019BB00(void* object, s32 value, s32 context)
+{
+    u8* self = (u8*)object;
+    if (*(s32*)(self + 0x194) == value)
+        return;
+    *(s32*)(self + 0x194) = value;
+    if (value)
+        func_0015DC68((u8*)&D_00475480, self, ((Packed_0019BB00*)D_00321F40)->value, (void*)context);
+    else
+        func_0015DD68(&D_00475480, 3, self, ((Packed_0019BB00*)D_00321F40)->value, 0);
+}
+
 void func_0019BE58(void* self)
 {
     func_0019B668(self);

@@ -133,6 +133,22 @@ void func_00135EE8(char *self, s32 arg1)
     }
 }
 
+extern u8 D_00475480[];
+struct Packed_00136820 { u64 value; } __attribute__((packed));
+extern void func_001C7DC8(void*);
+extern void* func_0015DC68(u8*, void*, u64, void*);
+extern u8 D_0031F920[];
+void func_00136820(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    void* item = *(void**)(self + 0xA0);
+    if (item)
+        func_0015DC68(D_00475480, self, ((Packed_00136820*)D_0031F920)->value, item);
+}
+
 f32 func_001368E0(void) { f32 *p = func_00136880(); f32 r = 0.0f; if (p != 0) r = *p; return r; }
 
 void func_00137870(void) {
@@ -146,7 +162,6 @@ s32 func_00137890(void* p)
     return v;
 }
 
-extern u8 D_00475480[];
 
 extern void func_00136908(s32,s32,s32,void*);
 
