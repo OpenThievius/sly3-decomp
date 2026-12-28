@@ -97,6 +97,17 @@ s32 func_0018C878(char* self)
     return v;
 }
 
+void func_0018CF78(char* self, s32 value)
+{
+    char* table = *(char**)(self + 0x18);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 0);
+    char* entry = *(char**)(self + 0xC);
+    *(char**)(self + 0xC) = entry + 0x10;
+    *(u64*)entry = (u64)value | (1ULL << 59);
+    *(u64*)(entry + 8) = 0;
+}
+
 void func_0018CFE0(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
