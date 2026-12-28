@@ -1334,3 +1334,35 @@ void* func_002BDD90(u8* self,s32 mode)
     if (*(s32*)result!=1) return &D_0036BEF0;
     return result+0x30;
 }
+
+typedef unsigned int Quad_2BD760 __attribute__((mode(TI)));
+extern Quad_2BD760 D_00321320[];
+void* func_002BD760(u8* self, s32 mode)
+{
+    u8* object = (u8*)func_002BD548(self, mode);
+    if (mode == 1 && *(s32*)(object + 4) == -1) {
+        *(s32*)(object + 4) = 0;
+        ((Quad_2BD760*)(object + 0xC0))[0] = D_00321320[0];
+        ((Quad_2BD760*)(object + 0xC0))[1] = D_00321320[1];
+        ((Quad_2BD760*)(object + 0xC0))[2] = D_00321320[2];
+        ((Quad_2BD760*)(object + 0xC0))[3] = D_00321320[3];
+    }
+    if (*(s32*)(object + 4))
+        return &D_0036BEC0;
+    return object + 0xC0;
+}
+
+void* func_002BCCF0(u8* self, s32 mode)
+{
+    u8* object = (u8*)func_002BCAD8(self, mode);
+    if (mode == 1 && *(s32*)(object + 4) == -1) {
+        *(s32*)(object + 4) = 0;
+        ((Quad_2BD760*)(object + 0xC0))[0] = D_00321320[0];
+        ((Quad_2BD760*)(object + 0xC0))[1] = D_00321320[1];
+        ((Quad_2BD760*)(object + 0xC0))[2] = D_00321320[2];
+        ((Quad_2BD760*)(object + 0xC0))[3] = D_00321320[3];
+    }
+    if (*(s32*)(object + 4))
+        return &D_0036BEC0;
+    return object + 0xC0;
+}
