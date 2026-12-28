@@ -1018,3 +1018,15 @@ These attempts remain unlinked and do not count toward progress.
 | --- | --- |
 | [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in three of 45 words: the allocation alignment constant and the size store use a different register order. Remains unlinked. |
 | [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same three word scheduling difference in both regions. Remains unlinked. |
+
+## Library table resets
+
+These five resets share the same source shape. In US and PAL each differs
+in five of 28 words: the last zero stores move before the calls instead of
+into their delay slots. All remain unlinked.
+
+- [`func_002BB998`](../nonmatching/func_002BB998.cpp)
+- [`func_002BBA08`](../nonmatching/func_002BBA08.cpp)
+- [`func_002BBA78`](../nonmatching/func_002BBA78.cpp)
+- [`func_002BBAE8`](../nonmatching/func_002BBAE8.cpp)
+- [`func_002BBB58`](../nonmatching/func_002BBB58.cpp)
