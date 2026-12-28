@@ -1036,3 +1036,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_002126C8`](../nonmatching/func_002126C8.cpp) | US and PAL differ in 9 of 28 words: the two record pointers and several stores are scheduled differently. Remains unlinked. |
+
+## Record field initialization
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 9 of 31 words around the constant stores. The field values and final call agree. Remains unlinked. |
