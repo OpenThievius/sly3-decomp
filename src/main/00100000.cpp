@@ -1381,3 +1381,21 @@ void* func_00101848(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x20);
     return self;
 }
+
+struct Record_6_00100000 { u32 words[6]; };
+extern Record_6_00100000 D_0031E678;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*, void*, void*, void*, void*);
+extern void func_00131358(void*, s32, s32, s32, float, float, float);
+
+void* func_00101AC0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x50];
+    *(Record_6_00100000*)stack = D_0031E678;
+    func_0024B2B8(stack + 0x20, 6, arg, stack, stack + 0x30, stack + 0x34, stack + 0x38, stack + 0x3C, stack + 0x40, stack + 0x44);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_00131358(context, *(s32*)(stack + 0x30), *(s32*)(stack + 0x34), *(s32*)(stack + 0x38), *(float*)(stack + 0x3C), *(float*)(stack + 0x40), *(float*)(stack + 0x44));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
