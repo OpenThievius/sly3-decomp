@@ -920,3 +920,27 @@ void* func_001286A0(void* self, void* arg, void* context)
     func_0012BC20(&stack);
     return self;
 }
+
+void* func_00128EA0(void* self, void* arg, void* context)
+{
+    Stack_00128610 stack;
+    stack.type = -1;
+    u8* descriptor = *(u8**)((u8*)arg + 4);
+    u8* source = *(u8**)(descriptor + 0xC);
+    void* nested = *(void**)(source + 0xC);
+    for (;;) {
+        func_001296F0(stack.local, source, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+        if (*(s16*)&stack == 0x15 && !*(s32*)((u8*)&stack + 4))
+            break;
+        func_001296F0(stack.local, nested, context);
+        func_0012B3B0(&stack, stack.local);
+        func_0012BC20(stack.local);
+    }
+    func_0012BC20(&stack);
+    func_0012BDD8(&stack, 0x22);
+    func_0012AF00(self, &stack);
+    func_0012BC20(&stack);
+    return self;
+}
