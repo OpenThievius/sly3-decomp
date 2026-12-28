@@ -1475,3 +1475,21 @@ void* func_0010F878(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+struct Record_3_0010C000 { u32 words[3]; };
+typedef unsigned int Quad_0010FDB0 __attribute__((mode(TI)));
+extern Record_3_0010C000 D_0031EC18;
+extern void func_00139AC8(void*, Quad_0010FDB0, Quad_0010FDB0, float);
+
+void* func_0010FDB0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x50];
+    *(Record_3_0010C000*)stack = D_0031EC18;
+    func_0024B2B8(stack + 0x30, 3, arg, stack, stack + 0x40, stack + 0x10, stack + 0x20);
+    func_0012BC20(stack + 0x30);
+    func_0012BDD8(stack + 0x30, 0x22);
+    func_00139AC8(context, *(Quad_0010FDB0*)(stack + 0x10), *(Quad_0010FDB0*)(stack + 0x20), *(float*)(stack + 0x40));
+    func_0012AF00(self, stack + 0x30);
+    func_0012BC20(stack + 0x30);
+    return self;
+}
