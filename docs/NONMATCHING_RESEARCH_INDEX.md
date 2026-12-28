@@ -979,3 +979,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001F48A0`](../nonmatching/func_001F48A0.cpp) | The two argument values and their pointers occupy the expected stack slots. Both regions differ in 11 of 21 words: descriptor registers and the order of stores and loads differ. The best form computes the adjusted object before the call. Remains unlinked. |
+
+## Stack record initialization
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0010CC18`](../nonmatching/func_0010CC18.cpp) | Both regions differ in two of 40 words: the constant load and saved argument move exchange positions. Remains unlinked. |
