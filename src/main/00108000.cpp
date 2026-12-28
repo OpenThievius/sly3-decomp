@@ -1216,3 +1216,82 @@ void* func_0010BDE0(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+typedef unsigned int Quad_00108E48 __attribute__((mode(TI)));
+extern Pair_Record_08000 D_0031E798;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00154F50(void*, s32, Quad_00108E48);
+extern void* func_0012AF00(void*, void*);
+void* func_00108E48(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_08000*)stack = D_0031E798;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_00154F50(context, *(s32*)(stack + 0x30), *(Quad_00108E48*)(stack + 0x10));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
+
+typedef unsigned int Quad_00108EF0 __attribute__((mode(TI)));
+extern Pair_Record_08000 D_0031E820;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00154C80(void*, s32, Quad_00108EF0);
+extern void* func_0012AF00(void*, void*);
+void* func_00108EF0(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_08000*)stack = D_0031E820;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_00154C80(context, *(s32*)(stack + 0x30), *(Quad_00108EF0*)(stack + 0x10));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
+
+extern Pair_Record_08000 D_0031E978;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_0013A678(void*, s32, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00109B28(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(Pair_Record_08000*)stack = D_0031E978;
+    func_0024B2B8(stack + 0x10, 2, arg, stack, stack + 0x20, stack + 0x24);
+    func_0012BC20(stack + 0x10);
+    func_0012BDD8(stack + 0x10, 0x22);
+    func_0013A678((u8*)context + 0x10D0, *(s32*)(stack + 0x20), *(s32*)(stack + 0x24));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+typedef unsigned int Quad_0010A3F8 __attribute__((mode(TI)));
+extern Pair_Record_08000 D_0031E990;
+extern void func_0024B2B8(void*, s32, void*, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void func_00281930(void*, s32, Quad_0010A3F8);
+extern void* func_0012AF00(void*, void*);
+void* func_0010A3F8(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x40];
+    *(Pair_Record_08000*)stack = D_0031E990;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    func_00281930(context, *(s32*)(stack + 0x30), *(Quad_0010A3F8*)(stack + 0x10));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
