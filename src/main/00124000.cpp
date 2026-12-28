@@ -695,3 +695,19 @@ Output_1258F8* func_001258F8(Output_1258F8* out, s32, Input_1258F8* input)
     out->remainder = remainder;
     return out;
 }
+
+extern void func_001C7FA8(void*, float);
+
+void* func_00125E00(void* self, s32, u8* value)
+{
+    u8 stack[0x20];
+    func_0012BDD8(stack, 0x22);
+    void* target = *(void**)(value + 4);
+    func_0012BAE8(stack + 0x10, value + 8);
+    float n = *(float*)(stack + 0x14);
+    func_0012BC20(stack + 0x10);
+    func_001C7FA8(target, D_0036BB98 + n);
+    func_0012AF00(self, stack);
+    func_0012BC20(stack);
+    return self;
+}
