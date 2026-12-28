@@ -991,3 +991,9 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0014D108`](../nonmatching/func_0014D108.cpp) | US and PAL differ in three of 31 words: the zero store moves past the argument moves. The remaining instructions agree. Remains unlinked. |
+
+## State buffer initialization
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00184968`](../nonmatching/func_00184968.cpp) | US and PAL differ in eight of 32 words around the sentinel stores and global address setup. The calls and values agree. Remains unlinked. |
