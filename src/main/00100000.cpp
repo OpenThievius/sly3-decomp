@@ -1149,3 +1149,39 @@ void* func_00101790(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x20);
     return self;
 }
+
+typedef long long Quad_00102FF8 __attribute__((vector_size(16)));
+extern long long func_00167838(void*, Quad_00102FF8);
+extern void* func_0012B470(void*, Quad_00102FF8);
+extern void func_0024B2B8(void*, s32, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00102FF8(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(s32*)(stack + 0x20) = 2;
+    func_0024B2B8(stack + 0x10, 1, arg, stack + 0x20, stack);
+    func_0012B470(stack + 0x10, (Quad_00102FF8)func_00167838(context, *(Quad_00102FF8*)stack));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
+
+typedef long long Quad_00103080 __attribute__((vector_size(16)));
+extern long long func_001678C8(void*, Quad_00103080);
+extern void* func_0012B470(void*, Quad_00103080);
+extern void func_0024B2B8(void*, s32, void*, void*, void*);
+extern void func_0012BC20(void*);
+extern void func_0012BDD8(void*, s32);
+extern void* func_0012AF00(void*, void*);
+void* func_00103080(void* self, void* context, s32, void* arg)
+{
+    u8 stack[0x30];
+    *(s32*)(stack + 0x20) = 2;
+    func_0024B2B8(stack + 0x10, 1, arg, stack + 0x20, stack);
+    func_0012B470(stack + 0x10, (Quad_00103080)func_001678C8(context, *(Quad_00103080*)stack));
+    func_0012AF00(self, stack + 0x10);
+    func_0012BC20(stack + 0x10);
+    return self;
+}
