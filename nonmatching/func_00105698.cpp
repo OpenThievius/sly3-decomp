@@ -14,8 +14,8 @@ void* func_00105698(void* self, void* context, s32, void* arg)
     u8 stack[0x30];
     *(Record_00105698*)stack = D_0031E800;
     func_0024B2B8(stack + 0x10, 4, arg, stack, stack + 0x20, stack + 0x24, stack + 0x28, stack + 0x2C);
-    
-    
+
+
     func_0012B768(stack + 0x10, func_002399F0(context, *(s32*)(stack + 0x20), *(s32*)(stack + 0x24), *(s32*)(stack + 0x28), *(s32*)(stack + 0x2C)));
     func_0012AF00(self, stack + 0x10);
     func_0012BC20(stack + 0x10);
