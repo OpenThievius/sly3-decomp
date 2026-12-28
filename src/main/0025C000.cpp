@@ -412,3 +412,24 @@ void func_0025EC70(u8* self)
     obj = func_001D27F0(20);
     *(void**)(data + 0x60) = func_002BF8A0(obj, 10, D_00349C80, D_0036B118);
 }
+
+extern void func_002BFCF8(void*, s32);
+struct Node_25DD38 { s32 first, second; Node_25DD38* next; };
+s32 func_0025DD38(u8* self, s32 first, s32 second)
+{
+    u32 stack[4];
+    if (!first) {
+        func_002BFCF8(stack, 2);
+        return 0;
+    }
+    Node_25DD38* node = *(Node_25DD38**)(self + 0x4964);
+    while (node) {
+        if (node->first == first && node->second == second) {
+            func_002BFCF8(stack, 2);
+            return 1;
+        }
+        node = node->next;
+    }
+    func_002BFCF8(stack, 2);
+    return 0;
+}
