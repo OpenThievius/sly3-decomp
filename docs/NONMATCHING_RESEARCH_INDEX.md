@@ -997,3 +997,12 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00184968`](../nonmatching/func_00184968.cpp) | US and PAL differ in eight of 32 words around the sentinel stores and global address setup. The calls and values agree. Remains unlinked. |
+
+## Draft #24 retained candidates
+
+These attempts remain unlinked and do not count toward progress.
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00102B08`](../nonmatching/func_00102B08.cpp) | US and PAL differ in two words: the temporary registers for the two output addresses are exchanged. Several source forms did not resolve scheduling. |
+| [`func_00102F50`](../nonmatching/func_00102F50.cpp) | Using a vector type reduced the US difference to 11 of 42 words. Argument setup and the scalar to vector conversion still differ. PAL also differs in 11 of 42 words. |
