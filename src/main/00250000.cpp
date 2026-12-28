@@ -363,3 +363,24 @@ void* func_00253400(void* self, u8* source)
     func_0024AEF8(self, result, 0x100f, state);
     return self;
 }
+
+extern void* func_001D2538(s32*);
+extern void func_001C0370(void*, void*);
+extern void func_001C12B0(void*);
+void func_00251A58(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x4C8) == value) return;
+    *(s32*)(self + 0x4C8) = value;
+    if (value) {
+        if (*(void**)(self + 0x4CC) == 0) {
+            s32 request[2];
+            request[0] = 0x420;
+            request[1] = 0x10;
+            void* p = func_001D2538(request);
+            *(void**)(self + 0x4CC) = p;
+            func_001C0370(p, self);
+        }
+    } else {
+        func_001C12B0(*(void**)(self + 0x4CC));
+    }
+}

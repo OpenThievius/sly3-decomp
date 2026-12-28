@@ -563,3 +563,20 @@ s32 func_001C4018(u8 *self)
     if (func_001F43C8(*(void **)self) <= 0) return 2;
     return *(s32 *)(self + 4) != 7;
 }
+
+extern u8 D_00317EB8[], D_00317EF8[];
+extern void func_001C70D8(void*, void*);
+extern void func_001C71B0(void*);
+extern void* func_0025E070(s32);
+extern void func_001C7130(void*, void*, s32, s32);
+extern void func_001C6F30(void*);
+void func_001C6EA8(u8* self)
+{
+    *(s32*)self = 0;
+    *(s32*)(self + 0x1C4) = 0;
+    func_001C70D8(self, D_00317EB8);
+    func_001C70D8(self, D_00317EF8);
+    func_001C71B0(self);
+    func_001C7130(self, func_0025E070(0x23), 0x1A8, 0x23);
+    func_001C6F30(self);
+}
