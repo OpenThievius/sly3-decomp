@@ -1010,3 +1010,4 @@ These attempts remain unlinked and do not count toward progress.
 | [`func_00101C78`](../nonmatching/func_00101C78.cpp) | Nested callback with floating point arguments: both regions differ in two of 48 words, with the same initial instruction swap. |
 | [`func_00105698`](../nonmatching/func_00105698.cpp) | Nested integer callback: both regions differ in two of 48 words, with the same initial instruction swap. |
 | [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | Allocation and copy agree; US and PAL differ in 13 of 40 words, chiefly saved registers and scheduling. Remains unlinked. |
+| [`func_00101DF0`](../nonmatching/func_00101DF0.cpp) | Nested callback is two of 53 words out in both regions: the object and result argument moves exchange positions. Remains unlinked. |
