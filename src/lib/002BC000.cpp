@@ -1366,3 +1366,34 @@ void* func_002BCCF0(u8* self, s32 mode)
         return &D_0036BEC0;
     return object + 0xC0;
 }
+
+extern Quad_2BD760 D_00321380[];
+void* func_002BCD78(u8* self, s32 mode)
+{
+    u8* object = (u8*)func_002BCAD8(self, mode);
+    if (mode == 1 && *(s32*)(object + 4) == -1) {
+        *(s32*)(object + 4) = 1;
+        ((Quad_2BD760*)(object + 0xC0))[0] = D_00321380[0];
+        ((Quad_2BD760*)(object + 0xC0))[1] = D_00321380[1];
+        ((Quad_2BD760*)(object + 0xC0))[2] = D_00321380[2];
+        ((Quad_2BD760*)(object + 0xC0))[3] = D_00321380[3];
+    }
+    if (*(s32*)(object + 4) != 1)
+        return &D_0036BEC0;
+    return object + 0xC0;
+}
+
+void* func_002BD7E8(u8* self, s32 mode)
+{
+    u8* object = (u8*)func_002BD548(self, mode);
+    if (mode == 1 && *(s32*)(object + 4) == -1) {
+        *(s32*)(object + 4) = 1;
+        ((Quad_2BD760*)(object + 0xC0))[0] = D_00321380[0];
+        ((Quad_2BD760*)(object + 0xC0))[1] = D_00321380[1];
+        ((Quad_2BD760*)(object + 0xC0))[2] = D_00321380[2];
+        ((Quad_2BD760*)(object + 0xC0))[3] = D_00321380[3];
+    }
+    if (*(s32*)(object + 4) != 1)
+        return &D_0036BEC0;
+    return object + 0xC0;
+}
