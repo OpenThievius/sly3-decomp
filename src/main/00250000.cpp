@@ -434,3 +434,25 @@ void func_002535F0(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
     func_00253540(self, list, a, b, c, d);
     func_00254C00(previous, (void*)self);
 }
+
+extern void func_0023CE08(void*);
+extern void func_0011B028(s32*, void*);
+extern void func_00256470(s32, void*);
+extern void func_00203030(void*);
+void func_002529F8(u8* self)
+{
+    func_0023CE08(self);
+    func_0011B028(&D_00479B5C, self);
+    s32 owner = *(s32*)(self + 0x3D8);
+    if (owner)
+        func_00256470(owner, self);
+    *(f32*)(self + 0x1158) = D_0036BB98;
+    if (*(u8**)(self + 0x17C8)) {
+        func_00203030(*(u8**)(self + 0x17C8));
+        u8* object = *(u8**)(self + 0x17C8);
+        u8* descriptor = *(u8**)(object + 0xC);
+        void (*callback)(void*) = *(void (**)(void*))(descriptor + 0x14);
+        callback(object + *(s16*)(descriptor + 0x10));
+        *(u8**)(self + 0x17C8) = 0;
+    }
+}
