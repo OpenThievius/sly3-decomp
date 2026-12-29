@@ -506,3 +506,30 @@ void func_00167DD8(u8* arg0, u8* arg1)
             func_001D2898(entry + 4, base + 0x10, 0x40);
     }
 }
+
+struct Entry_166C70
+{
+    u8 pad0[0xD4];
+    s32 key;
+    u8 pad1[0x100 - 0xD8];
+    s32 order;
+    f32 value;
+    u8 pad2[8];
+};
+s32 func_00166C70(Entry_166C70** left, Entry_166C70** right)
+{
+    Entry_166C70* a = *left;
+    Entry_166C70* b = *right;
+    s32 result = b->order - a->order;
+    if (result) goto done;
+    result = b->key - a->key;
+    if (result) goto done;
+    result = -1;
+    if (a->value < b->value) goto done;
+    if (b->value < a->value) goto positive;
+    return a - b;
+positive:
+    result = 1;
+done:
+    return result;
+}

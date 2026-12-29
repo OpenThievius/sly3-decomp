@@ -648,3 +648,20 @@ void func_001FF010(u8* self, s32 clear)
     }
     *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x14) + 0x82) = 0;
 }
+
+int func_001FE9B8(char* self)
+{
+    int mode = *(int*)(self + 0xD8);
+    if (mode == 2) goto indirect;
+    if (mode >= 3) goto high;
+    if (mode == 1) goto direct;
+    goto empty;
+high:
+    if (mode != 3) goto empty;
+direct:
+    return *(int*)(self + 0xE8);
+indirect:
+    return **(int**)(self + 0xE8);
+empty:
+    return 0;
+}
