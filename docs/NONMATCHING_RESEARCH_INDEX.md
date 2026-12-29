@@ -388,7 +388,7 @@ into `src/`.
 - `func_00205888` — Callback registers and float compare scheduling differ.
 - `func_00205A38` — No additional research note recorded.
 - `func_002151A0` — Near miss: scans count records of stride 0x2C, remembers the last record whose first word equals value, and returns its pointer. GCC strength-reduces the loop to a countdown and pointer stepping; retail keeps an incrementing index and multiplies by the stride on each pass.
-- `func_002210C0` — Unlinked attempt. Value selection and call scheduling differ.
+- `func_002210C0` — Resolved in src/main/00220000.cpp; select the bounded index before notifying the owner.
 - `func_002239B8` — No additional research note recorded.
 - `func_00226B78` — No additional research note recorded.
 - `func_0022D4E8` — No additional research note recorded.

@@ -3602,6 +3602,7 @@ func_00220BF0	func_00221050	match
 func_00220DE0	func_00221240	match
 func_00220E28	func_00221288	match
 func_00220E58	func_002212B8	match
+func_002210C0	func_00221520	match
 func_00221928	func_00221D88	match
 func_00221970	func_00221DD0	match
 func_002219C8	func_00221E28	match

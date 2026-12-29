@@ -525,3 +525,20 @@ void func_00220B70(u8* self,s32 index)
         func_00271828(self,buf);
     }
 }
+
+extern void func_0021EDC0(u8*);
+void func_002210C0(u8* self, s32 index)
+{
+    s32 count = *(s32*)(self + 0x58);
+    s32 limit = count - 1;
+    if (count) goto have;
+    count = -1;
+    goto apply;
+have:
+    if (index < 0) { count = 0; goto apply; }
+    limit = index > limit ? limit : index;
+    count = limit;
+apply:
+    *(s32*)(self + 0x128) = count;
+    func_0021EDC0(self);
+}
