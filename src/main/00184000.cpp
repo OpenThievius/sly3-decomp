@@ -579,3 +579,18 @@ void func_00186E28(void* output)
     void* text = func_00150630(table, key);
     func_00271730(output, text);
 }
+
+extern s32 D_004797C8;
+extern u8 D_00375290[];
+extern s32 func_00184968();
+extern void func_0018AC60();
+struct State_00184A08 { u8 pad[0x13950]; s32 value; };
+void func_00184A08()
+{
+    if (D_004797C8 & 1) {
+        func_00184968();
+        ((State_00184A08*)D_00375290)->value = 0;
+    } else if (D_004797C8 & 0x10) {
+        func_0018AC60();
+    }
+}

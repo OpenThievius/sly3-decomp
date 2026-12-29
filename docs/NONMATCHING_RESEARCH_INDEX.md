@@ -704,7 +704,6 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Branch layout and temporary register choices differ. Remains unlinked. |
-| [`func_00184A08`](../nonmatching/func_00184A08.cpp) | Global address construction and branch layout differ. Remains unlinked. |
 | [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Argument storage and callback setup are scheduled differently. Remains unlinked. |
 
 ## Registry cleanup follow-up
