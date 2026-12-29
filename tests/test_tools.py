@@ -317,6 +317,11 @@ class AbsoluteAliasTest(unittest.TestCase):
 
 
 class RunAlignmentTest(unittest.TestCase):
+    def test_extra_eabi_argument_registers_for_gnu_as(self):
+        lines = ["addiu $a4, $a5, 4", "daddu $a6, $a7, $a0", "addu $t0, $t3, $t8", "glabel func_00100000"]
+        self.assertEqual(c_layout.assembler_registers(lines),
+                         ["addiu $8, $9, 4", "daddu $10, $11, $a0", "addu $12, $15, $t8", "glabel func_00100000"])
+
     def test_a_run_needs_only_the_alignment_its_directives_ask_for(self):
         self.assertEqual(c_layout.run_alignment(["glabel a", "nop"]), 4)
         self.assertEqual(c_layout.run_alignment([".align 3", "glabel a", ".align 2", "nop"]), 8)
