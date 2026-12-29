@@ -4063,6 +4063,7 @@ func_00252408	func_00252A70	match
 func_00252440	func_00252AA8	match
 func_00252A78	func_002530E0	match	rodata
 func_00252AD0	func_00253138	match
+func_00252B60	func_002531C8	match
 func_00252D80	func_002533E8	match
 func_00252DE0	func_00253448	match
 func_002533C0	func_00253A28	match

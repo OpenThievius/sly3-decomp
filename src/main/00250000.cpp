@@ -17,7 +17,7 @@ extern void func_00253728(u8*,s32,s32,s32,u8*);
 extern void func_00253690(u8*,s32,s32,s32,u8*);
 extern void func_0024B330(void*, void*, s32, s32, void*, void*);
 extern void func_0012BC20(void*);
-extern void func_00252B60(void*, s32, void*);
+extern void* func_00252B60(void*, s32, void*);
 void* func_00252D80(void* self, void* list) ;
 void func_002537F0(u8* a, s32 p1, s32 p2, s32 p3);
 void func_00253830(u8* a, s32 p1, s32 p2, s32 p3);
@@ -393,5 +393,18 @@ Bits_00252AD0* func_00252AD0(Bits_00252AD0* out, s32 index)
         bits.bytes[index / 8] |= 1 << (index & 7);
     }
     *out = bits;
+    return out;
+}
+
+void* func_00252B60(void* out, s32 count, void* indices)
+{
+    Bits_00252AD0 bits = *(Bits_00252AD0*)D_00475440;
+    for (s32 i = 0; i < count; ++i) {
+        Bits_00252AD0 next;
+        func_00252AD0(&next, ((s32*)indices)[i]);
+        for (s32 j = 0; j < 16; ++j)
+            bits.bytes[j] |= next.bytes[j];
+    }
+    *(Bits_00252AD0*)out = bits;
     return out;
 }
