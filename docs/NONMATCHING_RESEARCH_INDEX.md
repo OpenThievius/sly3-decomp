@@ -997,7 +997,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00184968`](../nonmatching/func_00184968.cpp) | US and PAL differ in eight of 32 words around the sentinel stores and global address setup. The calls and values agree. Remains unlinked. |
+| [`func_00184968`](../nonmatching/func_00184968.cpp) | US and PAL differ in five of 32 words around the sentinel stores and global address setup. The field at +0x14A0 receives -1 before the call. Remains unlinked. |
 
 ## Draft #24 retained candidates
 
