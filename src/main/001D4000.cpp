@@ -530,3 +530,40 @@ void func_001D69D8(u8* self)
         }
     }
 }
+
+struct State_001D5320
+{
+    u8 pad[0x13950];
+    s32 active;
+};
+struct Output_001D5320
+{
+    s32 code;
+    s32 pad;
+    s32 kind;
+    u8* text;
+};
+extern State_001D5320 D_00375290;
+extern u8 D_00345AB0[];
+extern s32 func_001CFDF8(void*);
+#ifdef SLY3_PAL
+#define ACTIVE_CODE 0x55
+#define IDLE_CODE 0x54
+#else
+#define ACTIVE_CODE 0x57
+#define IDLE_CODE 0x56
+#endif
+void func_001D5320(Output_001D5320* out)
+{
+    if (D_00375290.active && !func_001CFDF8(&D_00375290)) {
+        out->code = ACTIVE_CODE;
+        out->kind = 2;
+        out->text = D_00345AB0;
+    } else {
+        out->code = IDLE_CODE;
+        out->kind = 2;
+        out->text = D_00345CA0;
+    }
+}
+#undef ACTIVE_CODE
+#undef IDLE_CODE
