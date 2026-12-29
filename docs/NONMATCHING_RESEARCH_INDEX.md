@@ -1430,3 +1430,12 @@ confirm the pairing despite the different function sizes.
   with GNU as `-O0`. The current window uses `-O1`, which differs in four
   of seven words in both regions. Switching the window to `-O0` changes
   five already linked US functions, so the candidate remains unlinked.
+
+## Variadic formatting wrapper
+
+- [`func_00295598`](../nonmatching/func_00295598.cpp) forwards a format
+  string and argument list to the formatting routine. With the window's
+  flags, the compiler additionally saves four floating argument registers.
+  The US check reports 9 of 22 differing words. Soft float removes those
+  saves but changes the stack frame, leaving 8 of 18 words different.
+  The wrapper remains unlinked.
