@@ -700,3 +700,35 @@ void func_001F7240(u8* self)
         }
     }
 }
+
+extern u8 D_0036E740[];
+extern void func_001A91B8(u8*, void*);
+extern void func_001A9198(void*, s32);
+extern void func_001F4E48(void*);
+extern void func_001F4E20(void*);
+void func_001F4548(u8* self, s32 state)
+{
+    s32 previous = *(s32*)(self + 0x130);
+    if (state == previous) return;
+    if (previous != -1) {
+        func_001A91B8(D_0036E740 + previous * 0x11C0, self);
+        func_001F4E48(*(void**)(self + 0x140));
+        u8* owner = *(u8**)(self + 0x168);
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1B4))(owner + *(s16*)(table + 0x1B0));
+        }
+    }
+    *(s32*)(self + 0x130) = state;
+    if (state != -1) {
+        func_001A9198(D_0036E740 + state * 0x11C0, (s32)self);
+        func_001F4E20(*(void**)(self + 0x140));
+        u8* owner = *(u8**)(self + 0x168);
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1C4))(owner + *(s16*)(table + 0x1C0));
+        }
+    }
+}
