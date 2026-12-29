@@ -172,7 +172,6 @@ into `src/`.
 | [`func_0023B7E8`](../nonmatching/func_0023B7E8.cpp) | two loads use a different temporary register. |
 | [`func_0023CBE0`](../nonmatching/func_0023CBE0.cpp) | the first state pointer uses a different temporary register. |
 | [`func_0023CFC8`](../nonmatching/func_0023CFC8.cpp) | Exact in US and PAL with GNU assembler -O0. The source window also contains 23C468, which requires different floating-point scheduling. Keep this unlinked until one flag set works for the whole window. |
-| [`func_00245100`](../nonmatching/func_00245100.cpp) | Both regions match with GNU as `-O0`. Five linked functions differ with that setting in the source window. Remains unlinked. |
 | [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
 | [`func_00259638`](../nonmatching/func_00259638.cpp) | the final division differs by a load delay instruction. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
@@ -268,7 +267,6 @@ into `src/`.
 - `func_00241590` — Unlinked attempt. Constant construction differs.
 - `func_002415F0` — Unlinked attempt. Constant construction differs.
 - `func_002449C8` — Unlinked attempt. Vector return matches in the call path, zero stores differ.
-- `func_00245100` — GNU as `-O0` matches both regions, but changes five linked functions in the source window.
 - `func_002539E0` — Unlinked attempt. Loop branch delay scheduling differs.
 - `func_0025BD20` — No additional research note recorded.
 - `func_0025E870` — GCC advances the array pointer instead of scaling the index.

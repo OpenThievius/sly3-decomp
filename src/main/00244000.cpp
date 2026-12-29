@@ -488,3 +488,14 @@ void func_00244E78(u8* self, s32 value)
         func_00245320(self, 0x20, 0x20);
     }
 }
+
+void func_00245100(u8* state, f32 a, f32 b)
+{
+    if (b <= a) {
+        b = a + 1.0f;
+        *(f32*)(state + 0x34) = b;
+    } else {
+        *(f32*)(state + 0x34) = b;
+    }
+    *(f32*)(state + 0x30) = a;
+}
