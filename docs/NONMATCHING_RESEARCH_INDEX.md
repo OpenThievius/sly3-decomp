@@ -257,7 +257,7 @@ into `src/`.
 - `func_001BADC0` — Near miss: both natural forms move the nop after c.lt.s; retail schedules it between mtc1 and c.lt.s. Do not add a synthetic scheduling barrier.
 - `func_001C2018` — No additional research note recorded.
 - `func_001C7ED8` — Near miss after two passes. Both forms use the correct returned object and field values, but SN GCC assigns the node pointer and copied field to the opposite registers from retail and schedules the stores differently.
-- `func_001C92F8` — Unlinked attempt. Constant construction differs.
+- [`func_001C92F8`](../nonmatching/func_001C92F8.cpp) — Updates bit 54 of the 64-bit field at +0x28. Both regions differ in 12 of 14 compared words because the compiler constructs the mask differently.
 - `func_001CBAA0` — Unlinked attempt. Loop branch delay differs.
 - `func_001CDD30` — List append loop differs in branch and head-load scheduling after three forms.
 - `func_001D8FD8` — No additional research note recorded.
@@ -464,7 +464,7 @@ into `src/`.
 - `func_0018CB10` — No additional research note recorded.
 - `func_0018CCC0` — No additional research note recorded.
 - `func_0019DDF8` — Unlinked attempt. Floating point scheduling differs.
-- `func_001C8F20` — Near miss: the pointer-chain membership loop matches retail's operations, but GCC removes three retail nops, shortening the function and changing branch offsets. Artificial barriers are prohibited by the matching rules.
+- [`func_001C8F20`](../nonmatching/func_001C8F20.cpp) — Near miss: the pointer-chain membership loop matches retail's operations, but GCC removes three retail nops, shortening the function and changing branch offsets. Artificial barriers are prohibited by the matching rules.
 - `func_0022B238` — Resolved in src/main/00228000.cpp; the manager is loaded through the global pointer before its field.
 - `func_00235D08` — No additional research note recorded.
 - `func_00242390` — Unlinked attempt. Load register and floating point scheduling differ.
