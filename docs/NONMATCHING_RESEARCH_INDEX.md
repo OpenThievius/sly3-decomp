@@ -477,7 +477,6 @@ into `src/`.
 
 - func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
 
-- `func_0019E868` — State transition callback loop. GNU as -O1 makes both regional checks exact, but changes other linked code in the same window and the full US build differs. With the window's -O0 setting an extra nop shifts the loop. Retain the existing flags.
 
 - `func_001757D0` — Initializes a record and links it into a list. Both regional checks differ in seven epilogue words: the compiler schedules the global address and saved link with different registers. The initialization and allocation match.
 
@@ -947,7 +946,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001E8438`](../nonmatching/func_001E8438.cpp) | Exact with GNU assembler O1, but that file-wide setting breaks func_001EB750; the required O0 adds delay nops. |
 
 | [`func_001A4318`](../nonmatching/func_001A4318.cpp) | State threshold update is exact in US with GNU assembler `-O0`; the default assembler omits the nop after `mtc1`. Switching the whole source file to GNU breaks existing `func_001A7890`, so this remains unlinked. |
 
@@ -1478,3 +1476,9 @@ confirm the pairing despite the different function sizes.
 - `func_0023CFC8` is linked in `src/main/0023C000.cpp`. GNU as O0
   preserves the literal before an independent store and all 47
   existing functions remain exact in both regions.
+
+- `func_0019E868` is linked in `src/main/0019C000.cpp` with GNU as
+  O1. The window now uses O1 and both regional checks are exact.
+
+- `func_001E8438` is linked in `src/main/001E8000.cpp`. The current
+  GNU as O1 window preserves its exact US and PAL output.

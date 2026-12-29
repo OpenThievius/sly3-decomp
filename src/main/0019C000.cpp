@@ -288,3 +288,15 @@ void func_0019F588(char* self, s32 a, s32 b, s32 c, f32 d)
         *(s32*)(entry + 0x1C) = 30;
     }
 }
+
+extern f32 D_0036BB98;
+void func_0019E8F0(s32, u8*, s32);
+void func_0019E868(s32 owner, u8* self)
+{
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x24);
+        if (state == 1 && D_0036BB98 - *(f32*)(self + 0x28) > 0.15f)
+            func_0019E8F0(owner, self, 0);
+    } while (*(s32*)(self + 0x24) != state);
+}
