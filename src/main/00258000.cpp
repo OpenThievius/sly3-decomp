@@ -438,3 +438,18 @@ void func_00258958(u8* self)
             func_00258A10(self, D_0036B118);
     }
 }
+
+extern u8* func_00150690(s32, void*, s32, s32);
+
+void func_0025B130(u8* self)
+{
+    *(u8**)(self + 0x45E4) = func_00150690(0x8A, 0, 0xB, -1);
+    *(f32*)(*(u8**)(self + 0x45E4) + 0x50) = 0.1f;
+    *(f32*)(*(u8**)(self + 0x45E4) + 0x54) = 0.25f;
+    *(u32*)(*(u8**)(self + 0x45E4) + 0x44) = 0x80000000;
+    *(s32*)(*(u8**)(self + 0x45E4) + 0x5C) = 1;
+    u8* entry = *(u8**)(self + 0x45E4);
+    u8* table = *(u8**)(entry + 0xC);
+    typedef void (*Call)(u8*);
+    (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
+}
