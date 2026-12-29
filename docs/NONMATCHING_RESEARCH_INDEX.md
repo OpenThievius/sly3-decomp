@@ -1139,3 +1139,21 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0023FD38`](../nonmatching/func_0023FD38.cpp) | Updates one bit of a 64-bit state and calls the notification routine. GCC constructs the mask differently and schedules the loads and address setup differently. Remains unlinked. |
+
+## Candidate 0021A4E8
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0021A4E8`](../nonmatching/func_0021A4E8.cpp) | The two preliminary calls and indexed search agree. GCC retains an extra register and emits a different loop and return layout. Remains unlinked. |
+
+## Candidate 002796A0
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002796A0`](../nonmatching/func_002796A0.cpp) | The flag and pointer checks and comparison call agree. GCC uses a different flag extraction and branch layout. Remains unlinked. |
+
+## Candidate 001EF880
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001EF880`](../nonmatching/func_001EF880.cpp) | The field selection and state calls agree, but GCC schedules the first load and branches differently. Remains unlinked. |
