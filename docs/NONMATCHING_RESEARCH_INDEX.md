@@ -1058,8 +1058,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001C3C20`](../nonmatching/func_001C3C20.cpp) | US and PAL differ in four of 44 words: the pointer and flag load use different registers before the conditional branch. Remains unlinked. |
-| [`func_001C3B30`](../nonmatching/func_001C3B30.cpp) | The paired dispatch has the same four word register difference in US and PAL. Remains unlinked. |
 
 ## State dispatch selection
 

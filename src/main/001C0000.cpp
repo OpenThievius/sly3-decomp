@@ -464,3 +464,37 @@ void func_001C01A8(void* self, s32 value)
     for (s32 i = 0; i < count; ++i)
         func_002514D8(entries[i], value);
 }
+
+extern void func_001854C8(void*, s32, void*);
+extern u8 D_0036C700[];
+extern void func_001B7268(u8*, s32, s32, s32, f32);
+
+void func_001C3B30(u8* self)
+{
+    if (func_001F43C8(*(s32*)self) > 0) {
+        func_001854C8(D_0036C700, 0xB, *(void**)self);
+        s32 has = func_0013B500(*(u8**)(*(u8**)(self + 0x14) + 0x14), 0x2F);
+        if (has && (*(u64*)(*(u8**)(*(u8**)(self + 0x14) + 0x14) + 0x128) & 2ULL)) {
+            func_001C2FE8((s32*)self);
+        } else {
+            func_001B7268(*(u8**)self + 0x320, 0xB, 0, 0, 1.0f);
+        }
+    } else {
+        func_001C21F0(self, 9);
+    }
+}
+
+void func_001C3C20(u8* self)
+{
+    if (func_001F43C8(*(s32*)self) > 0) {
+        func_001854C8(D_0036C700, 0xB, *(void**)self);
+        s32 has = func_0013B500(*(u8**)(*(u8**)(self + 0x14) + 0x14), 0x2F);
+        if (has && (*(u64*)(*(u8**)(*(u8**)(self + 0x14) + 0x14) + 0x128) & 2ULL)) {
+            func_001C2FE8((s32*)self);
+        } else {
+            func_001B7268(*(u8**)self + 0x320, 0xB, 0, 0, 1.0f);
+        }
+    } else {
+        func_001C21F0(self, 9);
+    }
+}
