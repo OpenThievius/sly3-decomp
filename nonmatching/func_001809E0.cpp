@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: the clamp uses a different branch and register schedule.
+// Near miss: an unused integer parameter improves register allocation.
+// The incoming value is not read by retail; the signature remains tentative.
 #include "common.h"
 
-void func_001809E0(void* self)
+void func_001809E0(void* self, s32 unused)
 {
     char* p = (char*)self;
     s32 index = *(s32*)(p + 0x18) - 1;

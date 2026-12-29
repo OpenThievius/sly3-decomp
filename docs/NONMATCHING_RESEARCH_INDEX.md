@@ -171,7 +171,7 @@ into `src/`.
 | [`func_00127510`](../nonmatching/func_00127510.cpp) | the mask traversal has an extra scheduled nop in the loop. |
 | [`func_00127560`](../nonmatching/func_00127560.cpp) | the mask traversal has an extra scheduled nop in the loop. |
 | [`func_00180980`](../nonmatching/func_00180980.cpp) | clamp branches and the second saved float are scheduled differently. |
-| [`func_001809E0`](../nonmatching/func_001809E0.cpp) | the clamp uses a different branch and register schedule. |
+| [`func_001809E0`](../nonmatching/func_001809E0.cpp) | An unused integer parameter reduces the difference to 6 of 17 words in US and PAL. The branch layout and clamp register still differ. The parameter is tentative. |
 | [`func_001BADC0`](../nonmatching/func_001BADC0.cpp) | Exact individually in US and PAL with GNU assembler -O0. The source window also contains 1BBC00, which requires different delay scheduling. Keep this unlinked until the whole window matches with one flag set. |
 | [`func_001D0410`](../nonmatching/func_001D0410.cpp) | The formatting call arguments are scheduled differently. |
 | [`func_001D0478`](../nonmatching/func_001D0478.cpp) | The formatting call arguments are scheduled differently. |
@@ -248,7 +248,7 @@ into `src/`.
 - `func_00166C70` — Now linked and exact in US and PAL. The historical attempt remains in `nonmatching/func_00166C70.cpp`; shared return paths and a direct pointer-difference return match the retail scheduling.
 - `func_00169808` — Near miss after three forms. A null-safe wrapper checks func_0013B500(self, 0x33), then dispatches through the object at self+0x0C using signed offset +0x3C0 and method +0x3C4, returning a normalized bool. The best form has the retail frame and calls, but GCC branches-likely when testing the helper result, keeps the dispatch pointer in v1 instead of v0, and normalizes the callback result with sltu rather than retail's branch. See the handoff in the local recovery archive.
 - `func_00180980` — Clamps the history slot to [0,3], stores the current value in two adjacent fields, increments count, and scales two floats. Three forms reproduce most code, but clamp branch/register layout and final f0/f1 allocation still differ.
-- `func_001809E0` — Decrements count, clamps the history slot to [0,3], then restores two floats from that slot. Three forms reproduce the indexing and first float store; retail stores count before the bounds branch, keeps the clamp constant in a2, and reloads the second field into f0 instead of retaining it in f1.
+- `func_001809E0` — Decrements count, clamps the history slot to [0,3], then restores two floats from that slot. The current form reloads the second field into f0 as in retail. An unused integer parameter improves the comparison from 8 to 6 differing words in both regions, though the bounds branch and clamp register differ.
 - `func_001818C8` — No additional research note recorded.
 - `func_00181A90` — No additional research note recorded.
 - `func_00182FB8` — Returns zero when global state bits 0..1 or the active flag are set; otherwise returns the inverse of hardware register bit 13. Two forms match the conditions and hardware access, but GCC keeps the D_0036DBEC and D_0036C690 address bases in different registers than retail.
