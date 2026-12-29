@@ -125,6 +125,11 @@ def gnu_assembly(text, preserve_delays=False):
     if preserve_delays:
         text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
                       r"\1\tnop", text)
+        # Preserve a load delay explicitly scheduled before a division.
+        text = re.sub(
+            r"(?m)^([ \t]*l\.s[ \t]+(\$f[0-9]+),[^\n]+\n)[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*div\.s[ \t]+[^\n]*\2(?:,|\n))",
+            r"\1\tnop\n", text)
         # A compiler-scheduled branch consumes the transfer immediately.
         # Keep GNU as from inserting a second delay before that branch.
         text = re.sub(

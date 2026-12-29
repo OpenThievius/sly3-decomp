@@ -92,6 +92,12 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\t.set noreorder\n" + source.replace("\t#nop\n", ""))
         self.assertEqual(compiler.gnu_assembly(source), source)
 
+    def test_gnu_load_delay_before_division(self):
+        source = "\tl.s\t$f0,4($5)\n\t#nop\n\tdiv.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source.replace("#nop", "nop"))
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")

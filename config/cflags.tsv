@@ -8,7 +8,7 @@ src/main/00100000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001A4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001FC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0020C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
-src/main/00258000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00258000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0015C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00264000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00274000.cpp	-Os -G0 -fno-exceptions -fno-rtti -malign-functions=2
