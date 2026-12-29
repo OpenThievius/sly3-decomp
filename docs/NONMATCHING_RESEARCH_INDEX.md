@@ -1013,7 +1013,6 @@ These attempts remain unlinked and do not count toward progress.
 | --- | --- |
 | [`func_00102B08`](../nonmatching/func_00102B08.cpp) | US and PAL differ in two words: the temporary registers for the two output addresses are exchanged. Several source forms did not resolve scheduling. |
 | [`func_00102F50`](../nonmatching/func_00102F50.cpp) | Using a vector type reduced the US difference to 11 of 42 words. Argument setup and the scalar to vector conversion still differ. PAL also differs in 11 of 42 words. |
-| [`func_001011C8`](../nonmatching/func_001011C8.cpp) | Four value callback: US and PAL differ in two of 50 words; the argument move and global address load exchange positions. |
 | [`func_00101C78`](../nonmatching/func_00101C78.cpp) | Nested callback with floating point arguments: both regions differ in two of 48 words, with the same initial instruction swap. |
 | [`func_00105698`](../nonmatching/func_00105698.cpp) | Nested integer callback: both regions differ in two of 48 words, with the same initial instruction swap. |
 | [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | Allocation and copy agree; US and PAL differ in 13 of 40 words, chiefly saved registers and scheduling. Remains unlinked. |
