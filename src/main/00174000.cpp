@@ -16,7 +16,7 @@ void func_00175678(s32, s32);
 void func_00176210(s32, s32);
 void func_00177098(s32, s32);
 s32 func_001C7340();
-s32 func_001C9118(s32, s32);
+void func_001C9118(void*, s32);
 s32 func_0011AF60(s32 *, s32);
 s32 func_001C78A0();
 extern s32 D_00479B98;
@@ -122,7 +122,7 @@ void func_001771D0(void) {
 
 void func_001771F0(s32 arg0) {
     func_001C7340();
-    func_001C9118(arg0, 1);
+    func_001C9118((void*)arg0, 1);
 }
 
 void func_00177220(s32 arg0) {
@@ -681,5 +681,27 @@ void func_00174708(PacketState* self, s32 low, u32 high)
         self->cursor += 0x10;
         *(u64*)self->start = 0x10000000;
         *(u64*)((u8*)self->start + 8) = 0;
+    }
+}
+
+extern s32 func_0028FD70(u8*);
+extern void func_0011AF38(void*, s32);
+
+void func_00177520(u8* self)
+{
+    (void)func_0028FD70(self);
+    *(s32*)(self + 0xE0) = 1;
+    *(s32*)(self + 0xE4) = -1;
+    *(s32*)(self + 0xF8) = -1;
+    *(f32*)(self + 0xEC) = 10.0f;
+    *(f32*)(self + 0xE8) = 10.0f;
+    *(f32*)(self + 0x124) = -1.0f;
+    func_0011AF38(self + 0xFC, 0x108);
+    func_001C9118(self, 0);
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 2;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 2;
     }
 }

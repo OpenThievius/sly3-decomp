@@ -74,7 +74,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_0025E510`](../nonmatching/func_0025E510.cpp) | The nine-entry lookup loop and early returns match. Seven words differ in the quotient and clamp scheduling; five further natural clamp forms did not improve the best result. The candidate remains unlinked. |
 | [`func_0013CC90`](../nonmatching/func_0013CC90.cpp) | Clears a state flag and dispatches through the object's callback table. The body matches; three entry instructions are scheduled differently. Five natural loop forms did not resolve the entry scheduling. |
 
-| [func_00177520](../nonmatching/func_00177520.cpp) | Initializes state fields and updates the tagged flags. With the source window flags, both regions differ in three of 37 words due to independent store scheduling. Remains unlinked. |
 
 | [func_0022F450](../nonmatching/func_0022F450.cpp) | State allocation and flag updates match except for five words in the second tagged flag update, which uses a different temporary register. Both regions remain unlinked. |
 
@@ -494,7 +493,6 @@ into `src/`.
 
 - `func_0028A7D0` — Now linked and exact in both regions. Recomputing the record address from the index matches retail. The historical attempt remains in `nonmatching/`.
 
-- func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
 
 - func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
 
@@ -1480,3 +1478,6 @@ confirm the pairing despite the different function sizes.
   global state and calls the setup helper. US and PAL differ in seven of
   25 words. The saved register width, stack slots and conditional return
   differ. The candidate remains unlinked.
+
+- `func_00177520` is linked in `src/main/00174000.cpp` after ordering
+  the float initialization stores. Both regional checks are exact.
