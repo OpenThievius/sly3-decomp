@@ -193,16 +193,16 @@ into `src/`.
 | [`func_00299C68`](../nonmatching/func_00299C68.cpp) | two argument moves precede the stack adjustment in retail. |
 | [`func_00299EB8`](../nonmatching/func_00299EB8.cpp) | the loop increment occupies the branch delay slot in this build. |
 | [`func_0029C9B0`](../nonmatching/func_0029C9B0.cpp) | the saved register uses a different stack layout. |
-| [`func_0029CF10`](../nonmatching/func_0029CF10.cpp) | the float store and argument move exchange delay-slot positions. |
+| [`func_0029CF10`](../nonmatching/func_0029CF10.cpp) | US and PAL each differ in 2 of 16 words. Retail stores the float before the call and moves the stack pointer in the delay slot. C puts the store in the delay slot. Copying the input to a separate local increased the difference. |
 | [`func_0029CF88`](../nonmatching/func_0029CF88.cpp) | stack saves use different widths and offsets. |
 | [`func_0029CFC0`](../nonmatching/func_0029CFC0.cpp) | the saved register uses a quadword and the stack slots differ. |
 | [`func_0029D090`](../nonmatching/func_0029D090.cpp) | the stack layout and saved register widths differ. |
 | [`func_0029E2C0`](../nonmatching/func_0029E2C0.cpp) | initial branch and loop placement differ. |
-| [`func_0029FA00`](../nonmatching/func_0029FA00.cpp) | the pointer increment occupies the branch delay slot here. |
-| [`func_002A3408`](../nonmatching/func_002A3408.cpp) | the entry moves and stack adjustment are scheduled differently. |
+| [`func_0029FA00`](../nonmatching/func_0029FA00.cpp) | US and PAL each differ in 2 of 13 words. C places the pointer increment in the branch delay slot; retail places it before the two load-delay nops. |
+| [`func_002A3408`](../nonmatching/func_002A3408.cpp) | US and PAL each differ in 4 of 58 words with the destination flags. The stack adjustment and argument move occur after the mask load in C. Combining the magnitude assignment increased the difference to 10 words. |
 | [`func_002A34F0`](../nonmatching/func_002A34F0.cpp) | an extra move shifts the floating-point bit operations. |
-| [`func_002A35F8`](../nonmatching/func_002A35F8.cpp) | prologue instruction order differs. |
-| [`func_002A36E8`](../nonmatching/func_002A36E8.cpp) | prologue scheduling and sign argument setup differ. |
+| [`func_002A35F8`](../nonmatching/func_002A35F8.cpp) | US and PAL each differ in 4 of 60 words. Retail adjusts the stack and moves the argument before loading the mask; C loads the mask first. |
+| [`func_002A36E8`](../nonmatching/func_002A36E8.cpp) | US and PAL each differ in 6 of 34 words with the destination flags. The entry scheduling and sign argument setup remain unresolved. |
 | [`func_002A7808`](../nonmatching/func_002A7808.cpp) | prologue and branch layout differ. |
 | [`func_002A82B0`](../nonmatching/func_002A82B0.cpp) | prologue allocation and branch offsets differ. |
 | [`func_002A8650`](../nonmatching/func_002A8650.cpp) | packed word operations are scheduled differently. |
