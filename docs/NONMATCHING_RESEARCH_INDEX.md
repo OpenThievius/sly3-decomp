@@ -1079,3 +1079,15 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0024BC70`](../nonmatching/func_0024BC70.cpp) | US and PAL differ in 7 of 19 words by position: the second constant loads before the multiply, and the final two float stores are exchanged. Remains unlinked. |
+
+## Buffer resize setup
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00213E90`](../nonmatching/func_00213E90.cpp) | US and PAL differ in 14 of 29 words by position. The buffer setup uses different registers and the size store is not in the call delay slot. Remains unlinked. |
+
+## Endpoint comparison
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001EBCD0`](../nonmatching/func_001EBCD0.cpp) | US and PAL differ in 11 of 27 words by position. The status uses a different register and the initial branch delay slot differs. Remains unlinked. |
