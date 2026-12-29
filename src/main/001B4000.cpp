@@ -91,3 +91,26 @@ s32 func_001B71D8(char *self)
 extern void* func_0017E1B8(void*, s32, s32, u8*);
 
 void func_001B7000(u8* a) { *(s32*)(a+0x4F44) = (s32)func_0017E1B8(a, 0x405, 0x6F8, 0); }
+
+extern u8 D_00345710[];
+extern u8* func_002746B0(u8*,s32);
+void func_001B5890(u8* self)
+{
+    u8* p = *(u8**)(self + 0x68);
+    *(s32*)(p + 0x12C) = 5;
+    *(u8**)(p + 0x110) = D_00345710;
+    *(s32*)(p + 0x124) = 3;
+    *(s32*)(p + 0x10C) = 1;
+    *(s32*)(p + 0xFC) = 0;
+    *(s32*)(p + 0xF8) = 0;
+    *(s32*)(p + 0x104) = 0;
+    *(s32*)(p + 0x108) = 0;
+    *(s32*)(p + 0x11C) = 0;
+    *(s32*)(p + 0x120) = 0;
+    *(s32*)(p + 0x128) = 0;
+    u8* result = func_002746B0(p, 1);
+    *(s32*)(result + 0x18) = 1;
+    *(s32*)result = 1;
+    *(s32*)(result + 0x24) = 0;
+    *(s32*)(result + 0xC) = 0;
+}
