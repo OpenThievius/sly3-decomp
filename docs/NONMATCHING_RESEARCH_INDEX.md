@@ -1295,3 +1295,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_0023A380`](../nonmatching/func_0023A380.cpp) | Filtering is close; the output cursor and flag loads use different registers. Remains unlinked. |
+
+## Candidate 00137EA0
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_00137EA0`](../nonmatching/func_00137EA0.cpp) | Keyframe lookup is 192 bytes versus retail's 188; loop and branch scheduling differ. Remains unlinked. |
