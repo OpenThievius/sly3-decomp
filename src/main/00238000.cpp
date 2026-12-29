@@ -13,7 +13,7 @@ void func_002383A0(s32, s32);
 void func_00238AE8(void*);
 void func_00238B48(s32, s32);
 void func_00238E70(s32, s32);
-s32 func_00239A78();
+s32 func_00239A78(u8*, s32);
 s32 func_0011B0C0(s32 *, s32);
 extern s32 D_00479A08;
 void func_0023ACB0(s32, s32);
@@ -114,8 +114,8 @@ void func_00238FA8(void) {
     func_00238E70(1, 0xFFFF);
 }
 
-void func_00239AB8(void) {
-    func_00239A78();
+s32 func_00239AB8(u8* self, s32 key) {
+    return func_00239A78(self, key);
 }
 
 s32 func_00239BB0(void* p)
@@ -946,4 +946,42 @@ s32 func_0023AA48(char* self, s32 a1, s32 a2)
     DispatchTable_23AA48* next = *(DispatchTable_23AA48**)(self + 0xc);
     char* object = self + next->offset1;
     return next->call1(object, 8, 0, 2, frame.pair, 0);
+}
+
+typedef void (*Call_0023A070)(void*);
+struct Guard_0023A070 {
+    u8* self;
+    ~Guard_0023A070() {
+        u8* table = *(u8**)(self + 0xC);
+        (*(Call_0023A070*)(table + 0x14))(self + *(s16*)(table + 0x10));
+    }
+};
+extern void func_00137B00(void*);
+extern void func_0023A428(u8*, s32);
+void func_0023A070(u8* self, s32 key)
+{
+    if (func_00239CC0((s32)self)) return;
+    Guard_0023A070 guard;
+    guard.self = self;
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call_0023A070*)(table + 0xC))(self + *(s16*)(table + 8));
+    s32 next = func_00239AB8(*(u8**)(self + 0x24), key);
+    if (*(s32*)(self + 0x34) == next) {
+        s32 previous = *(s32*)(self + 0x3C);
+        if (previous == next) return;
+        if (previous == -1) return;
+    }
+    {
+        void* active = *(void**)(self + 0x30);
+        if (active) {
+            *(void**)(self + 0x30) = 0;
+            func_00137B00(active);
+        }
+        s32 old = *(s32*)(self + 0x34);
+        *(s32*)(self + 0x3C) = next;
+        *(s32*)(self + 0x34) = next;
+        *(s32*)(self + 0x38) = -1;
+        func_0023AA48((char*)self, old, next);
+        func_0023A428(self, 0);
+    }
 }

@@ -887,7 +887,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0023A070`](../nonmatching/func_0023A070.cpp) | State transition logic agrees; branch and register scheduling differ. |
+| `func_0023A070` | Resolved in src/main/00238000.cpp. The transition stores the sentinel before dispatch. |
 | [`func_0011AE28`](../nonmatching/func_0011AE28.cpp) | List removal and iterator updates agree; loop and branch scheduling differ. |
 | [`func_0014BFB0`](../nonmatching/func_0014BFB0.cpp) | Initialization agrees; constant registers and store scheduling differ. |
 
