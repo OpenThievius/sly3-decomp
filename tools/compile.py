@@ -119,7 +119,7 @@ def gnu_assembly(text, preserve_delays=False):
         return "\t.set push\n\t.set noreorder\n" + literal + "\n" + follower + "\n\t.set pop"
 
     text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+(\$f[0-9]+),[^\n]+)\n"
-                  r"([ \t]*(?:lui|s\.s)[ \t]+[^\n]+)", literal_follower, text)
+                  r"([ \t]*(?:lui|s\.s|sw)[ \t]+[^\n]+)", literal_follower, text)
     # cc1plus marks a required floating-point delay with #nop. GNU as
     # treats that spelling as a comment, so retain it after a literal.
     if preserve_delays:

@@ -79,6 +79,12 @@ class AssemblerOptionsTest(unittest.TestCase):
         dependent = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f0,944($16)\n"
         self.assertEqual(compiler.gnu_assembly(dependent), dependent)
 
+    def test_gnu_literal_before_integer_store(self):
+        source = "\tli.s\t$f0,-1.750000e3\n\tsw\t$0,128($2)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
     def test_gnu_literal_preserves_compiler_delay(self):
         source = "\tli.s\t$f0,1.000000e-9\n\t#nop\n\tmul.s\t$f0,$f1,$f0\n"
         self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
