@@ -191,8 +191,8 @@ into `src/`.
 | [`func_00298518`](../nonmatching/func_00298518.cpp) | loop scheduling moves the destination increment into the branch delay slot. |
 | [`func_002985A0`](../nonmatching/func_002985A0.cpp) | the destination increment and loop branch still differ in scheduling. |
 | [`func_00299298`](../nonmatching/func_00299298.cpp) | register allocation and the final store differ. |
-| [`func_00299C28`](../nonmatching/func_00299C28.cpp) | two argument moves precede the stack adjustment in retail. |
-| [`func_00299C68`](../nonmatching/func_00299C68.cpp) | two argument moves precede the stack adjustment in retail. |
+| [`func_00299C28`](../nonmatching/func_00299C28.cpp) | US and PAL differ in three prologue words. Two argument moves precede the stack adjustment in retail. |
+| [`func_00299C68`](../nonmatching/func_00299C68.cpp) | US and PAL differ in three prologue words. Two argument moves precede the stack adjustment in retail. |
 | [`func_00299EB8`](../nonmatching/func_00299EB8.cpp) | the loop increment occupies the branch delay slot in this build. |
 | [`func_0029C9B0`](../nonmatching/func_0029C9B0.cpp) | the saved register uses a different stack layout. |
 | [`func_0029CF10`](../nonmatching/func_0029CF10.cpp) | US and PAL each differ in 2 of 16 words. Retail stores the float before the call and moves the stack pointer in the delay slot. C puts the store in the delay slot. Copying the input to a separate local increased the difference. |
