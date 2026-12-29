@@ -227,3 +227,26 @@ void func_0019F238(u8* self) {
         func_0023E940(self, values[1], *(f32*)(entry + 0x20));
     }
 }
+
+extern void func_0019B668(void*);
+extern void func_0011AF50(void*);
+extern void func_0011AF60(void*, void*);
+extern void func_0011AF40(void*);
+extern void func_0019E4F8(void*, void*);
+void func_0019E438(u8* self)
+{
+    func_0019B668(self);
+    u8* node = *(u8**)(self + 0x2B8);
+    while (node) {
+        u8* next = *(u8**)(node + 0x60);
+        func_0011AF50(node + 0x60);
+        func_0011AF60(*(u8**)(node + 0x20) + 0x10, node);
+        node = next;
+    }
+    func_0011AF40(self + 0x2B8);
+    for (s32 i = 0; i < *(s32*)(self + 0x1F4); ++i) {
+        u8* entry = self + 0x1F8 + i * 0x30;
+        *(s32*)(entry + 0xC) = *(s32*)(entry + 4);
+        func_0019E4F8(self, entry);
+    }
+}
