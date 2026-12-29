@@ -424,3 +424,17 @@ void func_0025B0A8(u8* self)
         func_001C9198(best, 0xFF);
     }
 }
+
+extern u8 D_00349920[], D_00349918[], D_0036B118[];
+extern void func_00147E08(void*, s32, s32, void*, s32, void*, void*, void*);
+extern void func_00258A10(void*, void*);
+
+void func_00258958(u8* self)
+{
+    if (*(u32*)(self + 0x14)) {
+        func_00147E08(*(void**)self, 0x40, 2, self + 0x10, 2,
+                      D_00349920, D_00349918, self + 4);
+        if (!*(u32*)(*(u8**)(self + 4) + 0xA4))
+            func_00258A10(self, D_0036B118);
+    }
+}
