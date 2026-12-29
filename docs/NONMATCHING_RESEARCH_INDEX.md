@@ -1361,7 +1361,7 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | US and PAL differ in two instructions: the float argument loads exchange order. Remains unlinked. |
+| [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | The float argument loads now agree. US and PAL each differ in five words due to the callback receiver and method register allocation. Remains unlinked. |
 
 ## Record initialization
 

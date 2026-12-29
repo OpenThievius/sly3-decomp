@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: the two float argument loads exchange order.
+// Near miss: the callback receiver and method use different temporary registers.
 #include "common.h"
 typedef long long Quad_12F320 __attribute__((vector_size(16)));
 extern void func_0012F320(void*, Quad_12F320*, s32*);
@@ -16,7 +16,9 @@ void func_00138EC8(u8* self, void* arg1, void* arg2, f32 factor)
         func_00138938(buffer, &values[0], &values[1]);
         u8* node = *(u8**)(self + 0x1C);
         u8* method = *(u8**)node;
-        ((LifeFloatCall)*(u32*)(method + 0x1C))(node + *(s16*)(method + 0x18), arg1, arg2, values[0], values[1]);
+        f32 second = values[1];
+        f32 first = values[0];
+        ((LifeFloatCall)*(u32*)(method + 0x1C))(node + *(s16*)(method + 0x18), arg1, arg2, first, second);
     } else {
         func_0012F320(self, (Quad_12F320*)arg1, (s32*)arg2);
     }
