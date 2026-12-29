@@ -1307,3 +1307,11 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_00236C80`](../nonmatching/func_00236C80.cpp) | Hash table insertion reproduces the initial remainder calculation. The loop branch layout differs and the C output is 120 bytes versus retail's 112 in US and PAL. Remains unlinked. |
+
+## Candidate slot queries
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_002A1AF8`](../nonmatching/func_002A1AF8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
+| [`func_002A2168`](../nonmatching/func_002A2168.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
+| [`func_002A21C8`](../nonmatching/func_002A21C8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
