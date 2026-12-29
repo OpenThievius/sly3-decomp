@@ -566,3 +566,41 @@ void func_00237360(u8* self, u8* values)
     *(f32*)(self + 0x68) = other;
     *(f32*)(self + 0x6C) = other;
 }
+
+void func_00237528(u8* self, u8* values)
+{
+    func_00236FE0(self, values);
+    f32* first = (f32*)(self + 0x50);
+    f32 a = *(f32*)(values + 0xC);
+    f32 b = *(f32*)(values + 0x10);
+    first[0] = a;
+    first[1] = b;
+    f32* pair = (f32*)(self + 0x58);
+    f32 c = *(f32*)(values + 0x14);
+    f32 d = *(f32*)(values + 0x18);
+    pair[0] = c;
+    pair[1] = d;
+    *(f32*)(self + 0x64) = (f32)*(u16*)(values + 0x1C);
+    f32 range = func_0011E940(first[0], first[1]);
+    *(f32*)(self + 0x60) = (f32)(*(s32*)(self + 0x1C) * 2) / range;
+    f32 other = func_0011E940(pair[0], pair[1]);
+    *(f32*)(self + 0x68) = other;
+    *(f32*)(self + 0x6C) = other;
+}
+
+extern s32 func_0011E8F0(s32, s32);
+extern s32 func_0011AEF8(void*);
+extern f32 D_0036BB9C;
+void func_002377A0(u8* self)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    if (*(s32*)(self + 0x1C) < 2) return;
+    if (*(f32*)(self + 0x58) > 0.0f) {
+        *(f32*)(self + 0x58) -= D_0036BB9C;
+    } else {
+        s32 index = func_0011E8F0(1, *(s32*)(self + 0x1C) - 1);
+        index = (*(u16*)(self + 0x28) + index) % *(s32*)(self + 0x1C);
+        func_00237220(self, index);
+        *(f32*)(self + 0x58) = func_0011E940(*(f32*)(self + 0x50), *(f32*)(self + 0x54));
+    }
+}
