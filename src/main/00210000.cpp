@@ -511,3 +511,12 @@ one:
 zero:
     func_00210ED8(self, 0);
 }
+
+extern void func_001F4548(u8*, s32);
+extern void func_00213418(void*, s32);
+void func_00213390(void* self, s32 mode)
+{
+    func_001F4548((u8*)self, mode);
+    if (mode != -1) func_00213418(self, 1);
+    else func_00213418(self, 0);
+}
