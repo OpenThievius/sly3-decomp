@@ -433,3 +433,38 @@ s32 func_0025DD38(u8* self, s32 first, s32 second)
     func_002BFCF8(stack, 2);
     return 0;
 }
+
+extern void func_0023FE38(char*, s32);
+extern void func_0023FEC0(char*, s32);
+extern void func_00240000(u8*, u32);
+extern void func_00240080(u8*, u32);
+
+void func_0025D810(void* owner, s32 flag, s32 id, s32 value, u8* existing, u8* extra)
+{
+    u8* item;
+    if (id == -1)
+        item = existing;
+    else
+        item = (u8*)func_0017E1B8(owner, 4, id, extra);
+    if (item && func_0013B500(item, 0x2F)) {
+        if (flag)
+            func_0023FE38((char*)item, value);
+        else
+            func_0023FEC0((char*)item, value);
+    }
+}
+
+void func_0025D8A8(void* owner, s32 flag, s32 id, s32 value, u8* existing, u8* extra)
+{
+    u8* item;
+    if (id == -1)
+        item = existing;
+    else
+        item = (u8*)func_0017E1B8(owner, 4, id, extra);
+    if (item && func_0013B500(item, 0x2F)) {
+        if (flag)
+            func_00240000(item, value);
+        else
+            func_00240080(item, value);
+    }
+}
