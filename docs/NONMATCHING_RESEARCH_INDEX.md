@@ -415,7 +415,7 @@ into `src/`.
 - `func_0027A610` — Unlinked attempt. Floating point comparison and branch scheduling differ.
 - `func_00281930` — Aligned by-value payload introduces a stack copy; retail receives a quadword in a2.
 - `func_00283F20` — No additional research note recorded.
-- `func_0028A7D0` — Near miss: searches up to count slots at +0x938 for the first empty entry, writes value there, and returns the associated record at +0x60 + index*0x80. GCC pointer-steps the slot address; retail recomputes index*4 each iteration.
+- `func_0028A7D0` — Now linked and exact in US and PAL. Recomputing the record address from the index matches retail. The historical attempt remains in `nonmatching/`.
 - `func_002954A0` — Near miss after two forms. With a nonzero remaining count, writes a byte to the current output cursor if value < 256; the byte is zero when count == 1, then the cursor advances and count decrements. For value >= 256 it writes a terminator and returns zero. Both forms preserve behavior but GCC restructures the branch-likely and conditional-byte-write paths from retail.
 - `func_00298198` — Unlinked attempt. Retail includes a load through incoming a3/v1 state and differs in loop scheduling.
 - `func_002981D8` — Unlinked attempt. Loop branch scheduling differs.
@@ -496,7 +496,7 @@ into `src/`.
 
 - `func_0025BD20` — Clears a list by repeatedly removing its head. Both regions differ in eight of 18 word positions: the compiled loop lacks the slot between the head reload and branch, shifting the epilogue. No artificial barrier was added.
 
-- `func_0028A7D0` — Finds a free entry and records its value. With the source window flags (`-Os -G0 -fno-exceptions -fno-rtti`), both regions differ in three of 18 words: the compiler initializes the entry pointer before the count branch. The loop and stores otherwise match.
+- `func_0028A7D0` — Now linked and exact in both regions. Recomputing the record address from the index matches retail. The historical attempt remains in `nonmatching/`.
 
 - func_00177520 — State initialization and tagged flag update. Three words differ with the source window flags, which include GNU as with -O1.
 

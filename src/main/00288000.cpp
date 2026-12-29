@@ -397,3 +397,24 @@ void func_00288488(u8* self)
     *(f32*)(self + 0x50) = *(f32*)(self + 0x30);
     func_00166548(*(void**)self);
 }
+
+struct Entry_28A7D0 { u8 data[0x80]; };
+struct Pool_28A7D0 {
+    u8 pad[0x44];
+    s32 count;
+    u8 gap[0x60 - 0x48];
+    Entry_28A7D0 entries[16];
+    u8 gap2[0x938 - 0x860];
+    s32 flags[16];
+};
+void* func_0028A7D0(Pool_28A7D0* self, s32 value)
+{
+    s32 count = self->count;
+    for (s32 i = 0; i < count; ++i) {
+        if (self->flags[i] == 0) {
+            self->flags[i] = value;
+            return &self->entries[i];
+        }
+    }
+    return 0;
+}
