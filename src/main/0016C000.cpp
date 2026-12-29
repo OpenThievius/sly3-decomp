@@ -508,3 +508,17 @@ void func_0016D988(u8* self)
     func_0016E118(self, 0);
     func_002389C0(self);
 }
+
+typedef unsigned int Quad_173E48 __attribute__((mode(TI)));
+extern void func_00131770(u8*);
+extern void func_0016D480(u8*, s32);
+extern void func_00173EE8(u8*, s32, Quad_173E48, u8*, u8**);
+struct ResetOwner_0016D418 { u8 pad[0x1024]; s32 previous; s32 current; };
+struct ResetSelf_0016D418 { u8 pad[0x10]; ResetOwner_0016D418* owner; };
+void func_0016D418(ResetSelf_0016D418* self)
+{
+    func_00131770((u8*)self);
+    func_0016D480((u8*)self, -1);
+    func_00173EE8(D_00475480, -1, *(Quad_173E48*)&D_00317560, 0, (u8**)((u8*)self->owner + 0x37C));
+    self->owner->current = self->owner->previous;
+}
