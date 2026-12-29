@@ -402,3 +402,25 @@ void func_00259CA8(u8* self, s32 state)
         }
     }
 }
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_001C9198(void*, s32);
+
+void func_0025B0A8(u8* self)
+{
+    u8* entries[16];
+    s32 count = func_0017E208(self, 5, 0x30, 0, 16, entries);
+    u8* best = 0;
+    s32 score = 0;
+    for (s32 i = 0; i < count; ++i) {
+        s32 value = *(s32*)(entries[i] + 0xA8);
+        if (score < value) {
+            score = value;
+            best = entries[i];
+        }
+    }
+    if (best) {
+        *(s32*)(self + 0x45E0) = *(s32*)(best + 0xB8);
+        func_001C9198(best, 0xFF);
+    }
+}
