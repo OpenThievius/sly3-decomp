@@ -300,3 +300,18 @@ void func_0019E868(s32 owner, u8* self)
             func_0019E8F0(owner, self, 0);
     } while (*(s32*)(self + 0x24) != state);
 }
+
+extern f32 D_00321FD4;
+extern void func_0013CD10(s32*, u8*);
+void func_0019CD48(u8* self, s32 id) {
+    if (id != *(s32*)(self + 0x1F8)) {
+        *(s32*)(self + 0x1F8) = id;
+        if (*(u8**)(*(u8**)(self + 0xDC) + 0x60) == self)
+            func_0013CD10(&D_00475480, self);
+    }
+    f32 time = *(f32*)(self + 0x1F4);
+    if (time != 0.0f)
+        *(f32*)(self + 0x1F0) = D_0036BB98 + time;
+    else
+        *(f32*)(self + 0x1F0) = D_00321FD4;
+}
