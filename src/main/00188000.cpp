@@ -582,3 +582,137 @@ void func_0018B700(u8* self)
         *(s32*)(self + 0x74) = 1;
     }
 }
+
+struct Frame_1897C8 {
+    u8* node;
+    u8* self;
+    u32 node0;
+    u32 self0;
+    u32 node1;
+    u32 self1;
+};
+extern void func_00189640();
+
+void func_001897C8(u8* self)
+{
+    Frame_1897C8 frame;
+    u32 state = 4;
+    frame.node = *(u8**)(self + 0x6C);
+    frame.self = self;
+    if (self) {
+        frame.self0 = *(u32*)(self + 0xFC);
+        frame.self1 = *(u32*)(self + 0x100);
+        *(u32*)(self + 0xFC) = state;
+        *(u32*)(self + 0x100) = 0;
+    }
+    if (frame.node) {
+        frame.node0 = *(u32*)(frame.node + 0xF0);
+        *(u32*)(frame.node + 0xF0) = state;
+        frame.node1 = *(u32*)(frame.node + 0xF4);
+        *(u32*)(frame.node + 0xF4) = 0;
+    }
+    state = 1;
+    func_001890B0((s32)self, state, 0);
+    func_00189640();
+    if (frame.node) {
+        *(u32*)(frame.node + 0xF0) = frame.node0;
+        *(u32*)(frame.node + 0xF4) = frame.node1;
+    }
+    if (frame.self) {
+        *(u32*)(frame.self + 0xFC) = frame.self0;
+        *(u32*)(frame.self + 0x100) = frame.self1;
+    }
+}
+
+void func_00189880(u8* self)
+{
+    Frame_1897C8 frame;
+    u32 state = 4;
+    frame.node = *(u8**)(self + 0x6C);
+    frame.self = self;
+    if (self) {
+        frame.self0 = *(u32*)(self + 0xFC);
+        frame.self1 = *(u32*)(self + 0x100);
+        *(u32*)(self + 0xFC) = state;
+        *(u32*)(self + 0x100) = 0;
+    }
+    if (frame.node) {
+        frame.node0 = *(u32*)(frame.node + 0xF0);
+        *(u32*)(frame.node + 0xF0) = state;
+        frame.node1 = *(u32*)(frame.node + 0xF4);
+        *(u32*)(frame.node + 0xF4) = 0;
+    }
+    state = 2;
+    func_001890B0((s32)self, state, 0);
+    func_00189640();
+    if (frame.node) {
+        *(u32*)(frame.node + 0xF0) = frame.node0;
+        *(u32*)(frame.node + 0xF4) = frame.node1;
+    }
+    if (frame.self) {
+        *(u32*)(frame.self + 0xFC) = frame.self0;
+        *(u32*)(frame.self + 0x100) = frame.self1;
+    }
+}
+
+void func_00189938(u8* self)
+{
+    Frame_1897C8 frame;
+    u32 state = 4;
+    frame.node = *(u8**)(self + 0x6C);
+    frame.self = self;
+    if (self) {
+        frame.self0 = *(u32*)(self + 0xFC);
+        frame.self1 = *(u32*)(self + 0x100);
+        *(u32*)(self + 0xFC) = state;
+        *(u32*)(self + 0x100) = 0;
+    }
+    if (frame.node) {
+        frame.node0 = *(u32*)(frame.node + 0xF0);
+        *(u32*)(frame.node + 0xF0) = state;
+        frame.node1 = *(u32*)(frame.node + 0xF4);
+        *(u32*)(frame.node + 0xF4) = 0;
+    }
+    state = 3;
+    func_001890B0((s32)self, state, 0);
+    func_00189640();
+    if (frame.node) {
+        *(u32*)(frame.node + 0xF0) = frame.node0;
+        *(u32*)(frame.node + 0xF4) = frame.node1;
+    }
+    if (frame.self) {
+        *(u32*)(frame.self + 0xFC) = frame.self0;
+        *(u32*)(frame.self + 0x100) = frame.self1;
+    }
+}
+
+void func_00189710(u8* self)
+{
+    Frame_1897C8 frame;
+    u32 state = 4;
+    frame.node = *(u8**)(self + 0x6C);
+    frame.self = self;
+    if (self) {
+        frame.self0 = *(u32*)(self + 0xFC);
+        frame.self1 = *(u32*)(self + 0x100);
+        *(u32*)(self + 0xFC) = state;
+        *(u32*)(self + 0x100) = 0;
+    }
+    if (frame.node) {
+        frame.node0 = *(u32*)(frame.node + 0xF0);
+        *(u32*)(frame.node + 0xF0) = state;
+        frame.node1 = *(u32*)(frame.node + 0xF4);
+        *(u32*)(frame.node + 0xF4) = 0;
+    }
+    state = 0;
+    func_001890B0((s32)self, state, 0);
+    func_00189640();
+    if (frame.node) {
+        *(u32*)(frame.node + 0xF0) = frame.node0;
+        *(u32*)(frame.node + 0xF4) = frame.node1;
+    }
+    if (frame.self) {
+        *(u32*)(frame.self + 0xFC) = frame.self0;
+        *(u32*)(frame.self + 0x100) = frame.self1;
+    }
+}
