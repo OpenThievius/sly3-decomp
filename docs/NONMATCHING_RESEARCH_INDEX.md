@@ -1451,3 +1451,15 @@ confirm the pairing despite the different function sizes.
 - [`func_00296778`](../nonmatching/func_00296778.cpp) initializes a cached
   formatter entry. The US check differs in 11 of 22 words, including the
   saved register width and stack store order. Both remain unlinked.
+
+## Library wrappers and state initialization
+
+- [`func_0029F900`](../nonmatching/func_0029F900.cpp) forwards a value
+  across a cleanup call. US differs in six of 15 words, with different
+  saved register widths and stack slots.
+- [`func_0029FD98`](../nonmatching/func_0029FD98.cpp) updates the
+  state flags after initialization. US differs in four of 18 words
+  around the saved register and return address.
+- [`func_002AE4B8`](../nonmatching/func_002AE4B8.cpp) passes a local
+  formatting buffer to a second call. US differs in six of 16 words
+  around the saved register and return address.
