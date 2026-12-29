@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
-extern void func_0012B3B0(void*, void*);
+extern void* func_0012B3B0(void*, void*);
 extern s32 func_00119128(void* stream);
 extern s32 func_00119178(void* stream);
 extern s32 func_00118FF8(void* stream);
@@ -622,4 +622,29 @@ void func_0012EB18(void* self, void* a, void* b, f32 x, f32 y)
     func_0012EBB0(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
     func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
                   temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern u8* func_002BAE00();
+extern void func_002BAEB0(void*, void*);
+extern void func_002BAED0(void*, void*);
+extern s32 func_0012BDD8(void*, s32);
+extern void func_002BACE0(void*, s32);
+u8* func_0012C650(u8* self, u8* source, s32 value, void* other)
+{
+    u8* slot = source + 8;
+    u8* temp;
+    func_002BAEB0(&temp, func_002BAE00());
+    *(s32*)(temp + 8) = value;
+    func_0012B3B0(temp + 0xC, other);
+    func_002BAED0(temp + 0x14, *(void**)(source + 8));
+    func_002BAED0(slot, temp);
+    func_0012BDD8(self, 0x22);
+    u8* object = temp;
+    if (object) {
+        s32 count = *(s32*)object - 1;
+        *(s32*)object = count;
+        if (count == 0)
+            func_002BACE0(object, 3);
+    }
+    return self;
 }

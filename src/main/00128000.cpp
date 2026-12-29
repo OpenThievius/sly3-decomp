@@ -8,16 +8,16 @@ struct Counted_12B1F8
 };
 struct Stack_00128588 { s16 type; u8 pad[0x0E]; u8 local[0x10]; };
 extern void func_001296F0(void*, void*);
-extern void func_0012B3B0(void*, void*);
+extern void* func_0012B3B0(void*, void*);
 extern void func_0012BC20(void*);
-extern void func_0012BDD8(void*, s32);
+extern s32 func_0012BDD8(void*, s32);
 extern void* func_0012AF00(void*, void*);
 struct Node_00129B58 { u8 pad0[8]; s32 key; u8 pad0C[8]; Node_00129B58* next; };
 struct State_00129B58 { u8 pad0[8]; State_00129B58* child; Node_00129B58* head; s32 active; };
 extern void* func_00129B58(void*, s32, s32);
-extern void func_0012B3B0(void*, void*);
+extern void* func_0012B3B0(void*, void*);
 extern void func_0012BC20(void*);
-extern void func_0012BDD8(void*, s32);
+extern s32 func_0012BDD8(void*, s32);
 extern void* func_0012AF00(void*, void*);
 s32 func_00127FC8(s32, s32);
 void func_00128120(s32,s32);
@@ -534,9 +534,9 @@ Value_0012BA98* func_0012BA98(Value_0012BA98* destination, Value_0012BA98* sourc
 
 struct Stack_00128610 { s16 type; u8 pad[0x0E]; u8 local[0x10]; };
 extern void func_001296F0(void*, void*);
-extern void func_0012B3B0(void*, void*);
+extern void* func_0012B3B0(void*, void*);
 extern void func_0012BC20(void*);
-extern void func_0012BDD8(void*, s32);
+extern s32 func_0012BDD8(void*, s32);
 extern void* func_0012AF00(void*, void*);
 void* func_00128610(void* a0, void* a1)
 {
@@ -955,4 +955,28 @@ void func_00129E20()
     D_0036AE48 = D_0036AE3C;
     D_0036AE5C = D_0036AE50;
     D_0036AE70 = D_0036AE64;
+}
+
+extern u8* func_002BAE00();
+extern void func_002BAEB0(void*, void*);
+extern void func_002BAED0(void*, void*);
+extern void func_002BACE0(void*, s32);
+u8* func_001299C8(u8* self, u8* source, s32 value, void* other)
+{
+    u8* slot = source + 0xC;
+    u8* temp;
+    func_002BAEB0(&temp, func_002BAE00());
+    *(s32*)(temp + 8) = value;
+    func_0012B3B0(temp + 0xC, other);
+    func_002BAED0(temp + 0x14, *(void**)(source + 0xC));
+    func_002BAED0(slot, temp);
+    func_0012BDD8(self, 0x22);
+    u8* object = temp;
+    if (object) {
+        s32 count = *(s32*)object - 1;
+        *(s32*)object = count;
+        if (count == 0)
+            func_002BACE0(object, 3);
+    }
+    return self;
 }
