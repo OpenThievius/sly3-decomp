@@ -998,3 +998,15 @@ void func_001D1470(s32* self)
     }
     if (self) self[7] |= 2;
 }
+
+extern void func_001D6110(void*, s32);
+extern void func_0025D940(void*, s32, s32, void*, void*, f32);
+s32 func_001D5D90(u8* self, u8* event)
+{
+    if ((*(s32*)(event + 0x50) & 2) && *(s32*)(self + 0x200) != 5) {
+        func_001D6110(self, 5);
+        func_0025D940(&D_00475480, *(s32*)(self + 0x1A8), -1, self, self, 1.0f);
+        return 1;
+    }
+    return 0;
+}

@@ -1107,7 +1107,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001D5D90`](../nonmatching/func_001D5D90.cpp) | State transition: the first form differs at the branch to the zero return; the branch delay slot moves self instead of clearing the return register. Remains unlinked. |
 
 ## Candidate 001F9570
 
