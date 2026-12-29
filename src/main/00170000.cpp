@@ -1025,3 +1025,19 @@ void func_00173EE8(u8* self, s32 mode, Quad_173E48 value, u8* object, u8** curre
     }
     func_00173E48(self, value, object, current);
 }
+
+extern s32 func_00239E70(char*);
+void func_00170EE0(u8* self)
+{
+    s32 previous;
+    do {
+        previous = *(s32*)(self + 0x130);
+        if (previous < 3) {
+            if (previous >= 0) {
+                if (func_00239E70(*(char**)(self + 0x13C)) ==
+                    D_003210E0[*(s32*)(self + 0x144)].second)
+                    func_00170F60(self, 3);
+            }
+        }
+    } while (previous != *(s32*)(self + 0x130));
+}

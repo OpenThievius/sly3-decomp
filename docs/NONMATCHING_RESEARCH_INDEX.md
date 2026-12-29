@@ -128,7 +128,7 @@ word distances use each destination source window’s flags.
 
 | [`func_001E1D88`](../nonmatching/func_001E1D88.cpp) | Resolved and linked in `src/main/001E0000.cpp`: forming the key base before indexing restores the retail address addition order. The earlier attempt remains for reference. |
 
-| [`func_0018CAA0`](../nonmatching/func_0018CAA0.cpp) | Both regions differ in the order of the mask and shift for the second byte. The other instructions match. |
+| [`func_0018CAA0`](../nonmatching/func_0018CAA0.cpp) | Resolved and linked in `src/main/0018C000.cpp`: masking before shifting the second byte matches both regions. The earlier attempt remains for reference. |
 | [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Mapping cases and default call match; GCC branches to the return on mode 12 while retail branches to the default call, then returns. Three instructions differ. |
 | [`func_001D1470`](../nonmatching/func_001D1470.cpp) | Resource selection and cleanup match; GCC places the float comparison immediately after mtc1, while retail has an interlock nop. Branch addresses shift by four bytes. |
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
@@ -501,7 +501,7 @@ into `src/`.
 
 - `func_00258F38` — Initializes five float fields. Keeping the two global values in locals reduces the comparison to 11 of 22 differing word positions in both regions; the constant loads and stores still move.
 
-- `func_00170EE0` — Polls a state and compares its result with a table entry. Both regions differ in two of 32 words: the compiler adds the table base into the index register rather than the address register.
+- `func_00170EE0` — Polls a state and compares its result with a table entry. Resolved and linked in `src/main/00170000.cpp`: comparing the table entry directly restores the address register in both regions. The earlier attempt remains for reference.
 
 - `func_0020D348` — Initializes a value and its complement. Both regions differ in ten of 22 word positions due to scheduling around the subtraction and quad store.
 

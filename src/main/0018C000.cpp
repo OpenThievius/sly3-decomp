@@ -343,3 +343,14 @@ void func_0018C1A8(u8* self)
     }
     *(s32*)(self + 0x48) = -1;
 }
+
+void func_0018CAA0(u8* self,u32 value)
+{
+    func_0018C878(self,1,1);
+    u8* p = *(u8**)(self+0xc);
+    *(u8**)(self + 0xC) = p + 16;
+    *(s32*)p = value & 255;
+    *(s32*)(p + 4) = (value & 0xFF00) >> 8;
+    *(s32*)(p + 8) = (value >> 16) & 255;
+    *(s32*)(p + 12) = value >> 24;
+}
