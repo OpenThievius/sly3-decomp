@@ -100,6 +100,16 @@ def gnu_assembly(text):
         return "\t.set push\n\t.set mips2\n" + mode + match.group(0) + "\n\t.set pop"
 
     text = re.sub(pattern, conversion, text)
+    # A floating literal immediately before a scheduled return may expand
+    # to mtc1. GNU as -O0 otherwise inserts a nop before the return, even
+    # though the return itself separates mtc1 from its delay-slot consumer.
+    # Preserve the compiler's explicit delay slot by starting noreorder
+    # before the literal macro.
+    text = re.sub(
+        r"(?m)^([ \t]*li\.s[ \t]+(\$f[0-9]+),[^\n]+)"
+        r"(\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro"
+        r"\n[ \t]*j[ \t]+\$31\n[ \t]*[a-z.]+[ \t]+[^\n]*\2[^\n]*)",
+        r"\t.set noreorder\n\1\3", text)
     # SN puts the single break code in the low ten bits. GNU as puts a
     # single operand in the high field, so spell both fields explicitly.
     return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",

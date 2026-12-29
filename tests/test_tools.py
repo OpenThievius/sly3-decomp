@@ -64,6 +64,13 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tsh\t$2,0($4)\n\t.set pop\n")
 
 
+    def test_gnu_literal_before_scheduled_return(self):
+        source = ("\tli.s\t$f0,1.000000e3\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tj\t$31\n\tadd.s\t$f0,$f1,$f0\n")
+        self.assertEqual(compiler.gnu_assembly(source), "\t.set noreorder\n" + source)
+        ordinary = "\tli.s\t$f0,1.000000e3\n\tadd.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(ordinary), ordinary)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")
