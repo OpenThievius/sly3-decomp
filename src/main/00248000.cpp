@@ -425,7 +425,12 @@ extern void func_0024A588(void*,s32,s32,s32);
 extern void func_0012C718(void*,s32,s32,s32);
 void* func_0024AC18(void* self,u8* p,s32 index,s32 arg)
 {
-    if (index<0x718) {
+    #ifdef SLY3_PAL
+    const s32 limit = 0x71A;
+#else
+    const s32 limit = 0x718;
+#endif
+    if (index < limit) {
         s32 result=func_00249CF8((s32)p,index);
         func_0024A588(self,(s32)p,result,arg);
     } else {
@@ -441,7 +446,12 @@ void* func_0012AF00(void*, void*);
 void func_0012BC20(void*);
 void* func_0024AB90(void* self, u8* p, s32 index)
 {
-    if (index < 0x718)
+    #ifdef SLY3_PAL
+    const s32 limit = 0x71A;
+#else
+    const s32 limit = 0x718;
+#endif
+    if (index < limit)
     {
         s32 result = func_00249CF8((s32)p, index);
         func_00249D98(self, p, result);
