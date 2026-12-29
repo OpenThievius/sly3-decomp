@@ -543,3 +543,13 @@ void func_0017C7A8(void* self)
     }
     func_00271730(self, func_00150630(&D_00475480, idle));
 }
+
+extern s32 D_00344F00[];
+void func_0017C730(void* self, s32 offset)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    s32 first = *(s32*)(current + 0x124) - 3;
+    s32 index = offset + first;
+    if (index < 0 || index > *(s32*)(current + 0x128)) return;
+    func_00271730(self, func_00150630(&D_00475480, D_00344F00[index]));
+}
