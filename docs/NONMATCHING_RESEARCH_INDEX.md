@@ -1175,3 +1175,15 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00262770`](../nonmatching/func_00262770.cpp) | The frame values and calls agree, but GCC schedules the calculations differently and uses a smaller stack frame. Remains unlinked. |
+
+## Candidate 0012DF30
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0012DF30`](../nonmatching/func_0012DF30.cpp) | The scaled coordinates and vector copy agree in intent. Address setup and store scheduling differ. Remains unlinked. |
+
+## Candidate 001E9330
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E9330`](../nonmatching/func_001E9330.cpp) | The initialization calls and fields are reconstructed. Constant loading and stores differ under the window's GNU assembler settings. Remains unlinked. |
