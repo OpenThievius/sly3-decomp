@@ -354,3 +354,16 @@ void func_0018CAA0(u8* self,u32 value)
     *(s32*)(p + 8) = (value >> 16) & 255;
     *(s32*)(p + 12) = value >> 24;
 }
+
+void func_0018FD10(void*, void*, void*, s32, s32, void*, void*);
+void func_0018FE80(u8* self, s32 key, void* context, u8* other)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x38)) {
+        s32* id = (s32*)(*(u8**)(self + 0x40) + i * 0x28);
+        u8* entry = *(u8**)(self + 0x3C) + i * 0x14;
+        if (*id == key)
+            func_0018FD10(self, entry, id, 0, 0, context, other + 0x50);
+        ++i;
+    }
+}
