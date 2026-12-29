@@ -1187,3 +1187,33 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001E9330`](../nonmatching/func_001E9330.cpp) | The initialization calls and fields are reconstructed. Constant loading and stores differ under the window's GNU assembler settings. Remains unlinked. |
+
+## Candidate 001FC5E0
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001FC5E0`](../nonmatching/func_001FC5E0.cpp) | Buffer allocation and virtual dispatch are reconstructed. Register scheduling and request setup differ; the compiled function is 200 bytes versus 188 retail. Remains unlinked. |
+
+## Candidate 0028EC08
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0028EC08`](../nonmatching/func_0028EC08.cpp) | Matrix composition paths and copies are reconstructed. Stack layout and saved register allocation differ. Remains unlinked. |
+
+## Candidate 00254428
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00254428`](../nonmatching/func_00254428.cpp) | The removal loop and move calls are reconstructed. Register allocation and instruction scheduling differ in the source window. Remains unlinked. |
+
+## Candidate 001CB008
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001CB008`](../nonmatching/func_001CB008.cpp) | The initialization and calls agree in intent. GCC stores integer zero where retail uses the floating point register; loop branch instructions also differ. Remains unlinked. |
+
+## Candidate 001FC7D0
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001FC7D0`](../nonmatching/func_001FC7D0.cpp) | The list traversal and virtual callback are reconstructed. GCC emits a different loop entry and register allocation. Remains unlinked. |
