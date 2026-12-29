@@ -42,7 +42,7 @@ extern u8 D_00474FF0[];
 extern u8 D_0046F770[];
 extern void func_00125E98(u8*,u8*,u8*,u8*,s32);
 extern void func_0013BAC8(void*,s32);
-extern void func_00124248(void*, s32, s32);
+extern void* func_00124248(void*, s32, s32);
 extern s32 func_0025E7A8(void*);
 extern s32 func_0025E150(void*);
 extern s32 D_004794CC;
@@ -709,5 +709,65 @@ void* func_00125E00(void* self, s32, u8* value)
     func_001C7FA8(target, D_0036BB98 + n);
     func_0012AF00(self, stack);
     func_0012BC20(stack);
+    return self;
+}
+
+extern f32 (*D_00342010[])(f32);
+extern void* func_0012B2B0(void*, f32);
+void* func_00124248(void* self, s32 inputAddress, s32 index)
+{
+    u8* input = (u8*)inputAddress;
+    struct Temp { s16 type; u8 rest[14]; } temp;
+    temp.type = -1;
+    f32 value;
+    if (*(s16*)input == 20) value = *(f32*)(input + 4);
+    else value = (f32)*(s32*)(input + 4);
+    f32 result = D_00342010[index](value);
+    func_0012B2B0(&temp, result);
+    func_0012AF00(self, &temp);
+    func_0012BC20(&temp);
+    return self;
+}
+
+struct ConvertInput_00124450 { s16 type; s16 pad; union { s32 integer; f32 real; } value; };
+struct ConvertOutput_00124450 { s16 type; s16 pad; f32 value; };
+extern f32 func_002A3EE8(f32, f32);
+ConvertOutput_00124450* func_00124450(ConvertOutput_00124450* self, void*, ConvertInput_00124450* input)
+{
+    f32 values[2];
+    f32* out = values;
+    s32 count = 1;
+    do {
+        if (input->type == 20) *out = input->value.real;
+        else *out = (f32)input->value.integer;
+        ++out;
+        ++input;
+    } while (--count >= 0);
+    self->value = func_002A3EE8(values[0], values[1]);
+    self->type = 20;
+    return self;
+}
+
+extern s32 func_0011E8F0(s32, s32);
+extern void* func_0012B270(void*, s32);
+extern f32 func_0011E940(f32, f32);
+void* func_00124140(void* self, void*, u8* input)
+{
+    u8 result[16];
+    u8 temp[16];
+    *(s16*)result = -1;
+    if (*(s16*)input == 19 && *(s16*)(input + 8) == 19) {
+        func_0012B270(result, func_0011E8F0(*(s32*)(input + 4), *(s32*)(input + 12)));
+    } else {
+        func_0012BAE8(temp, input);
+        f32 first = *(f32*)(temp + 4);
+        func_0012BC20(temp);
+        func_0012BAE8(temp, input + 8);
+        f32 second = *(f32*)(temp + 4);
+        func_0012BC20(temp);
+        func_0012B2B0(result, func_0011E940(first, second));
+    }
+    func_0012AF00(self, result);
+    func_0012BC20(result);
     return self;
 }
