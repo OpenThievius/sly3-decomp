@@ -1375,3 +1375,15 @@ confirm the pairing despite the different function sizes.
 | --- | --- |
 | [`func_001CDD78`](../nonmatching/func_001CDD78.cpp) | Both regions copy the record and rebuild the links. The compiler schedules the copy loop and saved registers differently. Remains unlinked. |
 | [`func_00165D40`](../nonmatching/func_00165D40.cpp) | Both regions model the list removal and callbacks. The global base and saved registers are scheduled differently. Remains unlinked. |
+
+## Temporary result cleanup
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_00140738`](../nonmatching/func_00140738.cpp) | The compiler retains the second temporary address in a saved register, adding a register save and stack space. Result normalization also uses a different register. Remains unlinked. |
+
+## Table index search
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_0012D0F0`](../nonmatching/func_0012D0F0.cpp) | Both regions produce a 208-byte search against 204 retail bytes. The byte and halfword searches use different branch scheduling. Remains unlinked. |
