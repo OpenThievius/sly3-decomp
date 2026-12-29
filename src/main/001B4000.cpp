@@ -172,3 +172,18 @@ small:
 done:
     return;
 }
+
+typedef unsigned int Quad_1B7190 __attribute__((mode(TI)));
+extern Quad_1B7190 D_00322ED0;
+void func_001B7190(u8* self, s32 value)
+{
+    *(s32*)self = value;
+    *(s32*)(self + 4) = -1;
+    *(s32*)(self + 0x1C) = -1;
+    *(Quad_1B7190*)(self + 0xB0) = D_00322ED0;
+    f32* tail = (f32*)(self + 0x120);
+    tail[0] = 1.0f;
+    tail[1] = 1.0f;
+    *(s32*)(tail + 2) = 0;
+    *(s32*)(self + 0x190) = 1;
+}

@@ -618,7 +618,6 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001B7190`](../nonmatching/func_001B7190.cpp) | Global load and initialization stores use different registers and scheduling. Remains unlinked. |
 
 ## Scalar ratio candidate
 
@@ -1486,3 +1485,5 @@ confirm the pairing despite the different function sizes.
   the helper return declaration. Both regional checks are exact.
 
 - `func_001BADC0` is linked in `src/main/001B8000.cpp`. Preserving the scheduled floating literal before a return allows the window to use GNU as `-O0` in both regions.
+
+- `func_001B7190` is linked in `src/main/001B4000.cpp`. Ordering the initialization stores preserves the global load and quadword copy in both regions.
