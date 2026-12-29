@@ -320,7 +320,6 @@ into `src/`.
 
 ## Low priority nonmatching — retirement candidates (113)
 
-- [`func_001054C0`](../nonmatching/func_001054C0.cpp) — The 0x70-byte frame and Quad argument now agree. US and PAL differ in two of 34 words: the first argument move and boolean conversion exchange order.
 - `func_0010EDC8` — Near miss: The frame and calls match; the stack sentinel and local value stores are scheduled in a different order.
 - `func_00117EC0` — Two natural return layouts calculate the aligned end and update the state, but GCC places the empty-input return at a different branch target and adds one instruction. Retail branches to the return delay slot. Stop here unless the control-flow source model changes.
 - `func_00119128` — Signed-byte queue dequeue with an empty-queue refill helper. Three forms reproduce the work but GCC uses a normal branch (or moves the helper) and keeps count in v0; retail uses bgtzl, with the pointer load in its delay slot and the count in v1. Stop without a different natural model.
@@ -445,7 +444,6 @@ into `src/`.
 - `func_0010C368` — Near miss: all callback and cleanup instructions match. The parser setup differs only in the order of `addiu a3,sp,0x10` and `sw v0,0x10(sp)`.
 - `func_0010C6F0` — Near miss: all later instructions match, but GCC schedules `move a2,a3` before `li v0,0x202f`; retail puts the constant first.
 - `func_0010CC18` — Near miss: all stack stores and later calls match. GCC schedules `move s1,a1` before `li v0,0x8010`; retail loads the constant before preserving a1.
-- `func_0010D5D8` — All instructions match except the argument setup for func_0012B768: GCC places the returned value in a1 before placing the local pointer in a0; retail places the local pointer first and the value in the jal delay slot.
 - `func_0010EFF0` — Near miss: The wrapper body is close, but initialization and register scheduling still differ.
 - `func_0010F138` — Near miss: the complete callback and cleanup match. GCC schedules the stack argument address before storing its 0x202f initial value; retail stores the value first. A struct and raw byte buffer gave the same order.
 - `func_0010FE68` — Near miss: all stores and calls match. GCC schedules `move s1,a1` before `li v0,0x9040`; retail loads the constant before preserving a1.

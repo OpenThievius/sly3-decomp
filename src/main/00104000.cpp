@@ -1613,3 +1613,18 @@ void* func_00104B18(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+typedef long long Quad_001054C0 __attribute__((vector_size(16)));
+struct Temp_001054C0 { u8 pad[0x10]; s32 value; s32 result; u8 tail[8]; };
+struct Stack_001054C0 { Quad_001054C0 result; Temp_001054C0 local; };
+extern s32 func_0027F258(void*, Quad_001054C0);
+void* func_001054C0(void* self, void* context, s32, void* arg)
+{
+    Stack_001054C0 stack;
+    stack.local.value = 2;
+    func_0024B2B8(&stack.local, 1, arg, &stack.local.value, &stack.result);
+    func_0012B2F0(&stack.local, func_0027F258(context, stack.result) != 0);
+    func_0012AF00(self, &stack.local);
+    func_0012BC20(&stack.local);
+    return self;
+}
