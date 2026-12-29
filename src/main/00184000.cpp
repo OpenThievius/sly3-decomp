@@ -524,3 +524,29 @@ void func_001846C8(u8* self, s32 value)
     float limit = func_0022DFD8(*(void**)(self + 0x40));
     if (*(float*)(self + 0x70) < limit) func_00184728(self);
 }
+
+extern void func_00186F90(s32);
+void func_00186EE0(s32 p0, s32 a, s32 b, s32 c)
+{
+    u8* self = (u8*)p0;
+    if (*(u32*)(self + 0xB8)) return;
+    func_001878E0(self, 9);
+    *(s32*)(self + 0xC8) = a;
+    s32 result = func_0017E1B8((s32)&D_00475480, 4, b, p0);
+    *(s32*)(self + 0xCC) = c;
+    *(s32*)(self + 0xC4) = result;
+    func_001854C8((u8*)&D_0036C700, 0x20, self);
+    if (*(s32*)(self + 0xC4)) func_001878E0(self, 4);
+    else func_00186F90(p0);
+}
+
+void func_00186F90(s32 p0)
+{
+    u8* self = (u8*)p0;
+    s32 state = -1;
+    if (D_004BC244) state = *(s32*)(D_004BC244 + 0x50);
+    if (!state || *(s32*)(self + 0xC8) != -1)
+        func_001878E0(self, 5);
+    else
+        func_00186FE8((char*)self);
+}

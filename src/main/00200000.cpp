@@ -258,3 +258,23 @@ void func_00203F38(u8 *self)
     *(s32 *)(self + 0x458) = 1;
     func_002075E8(self, 0);
 }
+
+extern void func_001FF010(u8*, s32);
+extern s32 D_00475480;
+extern s32 func_0017E1B8(s32, s32, s32, s32);
+void func_00202278(u8* self, s32 clear)
+{
+    func_001FF010(self, clear);
+    u8* part = *(u8**)(*(u8**)(self + 4) + 0x1C);
+    if (clear && !*(u16*)(part + 0x22)) return;
+    void* context = *(void**)(*(u8**)self + 0x10);
+    if (*(s32*)(part + 0xC) != -1)
+        *(s32*)(self + 0x5C) = func_0017E1B8((s32)&D_00475480, 4, *(s32*)(part + 0xC), (s32)context);
+    else
+        *(s32*)(self + 0x5C) = 0;
+    if (*(s32*)(part + 0x10) != -1)
+        *(s32*)(self + 0x60) = func_0017E1B8((s32)&D_00475480, 4, *(s32*)(part + 0x10), (s32)context);
+    else
+        *(s32*)(self + 0x60) = 0;
+    *(u16*)(part + 0x22) = 0;
+}
