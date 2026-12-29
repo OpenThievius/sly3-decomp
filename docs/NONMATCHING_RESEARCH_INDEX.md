@@ -1356,3 +1356,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_001748F8`](../nonmatching/func_001748F8.cpp) | The alignment loop has an extra nop before its branch in the US compiler output. The signed block size calculation and callback are modeled. Remains unlinked. |
+
+## Lifecycle float callback
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | US and PAL differ in two instructions: the float argument loads exchange order. Remains unlinked. |

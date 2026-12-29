@@ -580,3 +580,18 @@ void func_001C6EA8(u8* self)
     func_001C7130(self, func_0025E070(0x23), 0x1A8, 0x23);
     func_001C6F30(self);
 }
+
+struct SlotOwner_001C5E08 { u8 pad[0x4988]; s32 slots[256]; u32 active; u8 gap[8]; s32 count; s32* data; u8 rest[4]; };
+extern void func_00292034(void*, s32, s32);
+extern s32 func_001C5C18(s32*, s32);
+void func_001C5E08(SlotOwner_001C5E08* self)
+{
+    if (!self->active) return;
+    self->active = 0;
+    func_00292034((u8*)self + 0x4DA0, 0, 0x20);
+    func_00292034(self->data, 0, self->count * 32);
+    for (u32 i = 0; i < 256; ++i) {
+        s32 slot = self->slots[i];
+        if (slot) func_001C5C18((s32*)self, slot);
+    }
+}
