@@ -1519,3 +1519,29 @@ void* func_00102E88(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+
+void* func_0010A598(void* out, u8* object, s32, void* arg)
+{
+    Temp_100A00 local;
+    local.value = 0x1011;
+    func_0024B2B8(&local, 1, arg, &local.value, &local.result);
+    typedef s32 (*Call)(u8*, s32);
+    s32 result = (*(Call*)(*(u8**)(object + 12) + 0x284))(object + *(s16*)(*(u8**)(object + 12) + 0x280), local.result);
+    func_0012B2F0(&local, result != 0);
+    func_0012AF00(out, &local);
+    func_0012BC20(&local);
+    return out;
+}
+
+
+void* func_0010B4C8(void* out, u8* object, s32, void* arg)
+{
+    Temp_100A00 local;
+    local.value = 5;
+    func_0024B2B8(&local, 1, arg, &local.value, &local.result);
+    func_0012B2F0(&local, (*(s32*)(*(u8**)(*(u8**)(object + 0x20) + 0x134) + 0x18) & local.result) != 0);
+    func_0012AF00(out, &local);
+    func_0012BC20(&local);
+    return out;
+}
