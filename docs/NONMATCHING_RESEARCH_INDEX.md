@@ -1097,3 +1097,21 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001DC770`](../nonmatching/func_001DC770.cpp) | US and PAL differ in 2 of 27 words by position: the floating point move and zero argument are scheduled in the opposite order. Remains unlinked. |
+
+## Candidate 001D5D90
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001D5D90`](../nonmatching/func_001D5D90.cpp) | State transition: the first form differs at the branch to the zero return; the branch delay slot moves self instead of clearing the return register. Remains unlinked. |
+
+## Candidate 001F9570
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001F9570`](../nonmatching/func_001F9570.cpp) | Selector update: calls and field updates are reconstructed. The conditional counter update and branch layout differ; retail uses a branch likely and clears the counter in its delay slot. Remains unlinked. |
+
+## Candidate 0023DEF8
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0023DEF8`](../nonmatching/func_0023DEF8.cpp) | Removes matching nodes and chains them for the final callbacks. The loop selects the same fields, but GCC uses different registers and a branch likely for the matching path. Remains unlinked. |
