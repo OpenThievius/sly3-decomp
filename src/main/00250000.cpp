@@ -425,3 +425,12 @@ void func_00253540(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
     *(s32*)(*(u8**)(object + 4) + 0xC0) = d;
     *(s32*)(object + 0xC) = 8;
 }
+
+void func_002535F0(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
+{
+    s32 bits[4];
+    func_00252D80(bits, list);
+    void* previous = func_002554C0(self, bits);
+    func_00253540(self, list, a, b, c, d);
+    func_00254C00(previous, (void*)self);
+}
