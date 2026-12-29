@@ -732,3 +732,29 @@ void func_001F4548(u8* self, s32 state)
         }
     }
 }
+
+extern s32 func_001F4F40(u8*, s32);
+s32 func_001F5880(u8* self, s32 mode)
+{
+#ifdef SLY3_PAL
+    enum { regionOffset = 5 };
+#else
+    enum { regionOffset = 0 };
+#endif
+    s32 result;
+    if (mode == 7) goto seven;
+    if (mode < 8) {
+        if (mode == 0) goto zero;
+        goto fallback;
+    }
+    if (mode == 10) goto ten;
+    if (mode != 12) goto fallback;
+    result = 0x204 - regionOffset;
+    goto done;
+seven: result = 0x266 - regionOffset; goto done;
+ten: result = 0x267 - regionOffset; goto done;
+zero: result = 0x268 - regionOffset; goto done;
+fallback: result = func_001F4F40(self, mode);
+done:
+    return result;
+}

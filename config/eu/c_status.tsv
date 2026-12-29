@@ -2631,11 +2631,13 @@ func_001A9918	func_001A9BB8	match
 func_001A9940	func_001A9BE0	match
 func_001A9960	func_001A9C00	match
 func_001A99D0	func_001A9C70	match
+func_001A9E90	func_001AA130	match
 func_001A9F88	func_001AA228	match
 func_001AA0F8	func_001AA398	match
 func_001AA250	func_001AA4F0	match
 func_001AA5C0	func_001AA860	match
 func_001AA5F0	func_001AA890	match
+func_001AAC30	func_001AAED0	match
 func_001ABA10	func_001ABCB0	match
 func_001ACCA8	func_001ACF48	match
 func_001AF120	func_001AF3C0	match
@@ -3002,7 +3004,7 @@ func_001DA858	func_001DAC18	match
 func_001DA860	func_001DAC20	match
 func_001DA8A8	func_001DAC68	match
 func_001DA9E0	func_001DADA0	match
-func_001DAA00	func_001DADC0	differs	US 8 bytes, PAL 152 bytes; pairing order-size
+func_001DAA00	func_001DADC0	match
 func_001DAC88	func_001DB100	match
 func_001DB1B0	func_001DB628	match
 func_001DB218	func_001DB690	match
@@ -3029,6 +3031,7 @@ func_001DF7E8	func_001DFC60	match
 func_001DF838	func_001DFCB0	match
 func_001E0988	func_001E0E00	match
 func_001E0B10	func_001E0F88	match
+func_001E0C68	func_001E10E0	match
 func_001E0CC0	func_001E1138	match
 func_001E0D68	func_001E11E0	match
 func_001E0DF8	func_001E1270	match
@@ -3225,6 +3228,7 @@ func_001F4E70	func_001F52E8	match
 func_001F4E98	func_001F5310	match
 func_001F4EC0	func_001F5338	match
 func_001F5838	func_001F5CB0	match
+func_001F5880	func_001F5CF8	match
 func_001F58E8	func_001F5D60	match
 func_001F5988	func_001F5E00	match
 func_001F5AC0	func_001F5F38	match

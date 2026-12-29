@@ -129,7 +129,7 @@ word distances use each destination source window’s flags.
 | [`func_001E1D88`](../nonmatching/func_001E1D88.cpp) | Resolved and linked in `src/main/001E0000.cpp`: forming the key base before indexing restores the retail address addition order. The earlier attempt remains for reference. |
 
 | [`func_0018CAA0`](../nonmatching/func_0018CAA0.cpp) | Resolved and linked in `src/main/0018C000.cpp`: masking before shifting the second byte matches both regions. The earlier attempt remains for reference. |
-| [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Mapping cases and default call match; GCC branches to the return on mode 12 while retail branches to the default call, then returns. Three instructions differ. |
+| [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Resolved and linked in `src/main/001F4000.cpp`. Shared return and fallback labels match both regions. PAL mapping values are five lower. |
 | [`func_001D1470`](../nonmatching/func_001D1470.cpp) | Resource selection and cleanup are linked in `src/main/001D0000.cpp` with GNU as O1 for the whole window. Both regions match; the earlier attempt remains for reference. |
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
 | [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Resolved and linked in `src/main/001E4000.cpp`: the cleanup call also runs when the optional item is absent, restoring the branch in both regions. The earlier attempt remains for reference. |
@@ -669,7 +669,7 @@ into `src/`.
 | --- | --- |
 | [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The compiler uses different temporary registers and store scheduling; C is eight bytes longer. Remains unlinked. |
 | [`func_001D4658`](../nonmatching/func_001D4658.cpp) | The comparisons and return branches are scheduled differently. Remains unlinked. |
-| [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Adjacent state comparisons combine and change the branch layout. Remains unlinked. |
+| [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Resolved and linked in `src/main/001E0000.cpp`. Shared return and fallback labels reproduce both regions. |
 | [`func_00210F60`](../nonmatching/func_00210F60.cpp) | The state dispatch branches and call layout differ. Remains unlinked. |
 | [`func_0023B978`](../nonmatching/func_0023B978.cpp) | The byte flag test lacks the retail sign extension instructions. Remains unlinked. |
 
@@ -761,7 +761,7 @@ into `src/`.
 | --- | --- |
 | [`func_00129148`](../nonmatching/func_00129148.cpp) | List traversal and calls match, but the initial store and saved context move are scheduled differently; the first node load uses a different temporary. |
 | [`func_001FDE70`](../nonmatching/func_001FDE70.cpp) | Initialization values and calls match, but the load and store after allocation are reordered and the final stores use different base registers. |
-| [`func_001A9E90`](../nonmatching/func_001A9E90.cpp) | The integer mapping is understood; GCC returns through a different branch layout and uses conditional moves. The nested form is retained for later work. |
+| [`func_001A9E90`](../nonmatching/func_001A9E90.cpp) | Resolved and linked in `src/main/001A8000.cpp`. Shared result labels reproduce the branch layout. PAL uses values two lower, verified in both regions. |
 
 ## State dispatch follow-up
 
@@ -769,7 +769,7 @@ into `src/`.
 | --- | --- |
 | [`func_001C7130`](../nonmatching/func_001C7130.cpp) | Entry fields and call are understood. GCC adds a return register move and uses a different condition and load layout. |
 | [`func_0023A718`](../nonmatching/func_0023A718.cpp) | The conditional virtual calls are understood. GCC keeps the saved pointer in a register rather than the retail stack slot, reducing the frame. |
-| [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | The state result mapping is understood; nested branches differ in layout and add an instruction. |
+| [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | Resolved and linked in `src/main/001A8000.cpp`. A switch over states 2, 6 and 7 matches both regions. |
 
 ## Initialization follow-up
 
@@ -1331,3 +1331,16 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_0023E130`](../nonmatching/func_0023E130.cpp) | The first nonzero value walk is close, but GCC branches to an earlier zero return and omits the nop before the loop backedge. Remains unlinked. |
+
+## State result query follow-up
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001E0A78`](../nonmatching/func_001E0A78.cpp) | The helper result and state tests are modeled. US and PAL differ in 27 of 38 words, mainly branch layout and result selection. Remains unlinked. |
+
+## Regional table query
+
+`func_001DAA00` remains a zero return in US. PAL scans eleven slots and
+returns the matching slot address. The PAL table and count guard use
+verified PAL symbols; both region comparisons now match. The call sites
+confirm the pairing despite the different function sizes.
