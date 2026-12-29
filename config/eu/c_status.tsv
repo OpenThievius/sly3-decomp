@@ -2511,6 +2511,7 @@ func_001A0948	func_001A0BE8	match
 func_001A0950	func_001A0BF0	match
 func_001A0A28	func_001A0CC8	match
 func_001A0A50	func_001A0CF0	match
+func_001A0B00	func_001A0DA0	match
 func_001A0BA0	func_001A0E40	match
 func_001A0BD0	func_001A0E70	match
 func_001A0F28	func_001A11C8	match
@@ -3216,6 +3217,7 @@ func_001F3060	func_001F34D8	match
 func_001F3160	func_001F35D8	match
 func_001F3188	func_001F3600	match
 func_001F31B0	func_001F3628	match
+func_001F3218	func_001F3690	match
 func_001F32B8	func_001F3730	match
 func_001F3990	func_001F3E08	match
 func_001F39E8	func_001F3E60	match
@@ -3407,6 +3409,7 @@ func_00203550	func_002039B0	match
 func_00203638	func_00203A98	match
 func_002036A0	func_00203B00	match
 func_002036C8	func_00203B28	match
+func_002036F0	func_00203B50	match
 func_00203790	func_00203BF0	match
 func_002037C0	func_00203C20	match
 func_00203AC0	func_00203F20	match
@@ -4070,6 +4073,7 @@ func_00249318	func_00249980	match
 func_00249418	func_00249A80	match
 func_00249468	func_00249AD0	match
 func_00249490	func_00249AF8	match
+func_002494B8	func_00249B20	match
 func_00249558	func_00249BC0	match
 func_002496C8	func_00249D30	match
 func_002496D0	func_00249D38	match
