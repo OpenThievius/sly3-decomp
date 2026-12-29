@@ -570,3 +570,16 @@ void func_00241100(void* a, s32 b, s32 c, s32 d, void* target)
 {
     func_00240CB0(target, 0, a, b, c, d, D_00317560, D_00317560, 0);
 }
+
+typedef s32 (*Predicate_002414D8)(void*, void*);
+s32 func_002414D8(u8* self, Predicate_002414D8 predicate, void* context, void** output)
+{
+    s32 written = 0;
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i) {
+        u8* entry = *(u8**)(self + 0xD4) + i * 0xD0;
+        if (!predicate || predicate(context, entry)) {
+            output[written++] = entry;
+        }
+    }
+    return written;
+}
