@@ -623,3 +623,23 @@ void func_00130538(u8* self, Quad_130538* a, Quad_130538* b, f32 value)
                       *(Quad_130538*)(self + 0x20), *(Quad_130538*)(self + 0x30), a, b, 0);
     }
 }
+
+typedef unsigned int Quad_131D78 __attribute__((mode(TI)));
+void func_00131D78(u8* self)
+{
+    func_00131568((s32)self);
+    *(s32*)(self + 0x3C) = 21;
+    *(f32*)(self + 0xF0) = 1.0f;
+    *(s32*)(self + 0xD0) = -1;
+    *(s32*)(self + 0xD8) = -1;
+    *(s32*)(self + 0xCC) = -1;
+    u8* obj = *(u8**)(self + 0x10);
+    u8* table = *(u8**)(obj + 0xC);
+    s32 offset = *(s16*)(table + 0x120);
+    u8* result = (*(u8* (**)(void*))(table + 0x124))(obj + offset);
+    *(Quad_131D78*)(self + 0x110) = *(Quad_131D78*)(result + 0x30);
+    *(f32*)(self + 0xF8) = 800.0f;
+    *(f32*)(self + 0xF4) = 1.0f;
+    *(f32*)(self + 0xFC) = 0.75f;
+    *(s32*)(self + 0xC8) = 1;
+}
