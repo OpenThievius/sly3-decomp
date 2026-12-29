@@ -955,7 +955,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002412C8`](../nonmatching/func_002412C8.cpp) | The time conversion agrees; the floating point divide lacks a delay nop. |
 
 ## Initializer assembler settings
 
@@ -1058,7 +1057,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002483D8`](../nonmatching/func_002483D8.cpp) | US and PAL differ in 6 of 32 words by position. The conversion and branches agree; the floating point load delay instruction before multiplication is missing. Remains unlinked. |
 
 ## State initialization stores
 

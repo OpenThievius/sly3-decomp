@@ -595,3 +595,15 @@ void func_00241628(u8* self, s32 enabled)
     *flags = (old & ~4ULL) | ((u64)(enabled & 1) << 2);
     func_0023EA88(self);
 }
+
+extern void func_00241460(u8*, float);
+extern void func_002413E0(u8*, float);
+void func_002412C8(u8* self, float value)
+{
+    if (value <= 0.0f) {
+        func_00241460(self, 0.0f);
+        func_002413E0(self, 0.0f);
+    } else {
+        func_00241460(self, -1.0f / value);
+    }
+}
