@@ -1475,3 +1475,8 @@ confirm the pairing despite the different function sizes.
   same conditional completion pattern with an input argument. US and
   PAL differ in six of 19 words for the same stack-save reasons.
   Both wrappers remain unlinked.
+
+- [`func_002A2238`](../nonmatching/func_002A2238.cpp) initializes
+  global state and calls the setup helper. US and PAL differ in seven of
+  25 words. The saved register width, stack slots and conditional return
+  differ. The candidate remains unlinked.
