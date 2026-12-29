@@ -18,7 +18,7 @@ s32 func_0011B0C0(s32 *, s32);
 extern s32 D_00479A08;
 void func_0023ACB0(s32, s32);
 s32 func_00239B80(s32, s32);
-s32 func_0023AA48(s32, s32, s32);
+s32 func_0023AA48(char*, s32, s32);
 s32 func_0011E1F0(s32 *, void *);
 s32 func_0013B500(void *, s32);
 extern s32 D_00479A48;
@@ -172,7 +172,7 @@ s32 func_0023A640(s32 arg0)
     temp_a2 = *(s32*)(arg0 + 0x38);
     *(s32*)(arg0 + 0x34) = temp_a2;
     *(s32*)(arg0 + 0x38) = -1;
-    return func_0023AA48(arg0, temp_a1, temp_a2);
+    return func_0023AA48((char*)arg0, temp_a1, temp_a2);
 }
 
 void func_0023ADE8(void) {
@@ -921,4 +921,29 @@ void func_00238610(CallbackList_238610* self, void* arg1, void* arg2) {
         CallbackTable_238610* table = entry->table;
         if (table->call((char*)entry + table->offset, arg1, arg2)) break;
     }
+}
+
+struct DispatchTable_23AA48 {
+    char pad[0x18];
+    short offset1;
+    short pad1;
+    int (*call1)(void*, int, int, int, void*, int);
+    short offset2;
+    short pad2;
+    int (*call2)(void*, int, int*);
+};
+struct DispatchFrame_23AA48 { int values[3]; int pad; int* pair[2]; };
+s32 func_0023AA48(char* self, s32 a1, s32 a2)
+{
+    DispatchFrame_23AA48 frame;
+    frame.values[0] = (int)self;
+    frame.values[1] = func_00239B80(*(int*)(self + 0x24), a1);
+    frame.values[2] = func_00239B80(*(int*)(self + 0x24), a2);
+    DispatchTable_23AA48* table = *(DispatchTable_23AA48**)(self + 0xc);
+    table->call2(self + table->offset2, 11, frame.values);
+    frame.pair[0] = frame.values + 1;
+    frame.pair[1] = frame.values + 2;
+    DispatchTable_23AA48* next = *(DispatchTable_23AA48**)(self + 0xc);
+    char* object = self + next->offset1;
+    return next->call1(object, 8, 0, 2, frame.pair, 0);
 }

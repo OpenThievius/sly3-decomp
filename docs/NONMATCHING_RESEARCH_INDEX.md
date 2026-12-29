@@ -1283,3 +1283,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_00238308`](../nonmatching/func_00238308.cpp) | Text conversion is close, but byte swapping and the return address produce different register scheduling and one extra word. Remains unlinked. |
+
+## Candidate 0023A168
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_0023A168`](../nonmatching/func_0023A168.cpp) | Weighted selection has different loop scheduling and branch delay placement. Remains unlinked. |
