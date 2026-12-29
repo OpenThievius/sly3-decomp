@@ -314,3 +314,14 @@ void func_00274A50(u8* self, void* value)
     func_00273AB0(*(void**)(self + 0x24), value, &result, 0);
     func_0022EEA0(*(void**)(object + 0x108), result, 0, 0, 0, 0, *(float*)(self + 0xC8), self + 0xC8);
 }
+s32 func_00277610(u8* self)
+{
+    s32 mode = *(s32*)(self + 0x13C);
+    if (mode == 10) goto yes;
+    if (mode < 11) {
+        if (mode == 6) goto yes;
+    } else if (mode == 13) goto yes;
+    return 0;
+yes:
+    return 1;
+}
