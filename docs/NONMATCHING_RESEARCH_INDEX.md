@@ -4,6 +4,12 @@ The remaining drafts were reviewed with the destination compiler flags and archi
 
 Tracked drafts remain in `nonmatching/`. Local draft recovery location on the maintainer’s machine is `~/.local/share/sly3-research/desktop-2026-12-18.tar.gz (member directory sly3-nonmatching-archive-2026-12-17/)`. The archived directory contains a SHA-256 manifest. Restore a draft locally when resuming work.
 
+## State ratio research
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00168098`](../nonmatching/func_00168098.cpp) | The scaled ratio and optional output match in US and PAL with GNU as `-O0`. The source window uses `-O1`, which differs in 20 of 28 words in both regions. Switching the window to `-O0` breaks eight linked functions. Preserve the current window flags and revisit scheduling. Remains unlinked. |
+
 ## Draft #23 retained candidates
 
 | Candidate | Recorded difference or next step |
