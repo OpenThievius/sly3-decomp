@@ -2757,7 +2757,9 @@ func_001C21E0	func_001C2480	match
 func_001C2E58	func_001C30F8	match
 func_001C2FE8	func_001C3288	match
 func_001C3AE8	func_001C3D88	match
+func_001C3B30	func_001C3DD0	match
 func_001C3BE0	func_001C3E80	match
+func_001C3C20	func_001C3EC0	match
 func_001C3CD0	func_001C3F70	match
 func_001C3D78	func_001C4018	match
 func_001C3FB0	func_001C4250	match
