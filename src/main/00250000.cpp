@@ -329,10 +329,10 @@ void func_00253A28(u8* self)
 
 typedef u32 Quad_251AD0 __attribute__((mode(TI)));
 extern void func_001C0F18(void*, void*, Quad_251AD0);
-extern s32 func_001BADC0();
+extern s32 func_001BADC0(u8*);
 void func_00251AD0(u8* self)
 {
-    if (*(s32*)(self + 0x4C8) && func_001BADC0()) {
+    if (*(s32*)(self + 0x4C8) && func_001BADC0(self)) {
         u8* object = *(u8**)(self + 0x218);
         if (!(*(u64*)(*(u8**)(object + 0x4C) + 0x120) &
               0x2000000000000000ULL))

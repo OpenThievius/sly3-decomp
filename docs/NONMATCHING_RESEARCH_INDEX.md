@@ -164,7 +164,6 @@ into `src/`.
 | [`func_00127560`](../nonmatching/func_00127560.cpp) | the mask traversal has an extra scheduled nop in the loop. |
 | [`func_00180980`](../nonmatching/func_00180980.cpp) | clamp branches and the second saved float are scheduled differently. |
 | [`func_001809E0`](../nonmatching/func_001809E0.cpp) | An unused integer parameter reduces the difference to 6 of 17 words in US and PAL. The branch layout and clamp register still differ. The parameter is tentative. |
-| [`func_001BADC0`](../nonmatching/func_001BADC0.cpp) | Exact individually in US and PAL with GNU assembler -O0. The source window also contains 1BBC00, which requires different delay scheduling. Keep this unlinked until the whole window matches with one flag set. |
 | [`func_001D0410`](../nonmatching/func_001D0410.cpp) | The formatting call arguments are scheduled differently. |
 | [`func_001D0478`](../nonmatching/func_001D0478.cpp) | The formatting call arguments are scheduled differently. |
 | [`func_001D3960`](../nonmatching/func_001D3960.cpp) | saved registers and callback loop scheduling differ. |
@@ -250,7 +249,6 @@ into `src/`.
 - `func_0019B940` — Near miss: the loop fill logic is correct, but GCC schedules the store before the counter decrement and emits a different branch target/loop layout.
 - `func_0019BE90` — No additional research note recorded.
 - `func_0019F588` — Count and record stores differ in scheduling and register allocation.
-- `func_001BADC0` — Near miss: both natural forms move the nop after c.lt.s; retail schedules it between mtc1 and c.lt.s. Do not add a synthetic scheduling barrier.
 - `func_001C2018` — No additional research note recorded.
 - `func_001C7ED8` — Near miss after two passes. Both forms use the correct returned object and field values, but SN GCC assigns the node pointer and copied field to the opposite registers from retail and schedules the stores differently.
 - [`func_001C92F8`](../nonmatching/func_001C92F8.cpp) — Updates bit 54 of the 64-bit field at +0x28. Both regions differ in 12 of 14 compared words because the compiler constructs the mask differently.
@@ -1486,3 +1484,5 @@ confirm the pairing despite the different function sizes.
 
 - `func_00235E28` is linked in `src/main/00234000.cpp` after correcting
   the helper return declaration. Both regional checks are exact.
+
+- `func_001BADC0` is linked in `src/main/001B8000.cpp`. Preserving the scheduled floating literal before a return allows the window to use GNU as `-O0` in both regions.
