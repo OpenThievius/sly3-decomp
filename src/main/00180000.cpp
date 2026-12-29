@@ -483,3 +483,12 @@ void func_001808E0(s32 unused, s32 enabled, u8* self)
         func_0018CCC0(self, 0x40, (s64)packed);
     }
 }
+
+extern u8* func_001812B0(u8*, u32);
+f32 func_00180A30(u8* self, u32 index)
+{
+    u8* entry = func_001812B0(self, index & 0xFFFF);
+    if (entry)
+        return (f32)(*(u16*)(entry + 6) + 1) * *(f32*)(self + 0x10);
+    return *(f32*)(self + 0x10) * (f32)*(s32*)(self + 8);
+}

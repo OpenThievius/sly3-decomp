@@ -506,8 +506,8 @@ into `src/`.
 - `func_0020D348` — Initializes a value and its complement. Both regions differ in ten of 22 word positions due to scheduling around the subtraction and quad store.
 
 - `func_00180A30` — Scales a value using a lookup entry or a fallback
-  integer. Both regions differ in eight of 22 word positions; the float
-  conversion and branch scheduling differ with the source window flags.
+  integer. Linked in `src/main/00180000.cpp` with GNU as O1 for the
+  whole window; both regions match. The earlier attempt remains for reference.
 - `func_001D5AB8` — Clears three object fields and updates a state
   index. Both regions differ in 13 of 23 word positions: the compiler
   folds the object field addresses into stores instead of computing the
@@ -690,7 +690,7 @@ into `src/`.
 | --- | --- |
 | [`func_00238A38`](../nonmatching/func_00238A38.cpp) | Loop has an extra branch delay instruction. Remains unlinked. |
 | [`func_0019CCB0`](../nonmatching/func_0019CCB0.cpp) | Prologue register saves and final store scheduling differ. Remains unlinked. |
-| [`func_00158648`](../nonmatching/func_00158648.cpp) | Callback setup uses different temporary registers. Remains unlinked. |
+| [`func_00158648`](../nonmatching/func_00158648.cpp) | Callback setup is now linked in `src/main/00158000.cpp` and matches both regions. Earlier attempt retained. |
 | [`func_00257CF0`](../nonmatching/func_00257CF0.cpp) | Pointer loads use a different temporary register. Remains unlinked. |
 | [`func_00151B60`](../nonmatching/func_00151B60.cpp) | Mask construction and loop scheduling differ. Remains unlinked. |
 
