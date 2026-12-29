@@ -93,7 +93,7 @@ def gnu_assembly(text, preserve_delays=False):
     # and store together to avoid GNU as inserting a coprocessor delay nop.
     pattern = (r"(?m)^([ \t]*cvt\.w\.s[ \t]+[^\n]+)"
                r"(\n[ \t]*mfc1[ \t]+[^\n]+(?:\n[ \t]*#[^\n]*)*"
-               r"\n[ \t]*(?:sb|sh|sw)[ \t]+[^\n]+)?")
+               r"\n[ \t]*(?:sb|sh|sw|andi)[ \t]+[^\n]+)?")
 
     def conversion(match):
         mode = "\t.set noreorder\n" if match.group(2) else ""
