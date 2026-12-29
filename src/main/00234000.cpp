@@ -628,6 +628,16 @@ void func_00237408(u8* self)
 
 extern s32** D_00474FB8;
 extern s32** D_00474FC0;
+extern s32 D_00474FBC;
+extern s32 D_00474FB4;
+
+void func_00236B80(void)
+{
+    D_00474FB8 = 0;
+    D_00474FC0 = 0;
+    D_00474FB4 = D_00474FBC = 0;
+}
+
 s32* func_00236C18(s32 key)
 {
     if (!D_00474FB8) return 0;
