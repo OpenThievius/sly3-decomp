@@ -13,4 +13,3 @@ void func_001D7FD0(void* dest, const void* src)
     *(RecordQuad_D7FD0*)(out + 0x50) = in[1];
     func_001D7D10(dest);
 }
-
