@@ -469,3 +469,17 @@ void func_00180D80(u8* self, u8* state)
     func_0018CCC0(state, 0, 0x1d6);
     func_0018CD20((char*)state, 5, 0x43431);
 }
+
+extern s32 func_002BC640(void*, s32);
+extern s32 func_002BC648(void*, s32);
+extern s32 D_0036DBE0[];
+void func_001808E0(s32 unused, s32 enabled, u8* self)
+{
+    if (enabled) {
+        func_0018CA08((char*)self, 0, 1, 14);
+        s32 a = func_002BC640(D_0036DBE0, D_0036DBE0[1]);
+        s32 b = func_002BC648(D_0036DBE0, D_0036DBE0[2]);
+        u64 packed = ((u64)(a - 1) << 16) | ((u64)(b - 1) << 48);
+        func_0018CCC0(self, 0x40, (s64)packed);
+    }
+}
