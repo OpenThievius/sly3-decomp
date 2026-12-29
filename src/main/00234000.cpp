@@ -625,3 +625,26 @@ void func_00237408(u8* self)
         func_00237220(self, (s32)phase);
     }
 }
+
+extern s32** D_00474FB8;
+extern s32** D_00474FC0;
+s32* func_00236C18(s32 key)
+{
+    if (!D_00474FB8) return 0;
+    s32 index = key % 0x3FFD;
+    for (;;) {
+        s32* entry = D_00474FB8[index];
+        if (!entry || *entry == key) return entry;
+        index = (index + 1) % 0x3FFD;
+    }
+}
+s32* func_00236CF0(s32 key)
+{
+    if (!D_00474FC0) return 0;
+    s32 index = key % 0x3FFD;
+    for (;;) {
+        s32* entry = D_00474FC0[index];
+        if (!entry || *entry == key) return entry;
+        index = (index + 1) % 0x3FFD;
+    }
+}
