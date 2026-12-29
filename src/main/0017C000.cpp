@@ -527,3 +527,19 @@ void func_0017CB18(void* self)
     else if (state == 0)
         func_00271780(self, (void*)func_00150630(&D_00475480, idleKey));
 }
+
+void func_0017C7A8(void* self)
+{
+    Registry_17CFC0* base = (Registry_17CFC0*)&D_00475480;
+    u8* current = base->current;
+#ifdef SLY3_PAL
+    const s32 active = 0x83, idle = 0x84;
+#else
+    const s32 active = 0x85, idle = 0x86;
+#endif
+    if (current && func_0025E1F0(*(s32*)(current + 0x124), D_00468D30) <= 0.0f) {
+        func_00271730(self, func_00150630(base, active));
+        return;
+    }
+    func_00271730(self, func_00150630(&D_00475480, idle));
+}
