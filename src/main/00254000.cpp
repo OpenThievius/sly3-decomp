@@ -540,3 +540,24 @@ void func_00255AE0(void* self, void* target)
     func_00240CB0(target, 0, self, 0x40000, 0x32, 1,
                   D_00317560, D_00317560, 0);
 }
+
+extern u8* func_00150690(s32, void*, s32, s32);
+extern void func_00258FD0(void*);
+
+void* func_002576C8(void* owner, s32 value)
+{
+    u8* entries[32];
+    s32 count = func_0017E208(&D_00475480, 1, 0x95, (s32)owner, 0x20, entries);
+    for (s32 i = 0; i < count; ++i) {
+        u8* entry = entries[i];
+        if (*(s32*)(entry + 0x18) == 0x325 && *(s32*)(entry + 0x40) == value)
+            return entry;
+    }
+    u8* entry = func_00150690(0x95, owner, 0x325, -1);
+    *(s32*)(entry + 0x40) = value;
+    func_00258FD0(entry);
+    u8* table = *(u8**)(entry + 0xC);
+    typedef void (*Call)(u8*);
+    (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
+    return entry;
+}
