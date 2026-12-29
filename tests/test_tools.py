@@ -361,6 +361,16 @@ class AbsoluteAliasTest(unittest.TestCase):
         self.assertEqual(c_layout.absolute_aliases(text), {"D_00000010": "D_10", "D_00000FA0": "D_FA0"})
 
 
+class CompileDependenciesTest(unittest.TestCase):
+    def test_compiler_and_baking_changes_invalidate_objects(self):
+        source = c_layout.ROOT / "src/main/00154000.cpp"
+        deps = set(c_layout.compile_dependencies(source))
+        for path in (source, c_layout.ROOT / "tools/compile.py",
+                     c_layout.ROOT / "tools/rodata.py",
+                     c_layout.ROOT / "config/cflags.tsv"):
+            self.assertIn(path, deps)
+
+
 class RunAlignmentTest(unittest.TestCase):
     def test_extra_eabi_argument_registers_for_gnu_as(self):
         lines = ["addiu $a4, $a5, 4", "daddu $a6, $a7, $a0", "addu $t0, $t3, $t8", "glabel func_00100000"]

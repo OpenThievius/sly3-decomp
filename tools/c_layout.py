@@ -36,6 +36,17 @@ def sources():
     return sorted((ROOT / "src").rglob("*.cpp")) if (ROOT / "src").exists() else []
 
 
+def compile_dependencies(src):
+    """Files that affect a compiled and baked source object."""
+    tools = ("c_layout.py", "compile.py", "toolchain.py", "rodata.py",
+             "elf.py", "check.py", "versions.py")
+    return ([src, ROOT / "config" / "cflags.tsv",
+             ROOT / "config" / "us" / "symbol_addrs.txt",
+             ROOT / "config" / "us" / "functions.tsv"]
+            + [ROOT / "tools" / name for name in tools]
+            + sorted((ROOT / "include").rglob("*.h")))
+
+
 def compile_sources(jobs):
     """{source: object path} for every src/ file, compiled where it changed."""
     out = {}
@@ -44,7 +55,7 @@ def compile_sources(jobs):
     def one(src):
         obj = ROOT / "build" / "us" / "src" / src.relative_to(ROOT / "src").with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        deps = [src, ROOT / "config" / "cflags.tsv"] + sorted((ROOT / "include").rglob("*.h"))
+        deps = compile_dependencies(src)
         if not obj.exists() or obj.stat().st_mtime < max(d.stat().st_mtime for d in deps if d.exists()):
             try:
                 cc.compile_file(src, obj)
