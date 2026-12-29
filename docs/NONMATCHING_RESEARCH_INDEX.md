@@ -1289,3 +1289,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_0023A168`](../nonmatching/func_0023A168.cpp) | Weighted selection has different loop scheduling and branch delay placement. Remains unlinked. |
+
+## Candidate 0023A380
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_0023A380`](../nonmatching/func_0023A380.cpp) | Filtering is close; the output cursor and flag loads use different registers. Remains unlinked. |
