@@ -520,3 +520,16 @@ void func_00136E28(s32 key, s32 mode, s32 *record, Item_136E28 **out, s32 *resul
         *result = desc->call((u8 *)*out + desc->offset, (record[0] << 2) >> 22);
     }
 }
+
+extern void func_00136908(s32, s32, f32, f32, s32, void*);
+void func_00137588(s32 first, s32 second, s32 third, u8* owner, f32 a, f32 b)
+{
+    func_00137628((void**)owner);
+    if (first) {
+        func_00136908(first, second, a, b, third, owner);
+        u8* object = *(u8**)owner;
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0xC))(object + *(s16*)(table + 8));
+    }
+}
