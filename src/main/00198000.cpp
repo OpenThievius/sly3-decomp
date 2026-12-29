@@ -572,3 +572,15 @@ void func_00198490(State_198490* self)
         func_0012BC20(local);
     }
 }
+
+s32 func_0019AEF8(u8* self)
+{
+    u8* owner = *(u8**)(self + 0x10);
+    u8* state = *(u8**)(owner + 0x10D8);
+    s32 result = 0;
+    if (state) {
+        s64 flags = state[0x2F];
+        result = (s32)flags & 1;
+    }
+    return result;
+}
