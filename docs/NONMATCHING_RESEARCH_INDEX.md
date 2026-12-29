@@ -1367,7 +1367,7 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | The float argument loads now agree. US and PAL each differ in five words due to the callback receiver and method register allocation. Remains unlinked. |
+| [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | The callback receiver and method loads now match in US and PAL with the 00138000 source flags. The historical attempt remains for reference. |
 
 ## Record initialization
 
