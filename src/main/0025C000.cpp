@@ -512,7 +512,8 @@ void func_0025F2E8(u8* output, s32 mode)
     }
 }
 
-extern u8 D_00349070[];
+struct Entry_0025F628 { u32 first; s32 key; u32 last; };
+extern Entry_0025F628 D_00349070[];
 extern void func_00292034(void*, s32, s32);
 void func_0025F720(u8* output)
 {
@@ -524,7 +525,7 @@ void func_0025F720(u8* output)
         if (field && *(s32*)(object + 0x508) == 12) {
             if (func_0013B500(field, 0x6A)) {
                 s32 index = *(s32*)(*(u8**)(field + 0x1B4) + 4);
-                func_00271448(buf, D_00327ED0, *(s32*)(D_00349070 + index * 12));
+                func_00271448(buf, D_00327ED0, (s32)D_00349070[index].first);
             } else if (func_0013B500(field, 0x68)) {
                 s32 value = *(s32*)(field + 0x1A4);
                 if (value) func_00271448(buf, D_00327ED0, value);
@@ -550,4 +551,24 @@ s32 func_0025CDD0(u8* self, u8* source)
     s32 b = (*(Call*)(table + 0x20C))(second + *(s16*)(table + 0x208), *(s32*)(self + 0x60));
     s32 result = func_0013CD00(a, b);
     return result != 1 && result != 3;
+}
+
+void func_0025F628(void* output)
+{
+    s32 key = -1;
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    if (object && func_0013B500(object, 0x33)) {
+        u8* field = *(u8**)(object + 0x9E0);
+        if (field && *(s32*)(object + 0x508) == 12) {
+            if (func_0013B500(field, 0x6A)) {
+                s32 index = *(s32*)(*(u8**)(field + 0x1B4) + 4);
+                key = D_00349070[index].key;
+            } else if (func_0013B500(field, 0x68)) {
+                key = *(s32*)(field + 0x19C);
+            } else {
+                key = *(s32*)(object + 0x1404);
+            }
+        }
+    }
+    if (key != -1) func_00271730(output, func_00150630(&D_00475480, key));
 }
