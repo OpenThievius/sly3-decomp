@@ -674,3 +674,25 @@ void func_0015CAD0(u8* self)
     state[1] = 0;
     state[0] = 0;
 }
+
+struct __attribute__((packed)) Pair_15CDC8 { u64 value; };
+struct __attribute__((packed)) Frame_15CDC8 {
+    u8* dest;
+    Pair_15CDC8 first;
+    Pair_15CDC8 second;
+    u8 pad[12];
+    Pair_15CDC8 third;
+};
+extern void func_0028FE20(u8*, s32);
+void func_0015CDC8(u8* self, s32 value)
+{
+    Frame_15CDC8 frame;
+    frame.dest = self + 0x210;
+    frame.first = *(Pair_15CDC8*)(self + 0x214);
+    frame.second = *(Pair_15CDC8*)(frame.dest + 0xC);
+    frame.third = *(Pair_15CDC8*)(self + 0x22C);
+    func_0028FE20(self, value);
+    *(Pair_15CDC8*)(self + 0x22C) = frame.third;
+    *(Pair_15CDC8*)(frame.dest + 4) = frame.first;
+    *(Pair_15CDC8*)(frame.dest + 0xC) = frame.second;
+}
