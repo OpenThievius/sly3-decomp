@@ -430,3 +430,24 @@ void func_002830D0(u8 *self)
     *(s32 *)(self + 0x44) = -1;
     ++((Global_2830D0 *)&D_00475480)->count;
 }
+
+extern void func_0023C580(void*);
+extern s32 func_0013B500(u8*, s32);
+
+struct StateEntry_002804E8
+{
+    s32 id;
+    u8* item;
+    u8 rest[0x18];
+};
+
+void func_002804E8(u8* self)
+{
+    func_0023C580(self);
+    for (s32 i = 0; i < *(s32*)(self + 0x174); ++i) {
+        StateEntry_002804E8* nodes = *(StateEntry_002804E8**)(self + 0x178);
+        u8* item = (u8*)func_0017E1B8(&D_00475480, 4, nodes[i].id, self);
+        if (item && func_0013B500(item, 0x13))
+            (*(StateEntry_002804E8**)(self + 0x178))[i].item = item;
+    }
+}
