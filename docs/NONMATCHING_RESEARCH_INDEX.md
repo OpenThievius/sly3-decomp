@@ -1250,7 +1250,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_002375D8`](../nonmatching/func_002375D8.cpp) | Phase update uses different floating registers after loading the time step. Remains unlinked. |
+| [`func_002375D8`](../nonmatching/func_002375D8.cpp) | With GNU as `-O1`, both regions differ in four of 69 words. The phase update uses different floating registers for the time step and product. Remains unlinked. |
 
 ## Candidate 002378C0
 
@@ -1262,7 +1262,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_00238308`](../nonmatching/func_00238308.cpp) | Text conversion is close, but byte swapping and the return address produce different register scheduling and one extra word. Remains unlinked. |
+| [`func_00238308`](../nonmatching/func_00238308.cpp) | Both regions differ in nine of 39 words. Byte extraction agrees; the loop comparison and return address use different scheduling, and the candidate is four bytes longer. Remains unlinked. |
 
 ## Candidate 0023A168
 

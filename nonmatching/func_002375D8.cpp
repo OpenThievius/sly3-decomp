@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: floating register allocation differs in the phase update.
+// Near miss: phase update differs in four floating-point words.
 extern int func_0011AEF8(void*);
 extern float func_0011E940(float,float);
 extern void func_00237220(void*,int);
@@ -10,7 +10,10 @@ void func_002375D8(char* self) {
     if (*(float*)(self + 0x6c) > 0.0f) {
         *(float*)(self + 0x6c) -= D_0036BB9C;
     } else {
-        float phase = *(float*)(self + 0x64); float dt = D_0036BB9C; float speed = *(float*)(self + 0x60); *(float*)(self + 0x64) = phase + speed * dt;
+        float phase = *(float*)(self + 0x64);
+        float dt = D_0036BB9C;
+        float speed = *(float*)(self + 0x60);
+        *(float*)(self + 0x64) = speed * dt + phase;
         if ((float)*(int*)(self + 0x1c) <= *(float*)(self + 0x64)) {
             *(float*)(self + 0x64) -= (float)*(int*)(self + 0x1c);
             *(float*)(self + 0x60) = -*(float*)(self + 0x60);
