@@ -644,3 +644,23 @@ s32 func_00175008(s32 value)
         return -1;
     return value % 16;
 }
+
+struct PacketState { u32 unused[2]; void* start; u8* cursor; };
+void func_001747A0(PacketState* self, u32 value)
+{
+    s32 reset = 0;
+    if (self->start) {
+        func_001748F8(self);
+        reset = 1;
+    }
+    u8* cursor = self->cursor;
+    self->cursor = cursor + 0x10;
+    *(u64*)cursor = ((u64)value << 32) | 0x50000000;
+    *(u64*)(cursor + 8) = 0;
+    if (reset) {
+        self->start = self->cursor;
+        self->cursor += 0x10;
+        *(u64*)self->start = 0x10000000;
+        *(u64*)((u8*)self->start + 8) = 0;
+    }
+}
