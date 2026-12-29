@@ -553,3 +553,20 @@ void func_0017C730(void* self, s32 offset)
     if (index < 0 || index > *(s32*)(current + 0x128)) return;
     func_00271730(self, func_00150630(&D_00475480, D_00344F00[index]));
 }
+
+typedef long long Vector_7F788 __attribute__((vector_size(16)));
+extern void func_0017EAD0(void*, s32);
+extern void func_00156DC0(void*, Vector_7F788, s32);
+void func_0017F788(u8* self, s32 mode, u8* arg)
+{
+    if (mode != 10) return;
+    if (*(s32*)arg != *(s32*)(*(u8**)self + 0x113C)) return;
+    if (*(s32*)(arg + 8) != 0x185) return;
+    if (*(s32*)(self + 0xC) != 3 || *(s32*)(self + 0x14) != 2) return;
+    func_0017EAD0(self, 0);
+    u8* object = *(u8**)self;
+    u8* table = *(u8**)(object + 0xC);
+    typedef u8* (*Call)(void*);
+    u8* result = (*(Call*)(table + 0x124))(object + *(s16*)(table + 0x120));
+    func_00156DC0(*(void**)self, *(Vector_7F788*)(result + 0x30), 1);
+}
