@@ -535,6 +535,35 @@ void func_001A2B30(s32 arg0, s32 arg1) {
     }
 }
 
+struct State_001A3150
+{
+    u8 pad[0x10];
+    s32 previous;
+    u8 pad14[0x20];
+    s32 size;
+    s32 saved;
+    s32 pad3C;
+    s32 active, cursor, buffer, pending, limit, slots, read, write, last;
+};
+s32 func_001A3150(void* ptr, s32 a, s32 b)
+{
+    State_001A3150* self = (State_001A3150*)ptr;
+    self->limit = a;
+    self->buffer = b;
+    self->previous = self->saved;
+    self->active = 0;
+    self->pending = 0;
+    self->cursor = 0;
+    s32 size = self->size / 0x100000;
+    s32 n = 2;
+    if (n < size) n = size;
+    self->read = 0;
+    self->write = 0;
+    self->slots = n;
+    self->last = n - 1;
+    return 1;
+}
+
 void func_001A31B0(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;

@@ -370,7 +370,7 @@ into `src/`.
 - `func_00196B18` — Unlinked attempt. Branch layout and size differ.
 - `func_0019AF20` — Checks the nested pointers/flag and returns bit zero of target+0x2F. Two forms differ from retail's branch-likely load of +0x1190 and the fall-through return path; their bit extraction also places the extension around the mask differently. Parked.
 - `func_001A04E0` — Near miss after three forms. Returns zero unless index != -1, index < 5, and type < 2; otherwise reads a corresponding value from one of two arrays selected by `which`. Attempts used combined guards, early returns, and nested guards. All compute the intended value, but GCC lays out the guards and the two array loads differently from retail.
-- `func_001A3150` — Near miss: state initialization and fixed-point size calculation are identified. Two natural forms keep the object in a0 and reorder its loads and stores; retail copies it to a3 and follows a different schedule.
+- `func_001A3150` — Resolved in [src/main/001A0000.cpp](../src/main/001A0000.cpp): ordering the stores and expressing the minimum count directly matches both versions.
 - `func_001A91E0` — Unlinked attempt. Comparison and branch scheduling differ.
 - `func_001A9960` — Near miss: retail stores the argument before the float comparison and computes the result address without GCC's extra address temporary.
 - `func_001B5830` — Retail updates mode, a reset field, and a global float, then for small positive modes compares an object pointer's field at +0x148 with this object's +0x68 field. The source attempts matched the broad behavior but not retail's likely-branch layout or register/compare order. Stop after three forms.
