@@ -137,7 +137,7 @@ word distances use each destination source window’s flags.
 
 | [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
 
-| [`func_001F65F0`](../nonmatching/func_001F65F0.cpp) | State initialization and tagged flag update are reconstructed. Five of 30 words differ in the ordering of four stores and the flag test. |
+| [`func_001F65F0`](../nonmatching/func_001F65F0.cpp) | State initialization and tagged flag update match except for two of 30 words in both regions: the mask and one sentinel store exchange order. |
 
 | [`func_0019BDA0`](../nonmatching/func_0019BDA0.cpp) | Initialization calls and values match; four of 25 words differ in the order of the final field stores. Six store orders did not improve it. |
 
@@ -363,7 +363,7 @@ into `src/`.
 - `func_00174C58` — Near miss after three control-flow forms. Loads and comparisons match, but the compiler branches into the early return where retail falls through to it; this changes all following branch destinations.
 - `func_00174CA0` — Near miss after three control-flow forms. Loads and comparisons match, but the compiler branches into the early return where retail falls through to it; this changes all following branch destinations.
 - `func_0017AF50` — Scans forward from count+1 until limit for a non-null entry, then stores its index in count. Two loop shapes differ in index/limit register allocation, entry-address formation, and retail's branch-likely loop structure.
-- `func_00185720` — Finds the index of the least significant set bit in the object's mask; if the mask is one-hot and the index is below 7, returns base + index*16 + 24. Three forms reproduce the shift/count loop closely, but retail has an extra nop between the zero and bit tests and a different return-tree layout.
+- [`func_00185720`](../nonmatching/func_00185720.cpp) — Finds the least significant set bit and returns its entry when the mask is one-hot and the index is below 7. Both regions differ in three of 20 words: GCC emits an extra xori and the opposite branch for the bit test. Remains unlinked.
 - `func_00185770` — No additional research note recorded.
 - `func_0018CF78` — Calls a virtual method, tags the incoming 64-bit value, appends the tagged value and zero to a two-word slot, and advances the slot pointer. Two forms match the operations but GCC saves self in s0/value in s1 and loads the method into v1; retail saves value in s0/self in s1 and loads the method into v0.
 - `func_001961D0` — Returns D_00345080 for value 1, D_00345070 for 2, and D_00345060 otherwise. A switch, nested conditionals, and shared-default conditionals all differ in branch direction, likely-branch selection, and return-tail placement.
