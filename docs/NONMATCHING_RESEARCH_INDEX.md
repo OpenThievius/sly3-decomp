@@ -97,7 +97,6 @@ word distances use each destination source window’s flags.
 | [`func_0024BD80`](../nonmatching/func_0024BD80.cpp) | Walks the object list and invokes each child callback. GCC strength reduces the indexed access into a pointer loop, adding a saved register; unsigned indexing did not change it. |
 | [`func_002BB928`](../nonmatching/func_002BB928.cpp) | Global initialization calls match. Seven of 28 words differ after reordering stores; address registers and delay slots remain scheduled differently. Related initializers share this shape. |
 | [`func_0016F090`](../nonmatching/func_0016F090.cpp) | The entry update loop is reconstructed. Testing zero before the value one reduced the difference to 12 of 36 words; saved register allocation and the first branch target still differ. |
-| [`func_001E9678`](../nonmatching/func_001E9678.cpp) | Both regions are exact with GNU as O1 or the SN assembler. The window uses GNU as O0, which adds an instruction after the floating-point transfer. GNU as O1 breaks the linked `func_001EB750` in both regions, so the window stays unchanged. |
 | [`func_00249338`](../nonmatching/func_00249338.cpp) | The initial float store lacks the retail interlock nop, shifting the remainder of the function. Moving the store around the virtual lookup did not fix it. |
 | [`func_0028A698`](../nonmatching/func_0028A698.cpp) | Reciprocal lookup is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
 | [`func_0028A640`](../nonmatching/func_0028A640.cpp) | Reciprocal setter is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
@@ -1471,3 +1470,6 @@ confirm the pairing despite the different function sizes.
 - `func_001BADC0` is linked in `src/main/001B8000.cpp`. Preserving the scheduled floating literal before a return allows the window to use GNU as `-O0` in both regions.
 
 - `func_001B7190` is linked in `src/main/001B4000.cpp`. Ordering the initialization stores preserves the global load and quadword copy in both regions.
+
+- `func_001E9678` is linked in `src/main/001E8000.cpp`. GNU as
+  O1 now preserves all 39 existing functions in both regions.
