@@ -1061,3 +1061,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0022DCC8`](../nonmatching/func_0022DCC8.cpp) | US and PAL differ in 11 of 31 words by position: the positive state branch and calls are laid out in a different order. Remains unlinked. |
+
+## Quantized value comparison
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00248A10`](../nonmatching/func_00248A10.cpp) | US and PAL differ in 10 of 27 words by position: an extra instruction precedes the comparison branch, whose operands and target differ. The candidate is 108 bytes versus retail 104. Remains unlinked. |
