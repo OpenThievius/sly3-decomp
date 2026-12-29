@@ -1397,3 +1397,14 @@ void* func_002BD7E8(u8* self, s32 mode)
         return &D_0036BEC0;
     return object + 0xC0;
 }
+
+f32 func_002BE248(u8* self, f32 value)
+{
+    s32 q = func_002BC640((s32)self, *(s32*)(self + 4));
+    return value + (f32)(0x800 - q / 2);
+}
+f32 func_002BE298(u8* self, f32 value)
+{
+    s32 q = func_002BC648((S_002BE360*)self, *(s32*)(self + 8));
+    return value + (f32)(0x800 - q / 2);
+}

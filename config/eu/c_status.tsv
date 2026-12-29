@@ -5099,6 +5099,8 @@ func_002BE1D8	func_002BE858	match
 func_002BE200	func_002BE880	match
 func_002BE228	func_002BE8A8	match
 func_002BE230	func_002BE8B0	match
+func_002BE248	func_002BE8C8	match
+func_002BE298	func_002BE918	match
 func_002BE2E8	func_002BE968	match
 func_002BE2F8	func_002BE978	match
 func_002BE308	func_002BE988	match
