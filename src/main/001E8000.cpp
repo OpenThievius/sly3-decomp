@@ -436,3 +436,39 @@ void func_001EA0C8(u8* self)
     if (!result) result = *(s32*)(self + 0x298);
     func_0024DF48(self, result, value);
 }
+
+extern f32 D_0036BB98;
+extern u8 D_00475480[];
+extern void func_001F4B00(void*, s32, void*);
+void func_001E8E60(void* ptr, s32 state)
+{
+    u8* self = (u8*)ptr;
+    s32 previous = *(s32*)(self + 0x194);
+    if (previous == state) return;
+    if (!previous) {
+        s32 index = *(s32*)(self + 0x130);
+        if (index != -1) func_001F4B00(D_00475480, index, *(void**)(self + 0x190));
+        u8* owner = *(u8**)(self + 0x1BC);
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1B4))(owner + *(s16*)(table + 0x1B0));
+        }
+    }
+    *(s32*)(self + 0x194) = state;
+    *(f32*)(self + 0x198) = D_0036BB98;
+    if (!state) {
+        u8* index = *(u8**)(self + 0x190);
+        func_001F4B00(D_00475480, *(s32*)(index + 0x130), self);
+        u8* owner = *(u8**)(self + 0x1BC);
+        *(s32*)(self + 0x19C) = 0;
+        *(s32*)(self + 0x1A0) = 0;
+        *(s32*)(self + 0x1C0) = 0;
+        *(s32*)(self + 0x1B4) = 0;
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1C4))(owner + *(s16*)(table + 0x1C0));
+        }
+    }
+}
