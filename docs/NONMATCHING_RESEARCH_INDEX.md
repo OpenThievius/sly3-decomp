@@ -1044,3 +1044,6 @@ into their delay slots. All remain unlinked.
 | [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 9 of 31 words around the constant stores. The field values and final call agree. Remains unlinked. |
 
 | [`func_002569F0`](../nonmatching/func_002569F0.cpp) | Initialization differs in two words in both US and PAL: the stores at offsets 0x5C and 0x74 swap order. Remains unlinked. |
+
+| [`func_0012C650`](../nonmatching/func_0012C650.cpp) | Reference assignment differs in two words in both regions: the argument moves around the retain call swap order. Remains unlinked. |
+| [`func_001299C8`](../nonmatching/func_001299C8.cpp) | The corresponding reference slot at offset 0xC has the same two argument scheduling differences in both regions. Remains unlinked. |
