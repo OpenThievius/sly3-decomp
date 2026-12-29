@@ -1368,3 +1368,10 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_001D7FD0`](../nonmatching/func_001D7FD0.cpp) | Both regions copy the two aligned records and call the initializer. The global float address and load are scheduled before the copies in C. Remains unlinked. |
+
+## Linked copy and list removal
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001CDD78`](../nonmatching/func_001CDD78.cpp) | Both regions copy the record and rebuild the links. The compiler schedules the copy loop and saved registers differently. Remains unlinked. |
+| [`func_00165D40`](../nonmatching/func_00165D40.cpp) | Both regions model the list removal and callbacks. The global base and saved registers are scheduled differently. Remains unlinked. |
