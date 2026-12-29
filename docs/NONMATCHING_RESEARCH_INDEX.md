@@ -1424,3 +1424,12 @@ confirm the pairing despite the different function sizes.
   with GNU as O0. The current window uses the SN assembler, which omits the
   nop after the floating-point transfer. GNU as O0 changes seven linked
   functions in the window, so the existing flags remain in place.
+
+## String search loops
+
+- [`func_002716C8`](../nonmatching/func_002716C8.cpp) searches bytes for a
+  value or the terminator. The current window flags leave seven differing
+  words in US. The loop lacks the retail load-delay nop.
+- [`func_002718A0`](../nonmatching/func_002718A0.cpp) performs the equivalent
+  search on 16-bit values. The window flags leave nine differing words in US.
+  Both candidates remain unlinked.
