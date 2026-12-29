@@ -63,7 +63,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_001C7F18`](../nonmatching/func_001C7F18.cpp) | Reverse callback traversal matches; collection loop scheduling adds a nop and shifts the branch. US and PAL each differ in 12 of 36 words with destination flags. Remains unlinked. |
 | [`func_00272FB0`](../nonmatching/func_00272FB0.cpp) | Resolved and linked in `src/main/00270000.cpp`: the mode branch calls the shared helper. The earlier attempt remains here for reference. |
 | [`func_001CEE48`](../nonmatching/func_001CEE48.cpp) | Four words move around the clear call and state store. The signed 16-bit offset is required; the best US comparison is 4 of 29 words. Remains unlinked. |
-| [`func_0013F290`](../nonmatching/func_0013F290.cpp) | The state query and mode branches match apart from two comparisons using a different temporary register. The best US comparison differs in 2 of 27 words. Remains unlinked. |
+| [`func_0013F290`](../nonmatching/func_0013F290.cpp) | Resolved and linked in `src/main/0013C000.cpp`. A switch over the accepted modes reproduces the retail branches in both regions. |
 | [`func_0025E6D0`](../nonmatching/func_0025E6D0.cpp) | The weighted nine-entry loop matches with a signed index. Seven words differ in the same quotient and clamp sequence as the adjacent lookup aggregations. |
 | [`func_0025E5E8`](../nonmatching/func_0025E5E8.cpp) | Both table lookups and their setup match. Using the clamp form from the adjacent aggregation reduced the difference from 25 to seven words; the remaining difference is in quotient and clamp scheduling. |
 | [`func_0025E510`](../nonmatching/func_0025E510.cpp) | The nine-entry lookup loop and early returns match. Seven words differ in the quotient and clamp scheduling; five further natural clamp forms did not improve the best result. The candidate remains unlinked. |
@@ -449,7 +449,9 @@ into `src/`.
 - `func_00126E88` — Near miss: Only the order of the sentinel initializer and saved output pointer differs.
 - `func_00136820` — Near miss: the indirect callback and conditional reporting call are modeled. GCC assigns the callback pointer to $v1 instead of $v0; the packed rodata argument also needs an unaligned-load representation. See handoff.
 - `func_00136DB8` — Near miss after three passes. The second form matches the frame and setup, but swaps the two float stores. The other forms swap the saved float registers or allocate an extra local; stop here unless a different type shape is found.
-- `func_00140628` — Near miss: the switch matches flow and constants, but GCC keeps the mode in a0; retail loads and compares it in v1.
+- `func_00140628` — Resolved and linked in `src/main/00140000.cpp`.
+  A switch reproduces the retail register allocation and branch layout in
+  both regions.
 - `func_00156368` — Unlinked attempt. Floating point scheduling differs.
 - `func_00168048` — Near miss after three passes. It calls func_00167FE8(self, arg1), then func_00168098(self, arg2, result, inputFloat). The frame, saves, helper calls, and register values all match; GCC moves arg2 into a1 before moving the input float into f13, while retail moves f13 first and a1 second. Returning the second call directly and reordering its typed parameters did not change the setup order.
 - `func_00170C28` — Near miss: the compiler strength-reduces the indexed loops to pointer walks, and the resulting branch layout and function size differ from retail.
