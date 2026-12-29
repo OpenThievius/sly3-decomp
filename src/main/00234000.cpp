@@ -684,3 +684,13 @@ void func_00237CA0(u8* self)
         func_00237298((s32)self, x, y);
     }
 }
+
+extern s32 func_00292034(void*, s32, s32);
+extern u8 D_00474F58[];
+extern s32 D_00474F50;
+extern s32 D_0046FF40;
+void func_00235E28()
+{
+    D_0046FF40 = D_00474F50 = 0;
+    func_00292034(D_00474F58, 0, 0x40);
+}

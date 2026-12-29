@@ -325,3 +325,18 @@ s32 func_00277610(u8* self)
 yes:
     return 1;
 }
+
+extern void func_0023AE08(void*);
+extern void func_00240E58(s32,s32,s32);
+void func_00276DF8(u8* self)
+{
+    func_0023AE08(self);
+    *(s32*)(self+0x158)=10;
+    *(f32*)(self+0x150)=3000.0f;
+    func_00240E58((s32)self,0x03ffffff,2);
+    *(s32*)(self+0x138)=-1;
+    *(s32*)(self+0x130)=-1;
+    u32 p=*(u32*)(self+0x3c);
+    if (!(p&1)) *(u32*)p |= 6;
+    else *(u32*)(self+0x3c)=p|6;
+}
