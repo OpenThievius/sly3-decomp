@@ -1463,3 +1463,14 @@ confirm the pairing despite the different function sizes.
 - [`func_002AE4B8`](../nonmatching/func_002AE4B8.cpp) passes a local
   formatting buffer to a second call. US differs in six of 16 words
   around the saved register and return address.
+
+## Floating-point update scheduling
+
+- [`func_00156368`](../nonmatching/func_00156368.cpp) subtracts 350 from
+  a stored float. The US check differs in four of seven words. Retail has
+  a no-op before the subtraction and stores the result in the return
+  delay slot. The compiler schedules the subtraction earlier.
+- [`func_00256BB0`](../nonmatching/func_00256BB0.cpp) scales a float
+  into a field. The constant has the same bits as retail. The US check
+  differs in four of seven words because the multiply and return are
+  scheduled earlier. Both candidates remain unlinked.
