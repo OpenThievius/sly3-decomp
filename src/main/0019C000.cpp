@@ -272,3 +272,19 @@ void func_0019CDD0(u8* self)
     func_0019B940(self, 6, self + 0x250);
     *(s32*)(self + 0x1F0) = -1;
 }
+
+void func_0019F588(char* self, s32 a, s32 b, s32 c, f32 d)
+{
+    u32 count = *(u32*)(self + 0x1F4);
+    if (count < 4)
+    {
+        *(u32*)(self + 0x1F4) = count + 1;
+        char* entry = self + 0x1F8 + count * 0x30;
+        *(s32*)(entry + 0) = a;
+        *(s32*)(entry + 4) = b;
+        *(s32*)(entry + 8) = c;
+        *(f32*)(entry + 0x20) = d;
+        *(f32*)(entry + 0x2C) = -1.0f;
+        *(s32*)(entry + 0x1C) = 30;
+    }
+}

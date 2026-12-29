@@ -244,7 +244,6 @@ into `src/`.
 - `func_0019AEF8` — Near miss: nested pointer loads allocate the intermediate to v1 rather than retail v0; the byte-mask operation also omits retail's sign-extension pair.
 - `func_0019B940` — Near miss: the loop fill logic is correct, but GCC schedules the store before the counter decrement and emits a different branch target/loop layout.
 - `func_0019BE90` — No additional research note recorded.
-- `func_0019F588` — Count and record stores differ in scheduling and register allocation.
 - `func_001C2018` — No additional research note recorded.
 - `func_001C7ED8` — Near miss after two passes. Both forms use the correct returned object and field values, but SN GCC assigns the node pointer and copied field to the opposite registers from retail and schedules the stores differently.
 - [`func_001C92F8`](../nonmatching/func_001C92F8.cpp) — Updates bit 54 of the 64-bit field at +0x28. Both regions differ in 12 of 14 compared words because the compiler constructs the mask differently.
@@ -473,7 +472,6 @@ into `src/`.
 - `func_0027FB30` — Reads a count, allocates a block of records and visits each record. The US and PAL checks differ in 12 of 41 words: the loop index and stream occupy s2 and s1 instead of s1 and s2. The calls, allocation and loop structure match.
 - `func_001857E8` — The bounded indexed store now links and matches in US and PAL. Grouping the slot and row offsets before adding the base reproduces retail's scheduling. The historical attempt remains in nonmatching/.
 - `func_001FEA78` — Resolves pairs of registry entries and stores successful results. Both regions differ in 10 of 45 words: GCC swaps the saved self and index registers. Writing the mode condition with the nonzero case first matches the conditional move.
-- `func_0019F588` — Appends a bounded record. With the source window’s GNU assembler settings, both regions differ in 13 of 21 words: GCC inserts a nop after loading the float constant and stores that field before the other fields. The fifth argument is a float.
 - `func_00166C70` — Now linked and exact in US and PAL. The historical attempt remains in `nonmatching/func_00166C70.cpp`; shared return paths and a direct pointer-difference return match the retail scheduling.
 
 - `func_0025BD20` — Clears a list by repeatedly removing its head. Both regions differ in eight of 18 word positions: the compiled loop lacks the slot between the head reload and branch, shifting the epilogue. No artificial barrier was added.
