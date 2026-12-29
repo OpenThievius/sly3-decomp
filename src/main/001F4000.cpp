@@ -758,3 +758,21 @@ fallback: result = func_001F4F40(self, mode);
 done:
     return result;
 }
+
+extern void func_001F6148(u8*, s32);
+extern s32 func_00238AD8(u8*, s32);
+s32 func_001F5BF8(u8* self, s32 mode)
+{
+    if (mode == 8) goto four;
+    if (mode != 15) goto fallback;
+    if (*(s32*)(*(u8**)(self + 0x10) + 0x11CC) != 1) goto fallback;
+    mode = 6;
+    goto call;
+four:
+    mode = 4;
+call:
+    func_001F6148(self, mode);
+    return 1;
+fallback:
+    return func_00238AD8(self, mode);
+}

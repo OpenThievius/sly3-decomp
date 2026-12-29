@@ -496,3 +496,18 @@ s32 func_00210DE0(u8 *self)
     default: return 0;
     }
 }
+
+extern void func_00210ED8(void*, s32);
+void func_00210F60(u8* self)
+{
+    s32 state = *(s32*)(self + 0x1C);
+    if (state == 2) goto one;
+    if (state < 3) return;
+    if (state == 3) goto zero;
+    return;
+one:
+    func_00210ED8(self, 1);
+    return;
+zero:
+    func_00210ED8(self, 0);
+}

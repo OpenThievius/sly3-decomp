@@ -670,7 +670,7 @@ into `src/`.
 | [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The compiler uses different temporary registers and store scheduling; C is eight bytes longer. Remains unlinked. |
 | [`func_001D4658`](../nonmatching/func_001D4658.cpp) | The comparisons and return branches are scheduled differently. Remains unlinked. |
 | [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Resolved and linked in `src/main/001E0000.cpp`. Shared return and fallback labels reproduce both regions. |
-| [`func_00210F60`](../nonmatching/func_00210F60.cpp) | The state dispatch branches and call layout differ. Remains unlinked. |
+| [`func_00210F60`](../nonmatching/func_00210F60.cpp) | Resolved and linked in `src/main/00210000.cpp`. Separate call labels reproduce the retail branch layout in both regions. |
 | [`func_0023B978`](../nonmatching/func_0023B978.cpp) | The byte flag test lacks the retail sign extension instructions. Remains unlinked. |
 
 ## Predicate and initialization candidates
@@ -915,7 +915,7 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0021B720`](../nonmatching/func_0021B720.cpp) | State selection and pair updates agree; branch layout and register scheduling differ. |
-| [`func_001F5BF8`](../nonmatching/func_001F5BF8.cpp) | Mode dispatch agrees; branch layout and argument scheduling differ. |
+| [`func_001F5BF8`](../nonmatching/func_001F5BF8.cpp) | Resolved and linked in `src/main/001F4000.cpp`. Shared call and fallback labels reproduce both regions. |
 
 ## Resource reset follow-up
 
