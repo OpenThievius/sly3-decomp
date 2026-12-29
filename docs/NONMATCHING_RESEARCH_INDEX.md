@@ -110,7 +110,6 @@ word distances use each destination source window’s flags.
 | [`func_00281178`](../nonmatching/func_00281178.cpp) | Frees a linked list. The loop differs by a nop after the call, shifting the branch and return; 9 of 19 words differ by position. |
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
 | `func_00231948` | Resolved in src/main/00230000.cpp. The allocation is stored before the constructor call. |
-| [`func_0026D1E8`](../nonmatching/func_0026D1E8.cpp) | Vector copy matches; retail has a nop before the scalar addition, shifting the branch and return. |
 | [`func_002238B0`](../nonmatching/func_002238B0.cpp) | Tagged flag update matches the operations; GCC swaps v0 and v1 for the flag load and bit test (6 of 26 words). |
 | [`func_0022D4E8`](../nonmatching/func_0022D4E8.cpp) | State checks match; the first comparison swaps v0 and v1 (3 of 20 words). |
 
@@ -271,7 +270,6 @@ into `src/`.
 - `func_0025E870` — GCC advances the array pointer instead of scaling the index.
 - `func_00260FE8` — No additional research note recorded.
 - `func_00267818` — No additional research note recorded.
-- `func_0026D1E8` — Near miss: quad copy and comparison match; retail keeps one nop between mtc1 of 1.0f and add.s, extending the branch skip by one instruction.
 - `func_0026DE50` — Near miss: all three forms express `field > 0.0f`; this compiler places the FPU hazard nop after c.lt.s, while retail places it between mtc1 and c.lt.s.
 - `func_002715F8` — Near miss: byte-string length loop. Unsigned loads match retail; the loop backedge and initial exit branch are each one instruction off after four while/do/for and post-increment source forms.
 - `func_002716C8` — Near miss: searches a zero-terminated byte string for a value and returns the matching pointer or null. GCC retains extra load/branch logic vs. the retail loop.
