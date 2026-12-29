@@ -125,6 +125,12 @@ def gnu_assembly(text, preserve_delays=False):
     if preserve_delays:
         text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
                       r"\1\tnop", text)
+        # A compiler-scheduled branch consumes the transfer immediately.
+        # Keep GNU as from inserting a second delay before that branch.
+        text = re.sub(
+            r"(?m)^([ \t]*mfc1[ \t]+[^\n]+)\n[ \t]*#nop[ \t]*"
+            r"(?=\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n[ \t]*b[a-z0-9]+[ \t])",
+            r"\t.set noreorder\n\1", text)
     # SN puts the single break code in the low ten bits. GNU as puts a
     # single operand in the high field, so spell both fields explicitly.
     return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",

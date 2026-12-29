@@ -85,6 +85,13 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tli.s\t$f0,1.000000e-9\n\tnop\n\tmul.s\t$f0,$f1,$f0\n")
         self.assertEqual(compiler.gnu_assembly(source), source)
 
+    def test_gnu_transfer_before_scheduled_branch(self):
+        source = ("\tmfc1\t$2,$f1\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbeql\t$2,$5,$L5\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         "\t.set noreorder\n" + source.replace("\t#nop\n", ""))
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")
