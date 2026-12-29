@@ -1321,3 +1321,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. The loop entry and final store scheduling also differ. Remains unlinked. |
+
+## Candidate 0023E130
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_0023E130`](../nonmatching/func_0023E130.cpp) | The first nonzero value walk is close, but GCC branches to an earlier zero return and omits the nop before the loop backedge. Remains unlinked. |
