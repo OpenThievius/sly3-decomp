@@ -664,3 +664,21 @@ void func_001F79A0(u8* self)
     *(f32*)(self + 0x154) = 0.25f;
     *(f32*)(self + 0x1A4) = 5.0f;
 }
+
+extern s32 D_0046F568;
+extern s32 func_00150630(s32, s32);
+extern void func_00271730(u8*, s32);
+void func_001F58E8(u8* output, s32 value, u8* self)
+{
+    s32 id = D_0046F568;
+    if (id != -1) {
+        u8* object = (u8*)func_001F4AD0((s32)&D_00475480, id);
+        if (object) {
+            u8* table = *(u8**)(object + 0xC);
+            typedef s32 (*Call)(u8*, s32);
+            s32 key = (*(Call*)(table + 0x2DC))(object + *(s16*)(table + 0x2D8), value);
+            if (key != -1)
+                func_00271730(output, func_00150630((s32)&D_00475480, key));
+        }
+    }
+}
