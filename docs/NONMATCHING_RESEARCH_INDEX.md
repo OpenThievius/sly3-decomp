@@ -305,8 +305,10 @@ into `src/`.
 - `func_0029F900` — Unlinked attempt. Saved register widths and stack layout differ.
 - `func_0029FA00` — Near miss: clear `count` bytes, using the retail count-minus-one loop. Four while/for/do-while forms got the loop shape close, but GCC keeps the counter in a1 instead of v0 and the -1 sentinel in v0 instead of v1.
 - `func_002A34F0` — Near miss: clear the sign bit of a float by integer mask; GCC extracts the bits into a0 and inserts a move to v1, while retail extracts directly to v1.
-- `func_002A8AC0` — Unlinked attempt. Bit operation register allocation differs.
-- `func_002A8AE8` — Unlinked attempt. Bit operation register allocation differs.
+- [`func_002A8AC0`](../nonmatching/func_002A8AC0.cpp) — The US and PAL checks differ in seven of nine words.
+  The float bit conversion uses different temporary registers.
+- [`func_002A8AE8`](../nonmatching/func_002A8AE8.cpp) — The US and PAL checks differ in seven of nine words.
+  The float bit conversion uses different temporary registers.
 - `func_002AA188` — Unlinked attempt. Branch direction and register allocation differ.
 - `func_002AE4B8` — Unlinked attempt. Saved register widths and stack layout differ.
 - `func_002BC420` — A 128-bit load followed by a low-word float transfer. Union scalar access spills through the stack; float vector_size is ignored by this compiler.
