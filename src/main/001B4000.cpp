@@ -134,3 +134,17 @@ s32 func_001B4210(u8* context, u8* node)
     }
     return current == 0;
 }
+
+int func_001B5DD8(int* self)
+{
+    int type = self[2];
+    if (type == 8) goto check;
+    if (type == 12) goto yes;
+    goto done;
+check:
+    if ((unsigned)(self[3] - 9) >= 2) goto done;
+yes:
+    return 1;
+done:
+    return 0;
+}

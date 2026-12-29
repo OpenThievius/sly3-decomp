@@ -533,3 +533,21 @@ void func_002480C8(void* ptr, u8* input)
         }
     }
 }
+
+int func_00248858(char* self, int value)
+{
+    char* item = *(char**)(self + 0x210);
+    if (!item) goto empty;
+    {
+        char* state = *(char**)(item + 0x60);
+        int result = 0;
+        if (value == -1) goto match;
+        if (*(int*)(state + 0x40) != value) goto finish;
+match:
+        result = 1;
+finish:
+        return result;
+    }
+empty:
+    return 0;
+}
