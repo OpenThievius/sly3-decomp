@@ -1399,3 +1399,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_0019CDD0`](../nonmatching/func_0019CDD0.cpp) | With the destination flags, both regions produce 156 bytes against 148 retail bytes. The global loads and initialization stores are scheduled differently. Remains unlinked. |
+
+## Packed argument initialization
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001E5070`](../nonmatching/func_001E5070.cpp) | US and PAL differ in two words: the stores at offsets 0x14C and 0x150 exchange order. The packed argument and call match. Remains unlinked. |
