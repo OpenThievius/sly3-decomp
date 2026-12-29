@@ -1217,3 +1217,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001FC7D0`](../nonmatching/func_001FC7D0.cpp) | The list traversal and virtual callback are reconstructed. GCC emits a different loop entry and register allocation. Remains unlinked. |
+
+## Candidate 0017E760
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0017E760`](../nonmatching/func_0017E760.cpp) | The initialization values and call are reconstructed. GNU assembler window flags still leave different floating point registers and store scheduling. Remains unlinked. |
