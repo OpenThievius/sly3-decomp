@@ -459,7 +459,7 @@ into `src/`.
 - `func_0017AEB8` — Returns 1 if any non-null entry exists from count+1 up to limit. The closest of three forms matches the index, branch direction, and count/limit loads, but GCC forms an address including +8 before adding the base; retail loads the word at +8 from the already-computed entry address. It also picks v1 for the compare result where retail uses v0. Parked.
 - `func_0017AF08` — Scans entries backward for the last non-null value and updates count. The closest loop has the right indexed-by-12 scan and branch-likely behavior, but keeps the index in a1 instead of v1 and uses v1 instead of v0 for the load.
 - `func_0017D7D0` — If flag bit zero is clear, copies the global float and invokes a virtual callback. The u64 form matches the full function except GCC emits andi before dsll32/dsra32; retail emits the extension pair first. Three source forms used.
-- `func_001812B0` — Near miss after three passes. This binary search returns the entry matching a normalized 16-bit key from the pointer table at self+0x13C; key 0xA0 maps to 0x20. The corrected pointer-table model reproduces the key normalization and branch-likely direction, but GCC keeps self in a2 rather than t0, shifts count/index/result into different registers, and emits 124 bytes versus retail's 120. See the handoff in the local recovery archive.
+- `func_001812B0` — Resolved in src/main/00180000.cpp; the normalized key and binary search now match both regions.
 - `func_001855F0` — Unlinked attempt. Global address and branch scheduling differ.
 - `func_0018CB10` — No additional research note recorded.
 - `func_0018CCC0` — No additional research note recorded.

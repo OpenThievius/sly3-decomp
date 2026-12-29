@@ -492,3 +492,44 @@ f32 func_00180A30(u8* self, u32 index)
         return (f32)(*(u16*)(entry + 6) + 1) * *(f32*)(self + 0x10);
     return *(f32*)(self + 0x10) * (f32)*(s32*)(self + 8);
 }
+
+u8* func_001812B0(u8* self, u32 key)
+{
+    key &= 0xffff;
+    if (key == 0xa0) key = 32;
+    s32 low = 0;
+    s32 high = *(s32*)(self + 0x138) - 1;
+    while (low <= high) {
+        s32 mid = (high + low) / 2;
+        u8* entry = (u8*)((u32)(mid * 8) + (u32)*(u8**)(self + 0x13c));
+        s32 diff = (s32)key - *(u16*)entry;
+        if (!diff) return entry;
+        if (diff > 0) low = mid + 1;
+        else high = mid - 1;
+    }
+    return 0;
+}
+
+extern s32 func_00271700(u16*);
+u8* func_00181330(u8* self, u16* text, s32 id)
+{
+    *(s32*)self = 1;
+    *(u16**)(self + 4) = text;
+    s32 length = func_00271700(text);
+    *(s32*)(self + 0x14) = id;
+    *(s32*)(self + 0x170) = 0xff808080;
+    *(u8**)(self + 0xC) = (u8*)*(u16**)(self + 4) + length * 2 + 2;
+    *(s32*)(self + 0x16C) = 0xff808080;
+    *(s32*)(self + 0x168) = 0xff808080;
+    *(s32*)(self + 0x164) = 0xff808080;
+    func_001813B0((State_1813*)self);
+    return self;
+}
+
+extern s32 func_00181910(u8*, s32);
+f32 func_00181A90(u8* self, s32 index)
+{
+    u8* data = *(u8**)(self + 0x14);
+    f32 scale = (f32)*(s32*)(data + 0xC) * *(f32*)(data + 0x14);
+    return scale * (f32)func_00181910(self, index);
+}
