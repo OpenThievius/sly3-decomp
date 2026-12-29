@@ -3898,6 +3898,7 @@ func_00239DB8	func_0023A420	match
 func_00239E50	func_0023A4B8	match
 func_00239E70	func_0023A4D8	match
 func_00239E90	func_0023A4F8	match
+func_0023A070	func_0023A6D8	match
 func_0023A640	func_0023ACA8	match
 func_0023A678	func_0023ACE0	match
 func_0023A718	func_0023AD80	match
