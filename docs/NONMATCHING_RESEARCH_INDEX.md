@@ -1049,3 +1049,10 @@ into their delay slots. All remain unlinked.
 | [`func_001299C8`](../nonmatching/func_001299C8.cpp) | The corresponding reference slot at offset 0xC has the same two argument scheduling differences in both regions. Remains unlinked. |
 
 | [`func_002261F0`](../nonmatching/func_002261F0.cpp) | US and PAL differ in 13 of 32 words. The array removal and move call agree; the entry setup and loop increments are scheduled differently. Remains unlinked. |
+
+## State flag dispatch
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001C3C20`](../nonmatching/func_001C3C20.cpp) | US and PAL differ in four of 44 words: the pointer and flag load use different registers before the conditional branch. Remains unlinked. |
+| [`func_001C3B30`](../nonmatching/func_001C3B30.cpp) | The paired dispatch has the same four word register difference in US and PAL. Remains unlinked. |
