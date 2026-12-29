@@ -586,3 +586,23 @@ void func_00130C40(f32 value, u8* self)
         func_00167960(value, *(u8**)holder);
     }
 }
+
+extern s32 func_001FE728(void*, s32);
+void func_00132BC0(u8* self)
+{
+    s32 mode = *(s32*)(self + 0xCC);
+    if (mode < 3) goto three;
+    if (mode < 7) goto four;
+    if (mode >= 10) goto three;
+    if (mode < 8) goto three;
+four:
+    func_00132C58(self, 4);
+    goto finish;
+three:
+    func_00132C58(self, 3);
+finish:
+    u8* owner = *(u8**)(self + 0x10);
+    void* item = *(void**)(owner + 0x17C0);
+    if (item && *(s32*)(owner + 0x10F0) == -1)
+        func_001FE728(item, 1);
+}
