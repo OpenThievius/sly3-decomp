@@ -1405,3 +1405,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_001E5070`](../nonmatching/func_001E5070.cpp) | US and PAL differ in two words: the stores at offsets 0x14C and 0x150 exchange order. The packed argument and call match. Remains unlinked. |
+
+## Paired record restoration
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final callback arguments. The compiler loads the length through the temporary array and schedules the pointer differently. Remains unlinked. |
