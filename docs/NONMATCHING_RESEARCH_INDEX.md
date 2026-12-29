@@ -1241,3 +1241,15 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0028AD48`](../nonmatching/func_0028AD48.cpp) | Entry removal: 21 of 32 words differ at identical offsets in both regions. The compiler retains a different address across the first call. Remains unlinked. |
+
+## Candidate 00246120
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00246120`](../nonmatching/func_00246120.cpp) | Flag reset: 18 of 27 words differ at identical offsets in both regions. Branch scheduling and the zero store differ. Remains unlinked. |
+
+## Candidate 001C9118
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001C9118`](../nonmatching/func_001C9118.cpp) | Packed mode update: 24 of 33 words differ at identical offsets in both regions; the compiled C is two words longer. Remains unlinked. |
