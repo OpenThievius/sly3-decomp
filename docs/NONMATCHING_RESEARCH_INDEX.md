@@ -1042,3 +1042,5 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 9 of 31 words around the constant stores. The field values and final call agree. Remains unlinked. |
+
+| [`func_002569F0`](../nonmatching/func_002569F0.cpp) | Initialization differs in two words in both US and PAL: the stores at offsets 0x5C and 0x74 swap order. Remains unlinked. |
