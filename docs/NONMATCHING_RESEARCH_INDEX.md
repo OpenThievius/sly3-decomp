@@ -1315,3 +1315,9 @@ into their delay slots. All remain unlinked.
 | [`func_002A1AF8`](../nonmatching/func_002A1AF8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
 | [`func_002A2168`](../nonmatching/func_002A2168.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
 | [`func_002A21C8`](../nonmatching/func_002A21C8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
+
+## Candidate 001CDD30
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. The loop entry and final store scheduling also differ. Remains unlinked. |
