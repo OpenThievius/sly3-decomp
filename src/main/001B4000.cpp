@@ -148,3 +148,27 @@ yes:
 done:
     return 0;
 }
+
+extern f32 D_0036BB98;
+void func_001B5830(u8* self, s32 value)
+{
+    if (value == *(s32*)(self + 48)) goto done;
+    *(s32*)(self + 48) = value;
+    *(f32*)(self + 52) = D_0036BB98;
+    *(s32*)(self + 80) = 0;
+    if (value <= 0) goto done;
+    if (value < 3) goto small;
+    if (value != 3) goto done;
+    *(s32*)(self + 56) = 1;
+    goto done;
+small:
+    {
+        u8* owner = *(u8**)self;
+        if (*(s32*)(owner + 328) == *(s32*)(self + 104))
+            *(s32*)(self + 56) = 2;
+        else
+            *(s32*)(self + 56) = 0;
+    }
+done:
+    return;
+}
