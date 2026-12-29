@@ -480,3 +480,15 @@ void func_0020BC20(u8* self, Quad_20BC20 value, f32 scalar)
     *(Quad_20BC20*)(self + 0x50) = D_00317490[1];
     *(Quad_20BC20*)(self + 0x60) = D_00317490[2];
 }
+
+extern s32 func_0017E208(void*, s32, s32, void*, s32, void*);
+
+void* func_00208AA0(u8* self, void* query)
+{
+    u8* entries[4];
+    s32 count = func_0017E208(&D_00475480, 0x401, 0x12, query, 4, entries);
+    for (s32 i = 0; i < count; ++i) {
+        if (*(u32*)(entries[i] + 0xD0) & *(u32*)(self + 0x164)) return entries[i];
+    }
+    return 0;
+}

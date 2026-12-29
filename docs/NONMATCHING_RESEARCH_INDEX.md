@@ -1047,3 +1047,5 @@ into their delay slots. All remain unlinked.
 
 | [`func_0012C650`](../nonmatching/func_0012C650.cpp) | Reference assignment differs in two words in both regions: the argument moves around the retain call swap order. Remains unlinked. |
 | [`func_001299C8`](../nonmatching/func_001299C8.cpp) | The corresponding reference slot at offset 0xC has the same two argument scheduling differences in both regions. Remains unlinked. |
+
+| [`func_002261F0`](../nonmatching/func_002261F0.cpp) | US and PAL differ in 13 of 32 words. The array removal and move call agree; the entry setup and loop increments are scheduled differently. Remains unlinked. |
