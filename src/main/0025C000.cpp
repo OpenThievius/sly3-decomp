@@ -511,3 +511,25 @@ void func_0025F2E8(u8* output, s32 mode)
         if (result) func_00271730((s32)output, result);
     }
 }
+
+extern u8 D_00349070[];
+extern void func_00292034(void*, s32, s32);
+void func_0025F720(u8* output)
+{
+    u8 buf[0x20];
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    func_00292034(buf, 0, 0x20);
+    if (object && func_0013B500(object, 0x33)) {
+        u8* field = *(u8**)(object + 0x9E0);
+        if (field && *(s32*)(object + 0x508) == 12) {
+            if (func_0013B500(field, 0x6A)) {
+                s32 index = *(s32*)(*(u8**)(field + 0x1B4) + 4);
+                func_00271448(buf, D_00327ED0, *(s32*)(D_00349070 + index * 12));
+            } else if (func_0013B500(field, 0x68)) {
+                s32 value = *(s32*)(field + 0x1A4);
+                if (value) func_00271448(buf, D_00327ED0, value);
+            }
+        }
+    }
+    func_002717E0(output, buf);
+}
