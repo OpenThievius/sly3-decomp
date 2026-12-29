@@ -583,3 +583,15 @@ s32 func_002414D8(u8* self, Predicate_002414D8 predicate, void* context, void** 
     }
     return written;
 }
+
+extern void func_0023EA88(void*);
+void func_00241628(u8* self, s32 enabled)
+{
+    u64* flags = (u64*)(self + 0x128);
+    u64 old = *flags;
+    // Extract the signed 32-bit field beginning at bit 2.
+    s32 shifted = (s32)((s64)(old << 30) >> 32);
+    if (enabled == (shifted & 1)) return;
+    *flags = (old & ~4ULL) | ((u64)(enabled & 1) << 2);
+    func_0023EA88(self);
+}

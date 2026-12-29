@@ -3926,6 +3926,7 @@ func_00241460	func_00241AC8	match
 func_002414D8	func_00241B40	match
 func_002415C8	func_00241C30	match
 func_002415E0	func_00241C48	match
+func_00241628	func_00241C90	match
 func_00241678	func_00241CE0	match
 func_002417F8	func_00241E60	match
 func_00241890	func_00241EF8	match

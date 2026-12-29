@@ -395,7 +395,7 @@ into `src/`.
 - `func_0023B650` — Null checks and conditional return scheduling differ from retail.
 - `func_0023E130` — Unlinked attempt. Loop and early-return layout differ.
 - `func_0023FCD8` — Near miss after three forms. For each record of stride 0xD0, replaces bit 16 in the 64-bit flags word at +0x18 with the low bit of `value`. The 64-bit expression compiles, but GCC hoists mask work and pointer-steps through the records; retail recomputes the scaled address and mask inside the loop.
-- `func_00241628` — Unlinked incomplete attempt. Retail updates a packed flag before the call.
+- `func_00241628` — Resolved in src/main/00240000.cpp; extract and update the packed flag before notifying the owner.
 - `func_00241A38` — Near miss after two forms. Stores zero when value is -1, the count is nonpositive, or no entry matches; otherwise stores -(index+3) at +0xA4. Direct indexed loops are strength-reduced to pointer stepping and differ from retail's per-iteration scaled index and branch-likely loop.
 - `func_00241B18` — Unlinked incomplete attempt. Retail copies eight unaligned bytes.
 - `func_00248858` — No additional research note recorded.
