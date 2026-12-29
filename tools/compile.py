@@ -110,6 +110,16 @@ def gnu_assembly(text):
         r"(\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro"
         r"\n[ \t]*j[ \t]+\$31\n[ \t]*[a-z.]+[ \t]+[^\n]*\2[^\n]*)",
         r"\t.set noreorder\n\1\3", text)
+    # Preserve the compiler's independent instruction after a floating
+    # literal. GNU as -O0 otherwise inserts a redundant coprocessor nop.
+    def literal_follower(match):
+        literal, register, follower = match.groups()
+        if register in follower:
+            return match.group(0)
+        return "\t.set push\n\t.set noreorder\n" + literal + "\n" + follower + "\n\t.set pop"
+
+    text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+(\$f[0-9]+),[^\n]+)\n"
+                  r"([ \t]*(?:lui|s\.s)[ \t]+[^\n]+)", literal_follower, text)
     # SN puts the single break code in the low ten bits. GNU as puts a
     # single operand in the high field, so spell both fields explicitly.
     return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",

@@ -71,6 +71,14 @@ class AssemblerOptionsTest(unittest.TestCase):
         ordinary = "\tli.s\t$f0,1.000000e3\n\tadd.s\t$f0,$f1,$f0\n"
         self.assertEqual(compiler.gnu_assembly(ordinary), ordinary)
 
+    def test_gnu_literal_before_independent_instruction(self):
+        source = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f20,944($16)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+        dependent = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f0,944($16)\n"
+        self.assertEqual(compiler.gnu_assembly(dependent), dependent)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")
