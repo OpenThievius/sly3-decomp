@@ -363,3 +363,16 @@ s32 func_001E5FC8(u8* self)
     s32 index = *(s32*)(self + 0x13C);
     return (index >= 0 && index < *(s32*)(self + 0x140)) || index == -1;
 }
+
+extern void func_001C7938(u8*);
+extern void func_001E7410(u8*);
+void func_001E6348(u8* self)
+{
+    func_001C7938(self);
+    u8* item = *(u8**)(self + 0x1C8);
+    if (item)
+        func_001E7410(item);
+    func_001E73D8((void*)self);
+    if (func_0011B0C0(&D_0047A26C, self))
+        func_0011B028(&D_0047A26C, self);
+}

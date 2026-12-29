@@ -132,7 +132,7 @@ word distances use each destination source window’s flags.
 | [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Mapping cases and default call match; GCC branches to the return on mode 12 while retail branches to the default call, then returns. Three instructions differ. |
 | [`func_001D1470`](../nonmatching/func_001D1470.cpp) | Resource selection and cleanup match; GCC places the float comparison immediately after mtc1, while retail has an interlock nop. Branch addresses shift by four bytes. |
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
-| [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Calls and registry operations match; GCC loads the global address high word in the initial branch delay slot, while retail leaves a nop and branches to the later load. Two instructions differ. |
+| [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Resolved and linked in `src/main/001E4000.cpp`: the cleanup call also runs when the optional item is absent, restoring the branch in both regions. The earlier attempt remains for reference. |
 | [`func_001F7FB0`](../nonmatching/func_001F7FB0.cpp) | All initialization values match; GCC schedules the 0.75 load earlier and the 0.6 stores together. Retail loads 0.75 last and interleaves the stores. |
 
 | [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
