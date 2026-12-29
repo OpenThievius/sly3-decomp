@@ -454,6 +454,18 @@ void func_001691B0(void* self, void* src)
 extern void func_001309D8(void*);
 extern void func_00166548(void*);
 extern void func_00169E40(void*);
+extern v2l D_00317560;
+void func_0016B1E0(u8* self)
+{
+    func_00169E28(self);
+    func_001679E0(*(u8**)self, 25.0f);
+    func_00167960(*(s32*)self, 1.15f);
+    void* result = func_00130078(*(void**)(self + 0x20), *(void**)(self + 0x24),
+                                  (void*)1, (void*)9, (void*)3, D_00317560);
+    *(void**)(self + 0x28) = result;
+    *(f32*)(self + 0x2C) = -1.0f;
+}
+
 void func_0016B260(u8* self)
 {
     func_001309D8(self + 0x28);
