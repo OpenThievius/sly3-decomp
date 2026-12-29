@@ -1259,3 +1259,15 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00237298`](../nonmatching/func_00237298.cpp) | Quantizes two values and updates the cached pair. Both region checks produce 176 bytes versus retail's 172; the conversion and mask scheduling differs. Remains unlinked. |
+
+## Candidate 00236BA8
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00236BA8`](../nonmatching/func_00236BA8.cpp) | Both regions probe the same table, but the compiler places the first slot test before the loop instead of branching to the shared test. Remains unlinked. |
+
+## Candidate 002375D8
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_002375D8`](../nonmatching/func_002375D8.cpp) | Phase update uses different floating registers after loading the time step. Remains unlinked. |
