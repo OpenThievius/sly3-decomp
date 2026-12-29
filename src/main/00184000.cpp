@@ -565,3 +565,17 @@ void func_001857E8(char* self, char* item, s32 value)
         }
     }
 }
+
+struct Table_186E28 { u8 pad[0x4044]; u8* current; };
+extern void* func_00150630(void*, s32);
+extern void func_00271730(void*, void*);
+void func_00186E28(void* output)
+{
+    Table_186E28* table = (Table_186E28*)&D_00475480;
+    u8* current = table->current;
+    if (!current) return;
+    s32 key = *(s32*)(current + 0xC8);
+    if (key == -1) return;
+    void* text = func_00150630(table, key);
+    func_00271730(output, text);
+}
