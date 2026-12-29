@@ -12,7 +12,7 @@ s32 func_001FC8F8();
 s32 func_001FECC0(s32, s32);
 s32 func_001FCAC8();
 void func_001FEDA0(s32, s32);
-s32 func_001FC118();
+s32 func_001FC118(u8*);
 void *func_001FDC18();
 void func_001FCEE8(void*);
 s32 func_001C9118(void *, s32);
@@ -70,7 +70,7 @@ s32 func_001FC1F0(char* self, s32 value)
     if (value == 0) {
         return 0;
     }
-    return value == func_001FC118();
+    return value == func_001FC118((u8*)self);
 }
 
 void func_001FCCC8(void) {
@@ -664,4 +664,21 @@ indirect:
     return **(int**)(self + 0xE8);
 empty:
     return 0;
+}
+
+extern u8* D_00479AB0;
+extern s32 func_001FA5B8(s32);
+extern s32 func_001FA5C0(s32);
+s32 func_001FC118(u8* self)
+{
+    s32* value = *(s32**)(self + 0x38);
+    if (!value || !value[9])
+        return 0;
+    s32 group = func_001FA5B8(**(s32**)(self + 0x38));
+    s32 index = func_001FA5C0(**(s32**)(self + 0x38));
+    u8* entry = D_00479AB0 + group * 0x6C;
+    u8* data = *(u8**)(entry + 0x68);
+    if (!data)
+        return 0;
+    return *(s32*)(data + (index - *(s32*)(entry + 0xC)) * 0x50);
 }
