@@ -3372,6 +3372,7 @@ func_00209470	func_002098D0	match
 func_00209640	func_00209AA0	match
 func_00209778	func_00209BD8	match
 func_00209B60	func_00209FC0	match
+func_00209BA0	func_0020A000	match
 func_00209D58	func_0020A1B8	match
 func_00209E90	func_0020A2F0	match
 func_00209FA0	func_0020A400	match

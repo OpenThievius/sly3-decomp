@@ -492,3 +492,19 @@ void* func_00208AA0(u8* self, void* query)
     }
     return 0;
 }
+
+extern void func_0018E0B8(void*);
+
+void func_00209BA0(u8* self)
+{
+    u8* entries[0x400];
+    s32 count = func_0017E208(self, 0x105, 0x2F, 0, 0x400, entries);
+    for (s32 i = 0; i < count; ++i) {
+        u8* entry = entries[i];
+        u32 flags = *(u32*)(entry + 0x3C);
+        if (!(flags & 1)) flags = *(u32*)flags;
+        if ((flags & 8) &&
+            *(u32*)(entry + 0xBC) != *(u32*)(self + 0x44F8))
+            func_0018E0B8(entry + 0x70);
+    }
+}
