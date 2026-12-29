@@ -550,3 +550,18 @@ void func_00186F90(s32 p0)
     else
         func_00186FE8((char*)self);
 }
+
+void func_001857E8(char* self, char* item, s32 value)
+{
+    s32 index = func_0025E150();
+    if (index != -1)
+    {
+        s32 slot = *(s32*)(item + 0x190);
+        if ((u32)index < 40 && slot >= 0 && slot < 32)
+        {
+            s32 offset = slot << 2;
+            offset += index << 7;
+            *(s32*)(self + offset + 0x88) = value;
+        }
+    }
+}
