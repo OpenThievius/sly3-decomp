@@ -1115,3 +1115,27 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0023DEF8`](../nonmatching/func_0023DEF8.cpp) | Removes matching nodes and chains them for the final callbacks. The loop selects the same fields, but GCC uses different registers and a branch likely for the matching path. Remains unlinked. |
+
+## Candidate 00166228
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00166228`](../nonmatching/func_00166228.cpp) | Searches an array and shifts the remaining entries. The loop retains the pointer in a different register and loads the item through the pointer instead of the indexed address. Remains unlinked. |
+
+## Candidate 001A79F0
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001A79F0`](../nonmatching/func_001A79F0.cpp) | The first global and float checks match. The final conditions use different branch targets and return register scheduling. Remains unlinked. |
+
+## Candidate 00212098
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00212098`](../nonmatching/func_00212098.cpp) | Initializes four record fields after the allocation callback. The mask and field values agree, but constant construction and load and store scheduling differ. Remains unlinked. |
+
+## Candidate 0023FD38
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0023FD38`](../nonmatching/func_0023FD38.cpp) | Updates one bit of a 64-bit state and calls the notification routine. GCC constructs the mask differently and schedules the loads and address setup differently. Remains unlinked. |
