@@ -1038,7 +1038,7 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 9 of 31 words around the constant stores. The field values and final call agree. Remains unlinked. |
+| [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 6 of 31 words around the constant stores. Reordering the field initializers reduced the difference from 9 words. The field values and final call agree. Remains unlinked. |
 
 
 
