@@ -302,3 +302,15 @@ void func_00285748(u8* self) {
         }
     }
 }
+
+extern s32 func_001C8610(void*);
+extern void func_001C7A00(void*, s32, s32);
+extern void func_00286B00(void*, s32);
+void func_002857D0(u8* self)
+{
+    if (*(s32*)(self + 0x190) == -1) return;
+    s64 flags = (s32)self[0x2F];
+    if (((s32)flags & 1) && func_001C8610(self)) return;
+    func_001C7A00(self, 0, 0x1F);
+    func_00286B00(self, 3);
+}

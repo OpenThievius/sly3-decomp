@@ -591,3 +591,19 @@ s32 func_0025EBC0(u8* self, s32 a, s32 b, s32 limit)
     }
     return 0;
 }
+
+extern s32 func_0011B0C0(void*);
+extern u8* func_0011E118(void*);
+extern void func_0011AF60(void*, void*);
+void func_0025DDB0(u8* self, u8* entry, u8* value)
+{
+    if (!entry) return;
+    u8* field = *(u8**)(*(u8**)(entry + 4) + 0xDC);
+    if (!field || !func_0011B0C0(field + 0x34)) return;
+    s64 flags = (s32)value[0x2F];
+    if (((s32)flags & 1) == 0) return;
+    u8* slot = func_0011E118(self + 0x494C);
+    *(void**)slot = entry;
+    *(void**)(slot + 4) = value;
+    func_0011AF60(self + 0x4964, slot);
+}
