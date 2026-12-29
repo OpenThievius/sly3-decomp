@@ -1439,3 +1439,13 @@ confirm the pairing despite the different function sizes.
   The US check reports 9 of 22 differing words. Soft float removes those
   saves but changes the stack frame, leaving 8 of 18 words different.
   The wrapper remains unlinked.
+
+## Formatting support helpers
+
+- [`func_0029CC20`](../nonmatching/func_0029CC20.cpp) decodes a 64-bit
+  value and passes its parts to the formatter. The US check differs in
+  6 of 21 words around the sticky-bit calculation. Retail uses a different
+  register and a conditional move in the call delay slot.
+- [`func_00296778`](../nonmatching/func_00296778.cpp) initializes a cached
+  formatter entry. The US check differs in 11 of 22 words, including the
+  saved register width and stack store order. Both remain unlinked.
