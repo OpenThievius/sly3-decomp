@@ -572,3 +572,22 @@ void func_0025F628(void* output)
     }
     if (key != -1) func_00271730(output, func_00150630(&D_00475480, key));
 }
+
+extern u8 D_00468D30[];
+struct Entry_0025EBC0 { s32 first, second, key; };
+s32 func_0025EBC0(u8* self, s32 a, s32 b, s32 limit)
+{
+    if (a < limit) return 1;
+    if (limit < a) return 0;
+    for (s32 i = 0; i < *(s32*)(self + 0x4FA8); ++i) {
+        Entry_0025EBC0* entry = &(*(Entry_0025EBC0**)(self + 0x4FAC))[i];
+        if (entry->first == a && entry->second == b) {
+            s32 local[4];
+            func_002BC010(local, entry->key, D_00468D30);
+            s32 count = local[1];
+            func_0012BC20(local);
+            return count >= 2;
+        }
+    }
+    return 0;
+}
