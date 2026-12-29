@@ -98,8 +98,6 @@ word distances use each destination source window’s flags.
 | [`func_002BB928`](../nonmatching/func_002BB928.cpp) | Global initialization calls match. Seven of 28 words differ after reordering stores; address registers and delay slots remain scheduled differently. Related initializers share this shape. |
 | [`func_0016F090`](../nonmatching/func_0016F090.cpp) | The entry update loop is reconstructed. Testing zero before the value one reduced the difference to 12 of 36 words; saved register allocation and the first branch target still differ. |
 | [`func_00249338`](../nonmatching/func_00249338.cpp) | The initial float store lacks the retail interlock nop, shifting the remainder of the function. Moving the store around the virtual lookup did not fix it. |
-| [`func_0028A698`](../nonmatching/func_0028A698.cpp) | Reciprocal lookup is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
-| [`func_0028A640`](../nonmatching/func_0028A640.cpp) | Reciprocal setter is EXACT with GNU assembler `-O0` and a pointer return for the lookup wrapper. The source window has three existing functions that differ with those assembler settings. |
 | [`func_00197420`](../nonmatching/func_00197420.cpp) | Record creation and field values match; the last word store and float store are in reverse order. Two of 25 words differ. |
 | [`func_001D5EA8`](../nonmatching/func_001D5EA8.cpp) | Guarded callback: eight of 28 words differ. The comparison and saved register allocation still differ; four source forms gave the same result. |
 | [`func_0027E2E8`](../nonmatching/func_0027E2E8.cpp) | Cursor updates differ in 16 of 26 words with the window flags. Disabling instruction scheduling reduces this to four words in both regions but changes 25 linked functions. |
@@ -1473,3 +1471,7 @@ confirm the pairing despite the different function sizes.
 
 - `func_001E9678` is linked in `src/main/001E8000.cpp`. GNU as
   O1 now preserves all 39 existing functions in both regions.
+
+- `func_0028A640` and `func_0028A698` are linked in
+  `src/main/00288000.cpp` with GNU as O1. All 31 existing functions
+  remain exact in both regions. The accessor now preserves its return.
