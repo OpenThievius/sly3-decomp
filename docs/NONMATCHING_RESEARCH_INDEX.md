@@ -1344,3 +1344,9 @@ into their delay slots. All remain unlinked.
 returns the matching slot address. The PAL table and count guard use
 verified PAL symbols; both region comparisons now match. The call sites
 confirm the pairing despite the different function sizes.
+
+## Pool list drain
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001CBAA0`](../nonmatching/func_001CBAA0.cpp) | US and PAL need a nop between the call and the loop branch; the C schedules the branch immediately after the call. Remains unlinked. |
