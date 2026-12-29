@@ -1387,3 +1387,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_0012D0F0`](../nonmatching/func_0012D0F0.cpp) | Both regions produce a 208-byte search against 204 retail bytes. The byte and halfword searches use different branch scheduling. Remains unlinked. |
+
+## Interpolation callback lookup
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_00233280`](../nonmatching/func_00233280.cpp) | The first callback table uses v1 where retail uses v0. The remaining US instructions match. Remains unlinked. |
