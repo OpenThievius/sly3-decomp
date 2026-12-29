@@ -640,3 +640,19 @@ void* func_00169EB0(u8* self)
     if (!func_001A9760((char*)item)) return item;
     return D_0036E6D0;
 }
+
+typedef unsigned int Quad_169278 __attribute__((mode(TI)));
+struct __attribute__((packed)) Color_169278 { u32 value; };
+struct Frame_169278 { Quad_169278 result; f32 temp[4]; Color_169278 color; };
+extern void func_0011F230(const u8*, f32*);
+extern void func_0011F2E8(f32*, f32*);
+Quad_169278 func_00169278(u8* self)
+{
+    Frame_169278 frame;
+    frame.color = *(Color_169278*)(self + 0x20);
+    func_0011F230((u8*)&frame.color, frame.temp);
+    func_0011F2E8(frame.temp, (f32*)&frame.result);
+    ((f32*)&frame.result)[1] *= 255.0f;
+    ((f32*)&frame.result)[2] *= 255.0f;
+    return frame.result;
+}
