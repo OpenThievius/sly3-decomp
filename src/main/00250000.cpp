@@ -384,3 +384,14 @@ void func_00251A58(u8* self, s32 value)
         func_001C12B0(*(void**)(self + 0x4CC));
     }
 }
+struct Bits_00252AD0 { u8 bytes[16]; };
+extern u8 D_00475440[];
+Bits_00252AD0* func_00252AD0(Bits_00252AD0* out, s32 index)
+{
+    Bits_00252AD0 bits = *(Bits_00252AD0*)D_00475440;
+    if (index != -1) {
+        bits.bytes[index / 8] |= 1 << (index & 7);
+    }
+    *out = bits;
+    return out;
+}
