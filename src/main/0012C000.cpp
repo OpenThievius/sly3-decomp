@@ -580,3 +580,46 @@ void func_0012CAD8(s32 arg0, s32 arg1) {
         }
     }
 }
+
+typedef unsigned int Quad_12D660 __attribute__((mode(TI)));
+struct Temp_12D660
+{
+    Quad_12D660 q[4];
+    f32 x, y;
+};
+extern void func_0012D6F8(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+extern void func_00118558(f32, f32, f32, Quad_12D660, Quad_12D660, Quad_12D660, Quad_12D660, void*, void*, s32);
+void func_0012D660(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012D6F8(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012DCC0(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012DC28(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012DCC0(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012E490(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012E3F8(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012E490(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012EBB0(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012EB18(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012EBB0(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
