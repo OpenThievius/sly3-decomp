@@ -597,3 +597,28 @@ s32 func_00257CF0(u8* self)
     }
     return 0;
 }
+
+extern void func_00291F38(void*, void*, s32);
+void func_00254348(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x3B4); ++i) {
+        s32* entry = (s32*)(self + 0x3B8) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x3B4) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x3B4);
+        }
+    }
+}
+
+void func_00254428(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x3CC); ++i) {
+        s32* entry = (s32*)(self + 0x3D0) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x3CC) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x3CC);
+        }
+    }
+}

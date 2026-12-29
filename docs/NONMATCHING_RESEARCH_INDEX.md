@@ -1204,7 +1204,7 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00254428`](../nonmatching/func_00254428.cpp) | The removal loop and move calls are reconstructed. Register allocation and instruction scheduling differ in the source window. Remains unlinked. |
+| [`func_00254428`](../nonmatching/func_00254428.cpp) | The indexed removal loop now matches in src/main/00254000.cpp in both regions. The earlier unlinked attempt remains here for reference. |
 
 ## Candidate 001CB008
 
