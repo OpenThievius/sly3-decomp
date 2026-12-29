@@ -102,7 +102,7 @@ word distances use each destination source window’s flags.
 | [`func_002BB928`](../nonmatching/func_002BB928.cpp) | Global initialization calls match. Seven of 28 words differ after reordering stores; address registers and delay slots remain scheduled differently. Related initializers share this shape. |
 | [`func_0016F090`](../nonmatching/func_0016F090.cpp) | The entry update loop is reconstructed. Testing zero before the value one reduced the difference to 12 of 36 words; saved register allocation and the first branch target still differ. |
 | [`func_00276DF8`](../nonmatching/func_00276DF8.cpp) | Initialization and tagged pointer update match in intent. Four of 33 words differ: GCC schedules the argument setup before the initial stores. Reordering stores did not resolve it. |
-| [`func_001E9678`](../nonmatching/func_001E9678.cpp) | Both regions are exact with the default assembler, but the destination window uses GNU as `-O0`. Loading both state fields early reduces the window flag comparison to seven of 28 differing words. Changing the window flags breaks the existing `func_001EB750` match; preserve it. |
+| [`func_001E9678`](../nonmatching/func_001E9678.cpp) | Both regions are exact with GNU as O1 or the SN assembler. The window uses GNU as O0, which adds an instruction after the floating-point transfer. GNU as O1 breaks the linked `func_001EB750` in both regions, so the window stays unchanged. |
 | [`func_00213390`](../nonmatching/func_00213390.cpp) | Calls and branches match; saved argument registers are swapped, differing in four of 21 words. Separate branch forms did not change allocation. |
 | [`func_001F9278`](../nonmatching/func_001F9278.cpp) | Float initializers and their loads are scheduled differently. Reordering stores reduced the difference to eight of 26 words. |
 | [`func_00249338`](../nonmatching/func_00249338.cpp) | The initial float store lacks the retail interlock nop, shifting the remainder of the function. Moving the store around the virtual lookup did not fix it. |
@@ -123,7 +123,7 @@ word distances use each destination source window’s flags.
 
 | [`func_0022D370`](../nonmatching/func_0022D370.cpp) | Initializes state fields. Two of 29 words differ in both regions: constant load ordering. Nine source forms were tried. |
 
-| [`func_00235E28`](../nonmatching/func_00235E28.cpp) | Global reset and initialization call match in intent; address registers and delay slot scheduling differ in 5 of 14 words. |
+| [`func_00235E28`](../nonmatching/func_00235E28.cpp) | Global reset and initialization call match in intent; the updated source differs in 4 of 14 words in both regions. The global address registers and call delay slot remain different. |
 
 | [`func_00155328`](../nonmatching/func_00155328.cpp) | Selected float inputs and offset match in intent; scheduling differs in 8 of 22 words on both versions. |
 
