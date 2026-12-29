@@ -1393,3 +1393,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_00233280`](../nonmatching/func_00233280.cpp) | The first callback table uses v1 where retail uses v0. The remaining US instructions match. Remains unlinked. |
+
+## State initialization
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_0019CDD0`](../nonmatching/func_0019CDD0.cpp) | With the destination flags, both regions produce 156 bytes against 148 retail bytes. The global loads and initialization stores are scheduled differently. Remains unlinked. |
