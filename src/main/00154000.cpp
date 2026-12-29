@@ -741,3 +741,8 @@ s32 func_00156D48(u8* self)
     }
     return 0;
 }
+
+void func_00156368(void*, f32* value)
+{
+    *value -= 350.0f;
+}
