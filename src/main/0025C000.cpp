@@ -468,3 +468,27 @@ void func_0025D8A8(void* owner, s32 flag, s32 id, s32 value, u8* existing, u8* e
             func_00240080(item, value);
     }
 }
+
+extern s32 D_00475480;
+extern void* func_00117DD0(void*, s32, s32);
+extern void* func_00117C60(void*, void*, s32);
+extern s32 func_00271700(void*);
+struct Registry_0025E7B0 { u8 pad[0x4E54]; s32 enabled; };
+struct Entry_0025E7B0 { s32 id; void* item; };
+struct List_0025E7B0 { s32 count; Entry_0025E7B0* entries; s32 first; s32 second; };
+void func_0025E7B0(List_0025E7B0* self)
+{
+    u8 temp[0x10];
+    if (((Registry_0025E7B0*)&D_00475480)->enabled) {
+        func_00117DD0(temp, self->first, self->second);
+        for (s32 i = 0; i < self->count; ++i) {
+            Entry_0025E7B0* entry = &self->entries[i];
+            entry->item = (void*)func_00150630(&D_00475480, entry->id);
+            if (func_00271700(entry->item)) {
+                entry->item = func_00117C60(temp, entry->item, 7);
+            } else {
+                entry->item = 0;
+            }
+        }
+    }
+}
