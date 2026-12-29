@@ -163,3 +163,17 @@ void func_0022B678(u8* self)
         *(u32*)(self + 0x5C) = 0;
     }
 }
+
+extern u8 D_00370AC0[];
+extern void func_00173448(void*);
+extern void func_00173498(void*);
+void func_0022B238(u8* self, s32 value)
+{
+    s32* state = (s32*)(self + 0x174);
+    if (value == *state) return;
+    *state = value;
+    void* manager = *(void**)(*(u8**)D_00370AC0 + 0x1108);
+    if (!manager) return;
+    if (value) func_00173448(manager);
+    else func_00173498(manager);
+}

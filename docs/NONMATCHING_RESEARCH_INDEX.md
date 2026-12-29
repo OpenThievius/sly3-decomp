@@ -465,7 +465,7 @@ into `src/`.
 - `func_0018CCC0` — No additional research note recorded.
 - `func_0019DDF8` — Unlinked attempt. Floating point scheduling differs.
 - `func_001C8F20` — Near miss: the pointer-chain membership loop matches retail's operations, but GCC removes three retail nops, shortening the function and changing branch offsets. Artificial barriers are prohibited by the matching rules.
-- `func_0022B238` — Unlinked attempt. Global load register differs.
+- `func_0022B238` — Resolved in src/main/00228000.cpp; the manager is loaded through the global pointer before its field.
 - `func_00235D08` — No additional research note recorded.
 - `func_00242390` — Unlinked attempt. Load register and floating point scheduling differ.
 - `func_002423F8` — Unlinked attempt. Load register and floating point scheduling differ.
