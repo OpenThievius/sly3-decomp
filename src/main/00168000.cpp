@@ -656,3 +656,17 @@ Quad_169278 func_00169278(u8* self)
     ((f32*)&frame.result)[2] *= 255.0f;
     return frame.result;
 }
+
+extern f32 D_00320E40;
+extern void func_001C56D0(f32*, f32*, f32, f32, f32, f32);
+void func_001692E8(f32* self, f32* out, f32 factor)
+{
+    if (factor == D_00320E40) factor = 1.0f;
+    f32 scaled = (1.0f - self[7] * factor) * 4080.0f;
+    f32 ratio = self[6] / self[5];
+    func_001C56D0(out, out + 1, 1.0f, 4080.0f, ratio, scaled);
+    out[0] += 8417280.0f;
+    f32 middle = self[5];
+    out[3] = out[0] + 8192.0f;
+    out[2] = middle;
+}
