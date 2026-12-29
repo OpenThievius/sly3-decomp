@@ -1229,3 +1229,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001E2848`](../nonmatching/func_001E2848.cpp) | The paired calls and state fields are reconstructed. GCC emits an extra branch and schedules the second pointer load differently. Remains unlinked. |
+
+## Candidate 00174238
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00174238`](../nonmatching/func_00174238.cpp) | Both regions differ in three words: GCC masks the flag before the sign extension pair, while retail extends first. The remaining instructions agree. Remains unlinked. |
