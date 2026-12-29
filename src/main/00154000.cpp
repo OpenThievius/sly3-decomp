@@ -725,3 +725,19 @@ void func_0015CCE8(u8* self)
     *(f32*)(self + 0x210) = func_002407D8(self + 0xE0);
     func_0015D100(self);
 }
+
+extern s32 func_0025E188();
+extern s32 func_00172CF8(void*);
+
+s32 func_00156D48(u8* self)
+{
+    void* object = *(void**)(self + 0x1108);
+    bool valid = false;
+    if (object) valid = func_00173428(object) != 0;
+    if (valid) {
+        s32 first = func_0025E188();
+        s32 second = func_00172CF8(*(void**)(self + 0x1108));
+        if (first == second || first == -1 || second == -1) return 1;
+    }
+    return 0;
+}
