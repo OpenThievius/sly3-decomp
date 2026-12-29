@@ -1064,7 +1064,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0024BC70`](../nonmatching/func_0024BC70.cpp) | US and PAL differ in 7 of 19 words by position: the second constant loads before the multiply, and the final two float stores are exchanged. Remains unlinked. |
 
 ## Buffer resize setup
 

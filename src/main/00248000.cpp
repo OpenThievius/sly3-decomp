@@ -573,3 +573,23 @@ void func_002494B8(u8* self, s32 value)
     *(Pair_2494B8*)(frame.dest + 4) = frame.first;
     *(Pair_2494B8*)(frame.dest + 0xC) = frame.second;
 }
+
+struct State_0024BC70 { f32 first; f32 second; f32 third; };
+static inline void init_24BC70(State_0024BC70* state)
+{
+    *(s32*)&state->first = 0;
+    *(s32*)&state->second = 0;
+    *(s32*)&state->third = 0;
+    f32 previous = state->second;
+    state->first = state->first * 320.0f + 320.0f;
+    state->second = 240.0f;
+    state->third = previous;
+}
+
+void func_0024BC70(u8* self, s32 value)
+{
+    *(s32*)(self + 0x10) = 0;
+    *(s32*)(self + 0xA8) = value;
+    init_24BC70((State_0024BC70*)(self + 0x10));
+    *(s32*)self = -1;
+}
