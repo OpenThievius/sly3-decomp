@@ -1362,3 +1362,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | US and PAL differ in two instructions: the float argument loads exchange order. Remains unlinked. |
+
+## Record initialization
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001D7FD0`](../nonmatching/func_001D7FD0.cpp) | Both regions copy the two aligned records and call the initializer. The global float address and load are scheduled before the copies in C. Remains unlinked. |
