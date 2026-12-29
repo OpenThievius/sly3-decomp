@@ -606,3 +606,20 @@ finish:
     if (item && *(s32*)(owner + 0x10F0) == -1)
         func_001FE728(item, 1);
 }
+
+typedef unsigned int Quad_130538 __attribute__((mode(TI)));
+extern f32 D_0036BB98;
+extern void func_00118558(f32, f32, f32, Quad_130538, Quad_130538, Quad_130538, Quad_130538, void*, void*, s32);
+void func_00130538(u8* self, Quad_130538* a, Quad_130538* b, f32 value)
+{
+    u8* other = *(u8**)(self + 8);
+    f32 limit = *(f32*)(other + 0xA8);
+    if (limit <= D_0036BB98 + value) {
+        if (a) *a = *(Quad_130538*)(self + 0x20);
+        if (b) *b = *(Quad_130538*)(self + 0x30);
+    } else {
+        func_00118558(limit - D_0036BB98, value, 1.0f,
+                      *(Quad_130538*)(other + 0x30), *(Quad_130538*)(other + 0xB0),
+                      *(Quad_130538*)(self + 0x20), *(Quad_130538*)(self + 0x30), a, b, 0);
+    }
+}
