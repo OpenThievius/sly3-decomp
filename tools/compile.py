@@ -110,18 +110,40 @@ def gnu_assembly(text, preserve_delays=False):
         r"(\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro"
         r"\n[ \t]*j[ \t]+\$31\n[ \t]*[a-z.]+[ \t]+[^\n]*\2[^\n]*)",
         r"\t.set noreorder\n\1\3", text)
+    # A scheduled call can consume the floating argument after its delay
+    # slot. Preserve the compiler's sequence across the literal and call.
+    text = re.sub(
+        r"(?m)^([ \t]*li\.s[ \t]+\$f[0-9]+,[^\n]+)"
+        r"(\n[ \t]*\.set[ \t]+noreorder"
+        r"\n[ \t]*\.set[ \t]+nomacro"
+        r"\n[ \t]*jal[ \t]+[^\n]+)",
+        r"\t.set noreorder\n\1\2", text)
     # Preserve the compiler's independent instruction after a floating
     # literal. GNU as -O0 otherwise inserts a redundant coprocessor nop.
     def literal_follower(match):
-        literal, register, follower = match.groups()
+        literals, follower = match.groups()
+        registers = re.findall(r"li\.s[ \t]+(\$f[0-9]+)", literals)
+        if any(re.search(re.escape(register) + r"(?![0-9])", follower) for register in registers):
+            return match.group(0)
+        return "\t.set push\n\t.set noreorder\n" + literals + follower + "\n\t.set pop"
+
+    text = re.sub(
+        r"(?m)^((?:[ \t]*li\.s[ \t]+\$f[0-9]+,[^\n]+\n)+)"
+        r"([ \t]*(?:lui|addiu|li|s\.s|sw|l\.s|lwc1|mul\.s|add\.s|sub\.s|div\.s|mov\.s)[ \t]+[^\n]+)",
+        literal_follower, text)
+    # SN's assembler accepts an independent instruction after mtc1.
+    # GNU as otherwise inserts a redundant coprocessor delay.
+    def transfer_follower(match):
+        transfer, register, follower = match.groups()
         if register in follower:
             return match.group(0)
-        return "\t.set push\n\t.set noreorder\n" + literal + "\n" + follower + "\n\t.set pop"
+        return ("\t.set push\n\t.set noreorder\n" + transfer + "\n" +
+                follower + "\n\t.set pop")
 
-    text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+(\$f[0-9]+),[^\n]+)\n"
-                  r"([ \t]*(?:lui|s\.s|sw)[ \t]+[^\n]+)", literal_follower, text)
-    # cc1plus marks a required floating-point delay with #nop. GNU as
-    # treats that spelling as a comment, so retain it after a literal.
+    text = re.sub(
+        r"(?m)^([ \t]*mtc1[ \t]+[^,\n]+,(\$f[0-9]+))\n"
+        r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
+        transfer_follower, text)
     if preserve_delays:
         text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
                       r"\1\tnop", text)

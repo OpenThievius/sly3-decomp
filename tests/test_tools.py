@@ -71,6 +71,11 @@ class AssemblerOptionsTest(unittest.TestCase):
         ordinary = "\tli.s\t$f0,1.000000e3\n\tadd.s\t$f0,$f1,$f0\n"
         self.assertEqual(compiler.gnu_assembly(ordinary), ordinary)
 
+    def test_gnu_literal_before_scheduled_call(self):
+        source = ("\tli.s\t$f12,1.000000e0\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tjal\tfunc_123\n\tlw\t$4,0($16)\n")
+        self.assertEqual(compiler.gnu_assembly(source), "\t.set noreorder\n" + source)
+
     def test_gnu_literal_before_independent_instruction(self):
         source = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f20,944($16)\n"
         self.assertEqual(compiler.gnu_assembly(source),
@@ -84,6 +89,27 @@ class AssemblerOptionsTest(unittest.TestCase):
         self.assertEqual(compiler.gnu_assembly(source),
                          "\t.set push\n\t.set noreorder\n"
                          + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_literal_before_integer_address(self):
+        source = "\tli.s\t$f0,7.000000e0\n\taddiu\t$2,$2,28\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_consecutive_float_literals(self):
+        source = ("\tli.s\t$f0,7.000000e0\n\tli.s\t$f1,-1.000000e0\n"
+                  "\tsw\t$0,0($4)\n")
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_transfer_before_independent_instruction(self):
+        source = "\tmtc1\t$0,$f0\n\tsq\t$16,16($sp)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source + "\t.set pop\n")
+        dependent = "\tmtc1\t$0,$f0\n\ts.s\t$f0,0($4)\n"
+        self.assertEqual(compiler.gnu_assembly(dependent), dependent)
 
     def test_gnu_literal_preserves_compiler_delay(self):
         source = "\tli.s\t$f0,1.000000e-9\n\t#nop\n\tmul.s\t$f0,$f1,$f0\n"
