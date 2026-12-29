@@ -664,3 +664,22 @@ void func_001747A0(PacketState* self, u32 value)
         *(u64*)((u8*)self->start + 8) = 0;
     }
 }
+
+void func_00174708(PacketState* self, s32 low, u32 high)
+{
+    s32 reset = 0;
+    if (self->start) {
+        func_001748F8(self);
+        reset = 1;
+    }
+    u8* cursor = self->cursor;
+    self->cursor = cursor + 0x10;
+    *(u64*)cursor = ((u64)high << 32) | ((s64)low | 0x40000000);
+    *(u64*)(cursor + 8) = 0;
+    if (reset) {
+        self->start = self->cursor;
+        self->cursor += 0x10;
+        *(u64*)self->start = 0x10000000;
+        *(u64*)((u8*)self->start + 8) = 0;
+    }
+}

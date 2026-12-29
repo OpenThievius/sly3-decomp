@@ -544,3 +544,25 @@ void* func_00235F80(s32 id)
     func_002BF1C8((s32)&state, 2);
     return 0;
 }
+
+f32 func_0011E940(f32, f32);
+void func_00237360(u8* self, u8* values)
+{
+    func_00236FE0(self, values);
+    f32* first = (f32*)(self + 0x50);
+    f32 a = *(f32*)(values + 0xC);
+    f32 b = *(f32*)(values + 0x10);
+    first[0] = a;
+    first[1] = b;
+    f32* pair = (f32*)(self + 0x58);
+    f32 c = *(f32*)(values + 0x14);
+    f32 d = *(f32*)(values + 0x18);
+    pair[0] = c;
+    pair[1] = d;
+    *(f32*)(self + 0x64) = (f32)*(u16*)(values + 0x1C);
+    f32 range = func_0011E940(first[0], first[1]);
+    *(f32*)(self + 0x60) = (f32)*(s32*)(self + 0x1C) / range;
+    f32 other = func_0011E940(pair[0], pair[1]);
+    *(f32*)(self + 0x68) = other;
+    *(f32*)(self + 0x6C) = other;
+}

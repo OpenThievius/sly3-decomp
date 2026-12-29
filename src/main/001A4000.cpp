@@ -502,3 +502,17 @@ void func_001A7CE0(void* ptr)
     func_00292034(self + 0x1C, 0, 8);
     func_00292034(self + 0x24, 0, 8);
 }
+
+extern f32 D_0036BB98, D_003222EC;
+f32 func_0011E940(f32, f32);
+void func_001A6A80(u8* self)
+{
+    f32 base = D_0036BB98;
+    f32 value = func_0011E940(*(f32*)(*(u8**)(self + 0x10) + 0x100C),
+                              *(f32*)(*(u8**)(self + 0x10) + 0x1010));
+    *(f32*)(self + 0x38) = base + value;
+    if (*(s32*)(*(u8**)(self + 0x10) + 0x1018) == 1)
+        *(f32*)(self + 0x3C) = D_0036BB98 + 2.0f;
+    else
+        *(f32*)(self + 0x3C) = D_003222EC;
+}
