@@ -167,7 +167,6 @@ into `src/`.
 | [`func_00237D48`](../nonmatching/func_00237D48.cpp) | floating-point register allocation and the final branch schedule differ with the source window's GNU assembler flags. |
 | [`func_0023B7E8`](../nonmatching/func_0023B7E8.cpp) | two loads use a different temporary register. |
 | [`func_0023CBE0`](../nonmatching/func_0023CBE0.cpp) | the first state pointer uses a different temporary register. |
-| [`func_0023CFC8`](../nonmatching/func_0023CFC8.cpp) | Exact in US and PAL with GNU assembler -O0. The source window also contains 23C468, which requires different floating-point scheduling. Keep this unlinked until one flag set works for the whole window. |
 | [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
 | [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |
@@ -1475,3 +1474,7 @@ confirm the pairing despite the different function sizes.
 - `func_0028A640` and `func_0028A698` are linked in
   `src/main/00288000.cpp` with GNU as O1. All 31 existing functions
   remain exact in both regions. The accessor now preserves its return.
+
+- `func_0023CFC8` is linked in `src/main/0023C000.cpp`. GNU as O0
+  preserves the literal before an independent store and all 47
+  existing functions remain exact in both regions.
