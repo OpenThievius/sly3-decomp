@@ -533,3 +533,21 @@ void func_0025F720(u8* output)
     }
     func_002717E0(output, buf);
 }
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_0025CDD0(u8* self, u8* source)
+{
+    u8* node = *(u8**)(*(u8**)(source + 4) + 0xDC);
+    if (*(u64*)(source + 0x18) & 0x10000) return 0;
+    if (*(u64*)(node + 0x70) & 4) return 0;
+    if (node == self) return 0;
+    typedef s32 (*Call)(u8*, s32);
+    u8* first = *(u8**)(self + 0x60);
+    u8* table = *(u8**)(first + 0xC);
+    s32 a = (*(Call*)(table + 0x20C))(first + *(s16*)(table + 0x208), *(s32*)(node + 0x60));
+    u8* second = *(u8**)(node + 0x60);
+    table = *(u8**)(second + 0xC);
+    s32 b = (*(Call*)(table + 0x20C))(second + *(s16*)(table + 0x208), *(s32*)(self + 0x60));
+    s32 result = func_0013CD00(a, b);
+    return result != 1 && result != 3;
+}
