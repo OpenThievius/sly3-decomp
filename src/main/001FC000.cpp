@@ -634,3 +634,17 @@ void func_001FE5E0(u8* self)
         (*(void (**)(u8*))(table + 0x14))(obj + *(s16*)(table + 0x10));
     }
 }
+
+extern u16 D_00475480[];
+extern s32 func_0017E1B8(void*, s32, void*, void*);
+void func_001FF010(u8* self, s32 clear)
+{
+    if (!clear || *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x10) + 0x52)) {
+        void* second = *(void**)(*(u8**)self + 0x10);
+        u8* part = *(u8**)(*(u8**)(self + 4) + 0x10);
+        if (*(s32*)(part + 0x48) == 2)
+            *(s32*)(self + 8) = func_0017E1B8(D_00475480, 4, *(void**)part, second);
+        *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x10) + 0x52) = 0;
+    }
+    *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x14) + 0x82) = 0;
+}

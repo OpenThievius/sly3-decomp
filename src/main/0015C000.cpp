@@ -654,3 +654,23 @@ void func_0015F6A0(u8* self, s32 value)
         func_0019A2D0(p, event);
     }
 }
+
+extern s32 func_0013B500(void*, s32);
+extern void func_0015C178(void*, s32);
+extern f32 D_0036BB98;
+void func_0015CAD0(u8* self)
+{
+    if (func_0013B500(*(void**)(self + 0x144), 0x33)) {
+        u8* object = *(u8**)(self + 0x144);
+        if (*(s32*)(object + 0x33C) == 0x12 ||
+            (*(s32*)(object + 0x324) == 3 && D_0036BB98 - *(f32*)(object + 0x340) < 0.15f)) {
+            *(u32*)(self + 0x144) = 0;
+            return;
+        }
+    }
+    func_0015C178(self + 0x130, 1);
+    u32* state = (u32*)(self + 0x240);
+    state[2] = 0;
+    state[1] = 0;
+    state[0] = 0;
+}
