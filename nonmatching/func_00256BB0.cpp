@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The file settings omit the nop after the float constant load.
-// GNU as -O0 matches this function in both regions but breaks five linked
-// functions in src/main/00254000.cpp, which uses GNU as -O1.
+// Both regions match with GNU as -O0. The source window uses -O1,
+// which schedules the multiply before the retail delay instruction.
 #include "common.h"
 
-void func_00256BB0(f32 value, void* object)
+void func_00256BB0(u8* self, f32 value)
 {
-    *(f32*)((u8*)object + 0x58) = value * 0.017453294f;
+    *(f32*)(self + 0x58) = value * 0.01745329424738884f;
 }

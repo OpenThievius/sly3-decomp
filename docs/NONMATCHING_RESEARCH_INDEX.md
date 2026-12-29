@@ -1423,3 +1423,10 @@ confirm the pairing despite the different function sizes.
 - [`func_002718A0`](../nonmatching/func_002718A0.cpp) performs the equivalent
   search on 16-bit values. The window flags leave nine differing words in US.
   Both candidates remain unlinked.
+
+## Float conversion window flags
+
+- [`func_00256BB0`](../nonmatching/func_00256BB0.cpp) is exact in US and PAL
+  with GNU as `-O0`. The current window uses `-O1`, which differs in four
+  of seven words in both regions. Switching the window to `-O0` changes
+  five already linked US functions, so the candidate remains unlinked.
