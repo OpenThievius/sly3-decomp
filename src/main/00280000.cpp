@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern void func_00284DC8(void*, s32);
 s32 func_0025D350(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_00475480;
 s32 func_001858D0(s32 *, s32, s32, s32, s32, s32);
@@ -450,4 +451,17 @@ void func_002804E8(u8* self)
         if (item && func_0013B500(item, 0x13))
             (*(StateEntry_002804E8**)(self + 0x178))[i].item = item;
     }
+}
+
+void func_00283F20(u8* self)
+{
+    u8* source = *(u8**)(self + 0x14);
+    f32 first = *(f32*)(source + 0x78);
+    *(s32*)(self + 0x20) = 0;
+    *(f32*)(self + 0x1C) = first;
+    *(f32*)(self + 0x24) = *(f32*)(source + 0x7C);
+    *(f32*)(self + 0x28) = *(f32*)(source + 0x80);
+    *(s32*)(self + 0x2C) = *(s32*)(source + 0x88);
+    *(s32*)(self + 0x30) = -1;
+    func_00284DC8(self, 1);
 }
