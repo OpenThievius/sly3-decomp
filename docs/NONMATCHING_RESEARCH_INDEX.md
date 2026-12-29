@@ -1417,3 +1417,11 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final callback arguments. The compiler loads the length through the temporary array and schedules the pointer differently. Remains unlinked. |
+
+## Wrapper constant corrections
+
+- `func_0010EFF0` initializes its local value to `0xA002`. The updated
+  candidate differs in two prologue words in both regions, where the
+  constant load and saved argument move exchange positions.
+- `func_00111358` uses `0x8005` for the corresponding local value. The
+  same two-word scheduling difference remains in both regions.
