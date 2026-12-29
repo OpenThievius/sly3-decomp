@@ -584,3 +584,21 @@ s32 func_0019AEF8(u8* self)
     }
     return result;
 }
+
+struct ExtractOwner_001982C8 { u8 pad[0x10F0]; s32 state; };
+struct ExtractItem_001982C8 { u8 pad[0x38]; f32 value; };
+struct ExtractNode_001982C8 { s32 state; };
+struct ExtractSelf_001982C8 { u8 pad[0x10]; ExtractOwner_001982C8* owner; u8 gap[4]; ExtractItem_001982C8* item; u8 rest[0x18]; s32 value; ExtractNode_001982C8* node; };
+struct ExtractOut_001982C8 { ExtractNode_001982C8* node; s32 value; f32 time; };
+void func_001982C8(ExtractSelf_001982C8* self, ExtractOut_001982C8* out)
+{
+    s32 state = self->owner->state;
+    if (state == -1) {
+        out->node = self->node;
+        out->value = self->value;
+        if (out->node && out->node->state == 6) out->time = self->item->value;
+        return;
+    }
+    if (state < -1) return;
+    if (state < 2) func_00292034(out, 0, 12);
+}
