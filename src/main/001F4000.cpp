@@ -682,3 +682,21 @@ void func_001F58E8(u8* output, s32 value, u8* self)
         }
     }
 }
+
+extern f32 D_0036BB98;
+extern s32 func_001F7030(u8*, u8*);
+extern void func_002BE8A8(void*, s32);
+void func_001F7240(u8* self)
+{
+    if (*(s32*)(self + 0x164)) {
+        if (*(f32*)(self + 0x168) < D_0036BB98) {
+            func_001F7700(self, func_001F4AD0((s32)&D_00475480, 0));
+        } else {
+            u8* node = (u8*)D_00479BE0;
+            while (node && !func_001F7030(self, node))
+                node = *(u8**)node;
+            u8 local[16];
+            func_002BE8A8(local, 2);
+        }
+    }
+}
