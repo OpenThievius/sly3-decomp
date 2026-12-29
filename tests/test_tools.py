@@ -79,6 +79,12 @@ class AssemblerOptionsTest(unittest.TestCase):
         dependent = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f0,944($16)\n"
         self.assertEqual(compiler.gnu_assembly(dependent), dependent)
 
+    def test_gnu_literal_preserves_compiler_delay(self):
+        source = "\tli.s\t$f0,1.000000e-9\n\t#nop\n\tmul.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         "\tli.s\t$f0,1.000000e-9\n\tnop\n\tmul.s\t$f0,$f1,$f0\n")
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")
