@@ -1067,3 +1067,15 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00248A10`](../nonmatching/func_00248A10.cpp) | US and PAL differ in 10 of 27 words by position: an extra instruction precedes the comparison branch, whose operands and target differ. The candidate is 108 bytes versus retail 104. Remains unlinked. |
+
+## Scaled counter conversion
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_002483D8`](../nonmatching/func_002483D8.cpp) | US and PAL differ in 6 of 32 words by position. The conversion and branches agree; the floating point load delay instruction before multiplication is missing. Remains unlinked. |
+
+## State initialization stores
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_0024BC70`](../nonmatching/func_0024BC70.cpp) | US and PAL differ in 7 of 19 words by position: the second constant loads before the multiply, and the final two float stores are exchanged. Remains unlinked. |
