@@ -634,3 +634,8 @@ void func_00256FB0(u8* self, Block_00256FB0* src)
     u8* p = *(u8**)(self + 0x1730);
     func_0024F3B8(self, *(s32*)(p + 4), 1);
 }
+
+void func_00256BB0(f32 value, void* object)
+{
+    *(f32*)((u8*)object + 0x58) = value * 0.017453294f;
+}

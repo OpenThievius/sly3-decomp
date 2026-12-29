@@ -174,7 +174,6 @@ into `src/`.
 | [`func_0023CFC8`](../nonmatching/func_0023CFC8.cpp) | Exact in US and PAL with GNU assembler -O0. The source window also contains 23C468, which requires different floating-point scheduling. Keep this unlinked until one flag set works for the whole window. |
 | [`func_00245100`](../nonmatching/func_00245100.cpp) | Both regions match with GNU as `-O0`. Five linked functions differ with that setting in the source window. Remains unlinked. |
 | [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
-| [`func_00256BB0`](../nonmatching/func_00256BB0.cpp) | The file settings omit the nop after the float constant load. GNU as `-O0` is exact in US and PAL, but changes five linked functions in `src/main/00254000.cpp`. Retain the file’s `-O1` setting and leave this candidate unlinked. |
 | [`func_00259638`](../nonmatching/func_00259638.cpp) | the final division differs by a load delay instruction. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
 | [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |
@@ -271,7 +270,6 @@ into `src/`.
 - `func_002449C8` — Unlinked attempt. Vector return matches in the call path, zero stores differ.
 - `func_00245100` — GNU as `-O0` matches both regions, but changes five linked functions in the source window.
 - `func_002539E0` — Unlinked attempt. Loop branch delay scheduling differs.
-- `func_00256BB0` — Unlinked attempt. Floating point scheduling differs.
 - `func_0025BD20` — No additional research note recorded.
 - `func_0025E870` — GCC advances the array pointer instead of scaling the index.
 - `func_00260FE8` — No additional research note recorded.
@@ -1413,7 +1411,6 @@ confirm the pairing despite the different function sizes.
 
 ## Float conversion window flags
 
-- [`func_00256BB0`](../nonmatching/func_00256BB0.cpp) is exact in US and PAL
   with GNU as `-O0`. The current window uses `-O1`, which differs in four
   of seven words in both regions. Switching the window to `-O0` changes
   five already linked US functions, so the candidate remains unlinked.
