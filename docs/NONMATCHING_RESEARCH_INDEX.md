@@ -819,7 +819,6 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00131C98`](../nonmatching/func_00131C98.cpp) | Event cases and calls are understood. Branch likely scheduling and state pointer loads differ. |
-| [`func_00138898`](../nonmatching/func_00138898.cpp) | Callback sequence agrees; retail retains the original pointer in a stack slot and the frame differs. |
 | [`func_0019B4C0`](../nonmatching/func_0019B4C0.cpp) | Float test and conditional call agree. The compare nop and return branch layout differ. |
 | [`func_0015C420`](../nonmatching/func_0015C420.cpp) | Filtering and output count agree. Pointer allocation and loop scheduling differ across source forms. |
 

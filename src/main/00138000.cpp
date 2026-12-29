@@ -898,3 +898,28 @@ void func_00138EC8(u8* self, void* arg1, void* arg2, f32 factor)
         func_0012F320(self, (Quad_12F320*)arg1, (s32*)arg2);
     }
 }
+
+typedef void (*Call0_00138898)(void*);
+typedef void (*Call2_00138898)(void*, void*, void*);
+struct Guard_00138898 {
+    u8* self;
+    ~Guard_00138898() {
+        u8* table = *(u8**)(self + 0xC);
+        Call0_00138898 call = *(Call0_00138898*)(table + 0x14);
+        call(self + *(s16*)(table + 0x10));
+    }
+};
+extern void func_0013BE38(char*, s32, s32);
+void func_00138898(u8* self, void* arg, void* context)
+{
+    Guard_00138898 guard;
+    guard.self = self;
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call0_00138898*)(table + 0xC))(self + *(s16*)(table + 8));
+    u8* child = *(u8**)(self + 0x18);
+    if (child) {
+        table = *(u8**)(child + 0xC);
+        (*(Call2_00138898*)(table + 0x2C))(child + *(s16*)(table + 0x28), arg, context);
+    }
+    func_0013BE38((char*)self, (s32)arg, (s32)context);
+}
