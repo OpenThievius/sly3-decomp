@@ -402,7 +402,7 @@ into `src/`.
 - `func_0024BC70` — Float and integer stores are scheduled differently in both forms.
 - `func_002533C0` — Unlinked attempt. Packed copy uses different registers and scheduling.
 - `func_002562D8` — No additional research note recorded.
-- `func_00256FB0` — Unlinked attempt. Vector copy and scheduling differ.
+- `func_00256FB0` — Resolved in [src/main/00254000.cpp](../src/main/00254000.cpp): aligned block copies and loading the callback argument from the copied state match both regions.
 - `func_00257CB0` — No additional research note recorded.
 - `func_00267270` — Near miss after three forms. Scans 24-byte records and returns the first index whose signed halfword at +8 is negative, or zero. The raw-pointer form uses pointer stepping; typed forms retain an index but compile longer than retail. The first typed trial had the wrong record size; corrected here to the observed 24-byte stride. No form matches retail's branch-likely loop.
 - `func_002746B0` — Resource allocation now matches the stack frame and calls. US and PAL differ in 2 of 23 words: the current pointer uses v1 instead of a1. Remains unlinked.

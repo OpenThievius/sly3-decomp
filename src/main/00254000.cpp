@@ -622,3 +622,15 @@ void func_00254428(u8* self, s32 value)
         }
     }
 }
+
+struct __attribute__((aligned(16))) Block_00256FB0 { u32 word[4]; };
+void func_0024F3B8(void*, s32, s32);
+void func_00256FB0(u8* self, Block_00256FB0* src)
+{
+    *(Block_00256FB0*)(self + 0x1730) = src[0];
+    *(Block_00256FB0*)(self + 0x1740) = src[1];
+    *(Block_00256FB0*)(self + 0x1750) = src[2];
+    *(s32*)(self + 0x10F0) = 3;
+    u8* p = *(u8**)(self + 0x1730);
+    func_0024F3B8(self, *(s32*)(p + 4), 1);
+}
