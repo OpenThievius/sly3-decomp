@@ -1301,3 +1301,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_00137EA0`](../nonmatching/func_00137EA0.cpp) | Keyframe lookup is 192 bytes versus retail's 188; loop and branch scheduling differ. Remains unlinked. |
+
+## Candidate 00236C80
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_00236C80`](../nonmatching/func_00236C80.cpp) | Hash table insertion reproduces the initial remainder calculation. The loop branch layout differs and the C output is 120 bytes versus retail's 112 in US and PAL. Remains unlinked. |
