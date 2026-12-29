@@ -479,3 +479,29 @@ void func_0015C2B8(u8* self, u8* node)
         callback(self + offset);
     }
 }
+
+extern void* func_0017E1B8(void*, s32, s32, u8*);
+extern s32 func_0013B500(u8*, s32);
+extern s32 D_00475480;
+struct LookupEntry_0015BE30 { s32 id; u8* item; };
+void func_0015BE30(u8* self)
+{
+    s32 i = 0;
+    u8* table = *(u8**)(self + 0xEC);
+    typedef u8* (*Callback)(u8*);
+    u8* context = (*(Callback*)(table + 0xC))(self + *(s16*)(table + 8));
+    if (*(s32*)(self + 0x18) > 0) {
+        LookupEntry_0015BE30* node = (LookupEntry_0015BE30*)(self + 0x1C);
+        do {
+            if (!node->item) {
+                u8* item = (u8*)func_0017E1B8(&D_00475480, 4, node->id, context);
+                if (item && func_0013B500(item, 0x2F)) {
+                    node->id = (s32)item;
+                    node->item = (u8*)1;
+                }
+            }
+            ++i;
+            ++node;
+        } while (i < *(s32*)(self + 0x18));
+    }
+}
