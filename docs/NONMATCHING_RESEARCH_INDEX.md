@@ -268,7 +268,7 @@ into `src/`.
 - `func_001E5070` — Unlinked attempt. Global load alignment and store order differ.
 - `func_001E5FC8` — No additional research note recorded.
 - `func_001EA478` — Near miss: retail shares the epilogue and has a second branch around the helper call; GCC duplicates the epilogue after the call.
-- `func_00203030` — No additional research note recorded.
+- [`func_00203030`](../nonmatching/func_00203030.cpp) — Scoped cleanup and list traversal agree in intent. Both regions differ in 10 of 18 words after a missing load-delay nop shifts the branch and epilogue.
 - `func_00216318` — No additional research note recorded.
 - `func_00217F10` — Index arithmetic and register allocation differ after two forms.
 - `func_00233668` — Integer branch matches. GCC omits the retail float comparison delay nop and emits separate returns. Three natural forms tested.
@@ -474,7 +474,7 @@ into `src/`.
 - `func_002423F8` — Unlinked attempt. Load register and floating point scheduling differ.
 - `func_00242460` — Unlinked attempt. Load register and floating point scheduling differ.
 - `func_00259638` — Computes the wrapped phase difference divided by input[1]. Every load, branch, and arithmetic operation matches; retail has a nop between the divisor load and div.s, while GCC places div.s immediately afterward. This scheduling-only difference was not forced with a barrier.
-- `func_00264CB0` — No additional research note recorded.
+- [`func_00264CB0`](../nonmatching/func_00264CB0.cpp) — The iterator count agrees in intent. Both regions differ in 10 of 20 words, with two nops before the retail branch. Remains unlinked.
 
 - `func_00271570` — Unlinked attempt. Final address register differs.
 - `func_00294400` — No additional research note recorded.
