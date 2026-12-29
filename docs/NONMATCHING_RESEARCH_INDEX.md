@@ -1223,3 +1223,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0017E760`](../nonmatching/func_0017E760.cpp) | The initialization values and call are reconstructed. GNU assembler window flags still leave different floating point registers and store scheduling. Remains unlinked. |
+
+## Candidate 001E2848
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_001E2848`](../nonmatching/func_001E2848.cpp) | The paired calls and state fields are reconstructed. GCC emits an extra branch and schedules the second pointer load differently. Remains unlinked. |
