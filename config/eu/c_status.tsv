@@ -3758,8 +3758,10 @@ func_00237850	func_00237EB8	match
 func_00237B70	func_002381D8	match
 func_00237BE0	func_00238248	match
 func_00237C40	func_002382A8	match
+func_00237CA0	func_00238308	match
 func_00237DD8	func_00238440	match
 func_00237DE8	func_00238450	match
+func_00237E38	func_002384A0	match
 func_00237EC8	func_00238530	match
 func_00238060	func_002386C8	match
 func_002380B8	func_00238720	match

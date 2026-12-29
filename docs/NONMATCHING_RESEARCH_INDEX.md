@@ -1271,3 +1271,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_002375D8`](../nonmatching/func_002375D8.cpp) | Phase update uses different floating registers after loading the time step. Remains unlinked. |
+
+## Candidate 002378C0
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_002378C0`](../nonmatching/func_002378C0.cpp) | Mode dispatch and floating register scheduling differ. Remains unlinked. |
