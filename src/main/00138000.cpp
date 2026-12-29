@@ -857,3 +857,21 @@ void func_001397D0(u8* self, void* list)
     *(s32*)(self + 0xF4) = count;
     *(void**)(self + 0xF8) = func_001D24D0(params.init(count * 4, 0x10), entries);
 }
+
+typedef void (*LifeCall_00138E38)(void*, void*);
+extern s32 func_0028F068(s32, s32, s32);
+extern void func_0028B188(s32, void*);
+void func_00138E38(u8* self)
+{
+    if (*(u8**)(self + 0x1C)) {
+        *(u8**)(*(u8**)(self + 8) + 0x88) = *(u8**)(self + 0x24) + 0x1C;
+        *(u8**)(*(u8**)(self + 8) + 0x8C) = *(u8**)(self + 0x24) + 0x40;
+        u8* node = *(u8**)(self + 0x1C);
+        u8* method = *(u8**)node;
+        ((LifeCall_00138E38)*(u32*)(method + 0x14))(node + *(s16*)(method + 0x10), *(void**)(self + 8));
+    } else {
+        *(s16*)(*(u8**)(self + 8) + 0x9A) = 0;
+        func_0028F068(*(s32*)(self + 4), *(s32*)(self + 8), 0);
+        func_0028B188(*(s32*)(self + 4), *(void**)(self + 8));
+    }
+}

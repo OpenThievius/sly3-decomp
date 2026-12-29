@@ -1350,3 +1350,9 @@ confirm the pairing despite the different function sizes.
 | Candidate | Remaining difference |
 | --- | --- |
 | [`func_001CBAA0`](../nonmatching/func_001CBAA0.cpp) | US and PAL need a nop between the call and the loop branch; the C schedules the branch immediately after the call. Remains unlinked. |
+
+## Arena alignment reset
+
+| Candidate | Remaining difference |
+| --- | --- |
+| [`func_001748F8`](../nonmatching/func_001748F8.cpp) | The alignment loop has an extra nop before its branch in the US compiler output. The signed block size calculation and callback are modeled. Remains unlinked. |
