@@ -480,3 +480,25 @@ void func_001A5810(s32 address, s32 index)
         func_00238AB8(self);
     }
 }
+
+extern void func_00210A60(void*);
+extern void func_00292034(void*, s32, s32);
+extern void func_0011AF40(void*);
+void func_001A7CE0(void* ptr)
+{
+    u8* self = (u8*)ptr;
+    func_00210A60(self + 0x1124);
+    u8* table = *(u8**)(self + 0x2C);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0x14))(self + *(s16*)(table + 0x10), 0xFFFF);
+    func_00292034(self + 0x1148, 0, 0x1C);
+    func_00292034(self + 0x1164, 0, 0x1C);
+    *(s32*)(self + 0x1190) = 0;
+    *(s32*)(self + 0x118C) = 0;
+    *(s32*)(self + 0x1188) = 0;
+    *(s32*)(self + 0x1184) = 0;
+    *(s32*)(self + 0x1180) = 0;
+    func_0011AF40(self + 0x1194);
+    func_00292034(self + 0x1C, 0, 8);
+    func_00292034(self + 0x24, 0, 8);
+}
