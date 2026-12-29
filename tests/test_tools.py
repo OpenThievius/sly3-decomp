@@ -22,6 +22,17 @@ import version_check  # noqa: E402
 import compile as compiler  # noqa: E402
 
 
+class CompilerFlagsTest(unittest.TestCase):
+    def test_source_has_one_flag_set(self):
+        names = set()
+        for line in compiler.CFLAGS.read_text().splitlines():
+            if not line or line.startswith("#"):
+                continue
+            name = line.split("\t", 1)[0]
+            self.assertNotIn(name, names)
+            names.add(name)
+
+
 class AssemblerOptionsTest(unittest.TestCase):
     def test_file_options_select_gnu_assembler(self):
         flags, assembler = compiler.assembler_flags(
