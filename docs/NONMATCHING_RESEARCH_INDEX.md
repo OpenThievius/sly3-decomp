@@ -1277,3 +1277,9 @@ into their delay slots. All remain unlinked.
 | Function | Remaining difference |
 | --- | --- |
 | [`func_002378C0`](../nonmatching/func_002378C0.cpp) | Mode dispatch and floating register scheduling differ. Remains unlinked. |
+
+## Candidate 00238308
+
+| Function | Remaining difference |
+| --- | --- |
+| [`func_00238308`](../nonmatching/func_00238308.cpp) | Text conversion is close, but byte swapping and the return address produce different register scheduling and one extra word. Remains unlinked. |

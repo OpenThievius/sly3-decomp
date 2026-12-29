@@ -906,3 +906,19 @@ void func_0023A718(u8* self, s32 mode, s32 state)
         func_0023A428(self, 0);
     }
 }
+
+struct CallbackTable_238610 {
+    u8 pad[0x70];
+    s16 offset;
+    s16 pad2;
+    int (*call)(void*, void*, void*);
+};
+struct CallbackEntry_238610 { u8 pad[0xc]; CallbackTable_238610* table; };
+struct CallbackList_238610 { int pad; int count; CallbackEntry_238610* entries[1]; };
+void func_00238610(CallbackList_238610* self, void* arg1, void* arg2) {
+    for (int i = self->count - 1; i >= 0; --i) {
+        CallbackEntry_238610* entry = self->entries[i];
+        CallbackTable_238610* table = entry->table;
+        if (table->call((char*)entry + table->offset, arg1, arg2)) break;
+    }
+}
