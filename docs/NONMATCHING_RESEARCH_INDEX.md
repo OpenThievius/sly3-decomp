@@ -1484,3 +1484,7 @@ confirm the pairing despite the different function sizes.
 
 - `func_00168098` is linked in `src/main/00168000.cpp` with the
   existing GNU as O1 flags after preserving compiler FP scheduling.
+
+- `func_001E8D80` is linked in `src/main/001E8000.cpp`. Re-reading
+  the state at the start of each iteration matches the retail loop
+  in both regions with the existing window flags.

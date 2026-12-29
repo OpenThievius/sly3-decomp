@@ -504,3 +504,24 @@ void func_001E8438(u8* self)
     *(s32*)(self + 0x30C) = 1;
     *(s32*)(self + 0x338) = 1;
 }
+
+extern void func_0023C660(void*);
+extern s32 func_001A7A80(void*, s32, f32);
+extern void func_001E8E60(void*, s32);
+extern void func_001E8F38(void*);
+void func_001E8D80(u8* self)
+{
+    func_0023C660(self);
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x194);
+        if (!state) {
+            s32 result = func_001A7A80(*(void**)(self + 0x134), 0x30, 0.15f);
+            if (result) {
+                *(s32*)(self + 0x1C0) = result & 0x10;
+                func_001E8E60(self, 1);
+            }
+        }
+    } while (*(s32*)(self + 0x194) != state);
+    if (!*(s32*)(self + 0x194)) func_001E8F38(self);
+}
