@@ -944,3 +944,15 @@ void* func_00128EA0(void* self, void* arg, void* context)
     func_0012BC20(&stack);
     return self;
 }
+
+extern s32 D_0036AE00, D_0036AE14, D_0036AE28, D_0036AE3C, D_0036AE50, D_0036AE64;
+extern s32 D_0036AE0C, D_0036AE20, D_0036AE34, D_0036AE48, D_0036AE5C, D_0036AE70;
+void func_00129E20()
+{
+    D_0036AE0C = D_0036AE00;
+    D_0036AE34 = D_0036AE28;
+    D_0036AE20 = D_0036AE14;
+    D_0036AE48 = D_0036AE3C;
+    D_0036AE5C = D_0036AE50;
+    D_0036AE70 = D_0036AE64;
+}
