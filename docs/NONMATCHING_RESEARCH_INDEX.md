@@ -1157,3 +1157,21 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001EF880`](../nonmatching/func_001EF880.cpp) | The field selection and state calls agree, but GCC schedules the first load and branches differently. Remains unlinked. |
+
+## Candidate 00219058
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00219058`](../nonmatching/func_00219058.cpp) | Sample interpolation follows the same operations. Saved register allocation and floating point scheduling differ. Remains unlinked. |
+
+## Candidate 00182EE0
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00182EE0`](../nonmatching/func_00182EE0.cpp) | Queue initialization and global copies are reconstructed. GCC uses different address registers and emits one extra word. Remains unlinked. |
+
+## Candidate 00262770
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00262770`](../nonmatching/func_00262770.cpp) | The frame values and calls agree, but GCC schedules the calculations differently and uses a smaller stack frame. Remains unlinked. |
