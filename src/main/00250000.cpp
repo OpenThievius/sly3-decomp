@@ -408,3 +408,20 @@ void* func_00252B60(void* out, s32 count, void* indices)
     *(Bits_00252AD0*)out = bits;
     return out;
 }
+
+extern void* func_00259590(s32);
+extern void func_002592A0(void*);
+void func_00253540(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
+{
+    s32 bits[4];
+    func_00252D80(bits, list);
+    u8* object = (u8*)func_002554C0(self, bits);
+    *(s32*)object = 3;
+    *(u8**)(object + 4) = (u8*)func_00259590(0x110);
+    func_002592A0(*(void**)(object + 4));
+    **(s32**)(object + 4) = a;
+    *(s32*)(*(u8**)(object + 4) + 0x40) = b;
+    *(s32*)(*(u8**)(object + 4) + 0x80) = c;
+    *(s32*)(*(u8**)(object + 4) + 0xC0) = d;
+    *(s32*)(object + 0xC) = 8;
+}
