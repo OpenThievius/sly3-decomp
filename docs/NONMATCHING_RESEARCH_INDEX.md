@@ -8,7 +8,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_00168098`](../nonmatching/func_00168098.cpp) | The scaled ratio and optional output match in US and PAL with GNU as `-O0`. The source window uses `-O1`, which differs in 20 of 28 words in both regions. Switching the window to `-O0` breaks eight linked functions. Preserve the current window flags and revisit scheduling. Remains unlinked. |
 
 ## Draft #23 retained candidates
 
@@ -1482,3 +1481,6 @@ confirm the pairing despite the different function sizes.
 
 - `func_001E8438` is linked in `src/main/001E8000.cpp`. The current
   GNU as O1 window preserves its exact US and PAL output.
+
+- `func_00168098` is linked in `src/main/00168000.cpp` with the
+  existing GNU as O1 flags after preserving compiler FP scheduling.
