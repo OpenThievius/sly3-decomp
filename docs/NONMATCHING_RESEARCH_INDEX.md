@@ -1463,3 +1463,15 @@ confirm the pairing despite the different function sizes.
 - [`func_002AE4B8`](../nonmatching/func_002AE4B8.cpp) passes a local
   formatting buffer to a second call. US differs in six of 16 words
   around the saved register and return address.
+
+## Library initialization wrappers
+
+- [`func_00298F18`](../nonmatching/func_00298F18.cpp) runs the
+  initialization and allocation helpers, then conditionally completes
+  initialization. US and PAL differ in six of 18 words. The saved
+  registers use quadword stores and loads in the C output, and the stack
+  slots differ from retail.
+- [`func_00299020`](../nonmatching/func_00299020.cpp) follows the
+  same conditional completion pattern with an input argument. US and
+  PAL differ in six of 19 words for the same stack-save reasons.
+  Both wrappers remain unlinked.
