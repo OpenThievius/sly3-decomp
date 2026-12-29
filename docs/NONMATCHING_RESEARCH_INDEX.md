@@ -1253,3 +1253,9 @@ into their delay slots. All remain unlinked.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_001C9118`](../nonmatching/func_001C9118.cpp) | Packed mode update: 24 of 33 words differ at identical offsets in both regions; the compiled C is two words longer. Remains unlinked. |
+
+## Candidate 00237298
+
+| Candidate | Recorded difference |
+| --- | --- |
+| [`func_00237298`](../nonmatching/func_00237298.cpp) | Quantizes two values and updates the cached pair. Both region checks produce 176 bytes versus retail's 172; the conversion and mask scheduling differs. Remains unlinked. |

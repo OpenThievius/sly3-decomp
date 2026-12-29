@@ -604,3 +604,24 @@ void func_002377A0(u8* self)
         *(f32*)(self + 0x58) = func_0011E940(*(f32*)(self + 0x50), *(f32*)(self + 0x54));
     }
 }
+
+void func_00237408(u8* self)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    if (*(s32*)(self + 0x1C) < 2) return;
+    if (*(f32*)(self + 0x6C) > 0.0f) {
+        *(f32*)(self + 0x6C) -= D_0036BB9C;
+    } else {
+        *(f32*)(self + 0x64) += *(f32*)(self + 0x60) * D_0036BB9C;
+        if ((f32)*(s32*)(self + 0x1C) <= *(f32*)(self + 0x64)) {
+            f32 range = func_0011E940(*(f32*)(self + 0x50), *(f32*)(self + 0x54));
+            *(f32*)(self + 0x60) = (f32)*(s32*)(self + 0x1C) / range;
+            f32 other = func_0011E940(*(f32*)(self + 0x58), *(f32*)(self + 0x5C));
+            *(f32*)(self + 0x68) = other;
+            *(f32*)(self + 0x6C) = other;
+        }
+        f32 phase = func_0011EDB8(*(f32*)(self + 0x64), (f32)*(s32*)(self + 0x1C));
+        *(f32*)(self + 0x64) = phase;
+        func_00237220(self, (s32)phase);
+    }
+}
