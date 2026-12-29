@@ -492,3 +492,22 @@ void func_0025E7B0(List_0025E7B0* self)
         }
     }
 }
+
+extern s32 func_0024C668(char*);
+extern s32 func_0024C6A0(char*);
+void func_0025F2E8(u8* output, s32 mode)
+{
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    if (object && func_0013B500(object, 0x33)) {
+        char* field = *(char**)(object + 0xF90);
+        s32 result = 0;
+        if (field) {
+            if (mode) {
+                if (mode == 1) result = func_0024C668(field);
+            } else {
+                result = func_0024C6A0(field);
+            }
+        }
+        if (result) func_00271730((s32)output, result);
+    }
+}
