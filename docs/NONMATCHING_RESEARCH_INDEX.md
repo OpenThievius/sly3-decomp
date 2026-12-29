@@ -680,7 +680,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001B4210`](../nonmatching/func_001B4210.cpp) | Two flag load instructions use a different temporary register. Remains unlinked. |
+| [`func_001B4210`](../nonmatching/func_001B4210.cpp) | The flag loads now match in `src/main/001B4000.cpp` with the whole window using Os. Both regions match; the earlier attempt remains for reference. |
 | [`func_0019F1B8`](../nonmatching/func_0019F1B8.cpp) | Saved registers and address arithmetic differ. Remains unlinked. |
 | `func_00287780` | Initial predicate layout differs in 35 words; no near miss retained. |
 
