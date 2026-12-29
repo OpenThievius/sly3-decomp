@@ -22,7 +22,7 @@ s32 func_0012B0F0(s32 *, s32);
 s32 func_0012BC20(s32 *);
 s32 func_0024AD00(s32 *, s32, s32, s32 *, ...);
 s32 func_0013B100(s32 *);
-s32 func_0013B298(s32 *);
+void func_0013B298(u8*);
 s32 func_0012B088(s32 *, s32);
 s32 func_0011E100(s32 *, s32, s32, s32);
 extern s32 D_0036AE78;
@@ -174,10 +174,10 @@ void func_0013B320(s32 *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0:
         func_0013B100(arg0);
-        func_0013B298(arg0);
+        func_0013B298((u8*)arg0);
         return;
     case 1:
-        func_0013B298(arg0);
+        func_0013B298((u8*)arg0);
         func_0013B100(arg0);
         return;
     }
@@ -788,7 +788,7 @@ void func_0013B078(u8* self)
     case 1:
         if (func_0013B1C0(self)) {
             func_002A0480(0);
-            func_0013B298((s32*)self);
+            func_0013B298(self);
         }
         *(s32*)(self+8)=0;
         break;
@@ -922,4 +922,20 @@ void func_00138898(u8* self, void* arg, void* context)
         (*(Call2_00138898*)(table + 0x2C))(child + *(s16*)(table + 0x28), arg, context);
     }
     func_0013BE38((char*)self, (s32)arg, (s32)context);
+}
+
+s32 func_0013B1D0(void*);
+void func_0013B298(u8* self)
+{
+    if (func_0013B1D0(self)) {
+        if (*(s32*)self == 1)
+            *(s32*)(self+8) += *(s32*)(self+0xC) / 0x800;
+        s32 delta=*(s32*)(self+0xC);
+        *(s32*)(self+0x28)-=delta;
+        *(s32*)(self+0x1C)=delta;
+        *(s32*)(self+0x20)=*(s32*)(self+0x10);
+        *(s32*)(self+0xC)=0;
+        *(s32*)(self+0x10)=0;
+        *(s32*)(self+0x24)=0;
+    }
 }

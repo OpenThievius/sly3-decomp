@@ -64,7 +64,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_0013B298`](../nonmatching/func_0013B298.cpp) | State updates and signed division match; three stores differ in scheduling. US and PAL each differ in 3 of 33 words. Remains unlinked. |
 | [`func_001C7F18`](../nonmatching/func_001C7F18.cpp) | Reverse callback traversal matches; collection loop scheduling adds a nop and shifts the branch. US and PAL each differ in 12 of 36 words with destination flags. Remains unlinked. |
 | [`func_00272FB0`](../nonmatching/func_00272FB0.cpp) | Resolved and linked in `src/main/00270000.cpp`: the mode branch calls the shared helper. The earlier attempt remains here for reference. |
 | [`func_001CEE48`](../nonmatching/func_001CEE48.cpp) | Four words move around the clear call and state store. The signed 16-bit offset is required; the best US comparison is 4 of 29 words. Remains unlinked. |
@@ -1481,3 +1480,6 @@ confirm the pairing despite the different function sizes.
 
 - `func_00177520` is linked in `src/main/00174000.cpp` after ordering
   the float initialization stores. Both regional checks are exact.
+
+- `func_0013B298` is linked in `src/main/00138000.cpp` after ordering
+  the state stores. Both regional checks are exact.
