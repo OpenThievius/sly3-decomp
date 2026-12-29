@@ -561,3 +561,24 @@ void* func_002576C8(void* owner, s32 value)
     (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
     return entry;
 }
+
+extern f32 D_00327494;
+extern void func_00254BB8(void*, s32);
+void func_002569F0(u8* self)
+{
+    func_001C7340(self);
+    f32 limit = D_00327494;
+    *(s32*)(self + 0x40) = 0;
+    *(f32*)(self + 0x44) = 300.0f;
+    *(f32*)(self + 0x48) = -5000.0f;
+    *(f32*)(self + 0x4C) = 5000.0f;
+    *(f32*)(self + 0x50) = 0.2f;
+    *(f32*)(self + 0x54) = 0.5f;
+    *(f32*)(self + 0x58) = 0.17453295f;
+    *(s32*)(self + 0x98) = 1;
+    *(s32*)(self + 0x6C) = -1;
+    *(s32*)(self + 0x70) = -1;
+    *(s32*)(self + 0x74) = -1;
+    *(f32*)(self + 0x5C) = limit;
+    func_00254BB8(self + 0xB0, *(s32*)(self + 0xA8));
+}
