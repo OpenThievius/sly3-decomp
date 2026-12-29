@@ -419,6 +419,19 @@ void func_0012F478(void* object)
 }
 
 typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317570;
+void func_0012F600(void* object)
+{
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xC0) = D_00317570;
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xD0) = D_00317560;
+    u8* dst = *(u8**)((u8*)object + 8);
+    *(v2l*)(dst + 0x00) = *(v2l*)((u8*)object + 0x20);
+    *(v2l*)(dst + 0x10) = *(v2l*)((u8*)object + 0x30);
+    *(v2l*)(dst + 0x20) = *(v2l*)((u8*)object + 0x40);
+    *(v2l*)(dst + 0x30) = *(v2l*)((u8*)object + 0x50);
+    func_0028B188(*(s32*)((u8*)object + 4), *(void**)((u8*)object + 8));
+}
+
 void func_0012F670(u8* destination, u8* source)
 {
     v2l first = *(v2l*)source;

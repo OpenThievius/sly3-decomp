@@ -82,6 +82,32 @@ extern u8 D_00355D18[];
 extern u8 D_00355CF0[];
 Big* func_0016B5E8(Big* self, u32 a1, u32 a2) ;
 Foo* func_0016BF10(Foo* self, u32 a1, u32 a2, void* a3) ;
+struct Self_001697D0;
+void func_001697D0(Self_001697D0*, u8*);
+extern v2l D_00317570;
+void func_0023C580(void*);
+void* func_0023DDA0(void*, s32, s32);
+void* func_00130078(void*, void*, void*, void*, void*, v2l);
+void func_001696F0(u8* self)
+{
+    func_0023C580(self);
+    void* item = func_0023DDA0(self, *(s32*)(self + 0x18), 12);
+    void* result = func_00130078(self, item, (void*)5, (void*)8, (void*)3, D_00317570);
+    u8* child = *(u8**)(self + 0x13C);
+    *(void**)(self + 0x140) = result;
+    if (child) {
+        u8* table = *(u8**)(child + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x4C))(child + *(s16*)(table + 0x48));
+    }
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self + 0x3C) = flags | 2;
+    func_001697D0((Self_001697D0*)self, 0);
+}
+
 Obj_169F60* func_00169F60(Obj_169F60* self, s32 a1, s32 a2, s32 a3) ;
 void* func_0016A6F0(void* self, u32 a1, u32 a2) ;
 void* func_0016B180(void* self, u32 a1, u32 a2, void* a3, void* a4) ;
