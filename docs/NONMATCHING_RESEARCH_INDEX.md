@@ -173,7 +173,6 @@ into `src/`.
 | [`func_0023CBE0`](../nonmatching/func_0023CBE0.cpp) | the first state pointer uses a different temporary register. |
 | [`func_0023CFC8`](../nonmatching/func_0023CFC8.cpp) | Exact in US and PAL with GNU assembler -O0. The source window also contains 23C468, which requires different floating-point scheduling. Keep this unlinked until one flag set works for the whole window. |
 | [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
-| [`func_00259638`](../nonmatching/func_00259638.cpp) | the final division differs by a load delay instruction. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
 | [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |
 | [`func_00283340`](../nonmatching/func_00283340.cpp) | the final predicate branch and boolean result are scheduled differently. |

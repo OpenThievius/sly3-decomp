@@ -453,3 +453,13 @@ void func_0025B130(u8* self)
     typedef void (*Call)(u8*);
     (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
 }
+
+f32 func_00259638(u8* self, f32* values)
+{
+    u8* other = *(u8**)(self + 0x24);
+    f32 value = *(f32*)(other + 0x1C);
+    f32 start = values[0];
+    if (value < start)
+        value += *(f32*)(*(u8**)(other + 0x14) + 0x64);
+    return (value - start) / values[1];
+}
