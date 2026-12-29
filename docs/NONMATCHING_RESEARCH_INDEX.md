@@ -130,7 +130,7 @@ word distances use each destination source window’s flags.
 
 | [`func_0018CAA0`](../nonmatching/func_0018CAA0.cpp) | Resolved and linked in `src/main/0018C000.cpp`: masking before shifting the second byte matches both regions. The earlier attempt remains for reference. |
 | [`func_001F5880`](../nonmatching/func_001F5880.cpp) | Mapping cases and default call match; GCC branches to the return on mode 12 while retail branches to the default call, then returns. Three instructions differ. |
-| [`func_001D1470`](../nonmatching/func_001D1470.cpp) | Resource selection and cleanup match; GCC places the float comparison immediately after mtc1, while retail has an interlock nop. Branch addresses shift by four bytes. |
+| [`func_001D1470`](../nonmatching/func_001D1470.cpp) | Resource selection and cleanup are linked in `src/main/001D0000.cpp` with GNU as O1 for the whole window. Both regions match; the earlier attempt remains for reference. |
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
 | [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Resolved and linked in `src/main/001E4000.cpp`: the cleanup call also runs when the optional item is absent, restoring the branch in both regions. The earlier attempt remains for reference. |
 | [`func_001F7FB0`](../nonmatching/func_001F7FB0.cpp) | All initialization values match; GCC schedules the 0.75 load earlier and the 0.6 stores together. Retail loads 0.75 last and interleaves the stores. |
@@ -691,7 +691,7 @@ into `src/`.
 | [`func_00238A38`](../nonmatching/func_00238A38.cpp) | Loop has an extra branch delay instruction. Remains unlinked. |
 | [`func_0019CCB0`](../nonmatching/func_0019CCB0.cpp) | Prologue register saves and final store scheduling differ. Remains unlinked. |
 | [`func_00158648`](../nonmatching/func_00158648.cpp) | Callback setup is now linked in `src/main/00158000.cpp` and matches both regions. Earlier attempt retained. |
-| [`func_00257CF0`](../nonmatching/func_00257CF0.cpp) | Pointer loads use a different temporary register. Remains unlinked. |
+| [`func_00257CF0`](../nonmatching/func_00257CF0.cpp) | Pointer loads now match in `src/main/00254000.cpp` with GNU as O1. Both regions match; the earlier attempt remains for reference. |
 | [`func_00151B60`](../nonmatching/func_00151B60.cpp) | Mask construction and loop scheduling differ. Remains unlinked. |
 
 ## Global readiness follow-up
