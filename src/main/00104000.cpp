@@ -1644,3 +1644,21 @@ void* func_00105698(void* self, void* context, s32, void* arg)
     func_0012BC20(stack + 0x10);
     return self;
 }
+
+struct __attribute__((packed)) Pair_00105C28 { u32 a, b; };
+typedef long long Quad_00105C28 __attribute__((vector_size(16)));
+extern Pair_00105C28 D_0031E820;
+typedef void (*Call_00105C28)(void*, s32, Quad_00105C28);
+void* func_00105C28(void* self, u8* context, s32 unused, void* arg) {
+    u8 stack[0x40];
+    *(Pair_00105C28*)stack = D_0031E820;
+    func_0024B2B8(stack + 0x20, 2, arg, stack, stack + 0x30, stack + 0x10);
+    func_0012BC20(stack + 0x20);
+    func_0012BDD8(stack + 0x20, 0x22);
+    u8* table = *(u8**)(context + 0xC);
+    (*(Call_00105C28*)(table + 0x294))(context + *(s16*)(table + 0x290),
+                            *(s32*)(stack + 0x30), *(Quad_00105C28*)(stack + 0x10));
+    func_0012AF00(self, stack + 0x20);
+    func_0012BC20(stack + 0x20);
+    return self;
+}
