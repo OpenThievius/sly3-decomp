@@ -551,3 +551,25 @@ finish:
 empty:
     return 0;
 }
+
+struct __attribute__((packed)) Pair_2494B8 { u64 value; };
+struct __attribute__((packed)) Frame_2494B8 {
+    u8* dest;
+    Pair_2494B8 first;
+    Pair_2494B8 second;
+    u8 pad[12];
+    Pair_2494B8 third;
+};
+extern void func_0028FE20(u8*, s32);
+void func_002494B8(u8* self, s32 value)
+{
+    Frame_2494B8 frame;
+    frame.dest = self + 0xf8;
+    frame.first = *(Pair_2494B8*)(self + 0xfc);
+    frame.second = *(Pair_2494B8*)(frame.dest + 0xC);
+    frame.third = *(Pair_2494B8*)(self + 0x114);
+    func_0028FE20(self, value);
+    *(Pair_2494B8*)(self + 0x114) = frame.third;
+    *(Pair_2494B8*)(frame.dest + 4) = frame.first;
+    *(Pair_2494B8*)(frame.dest + 0xC) = frame.second;
+}

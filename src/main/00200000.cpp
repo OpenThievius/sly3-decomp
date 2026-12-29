@@ -278,3 +278,25 @@ void func_00202278(u8* self, s32 clear)
         *(s32*)(self + 0x60) = 0;
     *(u16*)(part + 0x22) = 0;
 }
+
+struct __attribute__((packed)) Pair_2036F0 { u64 value; };
+struct __attribute__((packed)) Frame_2036F0 {
+    u8* dest;
+    Pair_2036F0 first;
+    Pair_2036F0 second;
+    u8 pad[12];
+    Pair_2036F0 third;
+};
+extern void func_0022D740(u8*, s32);
+void func_002036F0(u8* self, s32 value)
+{
+    Frame_2036F0 frame;
+    frame.dest = self + 0x1a8;
+    frame.first = *(Pair_2036F0*)(self + 0x1ac);
+    frame.second = *(Pair_2036F0*)(frame.dest + 0xC);
+    frame.third = *(Pair_2036F0*)(self + 0x1c4);
+    func_0022D740(self, value);
+    *(Pair_2036F0*)(self + 0x1c4) = frame.third;
+    *(Pair_2036F0*)(frame.dest + 4) = frame.first;
+    *(Pair_2036F0*)(frame.dest + 0xC) = frame.second;
+}
