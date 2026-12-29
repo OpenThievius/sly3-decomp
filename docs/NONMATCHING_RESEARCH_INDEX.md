@@ -1239,7 +1239,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00237298`](../nonmatching/func_00237298.cpp) | Quantizes two values and updates the cached pair. Both region checks produce 176 bytes versus retail's 172; the conversion and mask scheduling differs. Remains unlinked. |
 
 ## Candidate 00236BA8
 

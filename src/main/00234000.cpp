@@ -662,7 +662,7 @@ s32* func_00236CF0(s32 key)
 extern s32 func_0011AEF8(void*);
 extern f32 func_0011E3B8(f32);
 extern void func_0011EB28(f32, f32*, f32*);
-extern s32 func_00237298(s32, f32, f32);
+extern void func_00237298(u8*, f32, f32);
 
 void func_00237E38(u8* self)
 {
@@ -672,7 +672,7 @@ void func_00237E38(u8* self)
         func_0011EB28(angle, &x, &y);
         x = x * *(f32*)(self + 0x54) + *(f32*)(self + 0x58);
         y = y * *(f32*)(self + 0x54) + *(f32*)(self + 0x5c);
-        func_00237298((s32)self, x, y);
+        func_00237298(self, x, y);
     }
 }
 
@@ -681,7 +681,7 @@ void func_00237CA0(u8* self)
     if (!func_0011AEF8(self + 0x38)) {
         f32 x = func_0011EDB8(*(f32*)(self + 0x2c) + *(f32*)(self + 0x50) * *(f32*)(self + 0x60) * D_0036BB98[1], *(f32*)(self + 0x58));
         f32 y = func_0011EDB8(*(f32*)(self + 0x30) + *(f32*)(self + 0x54) * *(f32*)(self + 0x64) * D_0036BB98[1], *(f32*)(self + 0x5c));
-        func_00237298((s32)self, x, y);
+        func_00237298(self, x, y);
     }
 }
 
@@ -693,4 +693,21 @@ void func_00235E28()
 {
     D_0046FF40 = D_00474F50 = 0;
     func_00292034(D_00474F58, 0, 0x40);
+}
+
+s32 func_0011AEF8(void*);
+void func_00237168(u8*);
+void func_00237298(u8* self, f32 a, f32 b)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    s16 x = (s32)(a * 4096.0f + 0.5f) & 0xFFF;
+    s16 y = (s32)(b * 4096.0f + 0.5f) & 0xFFF;
+    *(f32*)(self + 0x2C) = a;
+    *(f32*)(self + 0x30) = b;
+    if (*(s16*)(self + 0x24) != x ||
+        *(s16*)(self + 0x26) != y) {
+        *(s16*)(self + 0x24) = x;
+        *(s16*)(self + 0x26) = y;
+        func_00237168(self);
+    }
 }
