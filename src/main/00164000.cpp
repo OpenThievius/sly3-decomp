@@ -533,3 +533,18 @@ positive:
 done:
     return result;
 }
+
+void func_001653E0(u8* self)
+{
+    *(s32*)self = 0;
+    f32* state = &D_0036BB98;
+    state[6] = 1.0f;
+    state[7] = 1.0f;
+    state[8] = 1.0f;
+    state[11] = 1.0f;
+    state[12] = 1.0f;
+    state[14] = 1.0f;
+    state[13] = 1.0f;
+    state[10] = 1.0f;
+    func_00165570(self);
+}
