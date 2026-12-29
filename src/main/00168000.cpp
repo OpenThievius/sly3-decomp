@@ -587,3 +587,18 @@ void func_0016AE90(u8* self)
     *(Quad_16AE90*)(self + 0x70) = *(Quad_16AE90*)(self + 0xA0);
     *(float*)(self + 0x80) = *(float*)(self + 0xB0);
 }
+
+extern u8 D_0036E740[];
+extern u8 D_0036E6D0[];
+extern s32 func_001A91D8(void*);
+extern s32 func_001A9760(char*);
+void* func_00169EB0(u8* self)
+{
+    s32 index = *(s32*)(*(u8**)self + 0xD0);
+    if (index == -1) return D_0036E6D0;
+    u8* item = D_0036E740 + index * 0x11C0;
+    if (*(s32*)(item + 0x1108)) return D_0036E6D0;
+    if (func_001A91D8(item) != *(s32*)self) return D_0036E6D0;
+    if (!func_001A9760((char*)item)) return item;
+    return D_0036E6D0;
+}
