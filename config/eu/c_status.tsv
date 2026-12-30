@@ -4207,6 +4207,7 @@ func_00252DE0	func_00253448	match
 func_002533C0	func_00253A28	match
 func_00253400	func_00253A68	match
 func_00253468	func_00253AD0	match
+func_002534C0	func_00253B28	match
 func_00253540	func_00253BA8	match
 func_002535F0	func_00253C58	match
 func_00253690	func_00253CF8	match
