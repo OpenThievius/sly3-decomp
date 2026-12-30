@@ -1475,3 +1475,6 @@ confirm the pairing despite the different function sizes.
 
 - `func_00271700` counts halfwords up to a zero terminator. Both regions
   produce 52 bytes against retail’s 48, with one extra load-delay nop.
+  With `-malign-loops=2`, the size is 48 bytes and four words differ in
+  each region. That flag changes two of the 34 linked functions in the
+  source window, `func_00271978` and `func_00273F68`.
