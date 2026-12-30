@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Unlinked. Global address setup still precedes two sentinel stores.
-// Disabling instruction scheduling gives an exact candidate, but breaks
-// 11 linked functions in the source window.
+// With stores ordered 0x14A4, 0x1498, 0x149C, 0x14A0 and scheduling
+// disabled, the candidate is exact, but 11 linked functions change.
 #include "common.h"
 extern u8 D_00468D30[], D_00375290[], D_0036BD20[], D_004BC230[];
 extern void func_00292034(void*, s32, s32);
