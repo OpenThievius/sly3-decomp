@@ -248,3 +248,17 @@ void func_00217D50(void*, float value, u8* self, s32 index)
     if (target && index >= 0)
         func_00239CE8(target, D_00325CA0[index]);
 }
+
+void func_001F4548(u8*, s32);
+void func_002159D8(void*, s32);
+void func_002147B0(s32 self, s32 value)
+{
+    func_001F4548((u8*)self, value);
+    if (value == -1)
+    {
+        if (*(s32*)(self + 0x1B8) != 1 && *(s32*)(self + 0x1B0) != 1)
+            func_002159D8((void*)self, 0);
+    }
+    else
+        func_002159D8((void*)self, 2);
+}
