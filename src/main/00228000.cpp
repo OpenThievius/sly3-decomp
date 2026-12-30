@@ -177,3 +177,22 @@ void func_0022B238(u8* self, s32 value)
     if (value) func_00173448(manager);
     else func_00173498(manager);
 }
+
+extern s32 func_0013B500(void*, s32);
+void func_0022B4A8(u8* self, u8* item, s32 a, s32 b)
+{
+    if (!func_0013B500(item, 0x32)) return;
+    s32 count = *(s32*)(self + 0x98);
+    for (s32 i = 0; i < count; ++i)
+        if (*(u8**)(self + 0x9C + i * 0xC) == item) return;
+    if ((u32)count < 8) {
+        *(s32*)(self + 0x98) = count + 1;
+        u8* entry = self + 0x9C + count * 0xC;
+        *(u8**)entry = item;
+        *(s32*)(entry + 4) = a;
+        *(s32*)(entry + 8) = b;
+        u8* table = *(u8**)(item + 0xC);
+        typedef void (*Call)(u8*, s32, s32);
+        ((Call)*(u32*)(table + 0x2F4))(item + *(s16*)(table + 0x2F0), a, b);
+    }
+}
