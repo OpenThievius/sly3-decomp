@@ -548,3 +548,43 @@ void func_001653E0(u8* self)
     state[10] = 1.0f;
     func_00165570(self);
 }
+
+struct Dispatch_167AB0 {
+    u8 pad0[0x1B8];
+    s16 offset;
+    u16 pad1BA;
+    void (*call)(void*);
+};
+struct State_167AB0 {
+    u8 pad0[0xC];
+    Dispatch_167AB0 *dispatch;
+    u8 pad10[0x140];
+    s32 scaled[4];
+    s32 raw[4];
+};
+extern s32 D_0036DBE0[];
+void func_00167AB0(State_167AB0* self, s32 x, s32 y, s32 w, s32 h)
+{
+    self->raw[0] = x;
+    self->raw[1] = y;
+    self->raw[2] = w;
+    self->raw[3] = h;
+    self->scaled[0] = x * 640 / D_0036DBE0[1];
+    self->scaled[1] = y * 480 / D_0036DBE0[2];
+    self->scaled[2] = w * 640 / D_0036DBE0[1];
+    self->scaled[3] = h * 480 / D_0036DBE0[2];
+    self->dispatch->call((u8*)self + self->dispatch->offset);
+}
+
+void func_00167BF0(State_167AB0* self, s32 x, s32 y, s32 w, s32 h)
+{
+    self->scaled[0] = x;
+    self->scaled[1] = y;
+    self->scaled[2] = w;
+    self->scaled[3] = h;
+    self->raw[0] = x * D_0036DBE0[1] / 640;
+    self->raw[1] = y * D_0036DBE0[2] / 480;
+    self->raw[2] = w * D_0036DBE0[1] / 640;
+    self->raw[3] = h * D_0036DBE0[2] / 480;
+    self->dispatch->call((u8*)self + self->dispatch->offset);
+}
