@@ -610,3 +610,15 @@ void func_0023FCD8(u8* self, s32 value)
         *(u64*)(entry + 0x18) = (*(u64*)(entry + 0x18) & ~(1UL << 16)) | bit;
     }
 }
+
+s32 func_0023E178(u8* self, u8* other)
+{
+    typedef s32 (*Call)(void*);
+    if ((*(u64*)(self + 0x120) & (1ULL << 58)) ||
+        (*(Call*)(*(u8**)(self + 0xC) + 0x214))(self + *(s16*)(*(u8**)(self + 0xC) + 0x210))) {
+        u8* table = *(u8**)(other + 0xC);
+        if ((*(Call*)(table + 0x214))(other + *(s16*)(table + 0x210)))
+            return 1;
+    }
+    return 0;
+}
