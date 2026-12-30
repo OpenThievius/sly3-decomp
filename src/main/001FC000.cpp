@@ -750,3 +750,22 @@ void func_001FEF60(u8* self, s32 flags)
         (*(void (**)(void*))(table + 0x2C))(self + *(s16*)(table + 0x28));
     }
 }
+
+typedef void (*Call_1FC3A0)(void*, s32, u8**, u8*);
+struct Dispatch_1FC3A0 { u8 pad[0xE0]; s16 adjustment; u16 pad2; Call_1FC3A0 call; };
+struct Request_1FC3A0 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void* func_001D25B0(void*);
+void func_001FC3A0(void* self, s32 value, u8* object)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x600;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    u8* cursor = start;
+    Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(object + 0xC);
+    table->call(object + table->adjustment, value, &cursor, start + 0x600);
+    func_001FC338(self, value, (cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
