@@ -409,7 +409,7 @@ into `src/`.
 - `func_0010CC18` — Near miss: all stack stores and later calls match. GCC schedules `move s1,a1` before `li v0,0x8010`; retail loads the constant before preserving a1.
 - `func_0010EFF0` — Near miss: The wrapper body is close, but initialization and register scheduling still differ.
 - `func_0010F138` — Near miss: the complete callback and cleanup match. GCC schedules the stack argument address before storing its 0x202f initial value; retail stores the value first. A struct and raw byte buffer gave the same order.
-- `func_0010FE68` — Near miss: all stores and calls match. GCC schedules `move s1,a1` before `li v0,0x9040`; retail loads the constant before preserving a1.
+- `func_0010FE68` — Near miss: all stores and calls match. Reordering the two local initializers reduces the difference from 5 to 2 of 40 words in both regions. GCC schedules `move s1,a1` before `li v0,0x9040`; retail loads the constant before preserving a1.
 - `func_00111358` — Near miss: all stores and calls match when the input constant is initialized before the result field. GCC still preserves incoming a1 before loading 0x8005, while retail loads 0x8005 before moving a1 to s1.
 - `func_00118C50` — Near miss: the control flow, early return, flags branch, dynamic callback, and common cursor update match. GCC schedules the x4/x8/x10 loads and stores in a different register/order combination than retail.
 - `func_00126E08` — Near miss: the compiler schedules the -1 initializer before saving a0 in the register retail uses.
