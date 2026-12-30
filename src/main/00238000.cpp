@@ -579,6 +579,16 @@ char* func_0023B650(char* self)
 extern void func_0023B720(char*, char*);
 extern void func_0023B7E8(char*, char*);
 
+void func_0023B978(char* self, char* other)
+{
+    u64 flags = *(u64*)(other + 0x18);
+    if (!(flags & 0x80000)) {
+        *(u64*)(other + 0x18) = flags | 0x80000;
+        s64 state = (s32)(u8)self[0x2F];
+        if ((s32)state & 1) func_0023B7E8(self, other);
+    }
+}
+
 void func_0023B9C8(char* self)
 {
     char* base = self;
