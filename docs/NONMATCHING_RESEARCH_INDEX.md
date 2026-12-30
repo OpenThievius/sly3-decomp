@@ -210,7 +210,9 @@ into `src/`.
 - `func_0012B0F0` — No additional research note recorded.
 - `func_0012BAE8` — No additional research note recorded.
 - `func_00130C40` — Near miss: function-pointer selection is understood. GCC omits the retail nop between `mtc1 $zero` and `c.eq.s $f12,$f0`, shifting the float branch; see handoff.
-- `func_0014CB98` — Unlinked attempt. GCC emits a float comparison and conditional move where retail uses min.s. Both ternary orderings differ.
+- `func_0014CB98` — Linked in `src/main/0014C000.cpp`. Fast math and
+  reversed comparison operands emit the retail min instruction. Both
+  full builds remain exact with the file-wide flag.
 - `func_0014DA98` — Near miss: nested conditionals preserve the result but place the first branch target and delay-slot instructions differently from retail.
 - `func_0015C6D0` — Near miss: calls, sentinel, and tagged-pointer update are identified. The compiler moves the sentinel store into the condition sequence and reverses the branch layout compared with retail.
 - `func_00163F28` — Near miss: linked-list clearing and the likely loop branch match, but GCC's function is 4 bytes larger and the entry/loop branch targets are displaced.

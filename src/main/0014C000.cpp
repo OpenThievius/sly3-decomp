@@ -531,3 +531,12 @@ void func_0014DC08(u8* self)
         func_0014DC98((s32)self, 1);
     }
 }
+
+extern f32 D_0036BB98;
+
+void func_0014CB98(u8* self, f32 value)
+{
+    f32 current = *(f32*)(self + 0x134);
+    f32 result = D_0036BB98 + value;
+    *(f32*)(self + 0x134) = current < result ? current : result;
+}
