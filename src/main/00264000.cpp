@@ -223,3 +223,31 @@ void func_00267818(u8* self, s32 index)
     if (slot >= 0)
         func_00269F88(*(u8**)(self + 4) + slot * 0x14, index);
 }
+
+extern u8* func_001E8A38(s32);
+extern void func_00267888(void*, s32);
+extern void func_002643F8(void*);
+void func_002646F8(u8* self, u8* other)
+{
+    s32 state = *(s32*)(self + 4);
+    switch (state) {
+    case 4: {
+        u8* items = *(u8**)(*(u8**)(self + 8) + 0x74);
+        func_00267888(items + *(s32*)(self + 0x10) * 0x30, *(s32*)(other + 0x58));
+        break;
+    }
+    case 6: {
+        s32 key = *(s32*)(self + 0xC);
+        if (key != -1) {
+            u8* item = func_001E8A38(key);
+            if (item) {
+                u8* table = *(u8**)(item + 0xC);
+                typedef void (*Call)(void*);
+                ((Call)*(void**)(table + 0x1CC))(item + *(s16*)(table + 0x1C8));
+            }
+        }
+        break;
+    }
+    }
+    func_002643F8(other);
+}
