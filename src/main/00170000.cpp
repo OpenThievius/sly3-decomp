@@ -1041,3 +1041,20 @@ void func_00170EE0(u8* self)
         }
     } while (previous != *(s32*)(self + 0x130));
 }
+
+extern s32 func_0013B500(void*, s32);
+extern s32 func_00170528(void*, void*);
+s32 func_001709A8(u8* context, u8* node)
+{
+    if (*(u64*)(node + 0x18) & 0x10000) return 0;
+    u8* object = *(u8**)(node + 4);
+    if (*(u64*)(*(u8**)(object + 0xdc) + 0x70) & 4) return 0;
+    if (*(u32*)(object + 0x14) == *(u32*)(context + 0x14)) return 0;
+    u8* current = object;
+    while (current) {
+        if (func_0013B500(current, 0x32)) return 0;
+        if (func_00170528(context, current)) return 0;
+        current = *(u8**)(current + 0x10);
+    }
+    return 1;
+}
