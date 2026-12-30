@@ -1484,3 +1484,10 @@ confirm the pairing despite the different function sizes.
 - `func_001A8F10` is linked in `src/main/001A8000.cpp`. Explicit slot
   addressing and separate offsets preserve the retail loop and float
   branches. GNU as O1 preserves the existing functions in the window.
+
+## Entry boundary research
+
+- [`func_0016C668`](../nonmatching/func_0016C668.cpp) has 13 identical
+  instructions starting at retail offset +0x8. The listed entry begins with
+  the previous function’s stack restore and a nop. The ordinary C++ body
+  remains unlinked pending a reliable boundary correction.
