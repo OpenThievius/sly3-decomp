@@ -182,3 +182,20 @@ s32 func_00205888(u8* self)
     u8* result = (*(Query*)(table + 0x124))(self + *(s16*)(table + 0x120));
     return *(f32*)(result + 0x28) > 0.5f;
 }
+
+typedef unsigned int Quad_206F58 __attribute__((mode(TI)));
+extern void func_0023E290(u8*, s32, s32);
+extern Quad_206F58 func_001C9428(void*, s32, Quad_206F58);
+extern void func_0023E940(u8*, Quad_206F58, f32);
+
+void func_00206F58(u8* self, s32 arg, s32 context)
+{
+    u32 i = 0;
+    func_0023E290(self, arg, context);
+    do
+    {
+        u8* record = self + 0x190 + i * 0x60;
+        Quad_206F58 value = func_001C9428(self, 0, *(Quad_206F58*)(record + 0x40));
+        func_0023E940(self, value, *(f32*)(record + 0x14));
+    } while (++i < 4);
+}
