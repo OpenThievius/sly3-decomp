@@ -525,3 +525,15 @@ s32 func_00196B18(s32 value)
         return -1;
     return value >= 2;
 }
+
+extern u8 D_0036E2A0[], D_0036E340[], D_0036E3D0[], D_0036E470[];
+extern u8 D_0036E500[], D_0036E5A0[];
+extern void func_00195C50(s32, void*, s32, void*, s32, void*, s32);
+extern void func_00195B18();
+void func_00196050(s32 a, void* b)
+{
+    func_00195C50(a, b, 0xA, D_0036E2A0, 9, D_0036E340, 0);
+    func_00195C50(a, b, 0xA, D_0036E3D0, 9, D_0036E470, 0xFFFF00);
+    func_00195C50(a, b, 0xA, D_0036E500, 9, D_0036E5A0, 0xFF);
+    func_00195B18();
+}
