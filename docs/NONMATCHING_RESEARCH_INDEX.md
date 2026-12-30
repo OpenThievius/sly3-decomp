@@ -729,7 +729,6 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00129148`](../nonmatching/func_00129148.cpp) | List traversal and calls match, but the initial store and saved context move are scheduled differently; the first node load uses a different temporary. |
-| [`func_001FDE70`](../nonmatching/func_001FDE70.cpp) | Initialization values and calls match, but the load and store after allocation are reordered and the final stores use different base registers. |
 | [`func_001A9E90`](../nonmatching/func_001A9E90.cpp) | Resolved and linked in `src/main/001A8000.cpp`. Shared result labels reproduce the branch layout. PAL uses values two lower, verified in both regions. |
 
 ## State dispatch follow-up

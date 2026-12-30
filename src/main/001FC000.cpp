@@ -682,3 +682,25 @@ s32 func_001FC118(u8* self)
         return 0;
     return *(s32*)(data + (index - *(s32*)(entry + 0xC)) * 0x50);
 }
+
+extern void func_001FCCE8(void*, void*, void*);
+extern int D_00361418;
+extern int D_00347F38;
+struct Values_1FDE70 { float value; int first; int second; };
+struct Data_1FDE70 { char pad[32]; Values_1FDE70 values; };
+struct State_1FDE70 { char pad[20]; Data_1FDE70* data; int table; void* alloc; };
+State_1FDE70* func_001FDE70(State_1FDE70* self, void* first, void* second) {
+    func_001FCCE8(self, first, second);
+    self->table = (int)&D_00361418;
+    int request[2];
+    request[1] = 0x10;
+    request[0] = 0x24;
+    void* allocation = (void*)func_001D24D0(request, (s32)&D_00347F38);
+    Data_1FDE70* data = self->data;
+    self->alloc = allocation;
+    Values_1FDE70* values = &data->values;
+    values->value = 1.0f;
+    values->first = 0;
+    values->second = 0;
+    return self;
+}
