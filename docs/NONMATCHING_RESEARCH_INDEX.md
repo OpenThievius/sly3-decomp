@@ -1503,3 +1503,9 @@ confirm the pairing despite the different function sizes.
 - [`func_0019B940`](../nonmatching/func_0019B940.cpp) initializes
   16-byte slots. Both regions have one extra nop before the loop branch
   with the current flags. Higher optimization levels also differ.
+
+## State transition dispatch
+
+- [`func_00288D60`](../nonmatching/func_00288D60.cpp) models the state
+  transitions. The closest form has the same size, with 25 differing
+  words in US and PAL due to branch layout. Remains unlinked.
