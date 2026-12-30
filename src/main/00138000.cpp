@@ -958,3 +958,21 @@ void func_00139740(u8* self)
     *(float*)(self + 0x64) = 1.0f;
     *(float*)(self + 0x60) = 1.0f;
 }
+
+extern void func_0011E1F0(void*, void*, s32);
+void func_0013BD88(u8* self, s32 key)
+{
+    u8** link = (u8**)(self + 8);
+    u8* node;
+    while ((node = *link) != 0) {
+        if (*(s32*)node == key) {
+            *(s32*)(node + 4) -= 1;
+            if (*(s32*)(node + 4) <= 0) {
+                *link = *(u8**)(node + 8);
+                func_0011E1F0(D_004798D0, node, key);
+            }
+            break;
+        }
+        link = (u8**)(node + 8);
+    }
+}
