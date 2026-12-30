@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Both regions differ in the order of the final three stores.
+// Both regions differ in the order of the final three stores. Disabling
+// instruction scheduling is exact, but changes six linked functions in
+// the source window.
 #include "common.h"
 typedef unsigned int Quad_20D348 __attribute__((mode(TI)));
 extern Quad_20D348 D_00341FE0;

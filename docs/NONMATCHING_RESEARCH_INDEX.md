@@ -474,7 +474,7 @@ into `src/`.
 
 - `func_00170EE0` — Polls a state and compares its result with a table entry. Resolved and linked in `src/main/00170000.cpp`: comparing the table entry directly restores the address register in both regions. The earlier attempt remains for reference.
 
-- `func_0020D348` — The corrected initializer forwards the quadword and scalar to `func_0020BC20`. Both regions now differ in 3 of 22 words, the order of the final three stores. Remains unlinked.
+- `func_0020D348` — The corrected initializer forwards the quadword and scalar to `func_0020BC20`. Both regions now differ in 3 of 22 words, the order of the final three stores. Remains unlinked. Disabling instruction scheduling makes the candidate exact, but changes 6 of 22 linked functions in the source window. Loading the current value into a local in `func_0020C170` and reversing the comparison in `func_0020D6B8` recovers two under the experimental flags.
 
 - `func_00180A30` — Scales a value using a lookup entry or a fallback
   integer. Linked in `src/main/00180000.cpp` with GNU as O1 for the
