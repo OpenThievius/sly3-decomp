@@ -1497,3 +1497,9 @@ confirm the pairing despite the different function sizes.
 - [`func_00283550`](../nonmatching/func_00283550.cpp) models the value
   operations and cleanup. Both regions produce a 112-byte frame and
   an extra saved register against retail’s 96-byte frame. Unlinked.
+
+## State slot initialization
+
+- [`func_0019B940`](../nonmatching/func_0019B940.cpp) initializes
+  16-byte slots. Both regions have one extra nop before the loop branch
+  with the current flags. Higher optimization levels also differ.

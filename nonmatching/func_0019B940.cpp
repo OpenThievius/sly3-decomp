@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: The loop branch has an extra alignment instruction.
+// The loop has one extra nop before its branch in both regions.
 #include "common.h"
 
-void func_0019B940(void* self, s32 count, s32* data)
+void func_0019B940(void* unused, s32 count, u8* slots)
 {
     if (count > 0) {
+        s32 remaining = count;
         do {
-            --count;
-            *data = -1;
-            data += 4;
-        } while (count != 0);
+            *(s32*)slots = -1;
+            --remaining;
+            slots += 0x10;
+        } while (remaining != 0);
     }
 }
