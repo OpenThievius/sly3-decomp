@@ -103,7 +103,6 @@ word distances use each destination source window’s flags.
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
 | `func_00231948` | Resolved in src/main/00230000.cpp. The allocation is stored before the constructor call. |
 | [`func_002238B0`](../nonmatching/func_002238B0.cpp) | Tagged flag update matches the operations; GCC swaps v0 and v1 for the flag load and bit test (6 of 26 words). |
-| [`func_0022D4E8`](../nonmatching/func_0022D4E8.cpp) | State checks match; the first comparison swaps v0 and v1 (3 of 20 words). |
 
 | [`func_0022D370`](../nonmatching/func_0022D370.cpp) | Initializes state fields. Two of 29 words differ in both regions: constant load ordering. Nine source forms were tried. |
 
@@ -369,7 +368,6 @@ into `src/`.
 - `func_002210C0` — Resolved in src/main/00220000.cpp; select the bounded index before notifying the owner.
 - `func_002239B8` — No additional research note recorded.
 - `func_00226B78` — No additional research note recorded.
-- `func_0022D4E8` — No additional research note recorded.
 - `func_0023B650` — Null checks and conditional return scheduling differ from retail.
 - `func_0023E130` — Unlinked attempt. Loop and early-return layout differ.
 - `func_0023FCD8` — Near miss after three forms. For each record of stride 0xD0, replaces bit 16 in the 64-bit flags word at +0x18 with the low bit of `value`. The 64-bit expression compiles, but GCC hoists mask work and pointer-steps through the records; retail recomputes the scaled address and mask inside the loop.
@@ -724,7 +722,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001A18F0`](../nonmatching/func_001A18F0.cpp) | Saved registers differ across the two helper calls. Remains unlinked. |
 | [`func_001E7C30`](../nonmatching/func_001E7C30.cpp) | Floating branch layout and alignment differ. Remains unlinked. |
 
 ## State helper follow-up

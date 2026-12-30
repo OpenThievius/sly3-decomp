@@ -452,3 +452,12 @@ void func_0022D080(u8* self)
     if (!result) result = *(s32*)(self + 0x298);
     func_0024DF48(self, result, value);
 }
+
+extern s32 func_00156B98(u8*, s32);
+s32 func_0022D4E8(u8* self, s32 value)
+{
+    if (*(s32*)(self+0x1470)==6) return 1;
+    if (*(s32*)(self+0x33c)==0x11) return 1;
+    if (*(s32*)(self+0x15f8)) return 1;
+    return func_00156B98(self, value);
+}
