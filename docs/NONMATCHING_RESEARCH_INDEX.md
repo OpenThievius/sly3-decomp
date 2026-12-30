@@ -958,7 +958,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00184968`](../nonmatching/func_00184968.cpp) | US and PAL differ in five of 32 words around the sentinel stores and global address setup. The field at +0x14A0 receives -1 before the call. Remains unlinked. |
+| [`func_00184968`](../nonmatching/func_00184968.cpp) | Reordering the sentinel stores reduces the US and PAL difference to four of 32 words. Disabling instruction scheduling makes this candidate exact, but changes 11 of 50 already linked functions in its source window. Remains unlinked. |
 
 ## Draft #24 retained candidates
 
