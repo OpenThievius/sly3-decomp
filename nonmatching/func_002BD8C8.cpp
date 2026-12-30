@@ -13,11 +13,10 @@ void func_002BD8C8(u8* self, s32 mode)
     *(s32*)(object + 0x10) = mode;
     AllocationRequest_002BD8C8 request;
     switch (mode) {
-    case 1: request.size = 0x20; break;
+    case 1: request.size = 0x20; request.align = 0x10; break;
     case 2: *(s32*)(object + 0x30) = -1; return;
-    case 3: request.size = 0x30; break;
+    case 3: request.size = 0x30; request.align = 0x10; break;
     default: return;
     }
-    request.align = 0x10;
     *(void**)(object + 0x30) = func_001D2538(&request);
 }

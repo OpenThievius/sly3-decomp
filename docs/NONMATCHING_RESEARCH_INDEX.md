@@ -963,8 +963,8 @@ These attempts remain unlinked and do not count toward progress.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in three of 45 words: the allocation alignment constant and the size store use a different register order. Remains unlinked. |
-| [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same three word scheduling difference in both regions. Remains unlinked. |
+| [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in two of 45 words after moving alignment into the size cases. The stack argument move and alignment store exchange positions. Remains unlinked. |
+| [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same two-word scheduling difference after initializing alignment in each size case. Remains unlinked. |
 
 ## Library table resets
 
