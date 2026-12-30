@@ -627,3 +627,27 @@ TimerEntry_199728* func_00199728(TimerList_199728* self, s32 id)
     }
     return best;
 }
+
+typedef unsigned int Quad_19B420 __attribute__((mode(TI)));
+struct __attribute__((packed)) Packed_19B420 { u64 value; };
+extern Quad_19B420 D_00321F20;
+extern u8 D_00321F30[];
+extern void func_001F3B50(void*);
+extern void func_001F43F8(void*, s32);
+void func_0019B420(u8* self)
+{
+    func_001F3B50(self);
+    func_001F43F8(self, 10);
+    *(s32*)(self + 0x1D0) = -1;
+    *(f32*)(self + 0x1D8) = 20.0f;
+    *(f32*)(self + 0x1DC) = 1000.0f;
+    *(Quad_19B420*)(self + 0x1B0) = D_00321F20;
+    Packed_19B420* source = (Packed_19B420*)D_00321F30;
+    Packed_19B420* dest = (Packed_19B420*)(self + 0x1C0);
+    *dest = *source;
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self + 0x3C) = flags | 2;
+}
