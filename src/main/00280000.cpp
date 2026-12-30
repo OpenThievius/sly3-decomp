@@ -485,3 +485,31 @@ void func_00281AD0(u8* self)
     *(s32*)(self + 0x1A0) = 255;
     *(f32*)(self + 0x1AC) = 5000.0f;
 }
+
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(void*, void*);
+struct StateRequest_281888
+{
+    u32 header[4];
+    u32 size;
+    u32 alignment;
+    u32 pad[2];
+};
+void func_00281888(u8* self, void* other)
+{
+    StateRequest_281888 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x2000;
+    params[1] = alignment;
+    *(void**)(self + 0x178) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    params[0] = *(u32*)(self + 0x174) << 5;
+    params[1] = alignment;
+    *(void**)(self + 0x178) = func_001D24D0(params, *(void**)(self + 0x178));
+    func_001D2798(&request, 2);
+}
