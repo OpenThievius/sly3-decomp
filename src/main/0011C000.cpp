@@ -534,3 +534,24 @@ f32 func_0011E3B8(f32 value)
         value = func_0011EDB8(value + 3.1415927f, 6.2831855f) - 3.1415927f;
     return value;
 }
+
+extern f32 func_0011F970(f32, f32, f32);
+void func_0011FA88(f32* input, f32* output)
+{
+    f32 saturation = input[2];
+    f32 light = input[1];
+    if (saturation == 0.0f) {
+        output[0] = light;
+        output[1] = light;
+        output[2] = light;
+        return;
+    }
+    f32 hue = input[0];
+    f32 high;
+    if (light <= 0.5f) high = light + light * saturation;
+    else high = light + saturation - light * saturation;
+    f32 low = 2.0f * light - high;
+    output[0] = func_0011F970(low, high, hue + 120.0f);
+    output[1] = func_0011F970(low, high, hue);
+    output[2] = func_0011F970(low, high, hue - 120.0f);
+}
