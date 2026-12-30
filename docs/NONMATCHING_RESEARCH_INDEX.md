@@ -1509,3 +1509,9 @@ confirm the pairing despite the different function sizes.
 - [`func_00288D60`](../nonmatching/func_00288D60.cpp) models the state
   transitions. The closest form has the same size, with 25 differing
   words in US and PAL due to branch layout. Remains unlinked.
+
+## Display state predicates
+
+- [`func_002845B0`](../nonmatching/func_002845B0.cpp) models the state
+  predicate. The closest form differs in 27 of 42 words in both
+  regions, chiefly register assignment and branch layout. Unlinked.
