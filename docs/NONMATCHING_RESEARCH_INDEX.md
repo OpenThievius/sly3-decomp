@@ -1530,3 +1530,15 @@ windows retain exact regional checks with their file-wide flags.
 
 - `func_00277EB0` is linked in `src/main/00274000.cpp` with the
   three-argument declaration for the initial call. Existing flags work.
+
+## Branch scheduling follow-up
+
+- `func_001225C8` still differs in one of 12 words with `-Os` and
+  GNU assembler optimization levels 0 through 2. The compiler emits
+  a branch-likely where retail uses an ordinary branch. Disabling
+  scheduling or common-subexpression passes did not resolve it. The
+  candidate remains unlinked.
+- `func_00163F28` has an extra word with the window flags. GNU as
+  optimization levels 0 through 2 changed the scheduling but did not
+  match. The loop still needs the retail load delay and branch target.
+  The candidate remains unlinked.
