@@ -600,3 +600,13 @@ void func_0023CBE0(char* ptr)
         }
     }
 }
+
+void func_0023FCD8(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i) {
+        u64 bit = (u64)(value & 1) << 16;
+        s32 offset = i * 0xD0;
+        u8* entry = (u8*)(offset + *(s32*)(self + 0xD4));
+        *(u64*)(entry + 0x18) = (*(u64*)(entry + 0x18) & ~(1UL << 16)) | bit;
+    }
+}
