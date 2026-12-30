@@ -732,3 +732,21 @@ void func_001FD198(u8* self, void* other)
     *(void**)(*(u8**)(self + 0x20) + 0xc) = result;
     func_001D2798(&request, 2);
 }
+
+extern s32 func_001FF100(u8*);
+void func_001FEF60(u8* self, s32 flags)
+{
+    typedef void (*Call)(void*, s32);
+    typedef s32 (*Check)(void*);
+    u8* table = *(u8**)(self + 0x40);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 1);
+    s32 result = 0;
+    if (flags & 1)
+        result = func_001FF100(self);
+    table = *(u8**)(self + 0x40);
+    s32 value = (*(Check*)(table + 0x1C))(self + *(s16*)(table + 0x18));
+    if (!result && !value && (flags & 2)) {
+        table = *(u8**)(self + 0x40);
+        (*(void (**)(void*))(table + 0x2C))(self + *(s16*)(table + 0x28));
+    }
+}
