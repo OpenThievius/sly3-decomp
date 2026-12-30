@@ -1542,3 +1542,10 @@ windows retain exact regional checks with their file-wide flags.
   optimization levels 0 through 2 changed the scheduling but did not
   match. The loop still needs the retail load delay and branch target.
   The candidate remains unlinked.
+
+## Float classification follow-up
+
+- [`func_0029CD88`](../nonmatching/func_0029CD88.cpp) now shifts the
+  normal mantissa by seven and sets bit 30 before storing it, as in
+  retail. Both regional checks differ in 27 of 36 words with the window
+  flags. The candidate remains unlinked.
