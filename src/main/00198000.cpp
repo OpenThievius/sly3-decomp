@@ -602,3 +602,28 @@ void func_001982C8(ExtractSelf_001982C8* self, ExtractOut_001982C8* out)
     if (state < -1) return;
     if (state < 2) func_00292034(out, 0, 12);
 }
+
+extern f32 D_0036BB98;
+struct TimerEntry_199728 { s32 id; f32 time; f32 otherTime; u8 rest[0x24]; };
+struct TimerList_199728 { u8 pad[0x4C]; s32 count; TimerEntry_199728* entries; };
+TimerEntry_199728* func_00199728(TimerList_199728* self, s32 id)
+{
+    f32 time = D_0036BB98 - 4.0f;
+    f32 other = D_0036BB98;
+    TimerEntry_199728* best = 0;
+    for (s32 i = 0; i < self->count; ++i)
+    {
+        TimerEntry_199728* entry = self->entries + i;
+        if (entry->id) {
+            if (entry->id == id) continue;
+            if (best && !best->id) continue;
+            if (time <= entry->time) continue;
+            time = entry->time;
+        } else {
+            if (other <= entry->otherTime) continue;
+            other = entry->otherTime;
+        }
+        best = entry;
+    }
+    return best;
+}
