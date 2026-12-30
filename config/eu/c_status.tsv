@@ -3354,6 +3354,7 @@ func_001F7C70	func_001F80E8	match
 func_001F7CA8	func_001F8120	match
 func_001F7D50	func_001F81C8	match
 func_001F7FA8	func_001F8420	match
+func_001F7FB0	func_001F8428	match
 func_001F8260	func_001F86D8	match
 func_001F8CD0	func_001F9148	match
 func_001F8E00	func_001F9278	match
