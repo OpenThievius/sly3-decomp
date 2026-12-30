@@ -1610,3 +1610,11 @@ windows retain exact regional checks with their file-wide flags.
   `-malign-loops=2`, both regions differ in 5 of 38 words. The copy
   loop and final store are scheduled differently. The source window
   retains its existing flags and the draft stays unlinked.
+
+## Four-slot state expiry
+
+- [`func_00145ED8`](../nonmatching/func_00145ED8.cpp) reconstructs the
+  four-slot traversal and guarded callback. With the destination flags,
+  US and PAL differ in 21 of 38 words. The floating-point loads and
+  comparison, branch-likely forms, and loop increment scheduling differ.
+  The draft remains unlinked.
