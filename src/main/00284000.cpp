@@ -314,3 +314,31 @@ void func_002857D0(u8* self)
     func_001C7A00(self, 0, 0x1F);
     func_00286B00(self, 3);
 }
+
+extern void func_00283620(void*, void*, f32);
+extern void func_00271828(void*, void*);
+void func_00285110(u16* output)
+{
+    u8* global = (u8*)&D_004BC230;
+    if (func_002852B0(global)) {
+        u8* entry = *(u8**)(global + 0x14);
+        if (!*(s32*)(entry + 0x50) && *(f32*)(entry + 0xA0) != 0.0f) {
+            u16 buffer[16];
+            func_00283620(entry, buffer, *(f32*)(global + 0x1C));
+            func_00271828(output, buffer);
+        }
+    }
+}
+
+void func_00285198(u16* output)
+{
+    u8* global = (u8*)&D_004BC230;
+    if (func_002852B0(global)) {
+        u8* entry = *(u8**)(global + 0x14);
+        if (!*(s32*)(entry + 0x50) && *(f32*)(entry + 0xA0) != 0.0f) {
+            u16 buffer[16];
+            func_00283620(entry, buffer, *(f32*)(entry + 0x84));
+            func_00271828(output, buffer);
+        }
+    }
+}
