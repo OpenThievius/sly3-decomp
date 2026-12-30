@@ -160,7 +160,6 @@ into `src/`.
 | [`func_001E66D8`](../nonmatching/func_001E66D8.cpp) | the remainder adjustment and final comparison use different registers and branches. |
 | [`func_00237D48`](../nonmatching/func_00237D48.cpp) | floating-point register allocation and the final branch schedule differ with the source window's GNU assembler flags. |
 | [`func_0023B7E8`](../nonmatching/func_0023B7E8.cpp) | two loads use a different temporary register. |
-| [`func_0023CBE0`](../nonmatching/func_0023CBE0.cpp) | the first state pointer uses a different temporary register. |
 | [`func_0024BDF8`](../nonmatching/func_0024BDF8.cpp) | the mask and sign extension are in a different order. With -Os -fno-strength-reduce and GNU assembly, both regions differ by three words. The 30 linked functions in this window remain exact. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
 | [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |

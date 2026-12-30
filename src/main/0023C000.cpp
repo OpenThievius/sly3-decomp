@@ -574,3 +574,29 @@ s32 func_0023CFC8(char* self, f32* matrix)
     }
     return *(s32*)(self + 0x50);
 }
+
+extern void func_001C6418(void*, s32, void*);
+
+struct VersionState_23CBE0
+{
+    u32 padding[3];
+    s32 version;
+};
+
+struct VersionOwner_23CBE0
+{
+    u8 padding[0x10C];
+    VersionState_23CBE0* state;
+};
+
+void func_0023CBE0(char* ptr)
+{
+    VersionOwner_23CBE0* self = (VersionOwner_23CBE0*)ptr;
+    if (self->state != 0) {
+        char* pool = (char*)&D_00475480;
+        if (self->state->version != *(s32*)(pool + 0x44FC)) {
+            func_001C6418(pool, 0, self->state);
+            self->state->version = *(s32*)(pool + 0x44FC);
+        }
+    }
+}
