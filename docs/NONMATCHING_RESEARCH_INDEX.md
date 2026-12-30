@@ -476,10 +476,8 @@ into `src/`.
 - `func_00180A30` — Scales a value using a lookup entry or a fallback
   integer. Linked in `src/main/00180000.cpp` with GNU as O1 for the
   whole window; both regions match. The earlier attempt remains for reference.
-- `func_001D5AB8` — Clears three object fields and updates a state
-  index. Both regions differ in 13 of 23 word positions: the compiler
-  folds the object field addresses into stores instead of computing the
-  intermediate address used by retail.
+- `func_001D5AB8` is linked in `src/main/001D4000.cpp`.
+  Computing the field base before the stores matches both regions.
 - `func_002529F8` — Releases an object and clears its pointer. Both
   regions differ in three word positions: the object pointer is loaded
   into a different register and moved into the argument register.
