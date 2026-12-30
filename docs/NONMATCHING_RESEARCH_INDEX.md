@@ -1549,3 +1549,10 @@ windows retain exact regional checks with their file-wide flags.
   normal mantissa by seven and sets bit 30 before storing it, as in
   retail. Both regional checks differ in 27 of 36 words with the window
   flags. The candidate remains unlinked.
+
+## Coordinate and index initialization follow-up
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00276E80`](../nonmatching/func_00276E80.cpp) | The compiler reverses the coordinate stores and reuses the pointer. Retail reloads it between stores. Remains unlinked. |
+| [`func_00163388`](../nonmatching/func_00163388.cpp) | The compiler counts down through a pointer. Retail uses an index and shifts it in the loop branch delay slot. Remains unlinked. |
