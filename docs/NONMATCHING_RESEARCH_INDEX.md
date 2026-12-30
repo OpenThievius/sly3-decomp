@@ -1554,3 +1554,22 @@ windows retain exact regional checks with their file-wide flags.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001FC520`](../nonmatching/func_001FC520.cpp) | The loop differs in the allocation of s4 and s5 to the starting pointer and pass counter. Several loop forms preserve the same difference. Remains unlinked. |
+
+## Source window 001BC000 scheduling follow-up
+
+With `-fno-schedule-insns`, the candidate for `func_001BE4F8`
+compares exactly in both regions. The option changes six already linked
+functions in the window, so the full US build still differs.
+
+Reordering independent stores restores `func_001BDA30`,
+`func_001BFA08` and `func_001BFAC0`. Reordering the local reads in
+`func_001BFA80` also restores its US and PAL checks. The remaining
+functions are `func_001BD6C8` and `func_001BEE28`. The former exchanges
+the registers for the state load and comparison constant. The latter
+has an alternative in [nonmatching](../nonmatching/func_001BEE28.cpp)
+which reduces the difference to 8 of 18 words with the option. Its
+integer register assignments still differ.
+
+Keep the current window flags until every linked function matches.
+The alternate candidate checks use
+`--flags="-Os -G0 -fno-exceptions -fno-rtti -fno-schedule-insns"`.
