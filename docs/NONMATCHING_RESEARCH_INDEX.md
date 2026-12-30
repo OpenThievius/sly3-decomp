@@ -1568,3 +1568,9 @@ integer register assignments still differ.
 Keep the current window flags until every linked function matches.
 The alternate candidate checks use
 `--flags="-Os -G0 -fno-exceptions -fno-rtti -fno-schedule-insns"`.
+
+## Initialization store scheduling
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001A9998`](../nonmatching/func_001A9998.cpp) | US and PAL differ in 6 of 14 words. The zero stores at offsets 0 through 0x14 are scheduled in a different order, and the final two constant stores exchange positions. Ten source variants were tested with a shared floating-point zero. Remains unlinked. |
