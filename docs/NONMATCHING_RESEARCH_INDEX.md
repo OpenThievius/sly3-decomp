@@ -1582,3 +1582,9 @@ windows retain exact regional checks with their file-wide flags.
   and state-dependent fallback are modeled. US differs in 21 of 61
   words and PAL in 33 of 61. The compiler uses a different dispatch
   register and schedules the fallback differently. Remains unlinked.
+
+## Two-buffer request initializer
+
+- [`func_0021A928`](../nonmatching/func_0021A928.cpp) — Both
+  regions differ in 9 of 54 words. Saved register allocation and the
+  first allocation store are scheduled differently. Remains unlinked.
