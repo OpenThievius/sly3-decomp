@@ -373,3 +373,24 @@ void func_00277EB0(State_277EB0* self, f32 value)
     func_00277C08(self, self->a, self->b, self->c,
                   *(Quad_277EB0*)((*(Fn*)(table + 0x124))((u8*)self + *(s16*)(table + 0x120)) + 0x30), value);
 }
+
+struct Packed_274030 { u64 value; } __attribute__((packed));
+extern void func_0028FE20(u8*);
+extern void* func_001D24D0(void*, void*);
+extern void* func_001507E0(void*, void*);
+extern u8 D_0034A040[];
+void func_00274030(u8* self)
+{
+    Packed_274030 saved = *(Packed_274030*)(self + 0xD0);
+    func_0028FE20(self);
+    *(Packed_274030*)(self + 0xD0) = saved;
+    if (*(u8**)(self + 0x130) != D_0034A040) {
+        u32 request[2];
+        u32* params = request;
+        u32 alignment = 0x10;
+        params[0] = 0x30;
+        params[1] = alignment;
+        *(void**)(self + 0x130) = func_001D24D0(params, *(void**)(self + 0x130));
+    }
+    *(void**)(self + 0x108) = func_001507E0(*(void**)(self + 0x108), *(void**)(self + 0x10));
+}
