@@ -1262,8 +1262,8 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_002A1AF8`](../nonmatching/func_002A1AF8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
-| [`func_002A2168`](../nonmatching/func_002A2168.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
+| [`func_002A1AF8`](../nonmatching/func_002A1AF8.cpp) | Separating the group and slot products reduces the difference to nine words in both regions. The multiply scheduling and address registers still differ. Remains unlinked. |
+| [`func_002A2168`](../nonmatching/func_002A2168.cpp) | Separating the group and slot products reduces the difference to nine words in both regions. The multiply scheduling and address registers still differ. Remains unlinked. |
 | [`func_002A21C8`](../nonmatching/func_002A21C8.cpp) | Slot lookup and result logic are close; multiplication order and register scheduling differ in US and PAL. Remains unlinked. |
 
 ## Candidate 001CDD30
