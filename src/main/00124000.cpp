@@ -771,3 +771,21 @@ void* func_00124140(void* self, void*, u8* input)
     func_0012BC20(result);
     return self;
 }
+
+struct Value_125928 { s16 type; u16 pad; f32 value; u32 rest[2]; };
+extern void func_0012BC20(void*);
+Value_125928* func_00125928(Value_125928* self, void* unused, u8* input)
+{
+    Value_125928 first, second, third;
+    func_0012BAE8(&first, input);
+    f32 t = first.value;
+    func_0012BAE8(&second, input + 8);
+    f32 u = second.value;
+    func_0012BAE8(&third, input + 0x10);
+    self->type = 0x14;
+    self->value = (1.0f - t) * u + t * third.value;
+    func_0012BC20(&third);
+    func_0012BC20(&second);
+    func_0012BC20(&first);
+    return self;
+}
