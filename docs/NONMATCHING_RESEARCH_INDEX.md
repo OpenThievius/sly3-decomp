@@ -280,7 +280,7 @@ into `src/`.
   The float bit conversion uses different temporary registers.
 - [`func_002A8AE8`](../nonmatching/func_002A8AE8.cpp) — The US and PAL checks differ in seven of nine words.
   The float bit conversion uses different temporary registers.
-- `func_002AA188` — Unlinked attempt. Branch direction and register allocation differ.
+- [`func_002AA188`](../src/lib/002A8000.cpp) — Resolved by forwarding both arguments and the return value. Both regions match.
 - `func_002AE4B8` — Unlinked attempt. Saved register widths and stack layout differ.
 - `func_002BC420` — A 128-bit load followed by a low-word float transfer. Union scalar access spills through the stack; float vector_size is ignored by this compiler.
 - `func_002BE248` — Near miss: arithmetic and call match; retail has a nop between mtc1 and cvt.s.w, while GCC schedules the conversion immediately.

@@ -98,3 +98,13 @@ s32 func_002AA3F0(void* pgoal)
     func_002B34A0(temp_a0 + 0x68);
     return 1;
 }
+
+extern s32 func_002A9CE0(void*, s32, s32);
+extern s32 func_002A9B70(void*, s32, s32);
+
+s32 func_002AA188(u8* self, s32 a, s32 b)
+{
+    if (*(s32*)(*(u8**)(self + 0x40) + 0x184) == 3)
+        return func_002A9B70(self, a, b);
+    return func_002A9CE0(self, a, b);
+}
