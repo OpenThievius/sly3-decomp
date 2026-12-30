@@ -144,8 +144,8 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0011AF08`](../nonmatching/func_0011AF08.cpp) | the loop contains one extra delay instruction. |
-| [`func_0011AF60`](../nonmatching/func_0011AF60.cpp) | the branch layout and register allocation differ. |
-| [`func_0011AF90`](../nonmatching/func_0011AF90.cpp) | the branch layout and register allocation differ. |
+| [`func_0011AF60`](../nonmatching/func_0011AF60.cpp) | Precomputing the node link reduces the difference to 8 of 12 words in both regions. Register allocation still differs. Remains unlinked. |
+| [`func_0011AF90`](../nonmatching/func_0011AF90.cpp) | Precomputing the node link reduces the difference to 6 of 12 words in both regions. Register allocation still differs. Remains unlinked. |
 | [`func_0011D8A8`](../nonmatching/func_0011D8A8.cpp) | the four input floats use different saved registers and two stores are scheduled in a different order. |
 | [`func_001225C8`](../nonmatching/func_001225C8.cpp) | the second conditional branch is branch-likely in this C. |
 | [`func_00122688`](../nonmatching/func_00122688.cpp) | the second conditional branch is branch-likely in this C. |
@@ -199,8 +199,6 @@ into `src/`.
 - `func_0010B4C8` — Near miss: object layout, parser, mask test, and cleanup are understood. GCC keeps the object chain and parser result in opposite registers from retail, and swaps the initial local-value store with address setup.
 - `func_001181A8` — Near miss: The growth loop and callback are reconstructed, but branch layout, loop scheduling, and callback registers differ.
 - `func_0011AF08` — Unlinked attempt. Loop scheduling differs.
-- `func_0011AF60` — Unlinked attempt. Load order differs.
-- `func_0011AF90` — Unlinked attempt. Load order differs.
 - `func_0011B108` — Counts links while following a variable-stride pointer chain. The loop body, initial zero assignment, and return move match. GCC branches to the return delay slot rather than the jr and uses a loop backedge one word shorter; both goto and structured loop forms remain 4 bytes longer than retail.
 - `func_0011D8A8` — Initialization and arithmetic match, but GCC assigns the four incoming float registers to saved registers in a different order from retail and emits the corresponding member stores in a different order. Natural source statement reorderings did not resolve the register allocation difference.
 - `func_0011EDB8` — No additional research note recorded.
