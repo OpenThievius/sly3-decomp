@@ -1588,3 +1588,11 @@ windows retain exact regional checks with their file-wide flags.
 - [`func_0021A928`](../nonmatching/func_0021A928.cpp) — Both
   regions differ in 9 of 54 words. Saved register allocation and the
   first allocation store are scheduled differently. Remains unlinked.
+
+- [`func_001701B0`](../nonmatching/func_001701B0.cpp) — Both regions differ in 1
+  of 60 words. The indexed store adds its operands in a different
+  order. Remains unlinked.
+
+- [`func_00170018`](../nonmatching/func_00170018.cpp) — Both regions differ in 1
+  of 64 words. The indexed store adds its operands in a different
+  order. Remains unlinked.
