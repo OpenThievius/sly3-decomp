@@ -456,3 +456,12 @@ void func_002529F8(u8* self)
         *(u8**)(self + 0x17C8) = 0;
     }
 }
+
+void func_002534C0(void* self, s32 a, void* b, void* c)
+{
+    char local[0x10];
+    func_00252D80(local, (void*)a);
+    void* object = func_002554C0((s32)self, local);
+    func_00253468((s32)self, a, (s32)b, (s32)c);
+    func_00254C00((s32)object, (s32)self);
+}
