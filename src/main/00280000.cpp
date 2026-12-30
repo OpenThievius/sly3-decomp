@@ -465,3 +465,23 @@ void func_00283F20(u8* self)
     *(s32*)(self + 0x30) = -1;
     func_00284DC8(self, 1);
 }
+
+extern void func_0023AE08(void*);
+void func_00281AD0(u8* self)
+{
+    func_0023AE08(self);
+    s32 flags = *(s32*)(self + 0x3C);
+    *(s32*)(self + 0x134) = 49;
+    *(f32*)(self + 0x138) = 300.0f;
+    *(f32*)(self + 0x13C) = 500.0f;
+    *(s32*)(self + 0x190) = -1;
+    *(s32*)(self + 0x158) = -1;
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 10;
+    else
+        *(s32*)(self + 0x3C) = flags | 10;
+    *(s32*)(self + 0x19C) = 255;
+    *(u64*)(self + 0x128) &= ~(u64)8;
+    *(s32*)(self + 0x1A0) = 255;
+    *(f32*)(self + 0x1AC) = 5000.0f;
+}
