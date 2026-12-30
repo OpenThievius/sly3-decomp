@@ -4,10 +4,10 @@ s32 func_0011B028(s32);
 void func_001A9F88(s32, s32);
 s32 func_00210C08(void *);
 s32 func_001A97B8();
-s32 func_001A9630(s32 *, s32);
+void func_001A9630(s32 *, s32);
 extern s32 D_0036E740;
 extern s32 D_0036F900;
-s32 func_001A96C8(s32 *, s32);
+void func_001A96C8(s32 *, s32);
 s32 func_001A9770(s32 *);
 s32 func_001A9780(s32 *);
 s32 func_00152720();
@@ -473,4 +473,40 @@ u32 func_001AACA0(u8* self)
     case 0: case 1: case 2: case 6: case 10: case 19: return 1;
     default: return 0;
     }
+}
+
+extern u8 D_00370AC8[];
+extern void func_001C4F70(void*);
+extern void func_001A97B8(void*);
+void func_001A9630(s32* object, s32 flags)
+{
+    u8* self = (u8*)object;
+    ++*(s32*)(self + 0x1180);
+    if (flags & 1) {
+        if (++*(s32*)(self + 0x1188) == 1)
+            func_001C4F70(D_00370AC8);
+    }
+    if (flags & 2)
+        ++*(s32*)(self + 0x118C);
+    if (flags & 4)
+        ++*(s32*)(self + 0x1190);
+    func_001A97B8(self);
+}
+
+extern u8 D_00370AC8[];
+extern void func_001C4FC0(s32*);
+extern void func_001A97B8(void*);
+void func_001A96C8(s32* object, s32 flags)
+{
+    u8* self = (u8*)object;
+    --*(s32*)(self + 0x1180);
+    if (flags & 1) {
+        if (--*(s32*)(self + 0x1188) == 0)
+            func_001C4FC0((s32*)D_00370AC8);
+    }
+    if (flags & 2)
+        --*(s32*)(self + 0x118C);
+    if (flags & 4)
+        --*(s32*)(self + 0x1190);
+    func_001A97B8(self);
 }
