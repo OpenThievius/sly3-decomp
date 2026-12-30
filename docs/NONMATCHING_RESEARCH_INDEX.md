@@ -1650,3 +1650,9 @@ The alternate candidate checks use
 | --- | --- |
 | [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The retail layout follows `func_001FE0C0` with different field offsets and request size. The adapted C differs in 14 of 38 words in US and PAL. Register allocation and scheduling remain unresolved. |
 | [`func_00223918`](../nonmatching/func_00223918.cpp) | The retail layout follows `func_0015E1D0` with different field offsets, sizes and one call. The adapted C differs in 13 of 40 words in US and PAL. Saved registers and scheduling remain unresolved. |
+
+## Linked-list removal and reference release
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0013BAC8`](../nonmatching/func_0013BAC8.cpp) | Intended for `src/main/00138000.cpp`. With `-Os -G0 -fno-exceptions -fno-rtti`, US and PAL both differ in 14 of 39 words. The candidate searches the list, unlinks a matching node, releases its value and returns the node to its pool. Tested the reference-count condition in both orders, without the pointer condition, and with an in-place decrement. Removing the pointer condition reduced the size but increased the word distance to 19. Investigate the call argument types and scheduling around the reference release next. Remains unlinked. |
