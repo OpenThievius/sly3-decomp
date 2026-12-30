@@ -340,7 +340,7 @@ into `src/`.
 - `func_00185770` — No additional research note recorded.
 - `func_0018CF78` — Calls a virtual method, tags the incoming 64-bit value, appends the tagged value and zero to a two-word slot, and advances the slot pointer. Two forms match the operations but GCC saves self in s0/value in s1 and loads the method into v1; retail saves value in s0/self in s1 and loads the method into v0.
 - `func_001961D0` — Returns D_00345080 for value 1, D_00345070 for 2, and D_00345060 otherwise. A switch, nested conditionals, and shared-default conditionals all differ in branch direction, likely-branch selection, and return-tail placement.
-- `func_00196B18` — Unlinked attempt. Branch layout and size differ.
+- [`func_00196B18`](../src/main/00194000.cpp) — Resolved by testing the upper range first. Both regions match.
 - `func_0019AF20` — Checks the nested pointers/flag and returns bit zero of target+0x2F. Two forms differ from retail's branch-likely load of +0x1190 and the fall-through return path; their bit extraction also places the extension around the mask differently. Parked.
 - `func_001A04E0` — Near miss after three forms. Returns zero unless index != -1, index < 5, and type < 2; otherwise reads a corresponding value from one of two arrays selected by `which`. Attempts used combined guards, early returns, and nested guards. All compute the intended value, but GCC lays out the guards and the two array loads differently from retail.
 - `func_001A3150` — Resolved in [src/main/001A0000.cpp](../src/main/001A0000.cpp): ordering the stores and expressing the minimum count directly matches both versions.

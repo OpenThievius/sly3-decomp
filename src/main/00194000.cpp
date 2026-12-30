@@ -511,3 +511,17 @@ void func_00197420(u8* self, s32 first, f32 value, s32 second, s32 third, s32 fl
     *(s32*)(record + 0x14) = third;
     *(f32*)(record + 0x10) = value;
 }
+
+s32 func_00196B18(s32 value)
+{
+    if (value >= 9) {
+        if (value >= 33)
+            return value >= 65 ? 7 : 6;
+        return value >= 17 ? 5 : 4;
+    }
+    if (value >= 3)
+        return value >= 5 ? 3 : 2;
+    if (!value)
+        return -1;
+    return value >= 2;
+}
