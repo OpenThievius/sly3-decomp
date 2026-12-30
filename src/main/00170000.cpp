@@ -1103,3 +1103,20 @@ s32 func_001709A8(u8* context, u8* node)
     }
     return 1;
 }
+
+void func_0016FF08(u8* self, s32 value)
+{
+    for (s32 i = *(s32*)(self + 0xD8) - 1; i >= 0; --i) {
+        s32 item = *(s32*)(self + 0xDC + i * 0x14);
+        if (!func_00170C28((State_00170C28*)self, item) && func_0013B500((void*)item, value))
+            func_001702A0(self, item);
+    }
+    for (s32 i = 0; i < *(s32*)(self + 0x35C); ++i) {
+        s32* entry = (s32*)(self + 0x360) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x35C) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x35C);
+        }
+    }
+}

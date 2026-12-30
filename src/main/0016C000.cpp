@@ -522,3 +522,19 @@ void func_0016D418(ResetSelf_0016D418* self)
     func_00173EE8(D_00475480, -1, *(Quad_173E48*)&D_00317560, 0, (u8**)((u8*)self->owner + 0x37C));
     self->owner->current = self->owner->previous;
 }
+
+extern void func_0023DF78(void*);
+extern void func_00170360(void*);
+void func_0016D670(u8* self)
+{
+    func_00238978();
+    func_0016D840(self, 0);
+    func_001854C8((u8*)&D_0036C700, 0x18, *(void**)(self + 0x10));
+    func_00256DF0(*(void**)(self + 0x10));
+    func_00256828(*(void**)(self + 0x10), 0, 0, D_00317560);
+    func_0023DF78(*(void**)(self + 0x10));
+    func_002389C0(self);
+    func_00170360(*(void**)(*(u8**)(self + 0x10) + 0x10D0));
+    void* value = *(void**)(self + 0x3C);
+    if (value) func_001703C8(*(void**)(*(u8**)(self + 0x10) + 0x10D0), value, 2);
+}
