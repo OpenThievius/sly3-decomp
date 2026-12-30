@@ -523,7 +523,7 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0027C278`](../nonmatching/func_0027C278.cpp) | Linked in `src/main/0027C000.cpp` after correcting the quad width and initializing the loop index before the first call. Both regions are exact. |
-| [`func_00206F58`](../nonmatching/func_00206F58.cpp) | Using the 128-bit integer mode for the quad fixes the loop and call ABI. US and PAL differ in two of 31 words, with the first saved-register store and object move exchanged in the prologue. Remains unlinked. |
+| [`func_00206F58`](../nonmatching/func_00206F58.cpp) | Using the 128-bit integer mode for the quad fixes the call ABI. Adding `-fno-strength-reduce` to the window flags reduces the US difference from 24 to two of 31 words, and PAL also differs in two. The saved-register store and object move exchange order in the prologue. All 17 linked functions in the window remain exact in both regions with the option. The candidate remains unlinked and the window flags are unchanged. |
 
 ## Scalar interval candidate
 
