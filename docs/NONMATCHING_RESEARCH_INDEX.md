@@ -1515,3 +1515,15 @@ confirm the pairing despite the different function sizes.
 - [`func_002845B0`](../nonmatching/func_002845B0.cpp) models the state
   predicate. The closest form differs in 27 of 42 words in both
   regions, chiefly register assignment and branch layout. Unlinked.
+
+## GNU assembler follow-up
+
+The following former candidates are now linked with GNU as. The source
+windows retain exact regional checks with their file-wide flags.
+
+- `func_001A4318` is linked in `src/main/001A4000.cpp`.
+- `func_001D6658` is linked in `src/main/001D4000.cpp`.
+- `func_001A1048` is linked in `src/main/001A0000.cpp`.
+- `func_001A1E58` is linked in `src/main/001A0000.cpp`.
+- `func_001A0A78` is linked in `src/main/001A0000.cpp`.
+- `func_00249338` is linked in `src/main/00248000.cpp`.

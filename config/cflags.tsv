@@ -5,7 +5,7 @@
 compiler	2.95.3
 default	-O2 -G0 -fno-exceptions -fno-rtti
 src/main/00100000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/001A4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/001A4000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001FC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0020C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00258000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
@@ -22,7 +22,7 @@ src/main/00168000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0016C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00180000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00198000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/001A0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/001A0000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001A8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001F4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00210000.cpp	-Os -G0 -fno-exceptions -fno-rtti
@@ -78,7 +78,7 @@ src/main/001BC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001B8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0
 src/main/00268000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00144000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 -fno-strength-reduce
-src/main/001D4000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/001D4000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001F0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0026C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0018C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
