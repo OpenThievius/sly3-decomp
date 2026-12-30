@@ -143,7 +143,7 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0011AF08`](../nonmatching/func_0011AF08.cpp) | the loop contains one extra delay instruction. |
-| [`func_0011AF60`](../nonmatching/func_0011AF60.cpp) | Precomputing the node link reduces the difference to 8 of 12 words in both regions. Register allocation still differs. Remains unlinked. |
+| [`func_0011AF60`](../nonmatching/func_0011AF60.cpp) | Reusing the offset and precomputing the node link reduces the difference to 6 of 12 words in both regions. Temporary register allocation still differs. Remains unlinked. |
 | [`func_0011AF90`](../nonmatching/func_0011AF90.cpp) | Precomputing the node link reduces the difference to 6 of 12 words in both regions. Register allocation still differs. Remains unlinked. |
 | [`func_0011D8A8`](../nonmatching/func_0011D8A8.cpp) | the four input floats use different saved registers and two stores are scheduled in a different order. |
 | [`func_001225C8`](../nonmatching/func_001225C8.cpp) | the second conditional branch is branch-likely in this C. |
@@ -399,7 +399,7 @@ into `src/`.
 - `func_00118FF8` — Models the buffered byte read and refill call. The natural if/else and early-return forms both compile with blez and a different block order from retail's bgtzl fast path; the unified return also adds stack traffic.
 - `func_00119048` — Near miss: two natural forms preserve the parser and cursor behavior, but GCC keeps the object pointer in a3 instead of retail's a2. Its branch layout also misses the helper-call block by one instruction; a common-result form grows the function by four bytes.
 - `func_0011EE68` — Already linked in `src/main/0011C000.cpp`; the historical nonmatching candidate uses a different argument order. The linked implementation passes both regional checks.
-- `func_0015CCE8` — Near miss after two passes. Calls func_001C7DC8(self), initializes the object at self+0x120, conditionally creates/stores a 0x100/0x10 object at +0x240, writes the result of func_002407D8(self+0xE0) at +0x210, and calls func_0015D100(self). Everything matches except the +0x244 flag load: GCC uses v1; retail uses v0. Making the test an explicit local did not change the register choice.
+- `func_0015CCE8` — Resolved and linked in `src/main/00154000.cpp`; US and PAL match. Earlier attempts differed in the flag load register.
 - `func_0015FCF8` — Near miss after one fast pass. The calls and state test are correct, but GCC selects a branch-likely early exit; retail uses an ordinary branch and keeps the constant-one setup in its delay slot. The C object is 100 bytes versus retail's 96. See the handoff in the local recovery archive.
 - `func_001A9998` — Initializes zeroed float fields and copies D_0036BB98 into two fields. GCC emits the stores at +0x10 and +0x14 before +0x08 and +0x04; retail uses the order +0x0C, +0x08, +0x04, +0x00, +0x14, +0x10. Reordering the source did not alter GCC's chosen order after three attempts.
 - `func_001D0D30` — Global address construction and branch layout differ. Replace the absolute address in this draft with the named global before any future attempt.
@@ -527,7 +527,7 @@ into `src/`.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0027C278`](../nonmatching/func_0027C278.cpp) | Linked in `src/main/0027C000.cpp` after correcting the quad width and initializing the loop index before the first call. Both regions are exact. |
-| [`func_00206F58`](../nonmatching/func_00206F58.cpp) | Using the 128-bit integer mode for the quad fixes the loop and call ABI. US and PAL differ in two of 31 words, with the first saved-register store and object move exchanged in the prologue. Remains unlinked. |
+| [`func_00206F58`](../nonmatching/func_00206F58.cpp) | Resolved and linked in `src/main/00204000.cpp`; US and PAL match. The earlier attempt differed in the prologue. |
 
 ## Scalar interval candidate
 
@@ -665,7 +665,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Branch layout and temporary register choices differ. Remains unlinked. |
+| [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Resolved and linked in `src/main/00184000.cpp`; US and PAL match. Earlier attempts differed in branch layout and temporary registers. |
 | [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Argument storage and callback setup are scheduled differently. Remains unlinked. |
 
 ## Registry cleanup follow-up
@@ -692,7 +692,7 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_0028FE90`](../nonmatching/func_0028FE90.cpp) | Temporary registers and branch scheduling differ. Remains unlinked. |
-| [`func_00238610`](../nonmatching/func_00238610.cpp) | Loop setup and saved register allocation differ. Remains unlinked. |
+| [`func_00238610`](../nonmatching/func_00238610.cpp) | Resolved and linked in `src/main/00238000.cpp`; US and PAL match. Earlier attempts differed in loop setup and saved registers. |
 | [`func_001B5C78`](../nonmatching/func_001B5C78.cpp) | Return and output flag scheduling differ. Remains unlinked. |
 
 ## State copy follow-up
