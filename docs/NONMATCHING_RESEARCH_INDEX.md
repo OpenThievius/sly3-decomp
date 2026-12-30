@@ -1181,7 +1181,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00174238`](../nonmatching/func_00174238.cpp) | Both regions differ in three words: GCC masks the flag before the sign extension pair, while retail extends first. The remaining instructions agree. Remains unlinked. |
 
 ## Candidate 0028AD48
 
