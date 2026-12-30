@@ -1583,13 +1583,14 @@ windows retain exact regional checks with their file-wide flags.
   regions differ in 9 of 54 words. Saved register allocation and the
   first allocation store are scheduled differently. Remains unlinked.
 
-- [`func_001701B0`](../nonmatching/func_001701B0.cpp) — Both regions differ in 1
-  of 60 words. The indexed store adds its operands in a different
-  order. Remains unlinked.
+- [`func_001701B0`](../nonmatching/func_001701B0.cpp) — Resolved and linked in
+  [00170000.cpp](../src/main/00170000.cpp).
+  Expressing the index as a shift preserves the retail addition order.
+  Both regional checks are exact.
 
-- [`func_00170018`](../nonmatching/func_00170018.cpp) — Both regions differ in 1
-  of 64 words. The indexed store adds its operands in a different
-  order. Remains unlinked.
+- [`func_00170018`](../nonmatching/func_00170018.cpp) — Resolved and linked in
+  [00170000.cpp](../src/main/00170000.cpp).
+  The shifted index preserves the retail addition order in both regions.
 
 ## Reference assignment draft
 
