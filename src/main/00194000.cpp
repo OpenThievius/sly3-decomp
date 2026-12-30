@@ -501,3 +501,13 @@ void func_00196818(s32 address, float first, float second)
     func_00196768(self, self + 0x58, first, second);
     func_00196768(self, self + 0x80, first, second);
 }
+
+extern void* func_00197628(s32, s32, s32);
+void func_00197420(u8* self, s32 first, f32 value, s32 second, s32 third, s32 flag)
+{
+    u8* record = (u8*)func_00197628((s32)self, 7, first);
+    *(s32*)(record + 0x18) = !flag;
+    *(s32*)(record + 0xc) = second;
+    *(s32*)(record + 0x14) = third;
+    *(f32*)(record + 0x10) = value;
+}
