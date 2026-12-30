@@ -1478,3 +1478,11 @@ confirm the pairing despite the different function sizes.
   With `-malign-loops=2`, the size is 48 bytes and four words differ in
   each region. That flag changes two of the 34 linked functions in the
   source window, `func_00271978` and `func_00273F68`.
+
+## Masked timer initialization
+
+- [`func_001A8F10`](../nonmatching/func_001A8F10.cpp) initializes selected
+  entries and two conditional timer slots. With `-Os -fno-strength-reduce
+  --assembler=gnu -Wa,-O1`, both regions differ in 16 of 41 words. The
+  loop agrees apart from an operand order, and the final float branches
+  and address calculations differ. The function remains unlinked.
