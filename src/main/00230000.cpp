@@ -231,3 +231,25 @@ void func_00233280(u8* self, Quad_233280* a, Quad_233280* b, f32 value)
                       *(Quad_233280*)(self + 0x190), a, b, 0);
     }
 }
+
+typedef unsigned int Quad_232670 __attribute__((mode(TI)));
+extern s32 func_00232A38(s32, s32);
+extern void func_00232E88(void*);
+s32 func_00232670(u8* self, u8* other)
+{
+    if (!(*(s32*)(other + 0x50) & 2)) return 0;
+    s32 state = *(s32*)(self + 0x16C);
+    if (state == 4) return 0;
+    s32 remaining = *(s32*)(self + 0x174) - *(s32*)(other + 0x24);
+    *(s32*)(self + 0x174) = remaining;
+    if (remaining <= 0) func_00232A38((s32)self, 4);
+    else if (!state) {
+        u8* item = *(u8**)(self + 0x13C);
+        u8* table = *(u8**)(item + 0xC);
+        typedef u8* (*Call)(void*);
+        u8* result = ((Call)*(void**)(table + 0x124))(item + *(s16*)(table + 0x120));
+        *(Quad_232670*)(self + 0x270) = *(Quad_232670*)(result + 0x30);
+        func_00232E88(self);
+    }
+    return 1;
+}
