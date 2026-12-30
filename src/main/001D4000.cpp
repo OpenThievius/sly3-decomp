@@ -606,3 +606,18 @@ void func_001D5EA8(u8* self, s32 event, u8* item)
         *(s32*)(item + 0x14) == *(s32*)(self + 0x184))
         func_001D6110(self, 4);
 }
+
+extern s32 D_0036DBA4, D_004794CC;
+extern s32 func_002852B0(void*);
+extern s32 func_0018ADB0();
+extern s32 func_00189F38(s32, s32);
+void func_001D54A0(u8* self)
+{
+    s32 state = *(s32*)(self + 8);
+    if (!func_002852B0(&D_004BC230) || !*(s32*)(*(u8**)((u8*)&D_004BC230 + 0x14) + 0x54)) {
+        if ((state == 1 && func_0018ADB0()) || (state == 0 && !func_0018ADB0()))
+            state = -1;
+    }
+    D_0036DBA4 = state;
+    func_00189F38(D_004794CC, 0x102);
+}
