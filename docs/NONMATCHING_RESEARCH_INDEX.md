@@ -1656,3 +1656,7 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0013BAC8`](../nonmatching/func_0013BAC8.cpp) | Intended for `src/main/00138000.cpp`. With `-Os -G0 -fno-exceptions -fno-rtti`, US and PAL both differ in 14 of 39 words. The candidate searches the list, unlinks a matching node, releases its value and returns the node to its pool. Tested the reference-count condition in both orders, without the pointer condition, and with an in-place decrement. Removing the pointer condition reduced the size but increased the word distance to 19. Investigate the call argument types and scheduling around the reference release next. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001493B0`](../nonmatching/func_001493B0.cpp) | Intended for `src/main/00148000.cpp` with its default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 4 of 41 words. The initial 32-bit packed argument differed in 20 words. Using a 64-bit argument and the larger local state corrected the frame and argument value. The remaining difference is constant construction. Investigate the original packing expression if evidence for it becomes available. Remains unlinked. |
