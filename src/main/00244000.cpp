@@ -528,3 +528,16 @@ void func_00246230(State_246230* self, u32 index, s32 value)
     self->slots[index] = slot;
     func_00245320(self, 0x100, 0x100);
 }
+
+struct State_246190 { u8 pad[0x70]; f32 slots[6]; u8 rest[0x3BC-0x88]; u32 mask; };
+void func_00246190(State_246190* self, u32 index, f32 input)
+{
+    if (index < 6) {
+        f32 value = func_0011EE68(D_00341FF0, input);
+        if ((s32)(value * 1024.0f) != (s32)(self->slots[index] * 1024.0f)) {
+            self->mask |= 1U << index;
+            self->slots[index] = value;
+            func_00245320(self, 0x80, 0x80);
+        }
+    }
+}

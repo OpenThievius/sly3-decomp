@@ -547,3 +547,15 @@ s32 func_00135758(u8* self)
         *(f32*)(item + 0x1080) = D_0036BB98 + 0.25f;
     return 0;
 }
+
+extern s32 func_00137D08(s32, s32, s32, f32, f32);
+s32 func_001374B0(s32 a, s32 b, s32 c, s32 d, f32 x, f32 y, s32* out)
+{
+    s32 local;
+    if (!out) out = &local;
+    local = (s32)func_00137448((List_00137448*)a, b);
+    s32 result = local;
+    if (result) *out = result;
+    else func_00136908(a, b, 0.0f, 1.0f, d, out);
+    return func_00137D08(*out, c, 0, x, y);
+}
