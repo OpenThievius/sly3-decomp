@@ -1324,7 +1324,6 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_00233280`](../nonmatching/func_00233280.cpp) | The first callback table uses v1 where retail uses v0. The remaining US instructions match. Remains unlinked. |
 
 ## State initialization
 

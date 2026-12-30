@@ -210,3 +210,24 @@ void func_00231948(u8* self)
         func_002319A0(allocation, self);
     }
 }
+
+typedef unsigned int Quad_233280 __attribute__((mode(TI)));
+extern void func_00118558(f32, f32, f32, Quad_233280, Quad_233280, Quad_233280, Quad_233280, void*, void*, s32);
+void func_00233280(u8* self, Quad_233280* a, Quad_233280* b, f32 value)
+{
+    f32 time = *(f32*)(self + 0x17C);
+    if (time <= value) {
+        if (a) *a = *(Quad_233280*)(self + 0x180);
+        if (b) *b = *(Quad_233280*)(self + 0x190);
+    } else {
+        u8* firstTable = *(u8**)(self + 0xC);
+        typedef u8* (*GetRecord)(void*);
+        typedef Quad_233280 (*GetQuad)(void*);
+        u8* record = (*(GetRecord*)(firstTable + 0x124))(self + *(s16*)(firstTable + 0x120));
+        Quad_233280 first = *(Quad_233280*)(record + 0x30);
+        u8* secondTable = *(u8**)(self + 0xC);
+        Quad_233280 second = (*(GetQuad*)(secondTable + 0x134))(self + *(s16*)(secondTable + 0x130));
+        func_00118558(*(f32*)(self + 0x17C), value, 1.0f, first, second, *(Quad_233280*)(self + 0x180),
+                      *(Quad_233280*)(self + 0x190), a, b, 0);
+    }
+}
