@@ -732,3 +732,21 @@ void func_0015C4F8(u8* self, s32 value)
         ((void (*)(u8*))(*(void**)(item + 0x34)))(self + *(s16*)(item + 0x30));
     }
 }
+
+void func_0015C340(u8* self, s32 value)
+{
+    s32 changed = 0;
+    for (s32 i = 0; i < *(s32*)(self + 0x18); ++i) {
+        u32* entry = (u32*)(self + 0x1c) + i * 2;
+        if (entry[1] && entry[0] == value) {
+            func_00291F38(entry, entry + 2, (*(s32*)(self + 0x18) - i) * 8 - 8);
+            --i;
+            --*(s32*)(self + 0x18);
+            changed = 1;
+        }
+    }
+    if (changed) {
+        u8* item = *(u8**)(self + 0xec);
+        ((void (*)(u8*))(*(void**)(item + 0x34)))(self + *(s16*)(item + 0x30));
+    }
+}
