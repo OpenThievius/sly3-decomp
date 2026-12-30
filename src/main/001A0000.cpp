@@ -1022,3 +1022,25 @@ s32 func_001A1500(u8* self)
     if (result) *(f32*)(self + 0xF8) = 1250.0f;
     return result;
 }
+
+extern void* func_00118BE8(void*);
+void* func_001A2C88(u8* self, s32 start, s32 size, s32 value)
+{
+    func_00118BE8(self);
+    s32 aligned = (size + 0x3F) & ~0x3F;
+    *(u8**)(self + 0x30) = D_0035B528;
+    *(s32*)self = value;
+    *(s32*)(self + 0x34) = (size + start - aligned) & ~0x3F;
+    *(s32*)(self + 0x50) = -1;
+    *(s32*)(self + 0x3C) = -1;
+    *(s32*)(self + 0x38) = aligned;
+    *(s32*)(self + 0x60) = 0;
+    *(s32*)(self + 0x5C) = 0;
+    *(s32*)(self + 0x58) = 0;
+    *(s32*)(self + 0x54) = 0;
+    *(s32*)(self + 0x4C) = 0;
+    *(s32*)(self + 0x48) = 0;
+    *(s32*)(self + 0x44) = 0;
+    *(s32*)(self + 0x40) = 0;
+    return self;
+}
