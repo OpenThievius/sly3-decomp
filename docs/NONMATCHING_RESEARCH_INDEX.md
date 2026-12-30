@@ -1473,3 +1473,6 @@ confirm the pairing despite the different function sizes.
 - `func_001E8D80` is linked in `src/main/001E8000.cpp`. Re-reading
   the state at the start of each iteration matches the retail loop
   in both regions with the existing window flags.
+
+- `func_00271700` counts halfwords up to a zero terminator. Both regions
+  produce 52 bytes against retail’s 48, with one extra load-delay nop.
