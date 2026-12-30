@@ -1579,3 +1579,10 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0010B400`](../nonmatching/func_0010B400.cpp) | US and PAL differ in 22 of 50 words. The setup through the call agrees. The floating-point comparison is scheduled differently, shifting the subsequent branch and return sequence. The candidate remains unlinked. |
+
+## Related reference and allocation helpers
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The retail layout follows `func_001FE0C0` with different field offsets and request size. The adapted C differs in 14 of 38 words in US and PAL. Register allocation and scheduling remain unresolved. |
+| [`func_00223918`](../nonmatching/func_00223918.cpp) | The retail layout follows `func_0015E1D0` with different field offsets, sizes and one call. The adapted C differs in 13 of 40 words in US and PAL. Saved registers and scheduling remain unresolved. |
