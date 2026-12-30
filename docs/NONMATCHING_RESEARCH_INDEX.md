@@ -202,7 +202,7 @@ into `src/`.
 - [`func_00122958`](../nonmatching/func_00122958.cpp) — Counts links in an input list for type 0x1D, then writes count and type 0x13 to the output object. A natural while loop and equivalent shared-exit goto form produce the same loop instructions, but the outer branch targets are one word later and GCC's C function is 4 bytes longer than retail. With `-malign-loops=2`, US and PAL differ in 3 of 19 words because the loop begins one word early.
 - `func_00127510` — Near miss: linked-list AND reduction and result fields are correct. Both while and do-while forms compile 4 bytes longer and place the empty-list branch and loop back-edge one instruction off retail.
 - `func_00127560` — Near miss: combines flags across a linked list and writes a type-0x13 result. This idiomatic loop emits an 80-byte function versus retail's 76 bytes; with `-malign-loops=2`, US and PAL differ in 4 of 19 words due to loop padding and branch displacement.
-- `func_00128428` — Near miss: The frame and calls match; initializer and local stack store scheduling still differ.
+- `func_00128428` — Moving the tag initialization before the descriptor reads reduces the US and PAL differences from five to two of 44 words. The tag store and first argument move remain swapped.
 - `func_0012AF38` — GCC keeps the returned object in $a1 instead of retail's $a0, then orders the count and vector-copy loads differently. See the handoff in the local recovery archive for attempts.
 - `func_0012B088` — No additional research note recorded.
 - `func_0012B0F0` — No additional research note recorded.
@@ -752,7 +752,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001284D8`](../nonmatching/func_001284D8.cpp) | Calls and stack layout match; the initial stack tag store and argument move occur in the opposite order. |
+| [`func_001284D8`](../nonmatching/func_001284D8.cpp) | Moving the tag initialization before the descriptor reads reduces the US and PAL differences from five to two of 44 words. The tag store and first argument move remain swapped. |
 
 ## Traversal and initialization follow-up
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Unlinked research attempt; see docs/NONMATCHING_RESEARCH_INDEX.md.
+// Near miss: moving the tag initialization before the descriptor reads
+// reduces both regions to a two-word swap of the tag store and argument move.
 extern void func_001296F0(void*, void*);
 extern void func_0012B3B0(void*, void*);
 extern void func_0012BC20(void*);
@@ -8,9 +9,9 @@ extern void* func_0012AF00(void*, void*);
 struct Stack_1284D8 { short type; char pad[14]; unsigned char local[16]; };
 void* func_001284D8(void* self, void* source, int value) {
     Stack_1284D8 stack;
+    stack.type = -1;
     void* parent = *(void**)((char*)source + 4);
     void* node = *(void**)((char*)parent + 0xC);
-    stack.type = -1;
     func_001296F0(stack.local, *(void**)((char*)node + 0xC));
     func_0012B3B0(&stack, stack.local);
     func_0012BC20(stack.local);
