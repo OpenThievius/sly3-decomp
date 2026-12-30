@@ -476,3 +476,15 @@ void func_0022D370(u8* self, u8* out)
     *(f32*)(out + 0x30) = -0.1f;
     *(f32*)(out + 0x34) = -120.0f;
 }
+
+extern f32 func_0022E058(void*, f32);
+extern f32 func_0022DFB0(void*);
+extern f32 func_0022DFD8(void*);
+f32 func_0022E0B8(u8* self, f32 value)
+{
+    if (*(s32*)(self + 0xD4)) return func_0022E058(self, value);
+    f32 low = func_0022DFB0(self);
+    f32 high = func_0022DFD8(self);
+    if (value < low) return low;
+    return high < value ? high : value;
+}
