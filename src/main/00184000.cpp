@@ -594,3 +594,28 @@ void func_00184A08()
         func_0018AC60();
     }
 }
+
+extern void* func_0017E1B8(void*, s32, s32, s32);
+extern void func_0018AAE0(void*, s32);
+extern void func_0018A0D0(void*);
+void func_00184AA0(u8* self)
+{
+    u8* state = (u8*)&D_00475480;
+    void* item = func_0017E1B8(state, 0x105, *(s32*)(self + 0x14A0), 0);
+    if (*(s32*)(state + 0x4348) & 4) {
+        *(s32*)(self + 0x14A0) = -1;
+        if (item) {
+            func_0018A0D0(item);
+            return;
+        }
+        void* other = func_0017E1B8(state, 0x105, *(s32*)(self + 0x1498), 0);
+        if (other) item = *(void**)((u8*)other + 0x54);
+        if (item) {
+            func_0018A0D0(item);
+            return;
+        }
+        func_0018AAE0(state, 0);
+    } else if (!item) {
+        func_0018AAE0(state, 0);
+    }
+}
