@@ -49,7 +49,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001C70D8`](../nonmatching/func_001C70D8.cpp) | Three words differ in the prologue: the zero result is scheduled before the saved return address instead of in the branch delay slot. Both regions agree. Remains unlinked. |
+| [`func_001C70D8`](../nonmatching/func_001C70D8.cpp) | The candidate is exact in both regions with `-O1`. The source window has 33 differing functions with that setting. At its current flags the prologue differs. Remains unlinked. |
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
@@ -153,7 +153,7 @@ into `src/`.
 | [`func_00127560`](../nonmatching/func_00127560.cpp) | the mask traversal has an extra scheduled nop in the loop. |
 | [`func_00180980`](../nonmatching/func_00180980.cpp) | clamp branches and the second saved float are scheduled differently. |
 | [`func_001809E0`](../nonmatching/func_001809E0.cpp) | An unused integer parameter reduces the difference to 6 of 17 words in US and PAL. The branch layout and clamp register still differ. The parameter is tentative. |
-| [`func_001D0410`](../nonmatching/func_001D0410.cpp) | The formatting call arguments are scheduled differently. |
+| [`func_001D0410`](../nonmatching/func_001D0410.cpp) | The candidate is exact in both regions with `-fno-schedule-insns`. That setting changes 40 linked functions in the source window. Remains unlinked. |
 | [`func_001D0478`](../nonmatching/func_001D0478.cpp) | The formatting call arguments are scheduled differently. |
 | [`func_001D3960`](../nonmatching/func_001D3960.cpp) | saved registers and callback loop scheduling differ. |
 | [`func_001E66D8`](../nonmatching/func_001E66D8.cpp) | the remainder adjustment and final comparison use different registers and branches. |
@@ -639,7 +639,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | Two prologue instructions are scheduled in the opposite order. Remains unlinked. |
+| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | The candidate is exact in both regions with `-fno-schedule-insns`. That setting changes six compiled functions in the source window. Remains unlinked. |
 | [`func_001F69F8`](../nonmatching/func_001F69F8.cpp) | Result branches and return scheduling differ. Remains unlinked. |
 
 ## State traversal candidates
