@@ -527,3 +527,10 @@ f32 func_0011E840(f32 first, f32 second, f32 rate, f32* settings, f32* output)
     f32 step = func_0011E598(0.0f, difference, rate, settings, output);
     return func_0011E3B8(first + step);
 }
+
+f32 func_0011E3B8(f32 value)
+{
+    if (value < -3.1415927f || value > 3.1415927f)
+        value = func_0011EDB8(value + 3.1415927f, 6.2831855f) - 3.1415927f;
+    return value;
+}
