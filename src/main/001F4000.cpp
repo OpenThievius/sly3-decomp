@@ -789,3 +789,20 @@ void func_001F7FB0(u8* self)
     *(f32*)(self + 0x180) = 0.6f;
     *(f32*)(self + 0x154) = 0.75f;
 }
+
+void func_001F4498(u8* self, f32 value)
+{
+    f32 total = *(f32*)(self + 0x17C) + value * D_0036BB9C;
+    s32 amount = (s32)total;
+    *(f32*)(self + 0x17C) = total;
+    if (amount) {
+        s32 remaining = *(s32*)(self + 0x174) - amount;
+        s32 limit = *(s32*)(self + 0x178);
+        if (remaining < limit)
+            limit = remaining;
+        if (limit <= 0)
+            limit = 0;
+        *(f32*)(self + 0x17C) = total - (f32)amount;
+        *(s32*)(self + 0x174) = limit;
+    }
+}

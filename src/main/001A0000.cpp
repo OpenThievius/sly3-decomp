@@ -1012,3 +1012,13 @@ void func_001A0A78(u8* self)
     if (same)
         *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
 }
+
+s32 func_001A1500(u8* self)
+{
+    func_001C7DC8(self);
+    u8* object = *(u8**)(self + 0xD0);
+    if (object) func_00273E48(object, 0, 0, 0);
+    s32 result = *(f32*)(self + 0xF8) == 1250.0f;
+    if (result) *(f32*)(self + 0xF8) = 1250.0f;
+    return result;
+}

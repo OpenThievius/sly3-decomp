@@ -461,3 +461,18 @@ s32 func_0022D4E8(u8* self, s32 value)
     if (*(s32*)(self+0x15f8)) return 1;
     return func_00156B98(self, value);
 }
+
+extern f32 D_0036BB98;
+extern u8 D_00349670;
+extern void func_00153D40(u8*, u8*);
+
+void func_0022D370(u8* self, u8* out)
+{
+    if (*(s32*)(self + 0x1470) && *(s32*)(self + 0x50C))
+        *(f32*)(self + 0x1154) = D_0036BB98;
+    func_00153D40(self, out);
+    *(s32*)(out + 0x70) = 4;
+    *(u8**)(out + 0x74) = &D_00349670;
+    *(f32*)(out + 0x30) = -0.1f;
+    *(f32*)(out + 0x34) = -120.0f;
+}
