@@ -342,3 +342,13 @@ void func_00285198(u16* output)
         }
     }
 }
+
+extern s32 func_001F43F0(void*);
+extern s32 func_00261528(s32, s32, f32, f32);
+void func_002875C0(u8* self)
+{
+    if (*(s32*)(self + 0x2C8)) {
+        f32 value = (f32)*(s32*)(self + 0x2CC);
+        func_00261528(*(s32*)(self + 0x2C8), 0x3CA, value, (f32)func_001F43F0(self));
+    }
+}

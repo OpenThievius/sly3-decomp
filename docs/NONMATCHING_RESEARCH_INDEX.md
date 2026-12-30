@@ -505,9 +505,8 @@ into `src/`.
 - `func_001AFB70` — Selects a state query result. Both regions differ in 12
   of 27 words because of branch layout and delay slot scheduling.
 
-- `func_002875C0` — Updates a value using a converted scale. The compiler
-  omits a nop after the float transfer, shifting the call sequence; 12 of 24
-  word positions differ in the US check. The attempt remains unlinked.
+- `func_002875C0` is linked in `src/main/00284000.cpp`. GNU as O1
+  gives exact checks in both regions with the window flags.
 - `func_0026FBD0` — Parses a signed decimal value. Both regions differ in
   21 of 32 word positions in the standalone check. In the source window
   the US check differed in 13 of 31 positions, mostly register allocation for
