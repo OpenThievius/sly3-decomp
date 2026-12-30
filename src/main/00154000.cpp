@@ -7,7 +7,7 @@ s32 func_0024E370();
 s32 func_001C4018(s32);
 s32 func_001F4830();
 s32 func_00156690();
-s32 func_00156B00(s32);
+void func_00156B00(u8*);
 s32 func_001F4D28();
 void func_00156E60(s32, s32);
 void func_001573B0(s32, s32);
@@ -253,7 +253,7 @@ s32 func_00156AB0(char* self)
 
 void func_00156AD0(s32 arg0) {
     func_001F4D28();
-    func_00156B00(arg0);
+    func_00156B00((u8*)arg0);
 }
 
 void func_00156DC0(char *self)
@@ -745,4 +745,30 @@ s32 func_00156D48(u8* self)
 void func_00156368(void*, f32* value)
 {
     *value -= 350.0f;
+}
+
+void* func_001F4A80(u8*);
+void func_00262770(void*, void*);
+void func_002643D0(void*, void*);
+void func_00156B00(u8* self)
+{
+    u8* first = *(u8**)(self + 0xF84);
+    u8* base = (u8*)func_001F4A80(self);
+    if (first != 0)
+    {
+        func_00262770(first, base);
+        func_002643D0(first, base + 0x150);
+    }
+    u8* group = *(u8**)(self + 0xF90);
+    if (group != 0)
+    {
+        u8* second = *(u8**)(group + 0xB0);
+        if (second != 0) func_002643D0(second, base + 0x150);
+        u8* third = *(u8**)(group + 0xAC);
+        if (third != 0)
+        {
+            func_00262770(third, base);
+            func_002643D0(third, base + 0x150);
+        }
+    }
 }

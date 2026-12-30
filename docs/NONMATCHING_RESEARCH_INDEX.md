@@ -58,7 +58,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_00156B00`](../nonmatching/func_00156B00.cpp) | Transform updates and branches match. Ten of 38 words differ because the object and transform use swapped saved registers; four source forms did not resolve it. Remains unlinked. |
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
