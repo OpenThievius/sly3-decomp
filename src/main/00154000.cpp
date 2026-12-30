@@ -796,3 +796,13 @@ void func_00154608(void* self, s32* index)
     func_00154350(self, index, 0);
     if ((D_0036DBE0 ^ 2) == 0) func_001548E8(self, 0, 0);
 }
+
+s32 func_00156400(u8* self)
+{
+    s32 type = *(s32*)(self + 0x10d4);
+    if (type == 0 || type == 2) {
+        if (*(u32*)(*(u8**)(self + 0x10dc) + 0x50) & 0x20000)
+            return 1;
+    }
+    return 7;
+}
