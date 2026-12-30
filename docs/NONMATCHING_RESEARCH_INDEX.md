@@ -457,7 +457,7 @@ into `src/`.
 ## Draft #23 retained candidate
 
 - `func_002672B8` — Visits each entry in an indexed group, calling one of two helpers according to its pointer. The US check differs in six of 35 words: GCC uses v0 for the group address where retail uses a1, and selects v1 instead of v0 for the group stride constant. The calls and loop match. Passing the entry as the callback helper’s second argument reduced the distance from nine words.
-- `func_0027FB30` — Reads a count, allocates a block of records and visits each record. The US and PAL checks differ in 12 of 41 words: the loop index and stream occupy s2 and s1 instead of s1 and s2. The calls, allocation and loop structure match.
+| [`func_0027FB30`](../nonmatching/func_0027FB30.cpp) | Forwarding the stream to initialization reduces the difference to 10 of 41 words in both regions. The stream and loop index occupy swapped saved registers. Remains unlinked. |
 - `func_001857E8` — The bounded indexed store now links and matches in US and PAL. Grouping the slot and row offsets before adding the base reproduces retail's scheduling. The historical attempt remains in nonmatching/.
 - `func_001FEA78` — Resolves pairs of registry entries and stores successful results. Both regions differ in 10 of 45 words: GCC swaps the saved self and index registers. Writing the mode condition with the nonzero case first matches the conditional move.
 - `func_00166C70` — Now linked and exact in US and PAL. The historical attempt remains in `nonmatching/func_00166C70.cpp`; shared return paths and a direct pointer-difference return match the retail scheduling.
