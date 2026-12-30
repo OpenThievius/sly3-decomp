@@ -621,3 +621,23 @@ void func_001D54A0(u8* self)
     D_0036DBA4 = state;
     func_00189F38(D_004794CC, 0x102);
 }
+
+extern s32 D_0046F568;
+extern u8* D_004BC244;
+extern void func_0021DDC0(void*, s32);
+extern void func_002214F0(void*, s32);
+void func_001D5228()
+{
+    func_001854C8(D_0036C700, 0x3D, 0);
+    func_0021DDC0(&D_0046FAA0, D_0046F568);
+    if (*(s32*)D_004794C4) {
+        s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode == 0 || mode == 2) {
+            func_002214F0(&D_0046FAA0, 2);
+            return;
+        }
+        func_002214F0(&D_0046FAA0, 1);
+        return;
+    }
+    func_002214F0(&D_0046FAA0, 0);
+}
