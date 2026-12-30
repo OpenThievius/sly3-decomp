@@ -1527,3 +1527,6 @@ windows retain exact regional checks with their file-wide flags.
 - `func_001A1E58` is linked in `src/main/001A0000.cpp`.
 - `func_001A0A78` is linked in `src/main/001A0000.cpp`.
 - `func_00249338` is linked in `src/main/00248000.cpp`.
+
+- `func_00277EB0` is linked in `src/main/00274000.cpp` with the
+  three-argument declaration for the initial call. Existing flags work.
