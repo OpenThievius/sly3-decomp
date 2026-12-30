@@ -1573,4 +1573,4 @@ The alternate candidate checks use
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001A9998`](../nonmatching/func_001A9998.cpp) | US and PAL differ in 6 of 14 words. The zero stores at offsets 0 through 0x14 are scheduled in a different order, and the final two constant stores exchange positions. Ten source variants were tested with a shared floating-point zero. Remains unlinked. |
+| [`func_001A9998`](../nonmatching/func_001A9998.cpp) | US and PAL differ in 6 of 14 words. The zero stores at offsets 0 through 0x14 are scheduled in a different order, and the final two constant stores exchange positions. Ten source variants were tested with a shared floating-point zero. With `-fno-schedule-insns`, the retained source differs in five words in both regions, but 11 of the 42 linked functions in its source window differ in each region. The window flags remain unchanged. Remains unlinked. |
