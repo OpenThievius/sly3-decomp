@@ -174,3 +174,11 @@ void func_00206C10(u8* self, u8* config)
         }
     }
 }
+
+s32 func_00205888(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Query)(u8*);
+    u8* result = (*(Query*)(table + 0x124))(self + *(s16*)(table + 0x120));
+    return *(f32*)(result + 0x28) > 0.5f;
+}
