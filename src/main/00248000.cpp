@@ -513,6 +513,24 @@ void func_0024BD80(OwnerB_0024BD80 *self) {
     }
 }
 
+void func_0024BDF8(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x30)) {
+        u8* entry = *(u8**)((u32)self + (i << 2) + 0x34);
+        s64 flags = *(u8*)(entry + 0x2f);
+        if ((s32)flags & 1) {
+            u8* object = *(u8**)(entry + 0xf0);
+            if (object) {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x40);
+                (*(void (**)(void*))(table + 0x44))(object + offset);
+            }
+        }
+        ++i;
+    }
+}
+
 struct State_2480C8 { u8 pad[0x23C]; s32 entries[3]; s32 target; };
 extern void func_00241928(s32, f32);
 extern void func_00239CE8(s32, s32);
