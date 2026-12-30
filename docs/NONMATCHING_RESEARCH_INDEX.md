@@ -26,10 +26,10 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_0025BD68`](../nonmatching/func_0025BD68.cpp) | Resource traversal is one instruction shorter in US: the loop lacks the nop after the callback. Alternate loop forms did not restore it. Remains unlinked. |
 
 
-| [`func_00277EB0`](../nonmatching/func_00277EB0.cpp) | The callback and state update match except for two prologue instructions swapping the saved floating register store and the object move. US and PAL each differ in 2 of 26 words. Remains unlinked. |
+| [`func_00277EB0`](../src/main/00274000.cpp) | Resolved in the linked source. The earlier attempt swapped two prologue instructions. |
 
 
-| [`func_00181330`](../nonmatching/func_00181330.cpp) | State initialization matches except for two color stores at offsets 0x164 and 0x168, which swap positions between the main sequence and call delay slot. Nine store orders did not resolve scheduling. Remains unlinked. |
+| [`func_00181330`](../src/main/00180000.cpp) | Resolved in the linked source. Earlier attempts differed in the color store scheduling. |
 
 | [`func_0022B090`](../nonmatching/func_0022B090.cpp) | Transition callbacks and stores match in US except for the boolean calculation: GCC uses xori and andi where retail uses andi and sltiu. PAL remains unverified as exact. Remains unlinked. |
 
@@ -424,7 +424,7 @@ into `src/`.
   both regions.
 - `func_00156368` — Unlinked attempt. Floating point scheduling differs.
 - `func_00168048` — Near miss after three passes. It calls func_00167FE8(self, arg1), then func_00168098(self, arg2, result, inputFloat). The frame, saves, helper calls, and register values all match; GCC moves arg2 into a1 before moving the input float into f13, while retail moves f13 first and a1 second. Returning the second call directly and reordering its typed parameters did not change the setup order.
-- `func_00170C28` — Near miss: the compiler strength-reduces the indexed loops to pointer walks, and the resulting branch layout and function size differ from retail.
+- [`func_00170C28`](../src/main/00170000.cpp) — Resolved in the linked source. Reversing the comparison operands resolved the loop branch ordering.
 - `func_0017AE78` — The explicit if/else gets the retail early-success layout close, but GCC folds the field's +8 into the multiplied address and leaves a four-byte size difference. Stop after three natural forms.
 - `func_0017AEB8` — Returns 1 if any non-null entry exists from count+1 up to limit. The closest of three forms matches the index, branch direction, and count/limit loads, but GCC forms an address including +8 before adding the base; retail loads the word at +8 from the already-computed entry address. It also picks v1 for the compare result where retail uses v0. Parked.
 - `func_0017AF08` — Scans entries backward for the last non-null value and updates count. The closest loop has the right indexed-by-12 scan and branch-likely behavior, but keeps the index in a1 instead of v1 and uses v1 instead of v0 for the load.
