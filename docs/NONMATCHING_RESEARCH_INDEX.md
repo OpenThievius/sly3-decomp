@@ -1269,7 +1269,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. The loop entry and final store scheduling also differ. Remains unlinked. |
+| [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. With the window now using `-Os`, both regions differ in 12 of 18 words; the saved `-O2` comparison differs in 7 of 17. Remains unlinked. |
 
 ## Candidate 0023E130
 
