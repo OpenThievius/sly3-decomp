@@ -1660,3 +1660,9 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001493B0`](../nonmatching/func_001493B0.cpp) | Intended for `src/main/00148000.cpp` with its default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 4 of 41 words. The initial 32-bit packed argument differed in 20 words. Using a 64-bit argument and the larger local state corrected the frame and argument value. The remaining difference is constant construction. Investigate the original packing expression if evidence for it becomes available. Remains unlinked. |
+
+## Scoped list traversal
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0015B790`](../nonmatching/func_0015B790.cpp) | Intended for `src/main/00158000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 29 of 36 words. The draft saves and restores the active iterator and traverses the list through its link offset. Passing the owner to the reset helper corrected the call setup. Five initialization orders did not resolve the stack slots and loop layout. Compare the iterator representation with `func_0011B028` before revisiting. Remains unlinked. |
