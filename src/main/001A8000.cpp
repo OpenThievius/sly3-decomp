@@ -3,7 +3,6 @@
 s32 func_0011B028(s32);
 void func_001A9F88(s32, s32);
 s32 func_00210C08(void *);
-s32 func_001A97B8();
 void func_001A9630(s32 *, s32);
 extern s32 D_0036E740;
 extern s32 D_0036F900;
@@ -12,7 +11,7 @@ s32 func_001A9770(s32 *);
 s32 func_001A9780(s32 *);
 s32 func_00152720();
 
-extern void func_001A97B8(void*);
+extern void func_001A97B8(u8*);
 void func_001A9178(u8* a);
 void func_001A91B8(u8* a);
 s32 func_001A9770(u8* a, s32 a1);
@@ -28,13 +27,13 @@ void func_001A9098(char *self)
 void func_001A9158(char* self, s32 value)
 {
     *(s32*)(self + 0x1108) = value;
-    func_001A97B8();
+    func_001A97B8((u8*)self);
 }
 
 void func_001A9198(void* pobject, s32 value)
 {
     *(s32*)((char*)pobject + 0x110C) = value;
-    func_001A97B8();
+    func_001A97B8((u8*)pobject);
 }
 
 s32 func_001A91D8(void* p)
@@ -477,7 +476,7 @@ u32 func_001AACA0(u8* self)
 
 extern u8 D_00370AC8[];
 extern void func_001C4F70(void*);
-extern void func_001A97B8(void*);
+extern void func_001A97B8(u8*);
 void func_001A9630(s32* object, s32 flags)
 {
     u8* self = (u8*)object;
@@ -495,7 +494,7 @@ void func_001A9630(s32* object, s32 flags)
 
 extern u8 D_00370AC8[];
 extern void func_001C4FC0(s32*);
-extern void func_001A97B8(void*);
+extern void func_001A97B8(u8*);
 void func_001A96C8(s32* object, s32 flags)
 {
     u8* self = (u8*)object;
@@ -509,4 +508,39 @@ void func_001A96C8(s32* object, s32 flags)
     if (flags & 4)
         --*(s32*)(self + 0x1190);
     func_001A97B8(self);
+}
+extern u8 D_0036E6D0[];
+void func_001A97B8(u8* self)
+{
+    u8* previous = *(u8**)(self + 0x1110);
+    if (previous)
+        *(u8**)(previous + 0x1C) = 0;
+    else
+    {
+        u8* other = *(u8**)(self + 0x1114);
+        if (other)
+        {
+            u8* table = *(u8**)(other + 0xC);
+            void (*callback)(void*, void*) = *(void (**)(void*, void*))(table + 0x2A4);
+            callback(other + *(s16*)(table + 0x2A0), D_0036E6D0);
+        }
+    }
+    u8* handler = *(u8**)(self + 0x2C);
+    void (*notify)(void*, u32) = *(void (**)(void*, u32))(handler + 0x14);
+    notify(self + *(s16*)(handler + 0x10), 0xFFFF);
+    previous = *(u8**)(self + 0x1108);
+    if (previous)
+        *(u8**)(previous + 0x1C) = self;
+    else
+    {
+        u8* other = *(u8**)(self + 0x110C);
+        if (other && !*(s32*)(self + 0x1180))
+        {
+            u8* table = *(u8**)(other + 0xC);
+            void (*callback)(void*, void*) = *(void (**)(void*, void*))(table + 0x2A4);
+            callback(other + *(s16*)(table + 0x2A0), self);
+        }
+    }
+    *(u8**)(self + 0x1110) = *(u8**)(self + 0x1108);
+    *(u8**)(self + 0x1114) = *(u8**)(self + 0x110C);
 }
