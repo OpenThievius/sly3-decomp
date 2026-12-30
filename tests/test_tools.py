@@ -49,6 +49,14 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tdaddu\t$4,$sp,$0\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n")
 
 
+    def test_gnu_symbolic_unsigned_doubleword_load(self):
+        source = "\tuld\t$6,%lo(D_00329688)($2)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\tldl\t$6,%lo(D_00329688+7)($2)\n"
+                         "\tldr\t$6,%lo(D_00329688)($2)\n")
+        same_register = "\tuld\t$2,%lo(D_00329688)($2)\n"
+        self.assertEqual(compiler.gnu_assembly(same_register), same_register)
+
     def test_gnu_conversion_encoding_mode(self):
         source = "\tcvt.w.s\t$f0,$f1\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n"
         self.assertEqual(compiler.gnu_assembly(source),

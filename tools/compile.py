@@ -88,6 +88,11 @@ def gnu_assembly(text, preserve_delays=False):
     """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
     text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
                   r"\1daddu\t\2,\3,$0", text)
+    # SN expands a symbolic uld using the same base register for both
+    # loads. GNU as otherwise materializes the address in $at first.
+    text = re.sub(
+        r"(?m)^([ \t]*)uld[ \t]+(\$[a-z0-9]+),%lo\(([A-Za-z0-9_]+)\)\((?!\2\))(\$[a-z0-9]+)\)[ \t]*$",
+        r"\1ldl\t\2,%lo(\3+7)(\4)\n\1ldr\t\2,%lo(\3)(\4)", text)
     # SN accepts cvt.w.s for the R5900. GNU as requires a MIPS ISA
     # that exposes the same encoding. Keep an immediately consumed move
     # and store together to avoid GNU as inserting a coprocessor delay nop.
