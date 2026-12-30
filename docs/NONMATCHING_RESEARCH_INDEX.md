@@ -1269,7 +1269,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. With the window now using `-Os`, both regions differ in 12 of 18 words; the saved `-O2` comparison differs in 7 of 17. Remains unlinked. |
+| [`func_001CDD30`](../nonmatching/func_001CDD30.cpp) | The list walk computes the same links but GCC moves the next pointer in the loop delay slot where retail reloads it. The window’s `-Os` flags give 12 of 18 differing words in both regions. Adding `-malign-loops=2` gives 6 of 17, while all 21 linked functions in the window remain exact in both regions. The candidate remains unlinked. |
 
 ## Candidate 0023E130
 
