@@ -120,7 +120,7 @@ word distances use each destination source window’s flags.
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
 | [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Resolved and linked in `src/main/001E4000.cpp`: the cleanup call also runs when the optional item is absent, restoring the branch in both regions. The earlier attempt remains for reference. |
 
-| [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
+| [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Resolved and linked in [001E0000.cpp](../src/main/001E0000.cpp). Adding the shifted index after loading the base preserves the retail address calculation in both regions. |
 
 | [`func_001F65F0`](../nonmatching/func_001F65F0.cpp) | State initialization and tagged flag update match except for two of 30 words in both regions: the mask and one sentinel store exchange order. |
 

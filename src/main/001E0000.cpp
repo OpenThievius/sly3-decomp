@@ -158,3 +158,15 @@ s32 func_001E08F8(u8* self)
     default: return 11;
     }
 }
+
+s32 func_0013B500(void*, s32);
+s32 func_001E4F40(u8* self, void* other)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x130); ++i)
+    {
+        s32* entry = (s32*)(*(u32*)(self + 0x134) + (i << 3));
+        if (entry[1] && func_0013B500(other, entry[0]))
+            return 1;
+    }
+    return 0;
+}
