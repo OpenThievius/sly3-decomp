@@ -1672,3 +1672,9 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00236AE0`](../nonmatching/func_00236AE0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 2 of 39 words. The draft allocates and clears both tables. Reordering the request and global initialization stores increased the distance. The remaining difference concerns register selection during initialization. Remains unlinked. |
+
+## List value propagation
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001376D0`](../nonmatching/func_001376D0.cpp) | Intended for `src/main/00134000.cpp` with its existing flags. US and PAL differ in 4 of 26 words. Explicit loop structure reduced the initial scheduling difference. The remaining difference is in loop control. Saving the next link before the callback did not improve it. Remains unlinked. |
