@@ -513,3 +513,39 @@ void func_00281888(u8* self, void* other)
     *(void**)(self + 0x178) = func_001D24D0(params, *(void**)(self + 0x178));
     func_001D2798(&request, 2);
 }
+
+extern void func_0023C580(void*);
+void func_00281B78(u8* self)
+{
+    func_0023C580(self);
+    {
+        u8* item = *(u8**)(self + 0x14C);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
+    {
+        u8* item = *(u8**)(self + 0x150);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
+    {
+        u8* item = *(u8**)(self + 0x154);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
+}
