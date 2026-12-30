@@ -525,3 +525,19 @@ void func_001E8D80(u8* self)
     } while (*(s32*)(self + 0x194) != state);
     if (!*(s32*)(self + 0x194)) func_001E8F38(self);
 }
+
+extern void func_001F3B50(u8*);
+
+void func_001E8C70(u8* self)
+{
+    func_001F3B50(self);
+    s32 flags = *(s32*)(self + 0x3C);
+    *(f32*)(self + 0x1A4) = -1.0f;
+    *(f32*)(self + 0x1A8) = 1.0f;
+    *(f32*)(self + 0x1AC) = -1.0f;
+    *(f32*)(self + 0x1B0) = 1.0f;
+    *(f32*)(self + 0x1B8) = 2.5f;
+    *(s32*)(self + 0x194) = -1;
+    if (!(flags & 1)) *(s32*)flags |= 2;
+    else *(s32*)(self + 0x3C) = flags | 2;
+}

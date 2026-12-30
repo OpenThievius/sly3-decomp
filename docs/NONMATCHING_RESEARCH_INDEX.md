@@ -737,7 +737,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001E8C70`](../nonmatching/func_001E8C70.cpp) | Initialization values and flag update match in meaning. Constant stores are scheduled in a different order. |
 | [`func_001F49C8`](../nonmatching/func_001F49C8.cpp) | The indexed loop and calls are understood. GCC uses an extra saved register and a larger stack frame. |
 
 ## State argument and conversion follow-up
