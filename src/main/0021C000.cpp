@@ -467,3 +467,16 @@ void func_0021FE08(s32 self)
         state->pairs[i].second = -1;
     }
 }
+
+extern s32 func_0021F350(s32);
+extern s32 func_0021F410(s32);
+void func_0021F5F8(u8* self)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x5C); ++i) {
+        u8* item = *(u8**)(self + 0x60) + i * 0x20;
+        s32 first = func_0021F350(*(s32*)item);
+        *(s32*)(item + 0x1C) = (*(s32*)(item + 0x1C) & ~2) | ((first & 1) << 1);
+        s32 second = func_0021F410(*(s32*)item);
+        *(s32*)(item + 0x1C) = (*(s32*)(item + 0x1C) & ~4) | ((second & 1) << 2);
+    }
+}
