@@ -713,3 +713,22 @@ void func_0015F7F0(u8* self)
     case 1: func_00160960(self, 0, 0); break;
     }
 }
+
+extern void func_00291F38(void*, void*, s32);
+void func_0015C4F8(u8* self, s32 value)
+{
+    s32 changed = 0;
+    for (s32 i = 0; i < *(s32*)(self + 0x5c); ++i) {
+        s32* entry = (s32*)(self + 0x60) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x5c) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x5c);
+            changed = 1;
+        }
+    }
+    if (changed) {
+        u8* item = *(u8**)(self + 0xec);
+        ((void (*)(u8*))(*(void**)(item + 0x34)))(self + *(s16*)(item + 0x30));
+    }
+}
