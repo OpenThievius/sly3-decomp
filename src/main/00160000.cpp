@@ -501,3 +501,19 @@ void* func_00162A88(u8* self)
     }
     return result;
 }
+
+extern u8 D_003175E0[], D_003175E8[];
+extern s32 D_0036BB40, D_0036BB44;
+extern s32 func_002A0E38(s32, s32, s32, void*);
+extern s32 func_002A10D8();
+void func_001630B0(s32 a, s32 b, s32 c, s32 mode)
+{
+    void* table = mode == 1 ? D_003175E0 : D_003175E8;
+    for (;;) {
+        s32 result = func_002A0E38(a, b, c, table);
+        D_0036BB40 = result;
+        if (result == 1) return;
+        func_002A0480(0);
+        D_0036BB44 = func_002A10D8();
+    }
+}
