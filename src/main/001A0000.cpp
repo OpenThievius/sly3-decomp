@@ -1044,3 +1044,19 @@ void* func_001A2C88(u8* self, s32 start, s32 size, s32 value)
     *(s32*)(self + 0x40) = 0;
     return self;
 }
+
+void* func_001A2A40(u8* self)
+{
+    if (!self) return 0;
+    if (func_0013B500(self, 0x64)) return self + 0x130;
+    if (func_0013B500(self, 0x19)) return self + 0x120;
+    if (func_0013B500(self, 0x20)) return self + 0xD0;
+    if (func_0013B500(self, 0xB)) return self + 0x180;
+    if (func_0013B500(self, 0x21)) return self + 0xD0;
+    if (func_0013B500(self, 0x26)) return self + 0xEC;
+    if (func_0013B500(self, 0xA)) return self + 0x180;
+    if (func_0013B500(self, 0xC)) return self + 0x180;
+    if (func_0013B500(self, 0x25)) return self + 0xD0;
+    if (func_0013B500(self, 0x7A)) return self + 0x130;
+    return 0;
+}
