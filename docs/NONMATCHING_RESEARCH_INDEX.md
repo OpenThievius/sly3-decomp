@@ -840,7 +840,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_00139740`](../nonmatching/func_00139740.cpp) | Initialization agrees; constant loading and several stores are scheduled differently on both versions. |
 
 ## State and list scheduling follow-up
 
