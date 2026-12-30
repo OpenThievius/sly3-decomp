@@ -708,3 +708,30 @@ void func_00131BB0(u8* self)
         func_0028F068((s32)owner, *(s32*)(owner + 0x4C), 1);
     }
 }
+
+extern void func_001C85E8(u8*);
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, void*);
+extern void func_00245100(void*, f32, f32);
+extern void func_00244E08(void*, f32);
+extern void func_00244ED0(void*, f32);
+extern void func_00245130(void*, f32);
+void func_001311F0(u8* self)
+{
+    func_001C85E8(self);
+    s32 i = 0;
+    if (*(s32*)(self + 0xD0) > 0) {
+        do {
+            u8* entry = *(u8**)(self + 0xD4) + i * 0x18;
+            void* item = func_002459F8(*(s32*)entry);
+            func_00244F08(item, self);
+            func_00245100(item, *(f32*)(entry + 4), *(f32*)(entry + 8));
+            func_00244E08(item, *(f32*)(entry + 0xC));
+            func_00244ED0(item, *(f32*)(entry + 0x10));
+            func_00245130(item, *(f32*)(entry + 0x14));
+            s32 offset = i * 4;
+            ++i;
+            func_002BBCD8((void*)(offset + *(s32*)(self + 0xD8)), (s32)item);
+        } while (i < *(s32*)(self + 0xD0));
+    }
+}
