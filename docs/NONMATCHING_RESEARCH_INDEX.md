@@ -1481,8 +1481,6 @@ confirm the pairing despite the different function sizes.
 
 ## Masked timer initialization
 
-- [`func_001A8F10`](../nonmatching/func_001A8F10.cpp) initializes selected
-  entries and two conditional timer slots. With `-Os -fno-strength-reduce
-  --assembler=gnu -Wa,-O1`, both regions differ in 16 of 41 words. The
-  loop agrees apart from an operand order, and the final float branches
-  and address calculations differ. The function remains unlinked.
+- `func_001A8F10` is linked in `src/main/001A8000.cpp`. Explicit slot
+  addressing and separate offsets preserve the retail loop and float
+  branches. GNU as O1 preserves the existing functions in the window.
