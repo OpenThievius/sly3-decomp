@@ -607,3 +607,34 @@ void func_0025DDB0(u8* self, u8* entry, u8* value)
     *(void**)(slot + 4) = value;
     func_0011AF60(self + 0x4964, slot);
 }
+
+struct Request_25C9A0 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern s32 D_0047A484, D_0047A48C;
+extern void func_00118DC0(void*, s32);
+extern void func_00118DA0(void*, s32, void*);
+extern void func_00118DF0(void*, s32);
+extern void func_001D2770(void*);
+extern void* func_001D25B0(void*);
+extern void func_001D2798(void*, s32);
+extern void func_00233AE0(void*);
+extern void func_00196E08(void*);
+extern void func_00196F00(void*);
+void func_0025C9A0(void* self, void* stream)
+{
+    func_00118DC0(stream, 0x10);
+    if (D_0047A48C) {
+        Request_25C9A0 request;
+        func_001D2770(&request);
+        u32* params = &request.size;
+        params[0] = D_0047A484;
+        params[1] = 0x10;
+        void* data = func_001D25B0(params);
+        func_00118DA0(stream, D_0047A484, data);
+        func_00233AE0(data);
+        func_00196E08(self);
+        func_001D2798(&request, 2);
+    } else {
+        func_00118DF0(stream, D_0047A484);
+        func_00196F00(self);
+    }
+}
