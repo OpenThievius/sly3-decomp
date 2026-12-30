@@ -769,3 +769,46 @@ void func_001FC3A0(void* self, s32 value, u8* object)
     func_001FC338(self, value, (cursor - start) >> 2, (u8**)start);
     func_001D2798(&request, 2);
 }
+
+void func_001FC458(u8* self)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x10000;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    struct { u32 scratch; u8* cursor; } state;
+    state.cursor = start;
+    u8* node = *(u8**)(self + 0x10);
+    while (node) {
+        Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(node + 0xC);
+        table->call(node + table->adjustment, 0, &state.cursor, start + 0x10000);
+        node = *(u8**)(node + 0x24);
+    }
+    func_002BE8D0(&state.scratch, 2);
+    func_001FC338(self, 0, (state.cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
+
+extern void func_001FC520(void*, s32, s32, u8**);
+void func_001FC6A0(u8* self)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x10000;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    struct { u32 scratch; u8* cursor; } state;
+    state.cursor = start;
+    u8* node = *(u8**)(self + 0x10);
+    while (node) {
+        Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(node + 0xC);
+        table->call(node + table->adjustment, 0, &state.cursor, start + 0x10000);
+        node = *(u8**)(node + 0x24);
+    }
+    func_002BE8D0(&state.scratch, 2);
+    func_001FC520(self, 0, (state.cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
