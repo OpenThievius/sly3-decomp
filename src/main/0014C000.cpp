@@ -564,3 +564,37 @@ void func_0014D3F0(u8* self, void* other)
     *(void**)(self + 0x134) = func_001D24D0(params, *(void**)(self + 0x134));
     func_001D2798(&request, 2);
 }
+
+struct State_14D108
+{
+    u8 pad0[0x134];
+    f32 x134;
+    u8 pad138[0x18];
+    s32 x150;
+    u8 pad154[0x6C];
+    s32 x1C0;
+    u8 pad1C4[8];
+    s32 x1CC;
+};
+
+extern f32 D_00320290;
+extern void func_001FC968(void*);
+extern void func_0014D1F0(State_14D108*, State_14D108*);
+extern void func_0023EBF8(State_14D108*, s32);
+extern void func_0023EC98(State_14D108*, s32);
+extern void func_0023FC90(State_14D108*, s32);
+extern void func_001C7A00(State_14D108*, s32, s32);
+
+void func_0014D108(State_14D108* self)
+{
+    func_001FC968(self);
+    self->x150 = 0;
+    self->x134 = D_00320290;
+    func_0014D1F0(self, self);
+    func_0023EBF8(self, 0);
+    func_0023EC98(self, 0);
+    func_0023FC90(self, 0);
+    self->x1CC = 0;
+    self->x1C0 = 0;
+    func_001C7A00(self, 0, 15);
+}

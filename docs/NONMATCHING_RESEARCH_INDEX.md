@@ -947,7 +947,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0014D108`](../nonmatching/func_0014D108.cpp) | US and PAL differ in three of 31 words: the zero store moves past the argument moves. The remaining instructions agree. Remains unlinked. |
+| [`func_0014D108`](../nonmatching/func_0014D108.cpp) | Resolved and linked in `src/main/0014C000.cpp`; a typed state layout matches all 31 words in US and PAL. |
 
 ## State buffer initialization
 
