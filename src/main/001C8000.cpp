@@ -619,3 +619,20 @@ void* func_001C8F58(void*, u8* output)
     }
     return D_0034A160;
 }
+
+extern s32 D_00323840[], D_00323850[];
+extern void func_00239DB8(void*, s32);
+void func_001CAB30(u8* self)
+{
+    void* item = *(void**)(self + 0x1C0);
+    if (!item) return;
+    s32 mode = *(s32*)(self + 0x1B4);
+    if (mode == 3) {
+        if (*(s32*)(self + 0x1C8))
+            func_00239DB8(item, 0xA3);
+        else
+            func_00239DB8(item, D_00323840[*(s32*)(self + 0x1C4)]);
+        return;
+    }
+    func_00239DB8(item, D_00323850[mode]);
+}
