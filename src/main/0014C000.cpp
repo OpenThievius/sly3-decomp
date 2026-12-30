@@ -540,3 +540,105 @@ void func_0014CB98(u8* self, f32 value)
     f32 result = D_0036BB98 + value;
     *(f32*)(self + 0x134) = current < result ? current : result;
 }
+
+struct StateRequest_0014D3F0 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(u8*, void*);
+extern void func_0014DB68(void*);
+void func_0014D3F0(u8* self, void* other)
+{
+    StateRequest_0014D3F0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x580;
+    params[1] = alignment;
+    *(void**)(self + 0x134) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    func_0014DB68(self);
+    params[0] = *(u32*)(self + 0x130) * 0x2c;
+    params[1] = alignment;
+    *(void**)(self + 0x134) = func_001D24D0(params, *(void**)(self + 0x134));
+    func_001D2798(&request, 2);
+}
+
+struct State_14D108
+{
+    u8 pad0[0x134];
+    f32 x134;
+    u8 pad138[0x18];
+    s32 x150;
+    u8 pad154[0x6C];
+    s32 x1C0;
+    u8 pad1C4[8];
+    s32 x1CC;
+};
+
+extern f32 D_00320290;
+extern void func_001FC968(void*);
+extern void func_0014D1F0(State_14D108*, State_14D108*);
+extern void func_0023EBF8(State_14D108*, s32);
+extern void func_0023EC98(State_14D108*, s32);
+extern void func_0023FC90(State_14D108*, s32);
+extern void func_001C7A00(State_14D108*, s32, s32);
+
+void func_0014D108(State_14D108* self)
+{
+    func_001FC968(self);
+    self->x150 = 0;
+    self->x134 = D_00320290;
+    func_0014D1F0(self, self);
+    func_0023EBF8(self, 0);
+    func_0023EC98(self, 0);
+    func_0023FC90(self, 0);
+    self->x1CC = 0;
+    self->x1C0 = 0;
+    func_001C7A00(self, 0, 15);
+}
+
+struct State_14FEB0
+{
+    u8 pad0[0x4E5C];
+    u16* values;
+};
+
+extern s32 func_00271700(u16*);
+
+s32 func_0014FEB0(State_14FEB0* self, u16 value)
+{
+    if (!self->values) return 1;
+    s32 low = 0;
+    s32 high = func_00271700(self->values) - 1;
+    while (low <= high)
+    {
+        s32 mid = (high + low) / 2;
+        s32 diff = value - self->values[mid];
+        if (!diff) return 1;
+        if (diff > 0) low = mid + 1;
+        else high = mid - 1;
+    }
+    return 0;
+}
+
+extern void func_00292540(s32*, s32, s32, s32 (*)(s32, s32));
+
+void func_0014CD78(void* unused, s32* count, s32* values)
+{
+    s32 n = *count;
+    if (n >= 2)
+    {
+        func_00292540(values, n, 4, func_0014CD60);
+        s32* end = values + n;
+        s32* out = values;
+        s32* current = values;
+        while (current < end)
+        {
+            if (*out != *current) *++out = *current;
+            ++current;
+        }
+        *count = out - values + 1;
+    }
+}

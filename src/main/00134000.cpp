@@ -533,3 +533,17 @@ void func_00137588(s32 first, s32 second, s32 third, u8* owner, f32 a, f32 b)
         (*(Call*)(table + 0xC))(object + *(s16*)(table + 8));
     }
 }
+
+extern f32 D_0036BB98;
+extern s32 func_001A3BA8(void*, s32, s32);
+
+s32 func_00135758(u8* self)
+{
+    u8* item = *(u8**)(self + 0x10);
+    s32 result = func_001A3BA8(item, *(s32*)(self + 0x30), *(s32*)(item + 0x3D8));
+    if (result) return result;
+    item = *(u8**)(self + 0x10);
+    if (*(f32*)(item + 0x1080) < D_0036BB98)
+        *(f32*)(item + 0x1080) = D_0036BB98 + 0.25f;
+    return 0;
+}

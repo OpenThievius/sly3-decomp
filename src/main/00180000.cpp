@@ -533,3 +533,11 @@ f32 func_00181A90(u8* self, s32 index)
     f32 scale = (f32)*(s32*)(data + 0xC) * *(f32*)(data + 0x14);
     return scale * (f32)func_00181910(self, index);
 }
+extern u32 D_0036DBEC;
+extern u32 D_0036C690;
+s32 func_00182FB8()
+{
+    if (D_0036DBEC & 3) return 0;
+    if (D_0036C690) return 0;
+    return ((*(u32*)0x12001000 >> 13) & 1) ^ 1;
+}

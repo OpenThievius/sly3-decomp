@@ -441,3 +441,15 @@ s32 func_00272FB0(u8* self, u8* item, s32 value)
     }
     return value;
 }
+
+s32 func_002701B0(s32 value)
+{
+    switch ((u8)value)
+    {
+    case 0x64: case 0x69: case 0x75: return 10;
+    case 0x42: case 0x62: return 2;
+    case 0x6f: return 8;
+    case 0x78: return 16;
+    default: return 10;
+    }
+}

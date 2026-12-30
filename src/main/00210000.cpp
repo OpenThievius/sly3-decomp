@@ -520,3 +520,27 @@ void func_00213390(void* self, s32 mode)
     if (mode != -1) func_00213418(self, 1);
     else func_00213418(self, 0);
 }
+
+struct StateRequest_00213BE8 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001F3BC8(u8*, void*);
+extern void func_00215198(void*);
+void func_00213BE8(u8* self, void* other)
+{
+    StateRequest_00213BE8 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0xb0;
+    params[1] = alignment;
+    *(void**)(self + 0x1d4) = func_001D2670(params);
+    func_001F3BC8(self, other);
+    func_00215198(self);
+    params[0] = *(u32*)(self + 0x1d8) * 0x2c;
+    params[1] = alignment;
+    *(void**)(self + 0x1d4) = func_001D24D0(params, *(void**)(self + 0x1d4));
+    func_001D2798(&request, 2);
+}

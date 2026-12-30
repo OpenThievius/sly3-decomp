@@ -139,3 +139,22 @@ zero:
 fallback:
     return func_00156388(self);
 }
+
+s32 func_001E08F8(u8* self)
+{
+    switch (*(s32*)(self + 0x1520))
+    {
+    case -1: return -1;
+    case 0: case 5: return 0;
+    case 2: return 1;
+    case 14: return 2;
+    case 15: return 3;
+    case 17: return 4;
+    case 18: return 5;
+    case 19: return 6;
+    case 20: return 7;
+    case 21: return 8;
+    case 10: return 10;
+    default: return 11;
+    }
+}

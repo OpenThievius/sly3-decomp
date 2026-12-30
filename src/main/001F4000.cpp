@@ -790,6 +790,190 @@ void func_001F7FB0(u8* self)
     *(f32*)(self + 0x154) = 0.75f;
 }
 
+s32 func_001F5268(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 557;
+    case 1: return 558;
+    case 2: return 507;
+    case 3: return 556;
+    case 4: return 554;
+    case 7: return 555;
+    case 8: return 512;
+    case 10: return 509;
+    case 5: case 6: case 9: return 513;
+    case 11: return 508;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 562;
+    case 1: return 563;
+    case 2: return 512;
+    case 3: return 561;
+    case 4: return 559;
+    case 7: return 560;
+    case 8: return 517;
+    case 10: return 514;
+    case 5: case 6: case 9: return 518;
+    case 11: return 513;
+    default: return -1;
+    }
+#endif
+}
+
+s32 func_001F5470(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 588;
+    case 1: return 587;
+    case 2: return 507;
+    case 5: return 584;
+    case 7: return 585;
+    case 8: return 512;
+    case 10: return 586;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 593;
+    case 1: return 592;
+    case 2: return 512;
+    case 5: return 589;
+    case 7: return 590;
+    case 8: return 517;
+    case 10: return 591;
+    default: return -1;
+    }
+#endif
+}
+
+s32 func_001F54E0(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 562;
+    case 1: return 563;
+    case 2: return 507;
+    case 4: return 560;
+    case 5: return 559;
+    case 7: return 561;
+    case 10: return 509;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 567;
+    case 1: return 568;
+    case 2: return 512;
+    case 4: return 565;
+    case 5: return 564;
+    case 7: return 566;
+    case 10: return 514;
+    default: return -1;
+    }
+#endif
+}
+
+s32 func_001F56B0(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 583;
+    case 1: return 577;
+    case 6: return 581;
+    case 9: return 582;
+    case 7: return 579;
+    case 10: return 580;
+    case 2: case 3: case 4: return 578;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 588;
+    case 1: return 582;
+    case 6: return 586;
+    case 9: return 587;
+    case 7: return 584;
+    case 10: return 585;
+    case 2: case 3: case 4: return 583;
+    default: return -1;
+    }
+#endif
+}
+
+s32 func_001F5648(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 569;
+    case 1: return 566;
+    case 2: return 567;
+    case 3: return 564;
+    case 4: return 565;
+    case 7: return 568;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 574;
+    case 1: return 571;
+    case 2: return 572;
+    case 3: return 569;
+    case 4: return 570;
+    case 7: return 573;
+    default: return -1;
+    }
+#endif
+}
+
+s32 func_001F57E0(s32, s32 value)
+{
+#ifdef SLY3_PAL
+    switch (value)
+    {
+    case 12: return 511;
+    case 0: return 603;
+    case 2: return 604;
+    case 4: return 605;
+    case 7: return 606;
+    default: return -1;
+    }
+#else
+    switch (value)
+    {
+    case 12: return 516;
+    case 0: return 608;
+    case 2: return 609;
+    case 4: return 610;
+    case 7: return 611;
+    default: return -1;
+    }
+#endif
+}
+
 void func_001F4498(u8* self, f32 value)
 {
     f32 total = *(f32*)(self + 0x17C) + value * D_0036BB9C;

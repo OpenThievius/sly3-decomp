@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Unlinked: link calculation and register allocation differ.
+// Unlinked: the compiler uses different temporary registers for the links.
 #include "common.h"
 
 struct List_0011AF60
@@ -14,9 +14,10 @@ void func_0011AF60(List_0011AF60* list, void* node)
     s32 offset = list->offset;
     u8* link = (u8*)node + offset;
     void* tail = list->tail;
-    if (!tail) {
-        list->head = node;
+    if (!tail)
+    {
         list->tail = node;
+        list->head = node;
         return;
     }
     *(void**)(link + 4) = tail;

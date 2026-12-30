@@ -238,3 +238,35 @@ s32 func_00123868(void** a, void** b)
     func_0012BC20(&value);
     return 1;
 }
+
+struct Input_1226C0
+{
+    s16 type, pad;
+    union { s32 integer; f32 real; } value;
+};
+
+struct Output_1226C0
+{
+    s16 type, pad;
+    s32 value;
+};
+
+extern s32 func_0011E9F0(f32, f32, f32);
+
+Output_1226C0* func_001226C0(Output_1226C0* self, void* unused, Input_1226C0* input)
+{
+    f32 values[3];
+    f32* out = values;
+    s32 count = 2;
+    do
+    {
+        if (input->type == 19) *out = (f32)input->value.integer;
+        else *out = input->value.real;
+        ++out;
+        ++input;
+    } while (--count >= 0);
+    s32 result = func_0011E9F0(values[0], values[1], values[2]);
+    self->type = 21;
+    self->value = result != 0;
+    return self;
+}
