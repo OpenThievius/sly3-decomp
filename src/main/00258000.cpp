@@ -463,3 +463,13 @@ f32 func_00259638(u8* self, f32* values)
         value += *(f32*)(*(u8**)(other + 0x14) + 0x64);
     return (value - start) / values[1];
 }
+
+extern f32 func_001368E0(void*, s32);
+void func_002592A8(f32* out, u8* self, s32 first, s32 second)
+{
+    f32 a = func_001368E0(self, first);
+    f32 b = func_001368E0(self, second);
+    if (b < a) b += *(f32*)(self + 0x64);
+    out[0] = a;
+    out[1] = b - a;
+}

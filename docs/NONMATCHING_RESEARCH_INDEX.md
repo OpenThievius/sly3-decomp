@@ -536,7 +536,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_002592A8`](../nonmatching/func_002592A8.cpp) | Both regions differ in seven of 33 word positions. The float arithmetic and final stores use different registers and scheduling. Remains unlinked. |
+| [`func_002592A8`](../nonmatching/func_002592A8.cpp) | Linked in `src/main/00258000.cpp`. Subtracting the first sample in both branches and applying the wrap only when the second is smaller matches US and PAL. |
 
 ## Packed value setters
 
