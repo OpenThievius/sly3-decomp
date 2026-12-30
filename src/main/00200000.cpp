@@ -300,3 +300,24 @@ void func_002036F0(u8* self, s32 value)
     *(Pair_2036F0*)(frame.dest + 4) = frame.first;
     *(Pair_2036F0*)(frame.dest + 0xC) = frame.second;
 }
+
+extern void func_0023C660();
+extern void func_00204048(u8*);
+extern void func_00205750(u8*);
+extern void func_00205238(u8*);
+extern void func_00207928(u8*);
+extern void func_00204E00(u8*);
+extern void func_002045B0(u8*);
+extern s32 func_002058D8(u8*);
+extern void func_0023E228(u8*);
+void func_00203FB0(u8* self)
+{
+    func_0023C660();
+    func_00204048(self);
+    func_00205750(self);
+    func_00205238(self);
+    func_00207928(self);
+    func_00204E00(self);
+    func_002045B0(self);
+    if (*(f32*)(self + 0x33C) != 0.0f || (*(s32*)(self + 0x428) && func_002058D8(self))) func_0023E228(self);
+}
