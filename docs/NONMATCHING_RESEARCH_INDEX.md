@@ -296,7 +296,7 @@ into `src/`.
 - `func_0011DD48` — Three loop forms preserve the square-matrix transpose, but GCC chooses different index and pointer registers than retail. The pointer-walk form is closest: inner load/store and branches match, while loop setup and row pointer registers differ.
 - `func_0011E3B8` — Near miss: angle-wrap control flow and the shared normalization call match. GCC omits the interlock nop after loading +pi into f0; retail has a nop before c.lt.s f0,f12, shifting the branch and return block by one word.
 - `func_0011E840` — No additional research note recorded.
-- `func_0011E9F0` — Near miss: C conditional absolute values expand into branches, and the positive scale selection doesn't reproduce retail's abs/max.s sequence.
+- [`func_0011E9F0`](../nonmatching/func_0011E9F0.cpp) — With fast math and GNU as O1, both regions differ in two of 14 words. The max destination and divisor use different registers. The source window flags remain unchanged.
 - `func_0011F230` — Near miss: converts three bytes to floats scaled by 1/255. The natural C expression matches operations and registers, but retail has an interlock nop after each mtc1 while the compiler emits cvt.s.w immediately.
 - `func_001226C0` — No additional research note recorded.
 - `func_00124450` — No additional research note recorded.
