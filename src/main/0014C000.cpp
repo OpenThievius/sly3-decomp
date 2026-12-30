@@ -598,3 +598,27 @@ void func_0014D108(State_14D108* self)
     self->x1C0 = 0;
     func_001C7A00(self, 0, 15);
 }
+
+struct State_14FEB0
+{
+    u8 pad0[0x4E5C];
+    u16* values;
+};
+
+extern s32 func_00271700(u16*);
+
+s32 func_0014FEB0(State_14FEB0* self, u16 value)
+{
+    if (!self->values) return 1;
+    s32 low = 0;
+    s32 high = func_00271700(self->values) - 1;
+    while (low <= high)
+    {
+        s32 mid = (high + low) / 2;
+        s32 diff = value - self->values[mid];
+        if (!diff) return 1;
+        if (diff > 0) low = mid + 1;
+        else high = mid - 1;
+    }
+    return 0;
+}
