@@ -1575,3 +1575,10 @@ windows retain exact regional checks with their file-wide flags.
 - `func_00138C70` — The reconstructed list walk differs in 6 of
   21 words in US and PAL. The loads and branch-likely instructions
   are scheduled differently in the traversal. The draft stays unlinked.
+
+## Nested state switch
+
+- [`func_001F5178`](../nonmatching/func_001F5178.cpp) — The switch
+  and state-dependent fallback are modeled. US differs in 21 of 61
+  words and PAL in 33 of 61. The compiler uses a different dispatch
+  register and schedules the fallback differently. Remains unlinked.
