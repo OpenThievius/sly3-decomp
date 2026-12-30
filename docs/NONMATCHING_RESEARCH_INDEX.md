@@ -199,7 +199,7 @@ into `src/`.
 - `func_0010B4C8` — Near miss: object layout, parser, mask test, and cleanup are understood. GCC keeps the object chain and parser result in opposite registers from retail, and swaps the initial local-value store with address setup.
 - `func_001181A8` — Near miss: The growth loop and callback are reconstructed, but branch layout, loop scheduling, and callback registers differ.
 - `func_0011AF08` — Unlinked attempt. Loop scheduling differs.
-- `func_0011B108` — Counts links while following a variable-stride pointer chain. The loop body, initial zero assignment, and return move match. GCC branches to the return delay slot rather than the jr and uses a loop backedge one word shorter; both goto and structured loop forms remain 4 bytes longer than retail.
+- [`func_0011B108`](../nonmatching/func_0011B108.cpp) — Counts links while following a variable-stride pointer chain. The loop body, initial zero assignment, and return move match. GCC branches to the return delay slot rather than the jr and uses a loop backedge one word shorter; both goto and structured loop forms remain 4 bytes longer than retail.
 - `func_0011D8A8` — Initialization and arithmetic match, but GCC assigns the four incoming float registers to saved registers in a different order from retail and emits the corresponding member stores in a different order. Natural source statement reorderings did not resolve the register allocation difference.
 - `func_0011EDB8` — No additional research note recorded.
 - `func_001225C8` — Unlinked attempt. Constant kind folding differs from retail.
