@@ -38,6 +38,23 @@ extern void func_001F4E10(void*, void*);
 void func_001F3BF8(u8* s) ;
 void func_001F3D10(u8* self, u8* p1) ;
 void* func_001F0E88();
+s32 func_001F0DA8(u8* self)
+{
+    switch (*(s32*)(self + 0x1470))
+    {
+    case -1: return -1;
+    case 0: return 0;
+    case 5: return 1;
+    case 6: return 2;
+    case 7: return 3;
+    case 8: return 9;
+    case 3: case 4: return 10;
+    case 9: return 5;
+    case 10: return 6;
+    default: return 11;
+    }
+}
+
 s32 func_001F0E28(void* p)
 {
     s32 v = *(s32*)((char*)p + 0x1470);
