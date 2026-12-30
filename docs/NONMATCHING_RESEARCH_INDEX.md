@@ -488,8 +488,9 @@ into `src/`.
   and the counter address calculation.
 - `func_0017C730` — Looks up a bounded index. Both regions differ in
   two word positions due to scheduling of the index addition and subtraction.
-- `func_002539E0` — Visits 26 records. Both regions differ in eight
-  word positions around the loop branch and its delay slot.
+- [`func_002539E0`](../nonmatching/func_002539E0.cpp) — Visits 26 records.
+  The revised loop differs in two of 17 words in both regions. The
+  compiler tests against -1 instead of using the retail signed branch.
 
 - `func_0021D948` — Initializes a group of records. Both regions differ in three
   of 37 words: the initial global address and float constant are loaded in a

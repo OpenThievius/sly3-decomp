@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: Loop branch padding differs.
+// Unlinked. The loop test differs from retail in two words.
 #include "common.h"
 extern void func_00254FE0(void*);
-void func_002539E0(void* unused, u8* self)
+void func_002539E0(void*, u8* entries)
 {
-    s32 count = 0x19;
+    s32 count = 25;
     do {
-        --count;
-        func_00254FE0(self);
-        self += 0x10;
-    } while (count >= 0);
+        func_00254FE0(entries);
+        entries += 0x10;
+    } while (count--);
 }
