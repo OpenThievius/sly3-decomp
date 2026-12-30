@@ -1,17 +1,17 @@
 {
  "measures": {
-  "fuzzy_match_percent": 24.05774563812939,
+  "fuzzy_match_percent": 24.103120986979917,
   "total_code": "1815964",
-  "matched_code": "436880",
-  "matched_code_percent": 24.05774563812939,
+  "matched_code": "437704",
+  "matched_code_percent": 24.103120986979917,
   "total_data": "699068",
   "matched_data": "0",
   "matched_data_percent": 0.0,
   "total_functions": 8916,
-  "matched_functions": 5411,
-  "matched_functions_percent": 60.68864961866308,
-  "complete_code": "436880",
-  "complete_code_percent": 24.05774563812939,
+  "matched_functions": 5417,
+  "matched_functions_percent": 60.7559443696725,
+  "complete_code": "437704",
+  "complete_code_percent": 24.103120986979917,
   "complete_data": "0",
   "complete_data_percent": 0.0,
   "total_units": 117,
@@ -33450,18 +33450,18 @@
   {
    "name": "game/001A0000",
    "measures": {
-    "fuzzy_match_percent": 49.71070395371263,
+    "fuzzy_match_percent": 51.95274831243973,
     "total_code": "16592",
-    "matched_code": "8248",
-    "matched_code_percent": 49.71070395371263,
+    "matched_code": "8620",
+    "matched_code_percent": 51.95274831243973,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 122,
-    "matched_functions": 94,
-    "matched_functions_percent": 77.04918032786885,
-    "complete_code": "8248",
-    "complete_code_percent": 49.71070395371263,
+    "matched_functions": 97,
+    "matched_functions_percent": 79.50819672131148,
+    "complete_code": "8620",
+    "complete_code_percent": 51.95274831243973,
     "complete_data": "0",
     "complete_data_percent": 100.0,
     "total_units": 1,
@@ -33678,7 +33678,7 @@
     {
      "name": "func_001A0A78",
      "size": "132",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "2376",
      "metadata": {
       "virtual_address": "1706616"
@@ -33768,7 +33768,7 @@
     {
      "name": "func_001A1048",
      "size": "120",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "3864",
      "metadata": {
       "virtual_address": "1708104"
@@ -33984,7 +33984,7 @@
     {
      "name": "func_001A1E58",
      "size": "120",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "7464",
      "metadata": {
       "virtual_address": "1711704"
@@ -34578,18 +34578,18 @@
   {
    "name": "game/001A4000",
    "measures": {
-    "fuzzy_match_percent": 28.142352347299344,
+    "fuzzy_match_percent": 28.874305906108027,
     "total_code": "15848",
-    "matched_code": "4460",
-    "matched_code_percent": 28.142352347299344,
+    "matched_code": "4576",
+    "matched_code_percent": 28.874305906108027,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 70,
-    "matched_functions": 48,
-    "matched_functions_percent": 68.57142857142857,
-    "complete_code": "4460",
-    "complete_code_percent": 28.142352347299344,
+    "matched_functions": 49,
+    "matched_functions_percent": 70.0,
+    "complete_code": "4576",
+    "complete_code_percent": 28.874305906108027,
     "complete_data": "0",
     "complete_data_percent": 100.0,
     "total_units": 1,
@@ -34599,7 +34599,7 @@
     {
      "name": "func_001A4318",
      "size": "116",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "0",
      "metadata": {
       "virtual_address": "1721112"
@@ -40932,18 +40932,18 @@
   {
    "name": "game/001D4000",
    "measures": {
-    "fuzzy_match_percent": 28.009566834972098,
+    "fuzzy_match_percent": 28.780228541057667,
     "total_code": "15052",
-    "matched_code": "4216",
-    "matched_code_percent": 28.009566834972098,
+    "matched_code": "4332",
+    "matched_code_percent": 28.780228541057667,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 85,
-    "matched_functions": 49,
-    "matched_functions_percent": 57.64705882352941,
-    "complete_code": "4216",
-    "complete_code_percent": 28.009566834972098,
+    "matched_functions": 50,
+    "matched_functions_percent": 58.8235294117647,
+    "complete_code": "4332",
+    "complete_code_percent": 28.780228541057667,
     "complete_data": "0",
     "complete_data_percent": 100.0,
     "total_units": 1,
@@ -41394,7 +41394,7 @@
     {
      "name": "func_001D6658",
      "size": "116",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "8640",
      "metadata": {
       "virtual_address": "1926744"
@@ -60063,18 +60063,18 @@
   {
    "name": "game/00248000",
    "measures": {
-    "fuzzy_match_percent": 23.7126042177538,
+    "fuzzy_match_percent": 25.061304561059345,
     "total_code": "16312",
-    "matched_code": "3868",
-    "matched_code_percent": 23.7126042177538,
+    "matched_code": "4088",
+    "matched_code_percent": 25.061304561059345,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 73,
-    "matched_functions": 43,
-    "matched_functions_percent": 58.9041095890411,
-    "complete_code": "3868",
-    "complete_code_percent": 23.7126042177538,
+    "matched_functions": 44,
+    "matched_functions_percent": 60.273972602739725,
+    "complete_code": "4088",
+    "complete_code_percent": 25.061304561059345,
     "complete_data": "0",
     "complete_data_percent": 100.0,
     "total_units": 1,
@@ -60327,7 +60327,7 @@
     {
      "name": "func_00249338",
      "size": "220",
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "address": "4720",
      "metadata": {
       "virtual_address": "2396984"
@@ -83769,18 +83769,18 @@
    "id": "game",
    "name": "Game code",
    "measures": {
-    "fuzzy_match_percent": 24.96827200891575,
+    "fuzzy_match_percent": 25.018840412500705,
     "total_code": "1629476",
-    "matched_code": "406852",
-    "matched_code_percent": 24.96827200891575,
+    "matched_code": "407676",
+    "matched_code_percent": 25.018840412500705,
     "total_data": "0",
     "matched_data": "0",
     "matched_data_percent": 100.0,
     "total_functions": 7617,
-    "matched_functions": 4800,
-    "matched_functions_percent": 63.01693580149665,
-    "complete_code": "406852",
-    "complete_code_percent": 24.96827200891575,
+    "matched_functions": 4806,
+    "matched_functions_percent": 63.095706971248525,
+    "complete_code": "407676",
+    "complete_code_percent": 25.018840412500705,
     "complete_data": "0",
     "complete_data_percent": 100.0,
     "total_units": 101,
