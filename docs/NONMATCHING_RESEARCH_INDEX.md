@@ -28,7 +28,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | [`func_00277EB0`](../nonmatching/func_00277EB0.cpp) | The callback and state update match except for two prologue instructions swapping the saved floating register store and the object move. US and PAL each differ in 2 of 26 words. Remains unlinked. |
 
-| [`func_00244E08`](../nonmatching/func_00244E08.cpp) | Scaled state comparison and update match in US except for one extra instruction slot; PAL differs in 11 of 28 words. Retain the float conversion and revisit scheduling. Remains unlinked. |
 
 | [`func_00181330`](../nonmatching/func_00181330.cpp) | State initialization matches except for two color stores at offsets 0x164 and 0x168, which swap positions between the main sequence and call delay slot. Nine store orders did not resolve scheduling. Remains unlinked. |
 
