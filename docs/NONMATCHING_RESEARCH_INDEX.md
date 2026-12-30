@@ -613,7 +613,6 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001F4498`](../nonmatching/func_001F4498.cpp) | An extra delay instruction follows the float conversion before the branch. Remains unlinked. |
 
 ## Value and flag query candidates
 
