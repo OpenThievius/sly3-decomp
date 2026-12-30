@@ -352,3 +352,28 @@ void func_002875C0(u8* self)
         func_00261528(*(s32*)(self + 0x2C8), 0x3CA, value, (f32)func_001F43F0(self));
     }
 }
+
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+extern f32 D_00329750[];
+extern f32 D_0036BB9C;
+extern void func_00240DB0(s32);
+void func_00287620(u8* self)
+{
+    s32 current = func_001F43C8(self);
+    if (*(s32*)(self + 0x2CC) != current) {
+        f32 previous = (f32)*(s32*)(self + 0x2CC);
+        f32 next = (f32)func_001F43C8(self);
+        f32 value = func_0011E598(previous, next, D_0036BB9C, D_00329750, 0);
+        *(s32*)(self + 0x2CC) = (s32)value;
+        func_002875C0(self);
+    }
+    f32 value = *(f32*)(self + 0x1A8);
+    if (value > 0.0f) {
+        f32 next = value - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = next;
+        if (next <= 0.0f) {
+            *(f32*)(self + 0x1A8) = 0.0f;
+            func_00240DB0((s32)self);
+        }
+    }
+}
