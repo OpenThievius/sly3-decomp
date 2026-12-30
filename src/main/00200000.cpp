@@ -258,3 +258,45 @@ void func_00203F38(u8 *self)
     *(s32 *)(self + 0x458) = 1;
     func_002075E8(self, 0);
 }
+
+extern void func_001FF010(u8*, s32);
+extern s32 D_00475480;
+extern s32 func_0017E1B8(s32, s32, s32, s32);
+void func_00202278(u8* self, s32 clear)
+{
+    func_001FF010(self, clear);
+    u8* part = *(u8**)(*(u8**)(self + 4) + 0x1C);
+    if (clear && !*(u16*)(part + 0x22)) return;
+    void* context = *(void**)(*(u8**)self + 0x10);
+    if (*(s32*)(part + 0xC) != -1)
+        *(s32*)(self + 0x5C) = func_0017E1B8((s32)&D_00475480, 4, *(s32*)(part + 0xC), (s32)context);
+    else
+        *(s32*)(self + 0x5C) = 0;
+    if (*(s32*)(part + 0x10) != -1)
+        *(s32*)(self + 0x60) = func_0017E1B8((s32)&D_00475480, 4, *(s32*)(part + 0x10), (s32)context);
+    else
+        *(s32*)(self + 0x60) = 0;
+    *(u16*)(part + 0x22) = 0;
+}
+
+struct __attribute__((packed)) Pair_2036F0 { u64 value; };
+struct __attribute__((packed)) Frame_2036F0 {
+    u8* dest;
+    Pair_2036F0 first;
+    Pair_2036F0 second;
+    u8 pad[12];
+    Pair_2036F0 third;
+};
+extern void func_0022D740(u8*, s32);
+void func_002036F0(u8* self, s32 value)
+{
+    Frame_2036F0 frame;
+    frame.dest = self + 0x1a8;
+    frame.first = *(Pair_2036F0*)(self + 0x1ac);
+    frame.second = *(Pair_2036F0*)(frame.dest + 0xC);
+    frame.third = *(Pair_2036F0*)(self + 0x1c4);
+    func_0022D740(self, value);
+    *(Pair_2036F0*)(self + 0x1c4) = frame.third;
+    *(Pair_2036F0*)(frame.dest + 4) = frame.first;
+    *(Pair_2036F0*)(frame.dest + 0xC) = frame.second;
+}

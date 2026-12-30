@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: the branch layout and register allocation differ.
+// Unlinked: link calculation and register allocation differ.
 #include "common.h"
 
 struct List_0011AF60
@@ -12,13 +12,14 @@ struct List_0011AF60
 void func_0011AF60(List_0011AF60* list, void* node)
 {
     s32 offset = list->offset;
+    u8* link = (u8*)node + offset;
     void* tail = list->tail;
     if (!tail) {
         list->head = node;
         list->tail = node;
         return;
     }
-    *(void**)((u8*)node + offset + 4) = tail;
+    *(void**)(link + 4) = tail;
     *(void**)((u8*)tail + offset) = node;
     list->tail = node;
 }

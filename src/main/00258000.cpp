@@ -402,3 +402,74 @@ void func_00259CA8(u8* self, s32 state)
         }
     }
 }
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_001C9198(void*, s32);
+
+void func_0025B0A8(u8* self)
+{
+    u8* entries[16];
+    s32 count = func_0017E208(self, 5, 0x30, 0, 16, entries);
+    u8* best = 0;
+    s32 score = 0;
+    for (s32 i = 0; i < count; ++i) {
+        s32 value = *(s32*)(entries[i] + 0xA8);
+        if (score < value) {
+            score = value;
+            best = entries[i];
+        }
+    }
+    if (best) {
+        *(s32*)(self + 0x45E0) = *(s32*)(best + 0xB8);
+        func_001C9198(best, 0xFF);
+    }
+}
+
+extern u8 D_00349920[], D_00349918[], D_0036B118[];
+extern void func_00147E08(void*, s32, s32, void*, s32, void*, void*, void*);
+extern void func_00258A10(void*, void*);
+
+void func_00258958(u8* self)
+{
+    if (*(u32*)(self + 0x14)) {
+        func_00147E08(*(void**)self, 0x40, 2, self + 0x10, 2,
+                      D_00349920, D_00349918, self + 4);
+        if (!*(u32*)(*(u8**)(self + 4) + 0xA4))
+            func_00258A10(self, D_0036B118);
+    }
+}
+
+extern u8* func_00150690(s32, void*, s32, s32);
+
+void func_0025B130(u8* self)
+{
+    *(u8**)(self + 0x45E4) = func_00150690(0x8A, 0, 0xB, -1);
+    *(f32*)(*(u8**)(self + 0x45E4) + 0x50) = 0.1f;
+    *(f32*)(*(u8**)(self + 0x45E4) + 0x54) = 0.25f;
+    *(u32*)(*(u8**)(self + 0x45E4) + 0x44) = 0x80000000;
+    *(s32*)(*(u8**)(self + 0x45E4) + 0x5C) = 1;
+    u8* entry = *(u8**)(self + 0x45E4);
+    u8* table = *(u8**)(entry + 0xC);
+    typedef void (*Call)(u8*);
+    (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
+}
+
+f32 func_00259638(u8* self, f32* values)
+{
+    u8* other = *(u8**)(self + 0x24);
+    f32 value = *(f32*)(other + 0x1C);
+    f32 start = values[0];
+    if (value < start)
+        value += *(f32*)(*(u8**)(other + 0x14) + 0x64);
+    return (value - start) / values[1];
+}
+
+extern f32 func_001368E0(void*, s32);
+void func_002592A8(f32* out, u8* self, s32 first, s32 second)
+{
+    f32 a = func_001368E0(self, first);
+    f32 b = func_001368E0(self, second);
+    if (b < a) b += *(f32*)(self + 0x64);
+    out[0] = a;
+    out[1] = b - a;
+}

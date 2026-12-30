@@ -302,3 +302,78 @@ void func_00285748(u8* self) {
         }
     }
 }
+
+extern s32 func_001C8610(void*);
+extern void func_001C7A00(void*, s32, s32);
+extern void func_00286B00(void*, s32);
+void func_002857D0(u8* self)
+{
+    if (*(s32*)(self + 0x190) == -1) return;
+    s64 flags = (s32)self[0x2F];
+    if (((s32)flags & 1) && func_001C8610(self)) return;
+    func_001C7A00(self, 0, 0x1F);
+    func_00286B00(self, 3);
+}
+
+extern void func_00283620(void*, void*, f32);
+extern void func_00271828(void*, void*);
+void func_00285110(u16* output)
+{
+    u8* global = (u8*)&D_004BC230;
+    if (func_002852B0(global)) {
+        u8* entry = *(u8**)(global + 0x14);
+        if (!*(s32*)(entry + 0x50) && *(f32*)(entry + 0xA0) != 0.0f) {
+            u16 buffer[16];
+            func_00283620(entry, buffer, *(f32*)(global + 0x1C));
+            func_00271828(output, buffer);
+        }
+    }
+}
+
+void func_00285198(u16* output)
+{
+    u8* global = (u8*)&D_004BC230;
+    if (func_002852B0(global)) {
+        u8* entry = *(u8**)(global + 0x14);
+        if (!*(s32*)(entry + 0x50) && *(f32*)(entry + 0xA0) != 0.0f) {
+            u16 buffer[16];
+            func_00283620(entry, buffer, *(f32*)(entry + 0x84));
+            func_00271828(output, buffer);
+        }
+    }
+}
+
+extern s32 func_001F43F0(void*);
+extern s32 func_00261528(s32, s32, f32, f32);
+void func_002875C0(u8* self)
+{
+    if (*(s32*)(self + 0x2C8)) {
+        f32 value = (f32)*(s32*)(self + 0x2CC);
+        func_00261528(*(s32*)(self + 0x2C8), 0x3CA, value, (f32)func_001F43F0(self));
+    }
+}
+
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+extern f32 D_00329750[];
+extern f32 D_0036BB9C;
+extern void func_00240DB0(s32);
+void func_00287620(u8* self)
+{
+    s32 current = func_001F43C8(self);
+    if (*(s32*)(self + 0x2CC) != current) {
+        f32 previous = (f32)*(s32*)(self + 0x2CC);
+        f32 next = (f32)func_001F43C8(self);
+        f32 value = func_0011E598(previous, next, D_0036BB9C, D_00329750, 0);
+        *(s32*)(self + 0x2CC) = (s32)value;
+        func_002875C0(self);
+    }
+    f32 value = *(f32*)(self + 0x1A8);
+    if (value > 0.0f) {
+        f32 next = value - D_0036BB9C;
+        *(f32*)(self + 0x1A8) = next;
+        if (next <= 0.0f) {
+            *(f32*)(self + 0x1A8) = 0.0f;
+            func_00240DB0((s32)self);
+        }
+    }
+}

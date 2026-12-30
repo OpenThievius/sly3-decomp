@@ -133,6 +133,22 @@ void func_00135EE8(char *self, s32 arg1)
     }
 }
 
+extern u8 D_00475480[];
+struct Packed_00136820 { u64 value; } __attribute__((packed));
+extern void func_001C7DC8(void*);
+extern void* func_0015DC68(u8*, void*, u64, void*);
+extern u8 D_0031F920[];
+void func_00136820(u8* self)
+{
+    func_001C7DC8(self);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    void* item = *(void**)(self + 0xA0);
+    if (item)
+        func_0015DC68(D_00475480, self, ((Packed_00136820*)D_0031F920)->value, item);
+}
+
 f32 func_001368E0(void) { f32 *p = func_00136880(); f32 r = 0.0f; if (p != 0) r = *p; return r; }
 
 void func_00137870(void) {
@@ -146,7 +162,6 @@ s32 func_00137890(void* p)
     return v;
 }
 
-extern u8 D_00475480[];
 
 extern void func_00136908(s32,s32,s32,void*);
 
@@ -503,5 +518,18 @@ void func_00136E28(s32 key, s32 mode, s32 *record, Item_136E28 **out, s32 *resul
     } else {
         Desc_136E28 *desc = (*out)->desc;
         *result = desc->call((u8 *)*out + desc->offset, (record[0] << 2) >> 22);
+    }
+}
+
+extern void func_00136908(s32, s32, f32, f32, s32, void*);
+void func_00137588(s32 first, s32 second, s32 third, u8* owner, f32 a, f32 b)
+{
+    func_00137628((void**)owner);
+    if (first) {
+        func_00136908(first, second, a, b, third, owner);
+        u8* object = *(u8**)owner;
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0xC))(object + *(s16*)(table + 8));
     }
 }

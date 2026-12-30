@@ -571,3 +571,25 @@ u8* func_001F1EF8(u8* self, u8* other)
     func_0024AEF8(self, (u8*)count, 6, (u8*)values);
     return self;
 }
+
+struct __attribute__((packed)) Pair_1F3218 { u64 value; };
+struct __attribute__((packed)) Frame_1F3218 {
+    u8* dest;
+    Pair_1F3218 first;
+    Pair_1F3218 second;
+    u8 pad[12];
+    Pair_1F3218 third;
+};
+extern void func_0022D740(u8*, s32);
+void func_001F3218(u8* self, s32 value)
+{
+    Frame_1F3218 frame;
+    frame.dest = self + 0x1a8;
+    frame.first = *(Pair_1F3218*)(self + 0x1ac);
+    frame.second = *(Pair_1F3218*)(frame.dest + 0xC);
+    frame.third = *(Pair_1F3218*)(self + 0x1c4);
+    func_0022D740(self, value);
+    *(Pair_1F3218*)(self + 0x1c4) = frame.third;
+    *(Pair_1F3218*)(frame.dest + 4) = frame.first;
+    *(Pair_1F3218*)(frame.dest + 0xC) = frame.second;
+}

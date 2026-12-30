@@ -11,6 +11,23 @@ void func_0019B2C8(s32, s32);
 s32 func_0019C570(s32, s32);
 extern void func_0019B668(void*);
 
+extern s32 D_00475480;
+struct Packed_0019BB00 { u64 value; } __attribute__((packed));
+extern u8 D_00321F40[];
+extern void* func_0015DC68(u8*, void*, u64, void*);
+extern void func_0015DD68(void*, s32, u8*, u64, s32);
+void func_0019BB00(void* object, s32 value, s32 context)
+{
+    u8* self = (u8*)object;
+    if (*(s32*)(self + 0x194) == value)
+        return;
+    *(s32*)(self + 0x194) = value;
+    if (value)
+        func_0015DC68((u8*)&D_00475480, self, ((Packed_0019BB00*)D_00321F40)->value, (void*)context);
+    else
+        func_0015DD68(&D_00475480, 3, self, ((Packed_0019BB00*)D_00321F40)->value, 0);
+}
+
 void func_0019BE58(void* self)
 {
     func_0019B668(self);
@@ -554,4 +571,83 @@ void func_00198490(State_198490* self)
         self->first = -1;
         func_0012BC20(local);
     }
+}
+
+s32 func_0019AEF8(u8* self)
+{
+    u8* owner = *(u8**)(self + 0x10);
+    u8* state = *(u8**)(owner + 0x10D8);
+    s32 result = 0;
+    if (state) {
+        s64 flags = state[0x2F];
+        result = (s32)flags & 1;
+    }
+    return result;
+}
+
+struct ExtractOwner_001982C8 { u8 pad[0x10F0]; s32 state; };
+struct ExtractItem_001982C8 { u8 pad[0x38]; f32 value; };
+struct ExtractNode_001982C8 { s32 state; };
+struct ExtractSelf_001982C8 { u8 pad[0x10]; ExtractOwner_001982C8* owner; u8 gap[4]; ExtractItem_001982C8* item; u8 rest[0x18]; s32 value; ExtractNode_001982C8* node; };
+struct ExtractOut_001982C8 { ExtractNode_001982C8* node; s32 value; f32 time; };
+void func_001982C8(ExtractSelf_001982C8* self, ExtractOut_001982C8* out)
+{
+    s32 state = self->owner->state;
+    if (state == -1) {
+        out->node = self->node;
+        out->value = self->value;
+        if (out->node && out->node->state == 6) out->time = self->item->value;
+        return;
+    }
+    if (state < -1) return;
+    if (state < 2) func_00292034(out, 0, 12);
+}
+
+extern f32 D_0036BB98;
+struct TimerEntry_199728 { s32 id; f32 time; f32 otherTime; u8 rest[0x24]; };
+struct TimerList_199728 { u8 pad[0x4C]; s32 count; TimerEntry_199728* entries; };
+TimerEntry_199728* func_00199728(TimerList_199728* self, s32 id)
+{
+    f32 time = D_0036BB98 - 4.0f;
+    f32 other = D_0036BB98;
+    TimerEntry_199728* best = 0;
+    for (s32 i = 0; i < self->count; ++i)
+    {
+        TimerEntry_199728* entry = self->entries + i;
+        if (entry->id) {
+            if (entry->id == id) continue;
+            if (best && !best->id) continue;
+            if (time <= entry->time) continue;
+            time = entry->time;
+        } else {
+            if (other <= entry->otherTime) continue;
+            other = entry->otherTime;
+        }
+        best = entry;
+    }
+    return best;
+}
+
+typedef unsigned int Quad_19B420 __attribute__((mode(TI)));
+struct __attribute__((packed)) Packed_19B420 { u64 value; };
+extern Quad_19B420 D_00321F20;
+extern u8 D_00321F30[];
+extern void func_001F3B50(void*);
+extern void func_001F43F8(void*, s32);
+void func_0019B420(u8* self)
+{
+    func_001F3B50(self);
+    func_001F43F8(self, 10);
+    *(s32*)(self + 0x1D0) = -1;
+    *(f32*)(self + 0x1D8) = 20.0f;
+    *(f32*)(self + 0x1DC) = 1000.0f;
+    *(Quad_19B420*)(self + 0x1B0) = D_00321F20;
+    Packed_19B420* source = (Packed_19B420*)D_00321F30;
+    Packed_19B420* dest = (Packed_19B420*)(self + 0x1C0);
+    *dest = *source;
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self + 0x3C) = flags | 2;
 }

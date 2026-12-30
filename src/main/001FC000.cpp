@@ -12,7 +12,7 @@ s32 func_001FC8F8();
 s32 func_001FECC0(s32, s32);
 s32 func_001FCAC8();
 void func_001FEDA0(s32, s32);
-s32 func_001FC118();
+s32 func_001FC118(u8*);
 void *func_001FDC18();
 void func_001FCEE8(void*);
 s32 func_001C9118(void *, s32);
@@ -70,7 +70,7 @@ s32 func_001FC1F0(char* self, s32 value)
     if (value == 0) {
         return 0;
     }
-    return value == func_001FC118();
+    return value == func_001FC118((u8*)self);
 }
 
 void func_001FCCC8(void) {
@@ -633,4 +633,74 @@ void func_001FE5E0(u8* self)
         u8* table = *(u8**)(obj + 0x18);
         (*(void (**)(u8*))(table + 0x14))(obj + *(s16*)(table + 0x10));
     }
+}
+
+extern u16 D_00475480[];
+extern s32 func_0017E1B8(void*, s32, void*, void*);
+void func_001FF010(u8* self, s32 clear)
+{
+    if (!clear || *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x10) + 0x52)) {
+        void* second = *(void**)(*(u8**)self + 0x10);
+        u8* part = *(u8**)(*(u8**)(self + 4) + 0x10);
+        if (*(s32*)(part + 0x48) == 2)
+            *(s32*)(self + 8) = func_0017E1B8(D_00475480, 4, *(void**)part, second);
+        *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x10) + 0x52) = 0;
+    }
+    *(u16*)(*(u8**)(*(u8**)(self + 4) + 0x14) + 0x82) = 0;
+}
+
+int func_001FE9B8(char* self)
+{
+    int mode = *(int*)(self + 0xD8);
+    if (mode == 2) goto indirect;
+    if (mode >= 3) goto high;
+    if (mode == 1) goto direct;
+    goto empty;
+high:
+    if (mode != 3) goto empty;
+direct:
+    return *(int*)(self + 0xE8);
+indirect:
+    return **(int**)(self + 0xE8);
+empty:
+    return 0;
+}
+
+extern u8* D_00479AB0;
+extern s32 func_001FA5B8(s32);
+extern s32 func_001FA5C0(s32);
+s32 func_001FC118(u8* self)
+{
+    s32* value = *(s32**)(self + 0x38);
+    if (!value || !value[9])
+        return 0;
+    s32 group = func_001FA5B8(**(s32**)(self + 0x38));
+    s32 index = func_001FA5C0(**(s32**)(self + 0x38));
+    u8* entry = D_00479AB0 + group * 0x6C;
+    u8* data = *(u8**)(entry + 0x68);
+    if (!data)
+        return 0;
+    return *(s32*)(data + (index - *(s32*)(entry + 0xC)) * 0x50);
+}
+
+extern void func_001FCCE8(void*, void*, void*);
+extern int D_00361418;
+extern int D_00347F38;
+struct Values_1FDE70 { float value; int first; int second; };
+struct Data_1FDE70 { char pad[32]; Values_1FDE70 values; };
+struct State_1FDE70 { char pad[20]; Data_1FDE70* data; int table; void* alloc; };
+State_1FDE70* func_001FDE70(State_1FDE70* self, void* first, void* second) {
+    func_001FCCE8(self, first, second);
+    self->table = (int)&D_00361418;
+    int request[2];
+    request[1] = 0x10;
+    request[0] = 0x24;
+    void* allocation = (void*)func_001D24D0(request, (s32)&D_00347F38);
+    Data_1FDE70* data = self->data;
+    self->alloc = allocation;
+    Values_1FDE70* values = &data->values;
+    values->value = 1.0f;
+    values->first = 0;
+    values->second = 0;
+    return self;
 }

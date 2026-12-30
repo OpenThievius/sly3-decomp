@@ -412,3 +412,198 @@ void func_0025EC70(u8* self)
     obj = func_001D27F0(20);
     *(void**)(data + 0x60) = func_002BF8A0(obj, 10, D_00349C80, D_0036B118);
 }
+
+extern void func_002BFCF8(void*, s32);
+struct Node_25DD38 { s32 first, second; Node_25DD38* next; };
+s32 func_0025DD38(u8* self, s32 first, s32 second)
+{
+    u32 stack[4];
+    if (!first) {
+        func_002BFCF8(stack, 2);
+        return 0;
+    }
+    Node_25DD38* node = *(Node_25DD38**)(self + 0x4964);
+    while (node) {
+        if (node->first == first && node->second == second) {
+            func_002BFCF8(stack, 2);
+            return 1;
+        }
+        node = node->next;
+    }
+    func_002BFCF8(stack, 2);
+    return 0;
+}
+
+extern void func_0023FE38(char*, s32);
+extern void func_0023FEC0(char*, s32);
+extern void func_00240000(u8*, u32);
+extern void func_00240080(u8*, u32);
+
+void func_0025D810(void* owner, s32 flag, s32 id, s32 value, u8* existing, u8* extra)
+{
+    u8* item;
+    if (id == -1)
+        item = existing;
+    else
+        item = (u8*)func_0017E1B8(owner, 4, id, extra);
+    if (item && func_0013B500(item, 0x2F)) {
+        if (flag)
+            func_0023FE38((char*)item, value);
+        else
+            func_0023FEC0((char*)item, value);
+    }
+}
+
+void func_0025D8A8(void* owner, s32 flag, s32 id, s32 value, u8* existing, u8* extra)
+{
+    u8* item;
+    if (id == -1)
+        item = existing;
+    else
+        item = (u8*)func_0017E1B8(owner, 4, id, extra);
+    if (item && func_0013B500(item, 0x2F)) {
+        if (flag)
+            func_00240000(item, value);
+        else
+            func_00240080(item, value);
+    }
+}
+
+extern s32 D_00475480;
+extern void* func_00117DD0(void*, s32, s32);
+extern void* func_00117C60(void*, void*, s32);
+extern s32 func_00271700(void*);
+struct Registry_0025E7B0 { u8 pad[0x4E54]; s32 enabled; };
+struct Entry_0025E7B0 { s32 id; void* item; };
+struct List_0025E7B0 { s32 count; Entry_0025E7B0* entries; s32 first; s32 second; };
+void func_0025E7B0(List_0025E7B0* self)
+{
+    u8 temp[0x10];
+    if (((Registry_0025E7B0*)&D_00475480)->enabled) {
+        func_00117DD0(temp, self->first, self->second);
+        for (s32 i = 0; i < self->count; ++i) {
+            Entry_0025E7B0* entry = &self->entries[i];
+            entry->item = (void*)func_00150630(&D_00475480, entry->id);
+            if (func_00271700(entry->item)) {
+                entry->item = func_00117C60(temp, entry->item, 7);
+            } else {
+                entry->item = 0;
+            }
+        }
+    }
+}
+
+extern s32 func_0024C668(char*);
+extern s32 func_0024C6A0(char*);
+void func_0025F2E8(u8* output, s32 mode)
+{
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    if (object && func_0013B500(object, 0x33)) {
+        char* field = *(char**)(object + 0xF90);
+        s32 result = 0;
+        if (field) {
+            if (mode) {
+                if (mode == 1) result = func_0024C668(field);
+            } else {
+                result = func_0024C6A0(field);
+            }
+        }
+        if (result) func_00271730((s32)output, result);
+    }
+}
+
+struct Entry_0025F628 { u32 first; s32 key; u32 last; };
+extern Entry_0025F628 D_00349070[];
+extern void func_00292034(void*, s32, s32);
+void func_0025F720(u8* output)
+{
+    u8 buf[0x20];
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    func_00292034(buf, 0, 0x20);
+    if (object && func_0013B500(object, 0x33)) {
+        u8* field = *(u8**)(object + 0x9E0);
+        if (field && *(s32*)(object + 0x508) == 12) {
+            if (func_0013B500(field, 0x6A)) {
+                s32 index = *(s32*)(*(u8**)(field + 0x1B4) + 4);
+                func_00271448(buf, D_00327ED0, (s32)D_00349070[index].first);
+            } else if (func_0013B500(field, 0x68)) {
+                s32 value = *(s32*)(field + 0x1A4);
+                if (value) func_00271448(buf, D_00327ED0, value);
+            }
+        }
+    }
+    func_002717E0(output, buf);
+}
+
+extern s32 func_0013CD00(s32, s32);
+s32 func_0025CDD0(u8* self, u8* source)
+{
+    u8* node = *(u8**)(*(u8**)(source + 4) + 0xDC);
+    if (*(u64*)(source + 0x18) & 0x10000) return 0;
+    if (*(u64*)(node + 0x70) & 4) return 0;
+    if (node == self) return 0;
+    typedef s32 (*Call)(u8*, s32);
+    u8* first = *(u8**)(self + 0x60);
+    u8* table = *(u8**)(first + 0xC);
+    s32 a = (*(Call*)(table + 0x20C))(first + *(s16*)(table + 0x208), *(s32*)(node + 0x60));
+    u8* second = *(u8**)(node + 0x60);
+    table = *(u8**)(second + 0xC);
+    s32 b = (*(Call*)(table + 0x20C))(second + *(s16*)(table + 0x208), *(s32*)(self + 0x60));
+    s32 result = func_0013CD00(a, b);
+    return result != 1 && result != 3;
+}
+
+void func_0025F628(void* output)
+{
+    s32 key = -1;
+    u8* object = (u8*)func_001F4AD0((u8*)&D_00475480, 0);
+    if (object && func_0013B500(object, 0x33)) {
+        u8* field = *(u8**)(object + 0x9E0);
+        if (field && *(s32*)(object + 0x508) == 12) {
+            if (func_0013B500(field, 0x6A)) {
+                s32 index = *(s32*)(*(u8**)(field + 0x1B4) + 4);
+                key = D_00349070[index].key;
+            } else if (func_0013B500(field, 0x68)) {
+                key = *(s32*)(field + 0x19C);
+            } else {
+                key = *(s32*)(object + 0x1404);
+            }
+        }
+    }
+    if (key != -1) func_00271730(output, func_00150630(&D_00475480, key));
+}
+
+extern u8 D_00468D30[];
+struct Entry_0025EBC0 { s32 first, second, key; };
+s32 func_0025EBC0(u8* self, s32 a, s32 b, s32 limit)
+{
+    if (a < limit) return 1;
+    if (limit < a) return 0;
+    for (s32 i = 0; i < *(s32*)(self + 0x4FA8); ++i) {
+        Entry_0025EBC0* entry = &(*(Entry_0025EBC0**)(self + 0x4FAC))[i];
+        if (entry->first == a && entry->second == b) {
+            s32 local[4];
+            func_002BC010(local, entry->key, D_00468D30);
+            s32 count = local[1];
+            func_0012BC20(local);
+            return count >= 2;
+        }
+    }
+    return 0;
+}
+
+extern s32 func_0011B0C0(void*);
+extern u8* func_0011E118(void*);
+extern void func_0011AF60(void*, void*);
+void func_0025DDB0(u8* self, u8* entry, u8* value)
+{
+    if (!entry) return;
+    u8* field = *(u8**)(*(u8**)(entry + 4) + 0xDC);
+    if (!field || !func_0011B0C0(field + 0x34)) return;
+    s64 flags = (s32)value[0x2F];
+    if (((s32)flags & 1) == 0) return;
+    u8* slot = func_0011E118(self + 0x494C);
+    *(void**)slot = entry;
+    *(void**)(slot + 4) = value;
+    func_0011AF60(self + 0x4964, slot);
+}

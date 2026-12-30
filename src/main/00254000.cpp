@@ -540,3 +540,102 @@ void func_00255AE0(void* self, void* target)
     func_00240CB0(target, 0, self, 0x40000, 0x32, 1,
                   D_00317560, D_00317560, 0);
 }
+
+extern u8* func_00150690(s32, void*, s32, s32);
+extern void func_00258FD0(void*);
+
+void* func_002576C8(void* owner, s32 value)
+{
+    u8* entries[32];
+    s32 count = func_0017E208(&D_00475480, 1, 0x95, (s32)owner, 0x20, entries);
+    for (s32 i = 0; i < count; ++i) {
+        u8* entry = entries[i];
+        if (*(s32*)(entry + 0x18) == 0x325 && *(s32*)(entry + 0x40) == value)
+            return entry;
+    }
+    u8* entry = func_00150690(0x95, owner, 0x325, -1);
+    *(s32*)(entry + 0x40) = value;
+    func_00258FD0(entry);
+    u8* table = *(u8**)(entry + 0xC);
+    typedef void (*Call)(u8*);
+    (*(Call*)(table + 0x4C))(entry + *(s16*)(table + 0x48));
+    return entry;
+}
+
+extern f32 D_00327494;
+extern void func_00254BB8(void*, s32);
+void func_002569F0(u8* self)
+{
+    func_001C7340(self);
+    f32 limit = D_00327494;
+    *(s32*)(self + 0x40) = 0;
+    *(f32*)(self + 0x44) = 300.0f;
+    *(f32*)(self + 0x48) = -5000.0f;
+    *(f32*)(self + 0x4C) = 5000.0f;
+    *(f32*)(self + 0x50) = 0.2f;
+    *(f32*)(self + 0x54) = 0.5f;
+    *(f32*)(self + 0x58) = 0.17453295f;
+    *(s32*)(self + 0x98) = 1;
+    *(s32*)(self + 0x6C) = -1;
+    *(s32*)(self + 0x70) = -1;
+    *(s32*)(self + 0x74) = -1;
+    *(f32*)(self + 0x5C) = limit;
+    func_00254BB8(self + 0xB0, *(s32*)(self + 0xA8));
+}
+
+
+extern s32 func_0013B500(u8*, s32);
+s32 func_00257CF0(u8* self)
+{
+    if (!self)
+        return 0;
+    if (func_0013B500(**(u8***)(self + 0x14), 0x3A))
+        return **(s32**)(self + 0x14);
+    if (func_0013B500(self, 0x59)) {
+        if (func_0013B500(**(u8***)(*(u8**)(self + 0x1E8) + 0x14), 0x3A))
+            return **(s32**)(*(u8**)(self + 0x1E8) + 0x14);
+    }
+    return 0;
+}
+
+extern void func_00291F38(void*, void*, s32);
+void func_00254348(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x3B4); ++i) {
+        s32* entry = (s32*)(self + 0x3B8) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x3B4) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x3B4);
+        }
+    }
+}
+
+void func_00254428(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x3CC); ++i) {
+        s32* entry = (s32*)(self + 0x3D0) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x3CC) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x3CC);
+        }
+    }
+}
+
+struct __attribute__((aligned(16))) Block_00256FB0 { u32 word[4]; };
+void func_0024F3B8(void*, s32, s32);
+void func_00256FB0(u8* self, Block_00256FB0* src)
+{
+    *(Block_00256FB0*)(self + 0x1730) = src[0];
+    *(Block_00256FB0*)(self + 0x1740) = src[1];
+    *(Block_00256FB0*)(self + 0x1750) = src[2];
+    *(s32*)(self + 0x10F0) = 3;
+    u8* p = *(u8**)(self + 0x1730);
+    func_0024F3B8(self, *(s32*)(p + 4), 1);
+}
+
+void func_00256BB0(f32 value, void* object)
+{
+    *(f32*)((u8*)object + 0x58) = value * 0.017453294f;
+}

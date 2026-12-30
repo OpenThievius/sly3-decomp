@@ -95,3 +95,23 @@ void func_0026BF60(void* self)
     func_0023ED58(self,D_00317560);
     func_0023EC98(self,1);
 }
+
+extern void func_001F3C48(void*);
+extern s32 func_001F43F0(void*);
+extern void func_001F43D0(void*, s32);
+extern s32 func_001F43C8(void*);
+extern void func_00137588(s32, s32, s32, void*, f32, f32);
+extern void func_0026CD30(void*, s32);
+void func_0026BFC0(u8* self)
+{
+    func_001F3C48(self);
+    func_001F43D0(self, func_001F43F0(self));
+    s32 value = func_001F43C8(self);
+    *(s32*)(self + 0x1B8) = 0;
+    f32 scale = *(f32*)(self + 0x224);
+    *(s32*)(self + 0x220) = 0;
+    *(s32*)(self + 0x1B0) = value;
+    *(f32*)(self + 0x21C) = scale;
+    func_00137588(*(s32*)(self + 0x27C), (s32)self, 9, self + 0x2B0, *(f32*)(self + 0x1B8), 1.0f);
+    func_0026CD30(self, 0);
+}

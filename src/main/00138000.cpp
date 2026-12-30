@@ -22,7 +22,7 @@ s32 func_0012B0F0(s32 *, s32);
 s32 func_0012BC20(s32 *);
 s32 func_0024AD00(s32 *, s32, s32, s32 *, ...);
 s32 func_0013B100(s32 *);
-s32 func_0013B298(s32 *);
+void func_0013B298(u8*);
 s32 func_0012B088(s32 *, s32);
 s32 func_0011E100(s32 *, s32, s32, s32);
 extern s32 D_0036AE78;
@@ -174,10 +174,10 @@ void func_0013B320(s32 *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0:
         func_0013B100(arg0);
-        func_0013B298(arg0);
+        func_0013B298((u8*)arg0);
         return;
     case 1:
-        func_0013B298(arg0);
+        func_0013B298((u8*)arg0);
         func_0013B100(arg0);
         return;
     }
@@ -788,7 +788,7 @@ void func_0013B078(u8* self)
     case 1:
         if (func_0013B1C0(self)) {
             func_002A0480(0);
-            func_0013B298((s32*)self);
+            func_0013B298(self);
         }
         *(s32*)(self+8)=0;
         break;
@@ -856,4 +856,105 @@ void func_001397D0(u8* self, void* list)
     func_0012BC20(temp);
     *(s32*)(self + 0xF4) = count;
     *(void**)(self + 0xF8) = func_001D24D0(params.init(count * 4, 0x10), entries);
+}
+
+typedef void (*LifeCall_00138E38)(void*, void*);
+extern s32 func_0028F068(s32, s32, s32);
+extern void func_0028B188(s32, void*);
+void func_00138E38(u8* self)
+{
+    if (*(u8**)(self + 0x1C)) {
+        *(u8**)(*(u8**)(self + 8) + 0x88) = *(u8**)(self + 0x24) + 0x1C;
+        *(u8**)(*(u8**)(self + 8) + 0x8C) = *(u8**)(self + 0x24) + 0x40;
+        u8* node = *(u8**)(self + 0x1C);
+        u8* method = *(u8**)node;
+        ((LifeCall_00138E38)*(u32*)(method + 0x14))(node + *(s16*)(method + 0x10), *(void**)(self + 8));
+    } else {
+        *(s16*)(*(u8**)(self + 8) + 0x9A) = 0;
+        func_0028F068(*(s32*)(self + 4), *(s32*)(self + 8), 0);
+        func_0028B188(*(s32*)(self + 4), *(void**)(self + 8));
+    }
+}
+
+typedef long long Quad_12F320 __attribute__((vector_size(16)));
+extern void func_0012F320(void*, Quad_12F320*, s32*);
+extern void func_00138938(void*, f32*, f32*);
+typedef void (*LifeFloatCall)(void*, void*, void*, f32, f32);
+void func_00138EC8(u8* self, void* arg1, void* arg2, f32 factor)
+{
+    if (*(u8**)(self + 0x1C)) {
+        u8* buffer = *(u8**)(self + 0x24);
+        f32 values[2];
+        f32 scale = *(f32*)(buffer + 0x40);
+        values[0] = *(f32*)(buffer + 0x1C) + factor * scale;
+        values[1] = scale;
+        func_00138938(buffer, &values[0], &values[1]);
+        u8* node = *(u8**)(self + 0x1C);
+        u8* method = *(u8**)node;
+        f32 second = values[1];
+        f32 first = values[0];
+        ((LifeFloatCall)*(u32*)(method + 0x1C))(node + *(s16*)(method + 0x18), arg1, arg2, first, second);
+    } else {
+        func_0012F320(self, (Quad_12F320*)arg1, (s32*)arg2);
+    }
+}
+
+typedef void (*Call0_00138898)(void*);
+typedef void (*Call2_00138898)(void*, void*, void*);
+struct Guard_00138898 {
+    u8* self;
+    ~Guard_00138898() {
+        u8* table = *(u8**)(self + 0xC);
+        Call0_00138898 call = *(Call0_00138898*)(table + 0x14);
+        call(self + *(s16*)(table + 0x10));
+    }
+};
+extern void func_0013BE38(char*, s32, s32);
+void func_00138898(u8* self, void* arg, void* context)
+{
+    Guard_00138898 guard;
+    guard.self = self;
+    u8* table = *(u8**)(self + 0xC);
+    (*(Call0_00138898*)(table + 0xC))(self + *(s16*)(table + 8));
+    u8* child = *(u8**)(self + 0x18);
+    if (child) {
+        table = *(u8**)(child + 0xC);
+        (*(Call2_00138898*)(table + 0x2C))(child + *(s16*)(table + 0x28), arg, context);
+    }
+    func_0013BE38((char*)self, (s32)arg, (s32)context);
+}
+
+s32 func_0013B1D0(void*);
+void func_0013B298(u8* self)
+{
+    if (func_0013B1D0(self)) {
+        if (*(s32*)self == 1)
+            *(s32*)(self+8) += *(s32*)(self+0xC) / 0x800;
+        s32 delta=*(s32*)(self+0xC);
+        *(s32*)(self+0x28)-=delta;
+        *(s32*)(self+0x1C)=delta;
+        *(s32*)(self+0x20)=*(s32*)(self+0x10);
+        *(s32*)(self+0xC)=0;
+        *(s32*)(self+0x10)=0;
+        *(s32*)(self+0x24)=0;
+    }
+}
+
+typedef unsigned int Quad_139740 __attribute__((mode(TI)));
+extern void func_001C7340(void*);
+extern float D_003457A8;
+extern u8 D_0031FA00[], D_0031FA10[];
+void func_00139740(u8* self)
+{
+    func_001C7340(self);
+    float value = D_003457A8;
+    *(s32*)(self + 0x68) = 2;
+    *(s32*)(self + 0x40) = -1;
+    *(float*)(self + 0x70) = 0.35f;
+    *(float*)(self + 0x74) = 800.0f;
+    *(float*)(self + 0x80) = value;
+    *(Quad_139740*)(self + 0xD0) = *(Quad_139740*)D_0031FA00;
+    *(Quad_139740*)(self + 0xE0) = *(Quad_139740*)D_0031FA10;
+    *(float*)(self + 0x64) = 1.0f;
+    *(float*)(self + 0x60) = 1.0f;
 }

@@ -239,3 +239,19 @@ void func_00290078(u8* self)
         }
     }
 }
+
+extern void func_0028C210(void*);
+extern void func_00151D80(void*, void*, void*);
+extern void func_0028C238(void*);
+void func_002904B0(u8* self, void* arg, u8* context)
+{
+    func_0028C210(*(void**)(self + 0x40));
+    func_00151D80(*(void**)(self + 0x10), arg, context);
+    func_0028C238(*(void**)(self + 0x40));
+    for (s32 i = 0; i < *(s32*)(context + 8); ++i) {
+        u8* node = (*(u8***)(context + 0xC))[i];
+        u8* table = *(u8**)(node + 0xC);
+        typedef void (*Call)(void*, void*);
+        (*(Call*)(table + 0x154))(node + *(s16*)(table + 0x150), self + 0x50);
+    }
+}

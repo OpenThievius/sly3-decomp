@@ -13,7 +13,7 @@ s32 func_00235EC8();
 extern s32 D_00479D98;
 void func_00236D58(s32, s32);
 s32 func_001D2898(s32, s32, s32);
-extern f32 D_0036BB98;
+extern f32 D_0036BB98[];
 
 void func_00235D50(s32 *arg0) {
     func_001D2898(arg0[2], arg0[1], arg0[0]);
@@ -50,8 +50,8 @@ void func_00236E90(void) {
 
 s32 func_00237120(void* self) {
     f32* value = (f32*)((u8*)self + 0x10);
-    if (*value != D_0036BB98) {
-        *value = D_0036BB98;
+    if (*value != D_0036BB98[0]) {
+        *value = D_0036BB98[0];
         return 1;
     }
     return 0;
@@ -239,7 +239,7 @@ extern f32 func_0011EDB8(f32, f32);
 
 f32 func_00237EC8(u8* self)
 {
-    return func_0011EDB8(D_0036BB98 * *(f32*)(self + 0x50),
+    return func_0011EDB8(D_0036BB98[0] * *(f32*)(self + 0x50),
                          6.2831855f) * 0.15915494f;
 }
 
@@ -543,4 +543,171 @@ void* func_00235F80(s32 id)
     }
     func_002BF1C8((s32)&state, 2);
     return 0;
+}
+
+f32 func_0011E940(f32, f32);
+void func_00237360(u8* self, u8* values)
+{
+    func_00236FE0(self, values);
+    f32* first = (f32*)(self + 0x50);
+    f32 a = *(f32*)(values + 0xC);
+    f32 b = *(f32*)(values + 0x10);
+    first[0] = a;
+    first[1] = b;
+    f32* pair = (f32*)(self + 0x58);
+    f32 c = *(f32*)(values + 0x14);
+    f32 d = *(f32*)(values + 0x18);
+    pair[0] = c;
+    pair[1] = d;
+    *(f32*)(self + 0x64) = (f32)*(u16*)(values + 0x1C);
+    f32 range = func_0011E940(first[0], first[1]);
+    *(f32*)(self + 0x60) = (f32)*(s32*)(self + 0x1C) / range;
+    f32 other = func_0011E940(pair[0], pair[1]);
+    *(f32*)(self + 0x68) = other;
+    *(f32*)(self + 0x6C) = other;
+}
+
+void func_00237528(u8* self, u8* values)
+{
+    func_00236FE0(self, values);
+    f32* first = (f32*)(self + 0x50);
+    f32 a = *(f32*)(values + 0xC);
+    f32 b = *(f32*)(values + 0x10);
+    first[0] = a;
+    first[1] = b;
+    f32* pair = (f32*)(self + 0x58);
+    f32 c = *(f32*)(values + 0x14);
+    f32 d = *(f32*)(values + 0x18);
+    pair[0] = c;
+    pair[1] = d;
+    *(f32*)(self + 0x64) = (f32)*(u16*)(values + 0x1C);
+    f32 range = func_0011E940(first[0], first[1]);
+    *(f32*)(self + 0x60) = (f32)(*(s32*)(self + 0x1C) * 2) / range;
+    f32 other = func_0011E940(pair[0], pair[1]);
+    *(f32*)(self + 0x68) = other;
+    *(f32*)(self + 0x6C) = other;
+}
+
+extern s32 func_0011E8F0(s32, s32);
+extern s32 func_0011AEF8(void*);
+extern f32 D_0036BB9C;
+void func_002377A0(u8* self)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    if (*(s32*)(self + 0x1C) < 2) return;
+    if (*(f32*)(self + 0x58) > 0.0f) {
+        *(f32*)(self + 0x58) -= D_0036BB9C;
+    } else {
+        s32 index = func_0011E8F0(1, *(s32*)(self + 0x1C) - 1);
+        index = (*(u16*)(self + 0x28) + index) % *(s32*)(self + 0x1C);
+        func_00237220(self, index);
+        *(f32*)(self + 0x58) = func_0011E940(*(f32*)(self + 0x50), *(f32*)(self + 0x54));
+    }
+}
+
+void func_00237408(u8* self)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    if (*(s32*)(self + 0x1C) < 2) return;
+    if (*(f32*)(self + 0x6C) > 0.0f) {
+        *(f32*)(self + 0x6C) -= D_0036BB9C;
+    } else {
+        *(f32*)(self + 0x64) += *(f32*)(self + 0x60) * D_0036BB9C;
+        if ((f32)*(s32*)(self + 0x1C) <= *(f32*)(self + 0x64)) {
+            f32 range = func_0011E940(*(f32*)(self + 0x50), *(f32*)(self + 0x54));
+            *(f32*)(self + 0x60) = (f32)*(s32*)(self + 0x1C) / range;
+            f32 other = func_0011E940(*(f32*)(self + 0x58), *(f32*)(self + 0x5C));
+            *(f32*)(self + 0x68) = other;
+            *(f32*)(self + 0x6C) = other;
+        }
+        f32 phase = func_0011EDB8(*(f32*)(self + 0x64), (f32)*(s32*)(self + 0x1C));
+        *(f32*)(self + 0x64) = phase;
+        func_00237220(self, (s32)phase);
+    }
+}
+
+extern s32** D_00474FB8;
+extern s32** D_00474FC0;
+extern s32 D_00474FBC;
+extern s32 D_00474FB4;
+
+void func_00236B80(void)
+{
+    D_00474FB8 = 0;
+    D_00474FC0 = 0;
+    D_00474FB4 = D_00474FBC = 0;
+}
+
+s32* func_00236C18(s32 key)
+{
+    if (!D_00474FB8) return 0;
+    s32 index = key % 0x3FFD;
+    for (;;) {
+        s32* entry = D_00474FB8[index];
+        if (!entry || *entry == key) return entry;
+        index = (index + 1) % 0x3FFD;
+    }
+}
+s32* func_00236CF0(s32 key)
+{
+    if (!D_00474FC0) return 0;
+    s32 index = key % 0x3FFD;
+    for (;;) {
+        s32* entry = D_00474FC0[index];
+        if (!entry || *entry == key) return entry;
+        index = (index + 1) % 0x3FFD;
+    }
+}
+
+extern s32 func_0011AEF8(void*);
+extern f32 func_0011E3B8(f32);
+extern void func_0011EB28(f32, f32*, f32*);
+extern void func_00237298(u8*, f32, f32);
+
+void func_00237E38(u8* self)
+{
+    if (!func_0011AEF8(self + 0x38)) {
+        f32 x, y;
+        f32 angle = func_0011E3B8(D_0036BB98[0] * *(f32*)(self + 0x50));
+        func_0011EB28(angle, &x, &y);
+        x = x * *(f32*)(self + 0x54) + *(f32*)(self + 0x58);
+        y = y * *(f32*)(self + 0x54) + *(f32*)(self + 0x5c);
+        func_00237298(self, x, y);
+    }
+}
+
+void func_00237CA0(u8* self)
+{
+    if (!func_0011AEF8(self + 0x38)) {
+        f32 x = func_0011EDB8(*(f32*)(self + 0x2c) + *(f32*)(self + 0x50) * *(f32*)(self + 0x60) * D_0036BB98[1], *(f32*)(self + 0x58));
+        f32 y = func_0011EDB8(*(f32*)(self + 0x30) + *(f32*)(self + 0x54) * *(f32*)(self + 0x64) * D_0036BB98[1], *(f32*)(self + 0x5c));
+        func_00237298(self, x, y);
+    }
+}
+
+extern s32 func_00292034(void*, s32, s32);
+extern u8 D_00474F58[];
+extern s32 D_00474F50;
+extern s32 D_0046FF40;
+void func_00235E28()
+{
+    D_0046FF40 = D_00474F50 = 0;
+    func_00292034(D_00474F58, 0, 0x40);
+}
+
+s32 func_0011AEF8(void*);
+void func_00237168(u8*);
+void func_00237298(u8* self, f32 a, f32 b)
+{
+    if (func_0011AEF8(self + 0x38)) return;
+    s16 x = (s32)(a * 4096.0f + 0.5f) & 0xFFF;
+    s16 y = (s32)(b * 4096.0f + 0.5f) & 0xFFF;
+    *(f32*)(self + 0x2C) = a;
+    *(f32*)(self + 0x30) = b;
+    if (*(s16*)(self + 0x24) != x ||
+        *(s16*)(self + 0x26) != y) {
+        *(s16*)(self + 0x24) = x;
+        *(s16*)(self + 0x26) = y;
+        func_00237168(self);
+    }
 }

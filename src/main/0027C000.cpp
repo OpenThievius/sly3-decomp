@@ -902,3 +902,20 @@ s32 func_0027F310(u8* self, Quad_27F258 first, Quad_27F258 second) {
     Quad_27F258 b = func_001C9428(0, self, second);
     return func_00119BE8(*(u8**)(self + 0xDC), 0x7FFFFFFF, a, b, 1, scratch) > 0;
 }
+
+typedef unsigned int Quad_27C278 __attribute__((mode(TI)));
+extern void func_0023E290(u8*, s32, s32);
+extern Quad_27C278 func_001C9428(void*, s32, Quad_27C278);
+extern void func_0023E940(u8*, Quad_27C278, f32);
+
+void func_0027C278(u8* self, s32 arg, s32 context)
+{
+    u32 i = 0;
+    func_0023E290(self, arg, context);
+    do
+    {
+        u8* record = self + 0x190 + i * 0x60;
+        Quad_27C278 value = func_001C9428(self, 0, *(Quad_27C278*)(record + 0x40));
+        func_0023E940(self, value, *(f32*)(record + 0x14));
+    } while (++i < 4);
+}

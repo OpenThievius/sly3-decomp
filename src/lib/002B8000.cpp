@@ -594,7 +594,7 @@ void func_002BB898(void** destination, u32* object)
 
 extern u8 D_00353CC0[];
 extern u8 D_0035DC50[];
-extern void func_002B88B0(u8*);
+extern u8* func_002B88B0(u8*);
 u8* func_002B6E00(u8* self)
 {
     func_002B88B0(self);
@@ -678,3 +678,19 @@ void func_002BA070(u8* self, u8* item, s32 value)
 
 extern void func_00118160(void*);
 void func_002BA1A0(u8* p) { func_00118160(p+0x10); u8* node=*(u8**)(p+0x28); while(node) { u8* t=*(u8**)(node+8); (*(void(**)(void*))(t+0xC))(node+*(s16*)(t+8)); node=*(u8**)(node+4); } }
+
+extern void* func_002B5AA8(u8*);
+extern s32 func_002B8980(u8*);
+extern s32 func_002B8990(u8*);
+extern u8 D_00353D00[];
+u8* func_002B88B0(u8* self)
+{
+    func_002B5AA8(self);
+    func_002B8898(self + 0x2F0);
+    *(u8**)(self + 0x314) = D_00353CC0;
+    *(u8**)(self + 0xC) = D_00353D00;
+    func_002B8980(self + 0x320);
+    func_002B8990(self + 0xE40);
+    func_002B8948(self + 0x140C);
+    return self;
+}

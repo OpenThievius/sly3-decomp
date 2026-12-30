@@ -425,7 +425,12 @@ extern void func_0024A588(void*,s32,s32,s32);
 extern void func_0012C718(void*,s32,s32,s32);
 void* func_0024AC18(void* self,u8* p,s32 index,s32 arg)
 {
-    if (index<0x718) {
+    #ifdef SLY3_PAL
+    const s32 limit = 0x71A;
+#else
+    const s32 limit = 0x718;
+#endif
+    if (index < limit) {
         s32 result=func_00249CF8((s32)p,index);
         func_0024A588(self,(s32)p,result,arg);
     } else {
@@ -441,7 +446,12 @@ void* func_0012AF00(void*, void*);
 void func_0012BC20(void*);
 void* func_0024AB90(void* self, u8* p, s32 index)
 {
-    if (index < 0x718)
+    #ifdef SLY3_PAL
+    const s32 limit = 0x71A;
+#else
+    const s32 limit = 0x718;
+#endif
+    if (index < limit)
     {
         s32 result = func_00249CF8((s32)p, index);
         func_00249D98(self, p, result);
@@ -503,6 +513,24 @@ void func_0024BD80(OwnerB_0024BD80 *self) {
     }
 }
 
+void func_0024BDF8(u8* self)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x30)) {
+        u8* entry = *(u8**)((u32)self + (i << 2) + 0x34);
+        s64 flags = *(u8*)(entry + 0x2f);
+        if ((s32)flags & 1) {
+            u8* object = *(u8**)(entry + 0xf0);
+            if (object) {
+                u8* table = *(u8**)(object + 0xc);
+                s16 offset = *(s16*)(table + 0x40);
+                (*(void (**)(void*))(table + 0x44))(object + offset);
+            }
+        }
+        ++i;
+    }
+}
+
 struct State_2480C8 { u8 pad[0x23C]; s32 entries[3]; s32 target; };
 extern void func_00241928(s32, f32);
 extern void func_00239CE8(s32, s32);
@@ -522,4 +550,120 @@ void func_002480C8(void* ptr, u8* input)
             }
         }
     }
+}
+
+int func_00248858(char* self, int value)
+{
+    char* item = *(char**)(self + 0x210);
+    if (!item) goto empty;
+    {
+        char* state = *(char**)(item + 0x60);
+        int result = 0;
+        if (value == -1) goto match;
+        if (*(int*)(state + 0x40) != value) goto finish;
+match:
+        result = 1;
+finish:
+        return result;
+    }
+empty:
+    return 0;
+}
+
+struct __attribute__((packed)) Pair_2494B8 { u64 value; };
+struct __attribute__((packed)) Frame_2494B8 {
+    u8* dest;
+    Pair_2494B8 first;
+    Pair_2494B8 second;
+    u8 pad[12];
+    Pair_2494B8 third;
+};
+extern void func_0028FE20(u8*, s32);
+void func_002494B8(u8* self, s32 value)
+{
+    Frame_2494B8 frame;
+    frame.dest = self + 0xf8;
+    frame.first = *(Pair_2494B8*)(self + 0xfc);
+    frame.second = *(Pair_2494B8*)(frame.dest + 0xC);
+    frame.third = *(Pair_2494B8*)(self + 0x114);
+    func_0028FE20(self, value);
+    *(Pair_2494B8*)(self + 0x114) = frame.third;
+    *(Pair_2494B8*)(frame.dest + 4) = frame.first;
+    *(Pair_2494B8*)(frame.dest + 0xC) = frame.second;
+}
+
+struct State_0024BC70 { f32 first; f32 second; f32 third; };
+static inline void init_24BC70(State_0024BC70* state)
+{
+    *(s32*)&state->first = 0;
+    *(s32*)&state->second = 0;
+    *(s32*)&state->third = 0;
+    f32 previous = state->second;
+    state->first = state->first * 320.0f + 320.0f;
+    state->second = 240.0f;
+    state->third = previous;
+}
+
+void func_0024BC70(u8* self, s32 value)
+{
+    *(s32*)(self + 0x10) = 0;
+    *(s32*)(self + 0xA8) = value;
+    init_24BC70((State_0024BC70*)(self + 0x10));
+    *(s32*)self = -1;
+}
+
+extern f32 func_0029ACF8(s64);
+f32 func_002483D8(u8* self)
+{
+    s32 count = *(s32*)(self + 0x214);
+    u8* entry = count > 0 ? *(u8**)(self + 0x214 + count * 4) : 0;
+    if (!entry)
+        return 0.0f;
+    u64 value = *(u64*)(entry + 0x68);
+    u64 half = value >> 1;
+    f32 result;
+    if ((s64)value >= 0) {
+        result = func_0029ACF8(value);
+    } else {
+        result = func_0029ACF8((value & 1) | half);
+        result += result;
+    }
+    return result * 3.3908420515871285e-09f;
+}
+
+extern f32 func_0011EE68(void*, f32);
+extern u8 D_00341FF0[];
+extern void func_00290E98(s32, s32);
+void func_00248A10(u8* self, f32 input)
+{
+    f32 value = func_0011EE68(D_00341FF0, input);
+    if ((s32)(*(f32*)(self + 0x1C0) * 1024.0f) ==
+        (s32)(value * 1024.0f))
+        return;
+    *(f32*)(self + 0x1C0) = value;
+    func_00290E98(16, (s32)(value * 1024.0f));
+}
+
+// Unlinked: the initial float store lacks the retail interlock nop.
+extern s32 func_0028FD70(u8*);
+extern void func_001A0708(u8*);
+extern void func_001C9118(void*,s32);
+void func_00249338(u8* self)
+{
+    func_0028FD70(self);
+    u8* part=self+0xf8;
+    func_001A0708(self+0xd0);
+    func_001C9118(self,2);
+    *(f32*)(self+0x11c)=1.0f;
+    u8* t=*(u8**)(part+0x14);
+    typedef u8* (*Fn)(u8*);
+    u8* r=(*(Fn*)(t+0xc))(part+*(s16*)(t+8));
+    *(u64*)(r+0x28) |= 0x8000UL<<45;
+    *(f32*)(self+0xf8)=1250.0f;
+    *(s32*)(part+0x18)=-1;
+    t=*(u8**)(part+0x14);
+    u8* r2=(*(Fn*)(t+0xc))(part+*(s16*)(t+8));
+    s32 f=*(s32*)(r2+0x3c);
+    if (!(f&1)) *(s32*)f &= -0x41;
+    else *(s32*)(r2+0x3c)=f & -0x41;
 }

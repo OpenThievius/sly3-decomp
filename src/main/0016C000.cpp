@@ -490,3 +490,35 @@ void func_0016D0C0(u8* self)
         (*(Call*)(table + 0x44))(object + *(s16*)(table + 0x40));
     }
 }
+
+typedef long long Quad_16D988 __attribute__((vector_size(16)));
+extern Quad_16D988 D_00317560;
+extern void func_00131598(void*);
+extern void func_00256828(void*, s32, s32, Quad_16D988);
+extern void func_00256DF0(void*);
+extern void func_00259D10(void*);
+extern void func_0016E118(void*, s32);
+extern void func_002389C0(void*);
+void func_0016D988(u8* self)
+{
+    func_00131598(self);
+    func_00256828(*(void**)(self + 0x10), 0, 0, D_00317560);
+    func_00256DF0(*(void**)(self + 0x10));
+    func_00259D10(*(u8**)(self + 0x10) + 0x4B0);
+    func_0016E118(self, 0);
+    func_002389C0(self);
+}
+
+typedef unsigned int Quad_173E48 __attribute__((mode(TI)));
+extern void func_00131770(u8*);
+extern void func_0016D480(u8*, s32);
+extern void func_00173EE8(u8*, s32, Quad_173E48, u8*, u8**);
+struct ResetOwner_0016D418 { u8 pad[0x1024]; s32 previous; s32 current; };
+struct ResetSelf_0016D418 { u8 pad[0x10]; ResetOwner_0016D418* owner; };
+void func_0016D418(ResetSelf_0016D418* self)
+{
+    func_00131770((u8*)self);
+    func_0016D480((u8*)self, -1);
+    func_00173EE8(D_00475480, -1, *(Quad_173E48*)&D_00317560, 0, (u8**)((u8*)self->owner + 0x37C));
+    self->owner->current = self->owner->previous;
+}

@@ -527,3 +527,46 @@ void func_0017CB18(void* self)
     else if (state == 0)
         func_00271780(self, (void*)func_00150630(&D_00475480, idleKey));
 }
+
+void func_0017C7A8(void* self)
+{
+    Registry_17CFC0* base = (Registry_17CFC0*)&D_00475480;
+    u8* current = base->current;
+#ifdef SLY3_PAL
+    const s32 active = 0x83, idle = 0x84;
+#else
+    const s32 active = 0x85, idle = 0x86;
+#endif
+    if (current && func_0025E1F0(*(s32*)(current + 0x124), D_00468D30) <= 0.0f) {
+        func_00271730(self, func_00150630(base, active));
+        return;
+    }
+    func_00271730(self, func_00150630(&D_00475480, idle));
+}
+
+extern s32 D_00344F00[];
+void func_0017C730(void* self, s32 offset)
+{
+    u8* current = ((Registry_17CFC0*)&D_00475480)->current;
+    s32 first = *(s32*)(current + 0x124) - 3;
+    s32 index = offset + first;
+    if (index < 0 || index > *(s32*)(current + 0x128)) return;
+    func_00271730(self, func_00150630(&D_00475480, D_00344F00[index]));
+}
+
+typedef long long Vector_7F788 __attribute__((vector_size(16)));
+extern void func_0017EAD0(void*, s32);
+extern void func_00156DC0(void*, Vector_7F788, s32);
+void func_0017F788(u8* self, s32 mode, u8* arg)
+{
+    if (mode != 10) return;
+    if (*(s32*)arg != *(s32*)(*(u8**)self + 0x113C)) return;
+    if (*(s32*)(arg + 8) != 0x185) return;
+    if (*(s32*)(self + 0xC) != 3 || *(s32*)(self + 0x14) != 2) return;
+    func_0017EAD0(self, 0);
+    u8* object = *(u8**)self;
+    u8* table = *(u8**)(object + 0xC);
+    typedef u8* (*Call)(void*);
+    u8* result = (*(Call*)(table + 0x124))(object + *(s16*)(table + 0x120));
+    func_00156DC0(*(void**)self, *(Vector_7F788*)(result + 0x30), 1);
+}

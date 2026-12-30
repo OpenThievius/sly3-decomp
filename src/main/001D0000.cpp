@@ -977,3 +977,36 @@ void func_001D0D30(State_1D0D30* self, s32 mode)
         self->time = D_0036BBD8;
     }
 }
+
+void* func_002459F8(s32);
+void func_00244F08(void*,s32);
+void func_001D1470(s32* self)
+{
+    if (D_00375290.state == 6 && D_003751D0.state == 1) {
+        u8* slot = (u8*)&D_00375290 + 0x24 + self[2] * 0x6864;
+        ResourceResult_1D1568 result;
+        func_002BC010(&result,D_004794EC,slot);
+        f32 value = result.value;
+        func_0012BC20(&result);
+        if (value == 0.0f) {
+            D_00375290.current = (s32)slot;
+            func_0021D010((s32)slot,1);
+            func_0018AB08((void*)D_00375290.current);
+            return;
+        }
+        func_00244F08(func_002459F8(0x36),0);
+    }
+    if (self) self[7] |= 2;
+}
+
+extern void func_001D6110(void*, s32);
+extern void func_0025D940(void*, s32, s32, void*, void*, f32);
+s32 func_001D5D90(u8* self, u8* event)
+{
+    if ((*(s32*)(event + 0x50) & 2) && *(s32*)(self + 0x200) != 5) {
+        func_001D6110(self, 5);
+        func_0025D940(&D_00475480, *(s32*)(self + 0x1A8), -1, self, self, 1.0f);
+        return 1;
+    }
+    return 0;
+}

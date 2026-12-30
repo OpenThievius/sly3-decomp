@@ -570,3 +570,40 @@ void func_00241100(void* a, s32 b, s32 c, s32 d, void* target)
 {
     func_00240CB0(target, 0, a, b, c, d, D_00317560, D_00317560, 0);
 }
+
+typedef s32 (*Predicate_002414D8)(void*, void*);
+s32 func_002414D8(u8* self, Predicate_002414D8 predicate, void* context, void** output)
+{
+    s32 written = 0;
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i) {
+        u8* entry = *(u8**)(self + 0xD4) + i * 0xD0;
+        if (!predicate || predicate(context, entry)) {
+            output[written++] = entry;
+        }
+    }
+    return written;
+}
+
+extern void func_0023EA88(void*);
+void func_00241628(u8* self, s32 enabled)
+{
+    u64* flags = (u64*)(self + 0x128);
+    u64 old = *flags;
+    // Extract the signed 32-bit field beginning at bit 2.
+    s32 shifted = (s32)((s64)(old << 30) >> 32);
+    if (enabled == (shifted & 1)) return;
+    *flags = (old & ~4ULL) | ((u64)(enabled & 1) << 2);
+    func_0023EA88(self);
+}
+
+extern void func_00241460(u8*, float);
+extern void func_002413E0(u8*, float);
+void func_002412C8(u8* self, float value)
+{
+    if (value <= 0.0f) {
+        func_00241460(self, 0.0f);
+        func_002413E0(self, 0.0f);
+    } else {
+        func_00241460(self, -1.0f / value);
+    }
+}

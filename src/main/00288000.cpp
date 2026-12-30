@@ -58,7 +58,7 @@ extern void func_001C9118(void*, s32);
 
 extern void func_00289070(s32, s32, s32, s32, s32);
 
-extern void func_0028A5A8(s32, s32, s32);
+extern u8* func_0028A5A8(s32, s32, s32);
 
 extern void* func_0028A480(void*,s32,s32);
 
@@ -94,9 +94,9 @@ void func_00289678(u8* self) { func_001C7340(self); *(f32*)(self + 0x40) = -1.0f
 
 void func_0028A588(s32 p0) { func_0028A480((void*)p0, 0x1, 0x1); }
 
-void func_0028A600(s32 self, s32 value)
+u8* func_0028A600(s32 self, s32 value)
 {
-    func_0028A5A8(self, value, 0);
+    return func_0028A5A8(self, value, 0);
 }
 
 void func_0028A620(s32 p0, s32 p1) { func_0028A5A8(p0, p1, 0x1); }
@@ -396,4 +396,38 @@ void func_00288488(u8* self)
     *(f32*)(self + 0x4C) = *(f32*)(self + 0x2C);
     *(f32*)(self + 0x50) = *(f32*)(self + 0x30);
     func_00166548(*(void**)self);
+}
+
+struct Entry_28A7D0 { u8 data[0x80]; };
+struct Pool_28A7D0 {
+    u8 pad[0x44];
+    s32 count;
+    u8 gap[0x60 - 0x48];
+    Entry_28A7D0 entries[16];
+    u8 gap2[0x938 - 0x860];
+    s32 flags[16];
+};
+void* func_0028A7D0(Pool_28A7D0* self, s32 value)
+{
+    s32 count = self->count;
+    for (s32 i = 0; i < count; ++i) {
+        if (self->flags[i] == 0) {
+            self->flags[i] = value;
+            return &self->entries[i];
+        }
+    }
+    return 0;
+}
+
+void func_0028A640(s32 self,f32 value)
+{
+    u8* p=func_0028A600(self,1);
+    *(f32*)(p+0x70)=value==0.0f ? 0.0f : 1.0f/value;
+}
+
+f32 func_0028A698(s32 self)
+{
+    u8* p=func_0028A600(self,1);
+    f32 x=*(f32*)(p+0x70);
+    return x==0.0f ? 0.0f : 1.0f/x;
 }

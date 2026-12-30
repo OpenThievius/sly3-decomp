@@ -82,6 +82,32 @@ extern u8 D_00355D18[];
 extern u8 D_00355CF0[];
 Big* func_0016B5E8(Big* self, u32 a1, u32 a2) ;
 Foo* func_0016BF10(Foo* self, u32 a1, u32 a2, void* a3) ;
+struct Self_001697D0;
+void func_001697D0(Self_001697D0*, u8*);
+extern v2l D_00317570;
+void func_0023C580(void*);
+void* func_0023DDA0(void*, s32, s32);
+void* func_00130078(void*, void*, void*, void*, void*, v2l);
+void func_001696F0(u8* self)
+{
+    func_0023C580(self);
+    void* item = func_0023DDA0(self, *(s32*)(self + 0x18), 12);
+    void* result = func_00130078(self, item, (void*)5, (void*)8, (void*)3, D_00317570);
+    u8* child = *(u8**)(self + 0x13C);
+    *(void**)(self + 0x140) = result;
+    if (child) {
+        u8* table = *(u8**)(child + 0xC);
+        typedef void (*Call)(void*);
+        (*(Call*)(table + 0x4C))(child + *(s16*)(table + 0x48));
+    }
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 2;
+    else
+        *(s32*)(self + 0x3C) = flags | 2;
+    func_001697D0((Self_001697D0*)self, 0);
+}
+
 Obj_169F60* func_00169F60(Obj_169F60* self, s32 a1, s32 a2, s32 a3) ;
 void* func_0016A6F0(void* self, u32 a1, u32 a2) ;
 void* func_0016B180(void* self, u32 a1, u32 a2, void* a3, void* a4) ;
@@ -428,6 +454,18 @@ void func_001691B0(void* self, void* src)
 extern void func_001309D8(void*);
 extern void func_00166548(void*);
 extern void func_00169E40(void*);
+extern v2l D_00317560;
+void func_0016B1E0(u8* self)
+{
+    func_00169E28(self);
+    func_001679E0(*(u8**)self, 25.0f);
+    func_00167960(*(s32*)self, 1.15f);
+    void* result = func_00130078(*(void**)(self + 0x20), *(void**)(self + 0x24),
+                                  (void*)1, (void*)9, (void*)3, D_00317560);
+    *(void**)(self + 0x28) = result;
+    *(f32*)(self + 0x2C) = -1.0f;
+}
+
 void func_0016B260(u8* self)
 {
     func_001309D8(self + 0x28);
@@ -586,4 +624,65 @@ void func_0016AE90(u8* self)
     *(Quad_16AE90*)(self + 0x60) = *(Quad_16AE90*)(self + 0x90);
     *(Quad_16AE90*)(self + 0x70) = *(Quad_16AE90*)(self + 0xA0);
     *(float*)(self + 0x80) = *(float*)(self + 0xB0);
+}
+
+extern u8 D_0036E740[];
+extern u8 D_0036E6D0[];
+extern s32 func_001A91D8(void*);
+extern s32 func_001A9760(char*);
+void* func_00169EB0(u8* self)
+{
+    s32 index = *(s32*)(*(u8**)self + 0xD0);
+    if (index == -1) return D_0036E6D0;
+    u8* item = D_0036E740 + index * 0x11C0;
+    if (*(s32*)(item + 0x1108)) return D_0036E6D0;
+    if (func_001A91D8(item) != *(s32*)self) return D_0036E6D0;
+    if (!func_001A9760((char*)item)) return item;
+    return D_0036E6D0;
+}
+
+typedef unsigned int Quad_169278 __attribute__((mode(TI)));
+struct __attribute__((packed)) Color_169278 { u32 value; };
+struct Frame_169278 { Quad_169278 result; f32 temp[4]; Color_169278 color; };
+extern void func_0011F230(const u8*, f32*);
+extern void func_0011F2E8(f32*, f32*);
+Quad_169278 func_00169278(u8* self)
+{
+    Frame_169278 frame;
+    frame.color = *(Color_169278*)(self + 0x20);
+    func_0011F230((u8*)&frame.color, frame.temp);
+    func_0011F2E8(frame.temp, (f32*)&frame.result);
+    ((f32*)&frame.result)[1] *= 255.0f;
+    ((f32*)&frame.result)[2] *= 255.0f;
+    return frame.result;
+}
+
+extern f32 D_00320E40;
+extern void func_001C56D0(f32*, f32*, f32, f32, f32, f32);
+void func_001692E8(f32* self, f32* out, f32 factor)
+{
+    if (factor == D_00320E40) factor = 1.0f;
+    f32 scaled = (1.0f - self[7] * factor) * 4080.0f;
+    f32 ratio = self[6] / self[5];
+    func_001C56D0(out, out + 1, 1.0f, 4080.0f, ratio, scaled);
+    out[0] += 8417280.0f;
+    f32 middle = self[5];
+    out[3] = out[0] + 8192.0f;
+    out[2] = middle;
+}
+
+s32 func_00168098(u8* self, f32 value, f32 end, f32* out)
+{
+    value *= *(f32*)(self + 0x114);
+    s32 result = 0;
+    if (end < value) return result;
+    result = 1;
+    if (out) {
+        f32 start = end - 400.0f;
+        if (start < value)
+            *out = (end - value) / (end - start);
+        else
+            *out = 1.0f;
+    }
+    return result;
 }

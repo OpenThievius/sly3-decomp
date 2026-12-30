@@ -593,3 +593,29 @@ void func_001C9340(u8 *self, s32 enabled) {
             *(s32 *)(self + 0x3C) = flags & -9;
     }
 }
+
+void func_001C9198(void *, s32);
+void func_001C9290(u8 *self, s32 value)
+{
+    *(u8 *)(self + 0x2C) = value;
+    u8 *node = *(u8 **)(self + 0x54);
+    while (node) {
+        if (!(*(u64 *)(node + 0x28) & (1ULL << 54)))
+            func_001C9198(node, value);
+        node = *(u8 **)(node + 0x24);
+    }
+}
+
+extern void func_00292034(void*, s32, s32);
+extern u8 D_0034A160[];
+void* func_001C8F58(void*, u8* output)
+{
+    if (output) {
+        func_00292034(output, 0, 0x40);
+        *(f32*)(output + 0x3C) = 1.0f;
+        *(f32*)(output + 0x28) = 1.0f;
+        *(f32*)(output + 0x14) = 1.0f;
+        *(f32*)(output + 0x00) = 1.0f;
+    }
+    return D_0034A160;
+}

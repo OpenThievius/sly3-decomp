@@ -395,3 +395,74 @@ void func_001ABA10(State_1ABA10* self)
         ++i;
     } while (i < self->count);
 }
+
+extern s32 func_001530F8(void*);
+s32 func_001AAC30(u8* self)
+{
+    s32 result = func_001530F8(self);
+    if (result != -1) return result;
+    switch (*(s32*)(self + 0x19E0)) {
+    case 2: case 6: case 7: return 1;
+    default: return -1;
+    }
+}
+
+int func_001A9E90(int v)
+{
+#ifdef SLY3_PAL
+    enum { regionOffset = 2 };
+#else
+    enum { regionOffset = 0 };
+#endif
+    int result = -1;
+    if (v == 16) goto five;
+    if (v < 17) {
+        if (v == 2) goto eight;
+        if (v < 3) { if (v == 1) goto ten; }
+        else if (v == 4) goto nine;
+        else if (v == 8) goto seven;
+    } else if (v == 128) goto six;
+    else if (v < 129) {
+        if (v == 32) goto four;
+        if (v == 64) goto three;
+    } else if (v == 512) goto twelve;
+    else if (v == 1024) goto eleven;
+    goto done;
+three: result = 3 - regionOffset; goto done;
+four: result = 4 - regionOffset; goto done;
+five: result = 5 - regionOffset; goto done;
+six: result = 6 - regionOffset; goto done;
+nine: result = 9 - regionOffset; goto done;
+ten: result = 10 - regionOffset; goto done;
+twelve: result = 12 - regionOffset; goto done;
+seven: result = 7 - regionOffset; goto done;
+eight: result = 8 - regionOffset; goto done;
+eleven: result = 11 - regionOffset; goto done;
+done:
+    return result;
+}
+
+void func_001A8F10(u8* self)
+{
+    f32 initial = D_0036BB98;
+    u32 active = *(u32*)(self + 0x18);
+    for (s32 i = 0, bit = 1; i < 16; ++i, bit <<= 1)
+    {
+        if ((active & bit) && !(*(u32*)(self + 0x1068) & bit))
+        {
+            u8* slot = self;
+            slot += i * 4;
+            *(f32*)(slot + 0x1070) = initial;
+        }
+    }
+    s32 firstOffset = 0;
+    if (*(f32*)(self + 8) > 0.0f) firstOffset = 4;
+    u8* first = self + 0x1C;
+    first += firstOffset;
+    *(f32*)first = initial;
+    s32 secondOffset = 0;
+    if (*(f32*)(self + 0x14) > 0.0f) secondOffset = 4;
+    u8* second = self + 0x24;
+    second += secondOffset;
+    *(f32*)second = initial;
+}

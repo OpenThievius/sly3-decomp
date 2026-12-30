@@ -506,3 +506,85 @@ void func_00167DD8(u8* arg0, u8* arg1)
             func_001D2898(entry + 4, base + 0x10, 0x40);
     }
 }
+
+struct Entry_166C70
+{
+    u8 pad0[0xD4];
+    s32 key;
+    u8 pad1[0x100 - 0xD8];
+    s32 order;
+    f32 value;
+    u8 pad2[8];
+};
+s32 func_00166C70(Entry_166C70** left, Entry_166C70** right)
+{
+    Entry_166C70* a = *left;
+    Entry_166C70* b = *right;
+    s32 result = b->order - a->order;
+    if (result) goto done;
+    result = b->key - a->key;
+    if (result) goto done;
+    result = -1;
+    if (a->value < b->value) goto done;
+    if (b->value < a->value) goto positive;
+    return a - b;
+positive:
+    result = 1;
+done:
+    return result;
+}
+
+void func_001653E0(u8* self)
+{
+    *(s32*)self = 0;
+    f32* state = &D_0036BB98;
+    state[6] = 1.0f;
+    state[7] = 1.0f;
+    state[8] = 1.0f;
+    state[11] = 1.0f;
+    state[12] = 1.0f;
+    state[14] = 1.0f;
+    state[13] = 1.0f;
+    state[10] = 1.0f;
+    func_00165570(self);
+}
+
+struct Dispatch_167AB0 {
+    u8 pad0[0x1B8];
+    s16 offset;
+    u16 pad1BA;
+    void (*call)(void*);
+};
+struct State_167AB0 {
+    u8 pad0[0xC];
+    Dispatch_167AB0 *dispatch;
+    u8 pad10[0x140];
+    s32 scaled[4];
+    s32 raw[4];
+};
+extern s32 D_0036DBE0[];
+void func_00167AB0(State_167AB0* self, s32 x, s32 y, s32 w, s32 h)
+{
+    self->raw[0] = x;
+    self->raw[1] = y;
+    self->raw[2] = w;
+    self->raw[3] = h;
+    self->scaled[0] = x * 640 / D_0036DBE0[1];
+    self->scaled[1] = y * 480 / D_0036DBE0[2];
+    self->scaled[2] = w * 640 / D_0036DBE0[1];
+    self->scaled[3] = h * 480 / D_0036DBE0[2];
+    self->dispatch->call((u8*)self + self->dispatch->offset);
+}
+
+void func_00167BF0(State_167AB0* self, s32 x, s32 y, s32 w, s32 h)
+{
+    self->scaled[0] = x;
+    self->scaled[1] = y;
+    self->scaled[2] = w;
+    self->scaled[3] = h;
+    self->raw[0] = x * D_0036DBE0[1] / 640;
+    self->raw[1] = y * D_0036DBE0[2] / 480;
+    self->raw[2] = w * D_0036DBE0[1] / 640;
+    self->raw[3] = h * D_0036DBE0[2] / 480;
+    self->dispatch->call((u8*)self + self->dispatch->offset);
+}

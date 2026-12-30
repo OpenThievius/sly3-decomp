@@ -84,22 +84,85 @@ def assembler_flags(flags):
     return compiler, assembler if gnu else None
 
 
-def gnu_assembly(text):
+def gnu_assembly(text, preserve_delays=False):
     """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
     text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
                   r"\1daddu\t\2,\3,$0", text)
+    # SN expands a symbolic uld using the same base register for both
+    # loads. GNU as otherwise materializes the address in $at first.
+    text = re.sub(
+        r"(?m)^([ \t]*)uld[ \t]+(\$[a-z0-9]+),%lo\(([A-Za-z0-9_]+)\)\((?!\2\))(\$[a-z0-9]+)\)[ \t]*$",
+        r"\1ldl\t\2,%lo(\3+7)(\4)\n\1ldr\t\2,%lo(\3)(\4)", text)
     # SN accepts cvt.w.s for the R5900. GNU as requires a MIPS ISA
     # that exposes the same encoding. Keep an immediately consumed move
     # and store together to avoid GNU as inserting a coprocessor delay nop.
     pattern = (r"(?m)^([ \t]*cvt\.w\.s[ \t]+[^\n]+)"
                r"(\n[ \t]*mfc1[ \t]+[^\n]+(?:\n[ \t]*#[^\n]*)*"
-               r"\n[ \t]*(?:sb|sh|sw)[ \t]+[^\n]+)?")
+               r"\n[ \t]*(?:sb|sh|sw|andi)[ \t]+[^\n]+)?")
 
     def conversion(match):
         mode = "\t.set noreorder\n" if match.group(2) else ""
         return "\t.set push\n\t.set mips2\n" + mode + match.group(0) + "\n\t.set pop"
 
     text = re.sub(pattern, conversion, text)
+    # A floating literal immediately before a scheduled return may expand
+    # to mtc1. GNU as -O0 otherwise inserts a nop before the return, even
+    # though the return itself separates mtc1 from its delay-slot consumer.
+    # Preserve the compiler's explicit delay slot by starting noreorder
+    # before the literal macro.
+    text = re.sub(
+        r"(?m)^([ \t]*li\.s[ \t]+(\$f[0-9]+),[^\n]+)"
+        r"(\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro"
+        r"\n[ \t]*j[ \t]+\$31\n[ \t]*[a-z.]+[ \t]+[^\n]*\2[^\n]*)",
+        r"\t.set noreorder\n\1\3", text)
+    # A scheduled call can consume the floating argument after its delay
+    # slot. Preserve the compiler's sequence across the literal and call.
+    text = re.sub(
+        r"(?m)^([ \t]*li\.s[ \t]+\$f[0-9]+,[^\n]+)"
+        r"(\n[ \t]*\.set[ \t]+noreorder"
+        r"\n[ \t]*\.set[ \t]+nomacro"
+        r"\n[ \t]*jal[ \t]+[^\n]+)",
+        r"\t.set noreorder\n\1\2", text)
+    # Preserve the compiler's independent instruction after a floating
+    # literal. GNU as -O0 otherwise inserts a redundant coprocessor nop.
+    def literal_follower(match):
+        literals, follower = match.groups()
+        registers = re.findall(r"li\.s[ \t]+(\$f[0-9]+)", literals)
+        if any(re.search(re.escape(register) + r"(?![0-9])", follower) for register in registers):
+            return match.group(0)
+        return "\t.set push\n\t.set noreorder\n" + literals + follower + "\n\t.set pop"
+
+    text = re.sub(
+        r"(?m)^((?:[ \t]*li\.s[ \t]+\$f[0-9]+,[^\n]+\n)+)"
+        r"([ \t]*(?:lui|addiu|li|s\.s|sw|l\.s|lwc1|mul\.s|add\.s|sub\.s|div\.s|mov\.s)[ \t]+[^\n]+)",
+        literal_follower, text)
+    # SN's assembler accepts an independent instruction after mtc1.
+    # GNU as otherwise inserts a redundant coprocessor delay.
+    def transfer_follower(match):
+        transfer, register, follower = match.groups()
+        if register in follower:
+            return match.group(0)
+        return ("\t.set push\n\t.set noreorder\n" + transfer + "\n" +
+                follower + "\n\t.set pop")
+
+    text = re.sub(
+        r"(?m)^([ \t]*mtc1[ \t]+[^,\n]+,(\$f[0-9]+))\n"
+        r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
+        transfer_follower, text)
+    if preserve_delays:
+        text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
+                      r"\1\tnop", text)
+        # Preserve a load delay explicitly scheduled before a division.
+        text = re.sub(
+            r"(?m)^([ \t]*l\.s[ \t]+(\$f[0-9]+),[^\n]+\n)[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*div\.s[ \t]+[^\n]*\2(?:,|\n))",
+            r"\1\tnop\n", text)
+        # A compiler-scheduled branch consumes the transfer immediately.
+        # Keep GNU as from inserting a second delay before that branch.
+        text = re.sub(
+            r"(?m)^([ \t]*mfc1[ \t]+[^\n]+)\n[ \t]*#nop[ \t]*"
+            r"(?=\n[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n[ \t]*b[a-z0-9]+[ \t])",
+            r"\t.set noreorder\n\1", text)
     # SN puts the single break code in the low ten bits. GNU as puts a
     # single operand in the high field, so spell both fields explicitly.
     return re.sub(r"(?m)^([ \t]*)break[ \t]+(0x[0-9a-fA-F]+|[0-9]+)[ \t]*$",
@@ -149,7 +212,7 @@ def compile_file(src, out, flags=None, keep_asm=None, defines=()):
             if assembler is None:
                 raise CompileError("GNU MIPS assembler not found")
             s = Path(tmp) / "gnu.s"
-            s.write_text(gnu_assembly(asm))
+            s.write_text(gnu_assembly(asm, preserve_delays="-O1" in gnu_flags))
             command = [assembler, "-march=r5900", "-mabi=eabi", "-EL"] + [
                 f for f in as_flags if f.startswith("-G")
             ] + gnu_flags

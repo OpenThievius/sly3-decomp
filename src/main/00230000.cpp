@@ -196,3 +196,17 @@ void func_002323C8(u8* self, s32 value)
     *(float*)(self + 0x17C) = 0.0f;
     func_00232A38((s32)self, 0);
 }
+
+extern void* func_001D2538(s32*);
+extern void* func_002319A0(void*, void*);
+void func_00231948(u8* self)
+{
+    if (!*(void**)(self + 0x170)) {
+        s32 request[2];
+        request[0] = 0x9C;
+        request[1] = 0x10;
+        void* allocation = func_001D2538(request);
+        *(void**)(self + 0x170) = allocation;
+        func_002319A0(allocation, self);
+    }
+}

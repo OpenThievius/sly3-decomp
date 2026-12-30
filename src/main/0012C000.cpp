@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
-extern void func_0012B3B0(void*, void*);
+extern void* func_0012B3B0(void*, void*);
 extern s32 func_00119128(void* stream);
 extern s32 func_00119178(void* stream);
 extern s32 func_00118FF8(void* stream);
@@ -419,6 +419,19 @@ void func_0012F478(void* object)
 }
 
 typedef long long v2l __attribute__((vector_size(16)));
+extern v2l D_00317570;
+void func_0012F600(void* object)
+{
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xC0) = D_00317570;
+    *(v2l*)(*(u8**)((u8*)object + 8) + 0xD0) = D_00317560;
+    u8* dst = *(u8**)((u8*)object + 8);
+    *(v2l*)(dst + 0x00) = *(v2l*)((u8*)object + 0x20);
+    *(v2l*)(dst + 0x10) = *(v2l*)((u8*)object + 0x30);
+    *(v2l*)(dst + 0x20) = *(v2l*)((u8*)object + 0x40);
+    *(v2l*)(dst + 0x30) = *(v2l*)((u8*)object + 0x50);
+    func_0028B188(*(s32*)((u8*)object + 4), *(void**)((u8*)object + 8));
+}
+
 void func_0012F670(u8* destination, u8* source)
 {
     v2l first = *(v2l*)source;
@@ -566,4 +579,72 @@ void func_0012CAD8(s32 arg0, s32 arg1) {
             func_0011E100((s32*)&D_004D2F88, 0x10, 0x20, 0x10);
         }
     }
+}
+
+typedef unsigned int Quad_12D660 __attribute__((mode(TI)));
+struct Temp_12D660
+{
+    Quad_12D660 q[4];
+    f32 x, y;
+};
+extern void func_0012D6F8(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+extern void func_00118558(f32, f32, f32, Quad_12D660, Quad_12D660, Quad_12D660, Quad_12D660, void*, void*, s32);
+void func_0012D660(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012D6F8(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012DCC0(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012DC28(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012DCC0(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012E490(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012E3F8(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012E490(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern void func_0012EBB0(void*, f32*, f32*, Quad_12D660*, Quad_12D660*, Quad_12D660*, Quad_12D660*);
+void func_0012EB18(void* self, void* a, void* b, f32 x, f32 y)
+{
+    Temp_12D660 temp;
+    func_0012EBB0(self, &temp.x, &temp.y, &temp.q[0], &temp.q[1], &temp.q[2], &temp.q[3]);
+    func_00118558(temp.y - temp.x, x - temp.x, y, temp.q[0], temp.q[2],
+                  temp.q[1], temp.q[3], a, b, 0);
+}
+
+extern u8* func_002BAE00();
+extern void func_002BAEB0(void*, void*);
+extern void func_002BAED0(void*, void*);
+extern s32 func_0012BDD8(void*, s32);
+extern void func_002BACE0(void*, s32);
+u8* func_0012C650(u8* self, u8* source, s32 value, void* other)
+{
+    u8* slot = source + 8;
+    u8* temp;
+    func_002BAEB0(&temp, func_002BAE00());
+    *(s32*)(temp + 8) = value;
+    func_0012B3B0(temp + 0xC, other);
+    func_002BAED0(temp + 0x14, *(void**)(source + 8));
+    func_002BAED0(slot, temp);
+    func_0012BDD8(self, 0x22);
+    u8* object = temp;
+    if (object) {
+        s32 count = *(s32*)object - 1;
+        *(s32*)object = count;
+        if (count == 0)
+            func_002BACE0(object, 3);
+    }
+    return self;
 }

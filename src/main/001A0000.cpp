@@ -535,6 +535,35 @@ void func_001A2B30(s32 arg0, s32 arg1) {
     }
 }
 
+struct State_001A3150
+{
+    u8 pad[0x10];
+    s32 previous;
+    u8 pad14[0x20];
+    s32 size;
+    s32 saved;
+    s32 pad3C;
+    s32 active, cursor, buffer, pending, limit, slots, read, write, last;
+};
+s32 func_001A3150(void* ptr, s32 a, s32 b)
+{
+    State_001A3150* self = (State_001A3150*)ptr;
+    self->limit = a;
+    self->buffer = b;
+    self->previous = self->saved;
+    self->active = 0;
+    self->pending = 0;
+    self->cursor = 0;
+    s32 size = self->size / 0x100000;
+    s32 n = 2;
+    if (n < size) n = size;
+    self->read = 0;
+    self->write = 0;
+    self->slots = n;
+    self->last = n - 1;
+    return 1;
+}
+
 void func_001A31B0(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -806,4 +835,180 @@ void func_001A39E0(u8* self)
         if (!state && func_00238AD0(self)) func_001A3860(self, -1);
         if (state == *(s32*)(self + 0x38)) return;
     } while (1);
+}
+
+struct __attribute__((packed)) Pair_1A10C0 { u64 value; };
+struct __attribute__((packed)) Frame_1A10C0 {
+    u8* dest;
+    Pair_1A10C0 first;
+    Pair_1A10C0 second;
+    u8 pad[12];
+    Pair_1A10C0 third;
+};
+extern void func_0028FE20(u8*, s32);
+extern void func_0023F400(u8*, s32);
+
+void func_001A10C0(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0xf8;
+    frame.first = *(Pair_1A10C0*)(self + 0xfc);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x114);
+    func_0028FE20(self, value);
+    *(Pair_1A10C0*)(self + 0x114) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A1570(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0xf8;
+    frame.first = *(Pair_1A10C0*)(self + 0xfc);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x114);
+    func_0028FE20(self, value);
+    *(Pair_1A10C0*)(self + 0x114) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A1850(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0x158;
+    frame.first = *(Pair_1A10C0*)(self + 0x15c);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x170);
+    func_0023F400(self, value);
+    *(Pair_1A10C0*)(self + 0x170) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A1F20(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0xf8;
+    frame.first = *(Pair_1A10C0*)(self + 0xfc);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x114);
+    func_0028FE20(self, value);
+    *(Pair_1A10C0*)(self + 0x114) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A2510(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0x148;
+    frame.first = *(Pair_1A10C0*)(self + 0x14c);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x164);
+    func_0028FE20(self, value);
+    *(Pair_1A10C0*)(self + 0x164) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A2828(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0x158;
+    frame.first = *(Pair_1A10C0*)(self + 0x15c);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x170);
+    func_0023F400(self, value);
+    *(Pair_1A10C0*)(self + 0x170) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+void func_001A3438(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0xd0;
+    frame.first = *(Pair_1A10C0*)(self + 0xd4);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x140);
+    func_0028FE20(self, value);
+    *(Pair_1A10C0*)(self + 0x140) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+extern void func_0022D740(u8*, s32);
+void func_001A0B00(u8* self, s32 value)
+{
+    Frame_1A10C0 frame;
+    frame.dest = self + 0x1a8;
+    frame.first = *(Pair_1A10C0*)(self + 0x1ac);
+    frame.second = *(Pair_1A10C0*)(frame.dest + 0xC);
+    frame.third = *(Pair_1A10C0*)(self + 0x1c4);
+    func_0022D740(self, value);
+    *(Pair_1A10C0*)(self + 0x1c4) = frame.third;
+    *(Pair_1A10C0*)(frame.dest + 4) = frame.first;
+    *(Pair_1A10C0*)(frame.dest + 0xC) = frame.second;
+}
+
+extern s32 func_0023E178(s32, s32);
+extern s32 func_0013B500(s32, s32);
+extern s32 func_0013CD00(s32, s32);
+s32 func_001A18F0(s32 context, s32 item)
+{
+    s32 value = func_0023E178(context, item);
+    if (func_0013B500(item, 0x33)) {
+        if (*(s32*)(item + 0x508) == 1 && context == *(s32*)(item + 0x514))
+            value = func_0013CD00(value, 1);
+        u32 mode = *(u32*)(item + 0x33C);
+        if (mode - 8 < 2 && context == *(s32*)(item + 0x32C))
+            value = func_0013CD00(value, 1);
+    }
+    return value;
+}
+
+void func_001C7DC8(u8*);
+void func_00273E48(u8*, s32, s32, s32);
+f32 func_0022F998(u8*);
+
+void func_001A1048(u8* self)
+{
+    func_001C7DC8(self);
+    u8* p = *(u8**)(self + 0xD0);
+    if (p != 0)
+        func_00273E48(p, 0, 0, 0);
+    s32 same = *(f32*)(self + 0xF8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0xF8) = *(f32*)(self + 0x11C) + 1250.0f;
+}
+
+void func_001C7DC8(u8*);
+void func_00273E48(u8*, s32, s32, s32);
+f32 func_0022F998(u8*);
+
+void func_001A1E58(u8* self)
+{
+    func_001C7DC8(self);
+    if (*(s32*)(self + 0xF0) == 0)
+        *(s32*)(self + 0xF0) = 0xFF;
+    s32 same = *(f32*)(self + 0xF8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0xF8) = 1000.0f;
+}
+
+void func_001C7DC8(u8*);
+void func_00273E48(u8*, s32, s32, s32);
+f32 func_0022F998(u8*);
+
+void func_001A0A78(u8* self)
+{
+    func_001C7DC8(self);
+    u8* p = *(u8**)(self + 0x180);
+    if (p != 0)
+        func_00273E48(p, 0, 0, 0);
+    s32 same = *(f32*)(self + 0x1A8) == 1250.0f;
+    if (same)
+        *(f32*)(self + 0x1A8) = func_0022F998(self) + 1250.0f;
 }

@@ -524,3 +524,73 @@ void func_001846C8(u8* self, s32 value)
     float limit = func_0022DFD8(*(void**)(self + 0x40));
     if (*(float*)(self + 0x70) < limit) func_00184728(self);
 }
+
+extern void func_00186F90(s32);
+void func_00186EE0(s32 p0, s32 a, s32 b, s32 c)
+{
+    u8* self = (u8*)p0;
+    if (*(u32*)(self + 0xB8)) return;
+    func_001878E0(self, 9);
+    *(s32*)(self + 0xC8) = a;
+    s32 result = func_0017E1B8((s32)&D_00475480, 4, b, p0);
+    *(s32*)(self + 0xCC) = c;
+    *(s32*)(self + 0xC4) = result;
+    func_001854C8((u8*)&D_0036C700, 0x20, self);
+    if (*(s32*)(self + 0xC4)) func_001878E0(self, 4);
+    else func_00186F90(p0);
+}
+
+void func_00186F90(s32 p0)
+{
+    u8* self = (u8*)p0;
+    s32 state = -1;
+    if (D_004BC244) state = *(s32*)(D_004BC244 + 0x50);
+    if (!state || *(s32*)(self + 0xC8) != -1)
+        func_001878E0(self, 5);
+    else
+        func_00186FE8((char*)self);
+}
+
+void func_001857E8(char* self, char* item, s32 value)
+{
+    s32 index = func_0025E150();
+    if (index != -1)
+    {
+        s32 slot = *(s32*)(item + 0x190);
+        if ((u32)index < 40 && slot >= 0 && slot < 32)
+        {
+            s32 offset = slot << 2;
+            offset += index << 7;
+            *(s32*)(self + offset + 0x88) = value;
+        }
+    }
+}
+
+struct Table_186E28 { u8 pad[0x4044]; u8* current; };
+extern void* func_00150630(void*, s32);
+extern void func_00271730(void*, void*);
+void func_00186E28(void* output)
+{
+    Table_186E28* table = (Table_186E28*)&D_00475480;
+    u8* current = table->current;
+    if (!current) return;
+    s32 key = *(s32*)(current + 0xC8);
+    if (key == -1) return;
+    void* text = func_00150630(table, key);
+    func_00271730(output, text);
+}
+
+extern s32 D_004797C8;
+extern u8 D_00375290[];
+extern s32 func_00184968();
+extern void func_0018AC60();
+struct State_00184A08 { u8 pad[0x13950]; s32 value; };
+void func_00184A08()
+{
+    if (D_004797C8 & 1) {
+        func_00184968();
+        ((State_00184A08*)D_00375290)->value = 0;
+    } else if (D_004797C8 & 0x10) {
+        func_0018AC60();
+    }
+}

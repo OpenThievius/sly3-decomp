@@ -480,3 +480,53 @@ void func_001A5810(s32 address, s32 index)
         func_00238AB8(self);
     }
 }
+
+extern void func_00210A60(void*);
+extern void func_00292034(void*, s32, s32);
+extern void func_0011AF40(void*);
+void func_001A7CE0(void* ptr)
+{
+    u8* self = (u8*)ptr;
+    func_00210A60(self + 0x1124);
+    u8* table = *(u8**)(self + 0x2C);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0x14))(self + *(s16*)(table + 0x10), 0xFFFF);
+    func_00292034(self + 0x1148, 0, 0x1C);
+    func_00292034(self + 0x1164, 0, 0x1C);
+    *(s32*)(self + 0x1190) = 0;
+    *(s32*)(self + 0x118C) = 0;
+    *(s32*)(self + 0x1188) = 0;
+    *(s32*)(self + 0x1184) = 0;
+    *(s32*)(self + 0x1180) = 0;
+    func_0011AF40(self + 0x1194);
+    func_00292034(self + 0x1C, 0, 8);
+    func_00292034(self + 0x24, 0, 8);
+}
+
+extern f32 D_0036BB98, D_003222EC;
+f32 func_0011E940(f32, f32);
+void func_001A6A80(u8* self)
+{
+    f32 base = D_0036BB98;
+    f32 value = func_0011E940(*(f32*)(*(u8**)(self + 0x10) + 0x100C),
+                              *(f32*)(*(u8**)(self + 0x10) + 0x1010));
+    *(f32*)(self + 0x38) = base + value;
+    if (*(s32*)(*(u8**)(self + 0x10) + 0x1018) == 1)
+        *(f32*)(self + 0x3C) = D_0036BB98 + 2.0f;
+    else
+        *(f32*)(self + 0x3C) = D_003222EC;
+}
+
+extern f32 D_0036BB98;
+extern s32 func_001A3BA8(void*, s32, s32);
+s32 func_001A4318(u8* self)
+{
+    u8* p = *(u8**)(self + 0x10);
+    s32 result = func_001A3BA8(p, *(s32*)(self + 0x30), *(s32*)(p + 0x3D8));
+    *(s32*)(self + 0x3C) = result;
+    if (result) return 1;
+    p = *(u8**)(self + 0x10);
+    if (*(f32*)(p + 0x1080) < D_0036BB98)
+        *(f32*)(p + 0x1080) = D_0036BB98 + 0.25f;
+    return 0;
+}

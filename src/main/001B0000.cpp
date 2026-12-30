@@ -214,3 +214,25 @@ void func_001B0450(u8* self)
     Dispatch_1B0450* table = *(Dispatch_1B0450**)(self + 0xC);
     table->invoke(self + table->offset, value);
 }
+
+extern void* func_00150690(s32, s32, s32, s32);
+extern void func_00273E48(void*, s32, s32, s32);
+extern void func_001B5890(void*);
+extern void func_001C1410(void*, void*, void*);
+extern void func_00258958(void*);
+extern void func_002086B0(void*, void*, void*);
+
+void func_001B2720(u8* self)
+{
+    void* item = func_00150690(0xE, 0, 0x169, -1);
+    *(void**)(self + 0x68) = item;
+    func_00273E48(item, 0, 0, 0);
+    func_001B5890(self);
+    func_001C1410(*(void**)self, self + 0x70, self + 0x170);
+    func_001C1410(*(void**)self, self + 0x330, self + 0x430);
+    func_00258958(self + 0x180);
+    func_00258958(self + 0x240);
+    func_00147E08(*(u8**)self, 0xC, 3, (s32)(self + 0x2F0), 0, 0, 0, (u32*)(self + 0x314));
+    u8* owner = *(u8**)self;
+    func_002086B0(self + 0x440, owner, owner + 0x113C);
+}

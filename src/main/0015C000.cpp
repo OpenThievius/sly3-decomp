@@ -654,3 +654,62 @@ void func_0015F6A0(u8* self, s32 value)
         func_0019A2D0(p, event);
     }
 }
+
+extern s32 func_0013B500(void*, s32);
+extern void func_0015C178(void*, s32);
+extern f32 D_0036BB98;
+void func_0015CAD0(u8* self)
+{
+    if (func_0013B500(*(void**)(self + 0x144), 0x33)) {
+        u8* object = *(u8**)(self + 0x144);
+        if (*(s32*)(object + 0x33C) == 0x12 ||
+            (*(s32*)(object + 0x324) == 3 && D_0036BB98 - *(f32*)(object + 0x340) < 0.15f)) {
+            *(u32*)(self + 0x144) = 0;
+            return;
+        }
+    }
+    func_0015C178(self + 0x130, 1);
+    u32* state = (u32*)(self + 0x240);
+    state[2] = 0;
+    state[1] = 0;
+    state[0] = 0;
+}
+
+struct __attribute__((packed)) Pair_15CDC8 { u64 value; };
+struct __attribute__((packed)) Frame_15CDC8 {
+    u8* dest;
+    Pair_15CDC8 first;
+    Pair_15CDC8 second;
+    u8 pad[12];
+    Pair_15CDC8 third;
+};
+extern void func_0028FE20(u8*, s32);
+void func_0015CDC8(u8* self, s32 value)
+{
+    Frame_15CDC8 frame;
+    frame.dest = self + 0x210;
+    frame.first = *(Pair_15CDC8*)(self + 0x214);
+    frame.second = *(Pair_15CDC8*)(frame.dest + 0xC);
+    frame.third = *(Pair_15CDC8*)(self + 0x22C);
+    func_0028FE20(self, value);
+    *(Pair_15CDC8*)(self + 0x22C) = frame.third;
+    *(Pair_15CDC8*)(frame.dest + 4) = frame.first;
+    *(Pair_15CDC8*)(frame.dest + 0xC) = frame.second;
+}
+
+extern void func_00161B70(void*);
+extern void func_00259D10(void*);
+extern s32 D_0036DBE0;
+void func_0015F7F0(u8* self)
+{
+    func_00238978(self);
+    func_00161B70(*(void**)(self + 0x10));
+    func_00259D10(*(u8**)(self + 0x10) + 0x4B0);
+    if ((D_0036DBE0 ^ 2) == 0) func_0015FD58(self, 0);
+    else func_0015FD58(self, 1);
+    s32 state = *(s32*)(self + 0x40);
+    switch (state) {
+    case 0: func_00160960(self, 2, 0); break;
+    case 1: func_00160960(self, 0, 0); break;
+    }
+}

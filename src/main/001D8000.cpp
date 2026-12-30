@@ -156,8 +156,31 @@ void func_001DA9E0(void) {
     func_001DA8A8(1, 0xFFFF);
 }
 
-s32 func_001DAA00(void) {
+#ifdef SLY3_PAL
+extern u32 pal_D_0036BBA0;
+extern u8 pal_D_00346940[];
+#endif
+u8* func_001DAA00(u8* item)
+{
+#ifdef SLY3_PAL
+    if (pal_D_0036BBA0 < 2) return 0;
+    for (u32 i = 0; i < 11; ++i) {
+        u8* slot = pal_D_00346940 + i * 16;
+        u8* entry = *(u8**)slot;
+        s32 found;
+        if (item == entry) found = 1;
+        else if (!item || !entry) found = 0;
+        else {
+            u32 a = *(u32*)(item + 8) ^ *(u32*)(item + 0x38);
+            u32 b = *(u32*)(entry + 8) ^ *(u32*)(entry + 0x38);
+            found = a == b;
+        }
+        if (found) return slot;
+    }
     return 0;
+#else
+    return 0;
+#endif
 }
 
 void func_001DAC88(void* p)

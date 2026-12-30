@@ -123,3 +123,19 @@ void func_001E1D88(char* self,s32 value) {
         if (keys[index*16]==value) *(s32*)(self+0x1b00)=0;
     }
 }
+
+extern s32 func_00156388(u8*);
+s32 func_001E0C68(u8* self)
+{
+    if (*(s32*)(self + 0x214)) return 0;
+    if (*(s32*)(self + 0x1528) == 1) goto zero;
+    {
+        s32 state = *(s32*)(self + 0x1520);
+        if (state == 21) goto zero;
+        if (state != 22) goto fallback;
+    }
+zero:
+    return 0;
+fallback:
+    return func_00156388(self);
+}

@@ -563,3 +563,50 @@ void func_0023D028(char* self, void* value)
         func_0028F260(self, *(void**)(self + 0x4C));
     }
 }
+
+extern void func_00292034(void*, s32, s32);
+
+s32 func_0023CFC8(char* self, f32* matrix)
+{
+    if (matrix != 0) {
+        func_00292034(matrix, 0, 0x40);
+        matrix[0] = matrix[5] = matrix[10] = matrix[15] = 1.0f;
+    }
+    return *(s32*)(self + 0x50);
+}
+
+extern void func_001C6418(void*, s32, void*);
+
+struct VersionState_23CBE0
+{
+    u32 padding[3];
+    s32 version;
+};
+
+struct VersionOwner_23CBE0
+{
+    u8 padding[0x10C];
+    VersionState_23CBE0* state;
+};
+
+void func_0023CBE0(char* ptr)
+{
+    VersionOwner_23CBE0* self = (VersionOwner_23CBE0*)ptr;
+    if (self->state != 0) {
+        char* pool = (char*)&D_00475480;
+        if (self->state->version != *(s32*)(pool + 0x44FC)) {
+            func_001C6418(pool, 0, self->state);
+            self->state->version = *(s32*)(pool + 0x44FC);
+        }
+    }
+}
+
+void func_0023FCD8(u8* self, s32 value)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); ++i) {
+        u64 bit = (u64)(value & 1) << 16;
+        s32 offset = i * 0xD0;
+        u8* entry = (u8*)(offset + *(s32*)(self + 0xD4));
+        *(u64*)(entry + 0x18) = (*(u64*)(entry + 0x18) & ~(1UL << 16)) | bit;
+    }
+}

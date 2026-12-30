@@ -530,3 +530,69 @@ void func_001D69D8(u8* self)
         }
     }
 }
+
+struct State_001D5320
+{
+    u8 pad[0x13950];
+    s32 active;
+};
+struct Output_001D5320
+{
+    s32 code;
+    s32 pad;
+    s32 kind;
+    u8* text;
+};
+extern State_001D5320 D_00375290;
+extern u8 D_00345AB0[];
+extern s32 func_001CFDF8(void*);
+#ifdef SLY3_PAL
+#define ACTIVE_CODE 0x55
+#define IDLE_CODE 0x54
+#else
+#define ACTIVE_CODE 0x57
+#define IDLE_CODE 0x56
+#endif
+void func_001D5320(Output_001D5320* out)
+{
+    if (D_00375290.active && !func_001CFDF8(&D_00375290)) {
+        out->code = ACTIVE_CODE;
+        out->kind = 2;
+        out->text = D_00345AB0;
+    } else {
+        out->code = IDLE_CODE;
+        out->kind = 2;
+        out->text = D_00345CA0;
+    }
+}
+#undef ACTIVE_CODE
+#undef IDLE_CODE
+
+// Near miss: The floating point calculation agrees; a compare delay slot differs.
+extern f32 func_002A3EE8(f32, f32);
+extern f32 func_0011E3B8(f32);
+s32 func_001D6658(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef f32* (*Call)(u8*);
+    f32* values = (*(Call*)(table + 0x124))(self + *(s16*)(table + 0x120));
+    f32 angle = func_002A3EE8(values[1], values[0]);
+    f32 diff = func_0011E3B8(*(f32*)(self + 0x1B8) - angle);
+    if (__builtin_fabsf(diff) < 0.017453294f) return 1;
+    return 0;
+}
+
+extern s32 func_0023C0B8();
+extern void func_0028F068(u8*, void*, s32);
+extern void func_001D69D8(u8*);
+void func_001D5AB8(u8* self)
+{
+    func_0023C0B8();
+    func_0028F068(self, *(void**)(self + 0x48), 1);
+    u8* object = *(u8**)(self + 0x48) + 0xF0;
+    *(s32*)(object + 8) = 0;
+    *(s32*)(object + 4) = 0;
+    *(s32*)(object + 0) = 0;
+    *(s32*)(self + 0x1B4) = *(s16*)(*(u8**)(self + 0x4C) + 0x98);
+    func_001D69D8(self);
+}

@@ -586,3 +586,75 @@ void func_00130C40(f32 value, u8* self)
         func_00167960(value, *(u8**)holder);
     }
 }
+
+extern s32 func_001FE728(void*, s32);
+void func_00132BC0(u8* self)
+{
+    s32 mode = *(s32*)(self + 0xCC);
+    if (mode < 3) goto three;
+    if (mode < 7) goto four;
+    if (mode >= 10) goto three;
+    if (mode < 8) goto three;
+four:
+    func_00132C58(self, 4);
+    goto finish;
+three:
+    func_00132C58(self, 3);
+finish:
+    u8* owner = *(u8**)(self + 0x10);
+    void* item = *(void**)(owner + 0x17C0);
+    if (item && *(s32*)(owner + 0x10F0) == -1)
+        func_001FE728(item, 1);
+}
+
+typedef unsigned int Quad_130538 __attribute__((mode(TI)));
+extern f32 D_0036BB98;
+extern void func_00118558(f32, f32, f32, Quad_130538, Quad_130538, Quad_130538, Quad_130538, void*, void*, s32);
+void func_00130538(u8* self, Quad_130538* a, Quad_130538* b, f32 value)
+{
+    u8* other = *(u8**)(self + 8);
+    f32 limit = *(f32*)(other + 0xA8);
+    if (limit <= D_0036BB98 + value) {
+        if (a) *a = *(Quad_130538*)(self + 0x20);
+        if (b) *b = *(Quad_130538*)(self + 0x30);
+    } else {
+        func_00118558(limit - D_0036BB98, value, 1.0f,
+                      *(Quad_130538*)(other + 0x30), *(Quad_130538*)(other + 0xB0),
+                      *(Quad_130538*)(self + 0x20), *(Quad_130538*)(self + 0x30), a, b, 0);
+    }
+}
+
+typedef unsigned int Quad_131D78 __attribute__((mode(TI)));
+void func_00131D78(u8* self)
+{
+    func_00131568((s32)self);
+    *(s32*)(self + 0x3C) = 21;
+    *(f32*)(self + 0xF0) = 1.0f;
+    *(s32*)(self + 0xD0) = -1;
+    *(s32*)(self + 0xD8) = -1;
+    *(s32*)(self + 0xCC) = -1;
+    u8* obj = *(u8**)(self + 0x10);
+    u8* table = *(u8**)(obj + 0xC);
+    s32 offset = *(s16*)(table + 0x120);
+    u8* result = (*(u8* (**)(void*))(table + 0x124))(obj + offset);
+    *(Quad_131D78*)(self + 0x110) = *(Quad_131D78*)(result + 0x30);
+    *(f32*)(self + 0xF8) = 800.0f;
+    *(f32*)(self + 0xF4) = 1.0f;
+    *(f32*)(self + 0xFC) = 0.75f;
+    *(s32*)(self + 0xC8) = 1;
+}
+
+struct __attribute__((aligned(16))) Copy_00130100 { s32 word[4]; };
+struct __attribute__((aligned(16))) Obj_00130100 { u8 pad[0x20]; Copy_00130100 copy[4]; };
+
+void* func_00130100(void* a0, void* a1, void* a2, void* a3, void* a4)
+{
+    Obj_00130100* result = (Obj_00130100*)func_0012FFB0(11, a0, a1, a2, (s32)a3);
+    Copy_00130100* source = (Copy_00130100*)a4;
+    result->copy[0] = source[0];
+    result->copy[1] = source[1];
+    result->copy[2] = source[2];
+    result->copy[3] = source[3];
+    func_0028ECE0(a0, a1, result);
+    return result;
+}

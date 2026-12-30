@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: the comparison load precedes the first store.
+// With -fno-schedule-insns this matches both regions. The source
+// window has 24 other functions that differ with that option.
 #include "common.h"
 extern f32 D_003250A4, D_0036BB98;
 struct State_1F4DD8 { u8 pad[0x184]; s32 a, b; f32 value; };

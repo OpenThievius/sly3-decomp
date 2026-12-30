@@ -11,6 +11,24 @@ extern s32 D_0036C700;
 extern void func_001857E8(void*, void*, s32);
 extern void func_0014E9F0(void*, s32);
 
+s32 func_0013B500(s32, s32);
+extern u8 D_00475480[];
+extern void func_0015DCD0(u8*, void*, u64, s32);
+struct Packed_0014DA08 { u64 value; } __attribute__((packed));
+extern void func_0023E110(void*);
+extern u8 D_003202F0[];
+void func_0014DA08(u8* self, u8* entries, s32 index)
+{
+    func_0023E110(self);
+    if (*(s32*)(self + 0x164) == 5)
+    {
+        s32* fields = (s32*)(entries + 8);
+        s32 item = fields[(1 - index) * 16];
+        if (!func_0013B500(item, 0x33))
+            func_0015DCD0(D_00475480, self, ((Packed_0014DA08*)D_003202F0)->value, 0);
+    }
+}
+
 void func_0014ED90(void* self, s32 value)
 {
     s32 object = *(s32*)((u8*)self + 0x1A4);
@@ -24,7 +42,6 @@ s32 func_0023C580();
 s32 func_001FCB20();
 void func_0014EDF8(s32,s32);
 void func_0014F2E8(s32,s32);
-s32 func_0013B500(s32, s32);
 s32 func_0023E178(void *, void *);
 s32 func_001A1D70();
 s32 func_0011E100(s32 *, s32, s32, s32);
@@ -325,7 +342,6 @@ void func_0014F420(void) {
     func_0014F2E8(1, 0xFFFF);
 }
 
-extern u8 D_00475480[];
 extern void func_0013CD10(void*, void*);
 void func_0014D1F0(u8* self, u32 value)
 {
@@ -363,7 +379,6 @@ extern Argument_0014EAB0 D_00320360;
 extern u8 D_00475480[];
 extern void func_001A1ED0(void*);
 extern void func_001A1EF8(void*);
-extern void func_0015DCD0(u8*, void*, u64, s32);
 
 void func_0014EAB0(void* self)
 {
@@ -515,4 +530,13 @@ void func_0014DC08(u8* self)
         *(s32*)(self + 0x138) = value;
         func_0014DC98((s32)self, 1);
     }
+}
+
+extern f32 D_0036BB98;
+
+void func_0014CB98(u8* self, f32 value)
+{
+    f32 current = *(f32*)(self + 0x134);
+    f32 result = D_0036BB98 + value;
+    *(f32*)(self + 0x134) = current < result ? current : result;
 }

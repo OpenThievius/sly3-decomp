@@ -390,3 +390,15 @@ void func_001F8CD0(u8* self) {
     *(f32*)(self + 0x1A0) = 8.0f;
     *(f32*)(self + 0x1A4) = 10.0f;
 }
+
+extern void func_001F65F0(void*);
+void func_001F9278(u8* self)
+{
+    func_001F65F0(self);
+    *(s32*)(self + 0x154) = 0;
+    *(f32*)(self + 0x18C) = 3000.0f;
+    *(f32*)(self + 0x1A0) = 25.0f;
+    *(f32*)(self + 0x1A4) = 50.0f;
+    *(f32*)(self + 0x1A8) = 5.0f;
+    *(f32*)(self + 0x1AC) = 15.0f;
+}

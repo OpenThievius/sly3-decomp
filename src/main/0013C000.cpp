@@ -486,3 +486,24 @@ void func_0013FDE8(u8* self)
             return;
     } while (1);
 }
+
+typedef unsigned int Quad_13EB08 __attribute__((mode(TI)));
+extern Quad_13EB08 D_0031FC80, D_0031FC90;
+extern void* func_001F4A80(void*);
+extern Quad_13EB08 func_00212FA0(void*, void*, Quad_13EB08, Quad_13EB08, s32);
+void func_0013EB08(u8* self, void* context)
+{
+    void* value = func_001F4A80(self);
+    *(Quad_13EB08*)(self + 0x1910) = func_00212FA0(context, value, D_0031FC80, D_0031FC90, 0);
+}
+
+extern s32 func_001530F8();
+s32 func_0013F290(u8* self)
+{
+    s32 value = func_001530F8();
+    if (value != -1) return value;
+    switch (*(s32*)(self + 0x1520)) {
+    case 1: case 5: case 6: case 7: case 15: return 1;
+    default: return -1;
+    }
+}

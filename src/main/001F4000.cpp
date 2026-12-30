@@ -664,3 +664,128 @@ void func_001F79A0(u8* self)
     *(f32*)(self + 0x154) = 0.25f;
     *(f32*)(self + 0x1A4) = 5.0f;
 }
+
+extern s32 D_0046F568;
+extern s32 func_00150630(s32, s32);
+extern void func_00271730(u8*, s32);
+void func_001F58E8(u8* output, s32 value, u8* self)
+{
+    s32 id = D_0046F568;
+    if (id != -1) {
+        u8* object = (u8*)func_001F4AD0((s32)&D_00475480, id);
+        if (object) {
+            u8* table = *(u8**)(object + 0xC);
+            typedef s32 (*Call)(u8*, s32);
+            s32 key = (*(Call*)(table + 0x2DC))(object + *(s16*)(table + 0x2D8), value);
+            if (key != -1)
+                func_00271730(output, func_00150630((s32)&D_00475480, key));
+        }
+    }
+}
+
+extern f32 D_0036BB98;
+extern s32 func_001F7030(u8*, u8*);
+extern void func_002BE8A8(void*, s32);
+void func_001F7240(u8* self)
+{
+    if (*(s32*)(self + 0x164)) {
+        if (*(f32*)(self + 0x168) < D_0036BB98) {
+            func_001F7700(self, func_001F4AD0((s32)&D_00475480, 0));
+        } else {
+            u8* node = (u8*)D_00479BE0;
+            while (node && !func_001F7030(self, node))
+                node = *(u8**)node;
+            u8 local[16];
+            func_002BE8A8(local, 2);
+        }
+    }
+}
+
+extern u8 D_0036E740[];
+extern void func_001A91B8(u8*, void*);
+extern void func_001A9198(void*, s32);
+extern void func_001F4E48(void*);
+extern void func_001F4E20(void*);
+void func_001F4548(u8* self, s32 state)
+{
+    s32 previous = *(s32*)(self + 0x130);
+    if (state == previous) return;
+    if (previous != -1) {
+        func_001A91B8(D_0036E740 + previous * 0x11C0, self);
+        func_001F4E48(*(void**)(self + 0x140));
+        u8* owner = *(u8**)(self + 0x168);
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1B4))(owner + *(s16*)(table + 0x1B0));
+        }
+    }
+    *(s32*)(self + 0x130) = state;
+    if (state != -1) {
+        func_001A9198(D_0036E740 + state * 0x11C0, (s32)self);
+        func_001F4E20(*(void**)(self + 0x140));
+        u8* owner = *(u8**)(self + 0x168);
+        if (owner) {
+            u8* table = *(u8**)(owner + 0xC);
+            typedef void (*Call)(void*);
+            (*(Call*)(table + 0x1C4))(owner + *(s16*)(table + 0x1C0));
+        }
+    }
+}
+
+extern s32 func_001F4F40(u8*, s32);
+s32 func_001F5880(u8* self, s32 mode)
+{
+#ifdef SLY3_PAL
+    enum { regionOffset = 5 };
+#else
+    enum { regionOffset = 0 };
+#endif
+    s32 result;
+    if (mode == 7) goto seven;
+    if (mode < 8) {
+        if (mode == 0) goto zero;
+        goto fallback;
+    }
+    if (mode == 10) goto ten;
+    if (mode != 12) goto fallback;
+    result = 0x204 - regionOffset;
+    goto done;
+seven: result = 0x266 - regionOffset; goto done;
+ten: result = 0x267 - regionOffset; goto done;
+zero: result = 0x268 - regionOffset; goto done;
+fallback: result = func_001F4F40(self, mode);
+done:
+    return result;
+}
+
+extern void func_001F6148(u8*, s32);
+extern s32 func_00238AD8(u8*, s32);
+s32 func_001F5BF8(u8* self, s32 mode)
+{
+    if (mode == 8) goto four;
+    if (mode != 15) goto fallback;
+    if (*(s32*)(*(u8**)(self + 0x10) + 0x11CC) != 1) goto fallback;
+    mode = 6;
+    goto call;
+four:
+    mode = 4;
+call:
+    func_001F6148(self, mode);
+    return 1;
+fallback:
+    return func_00238AD8(self, mode);
+}
+
+void func_001F65F0(u8*);
+void func_001F7FB0(u8* self)
+{
+    func_001F65F0(self);
+    *(f32*)(self + 0x17C) = 35.0f;
+    *(f32*)(self + 0x18C) = 35.0f;
+    *(f32*)(self + 0x174) = 500.0f;
+    *(f32*)(self + 0x178) = 250.0f;
+    *(f32*)(self + 0x184) = 0.6f;
+    *(f32*)(self + 0x180) = 0.6f;
+    *(f32*)(self + 0x154) = 0.75f;
+}

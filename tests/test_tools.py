@@ -22,6 +22,17 @@ import version_check  # noqa: E402
 import compile as compiler  # noqa: E402
 
 
+class CompilerFlagsTest(unittest.TestCase):
+    def test_source_has_one_flag_set(self):
+        names = set()
+        for line in compiler.CFLAGS.read_text().splitlines():
+            if not line or line.startswith("#"):
+                continue
+            name = line.split("\t", 1)[0]
+            self.assertNotIn(name, names)
+            names.add(name)
+
+
 class AssemblerOptionsTest(unittest.TestCase):
     def test_file_options_select_gnu_assembler(self):
         flags, assembler = compiler.assembler_flags(
@@ -38,6 +49,14 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tdaddu\t$4,$sp,$0\n\t# move $2,$3\n\tmov.s\t$f0,$f1\n")
 
 
+    def test_gnu_symbolic_unsigned_doubleword_load(self):
+        source = "\tuld\t$6,%lo(D_00329688)($2)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\tldl\t$6,%lo(D_00329688+7)($2)\n"
+                         "\tldr\t$6,%lo(D_00329688)($2)\n")
+        same_register = "\tuld\t$2,%lo(D_00329688)($2)\n"
+        self.assertEqual(compiler.gnu_assembly(same_register), same_register)
+
     def test_gnu_conversion_encoding_mode(self):
         source = "\tcvt.w.s\t$f0,$f1\n\t# cvt.w.s\n\tcvt.s.w\t$f2,$f3\n"
         self.assertEqual(compiler.gnu_assembly(source),
@@ -52,6 +71,72 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tcvt.w.s\t$f0,$f0\n\tmfc1\t$2,$f0\n\t#nop\n"
                          "\tsh\t$2,0($4)\n\t.set pop\n")
 
+
+    def test_gnu_literal_before_scheduled_return(self):
+        source = ("\tli.s\t$f0,1.000000e3\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tj\t$31\n\tadd.s\t$f0,$f1,$f0\n")
+        self.assertEqual(compiler.gnu_assembly(source), "\t.set noreorder\n" + source)
+        ordinary = "\tli.s\t$f0,1.000000e3\n\tadd.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(ordinary), ordinary)
+
+    def test_gnu_literal_before_scheduled_call(self):
+        source = ("\tli.s\t$f12,1.000000e0\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tjal\tfunc_123\n\tlw\t$4,0($16)\n")
+        self.assertEqual(compiler.gnu_assembly(source), "\t.set noreorder\n" + source)
+
+    def test_gnu_literal_before_independent_instruction(self):
+        source = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f20,944($16)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+        dependent = "\tli.s\t$f0,2.500000e2\n\ts.s\t$f0,944($16)\n"
+        self.assertEqual(compiler.gnu_assembly(dependent), dependent)
+
+    def test_gnu_literal_before_integer_store(self):
+        source = "\tli.s\t$f0,-1.750000e3\n\tsw\t$0,128($2)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_literal_before_integer_address(self):
+        source = "\tli.s\t$f0,7.000000e0\n\taddiu\t$2,$2,28\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_consecutive_float_literals(self):
+        source = ("\tli.s\t$f0,7.000000e0\n\tli.s\t$f1,-1.000000e0\n"
+                  "\tsw\t$0,0($4)\n")
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source.rstrip("\n") + "\n\t.set pop\n")
+
+    def test_gnu_transfer_before_independent_instruction(self):
+        source = "\tmtc1\t$0,$f0\n\tsq\t$16,16($sp)\n"
+        self.assertEqual(compiler.gnu_assembly(source),
+                         "\t.set push\n\t.set noreorder\n"
+                         + source + "\t.set pop\n")
+        dependent = "\tmtc1\t$0,$f0\n\ts.s\t$f0,0($4)\n"
+        self.assertEqual(compiler.gnu_assembly(dependent), dependent)
+
+    def test_gnu_literal_preserves_compiler_delay(self):
+        source = "\tli.s\t$f0,1.000000e-9\n\t#nop\n\tmul.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         "\tli.s\t$f0,1.000000e-9\n\tnop\n\tmul.s\t$f0,$f1,$f0\n")
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
+    def test_gnu_transfer_before_scheduled_branch(self):
+        source = ("\tmfc1\t$2,$f1\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbeql\t$2,$5,$L5\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         "\t.set noreorder\n" + source.replace("\t#nop\n", ""))
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
+    def test_gnu_load_delay_before_division(self):
+        source = "\tl.s\t$f0,4($5)\n\t#nop\n\tdiv.s\t$f0,$f1,$f0\n"
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source.replace("#nop", "nop"))
+        self.assertEqual(compiler.gnu_assembly(source), source)
 
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
@@ -316,7 +401,22 @@ class AbsoluteAliasTest(unittest.TestCase):
         self.assertEqual(c_layout.absolute_aliases(text), {"D_00000010": "D_10", "D_00000FA0": "D_FA0"})
 
 
+class CompileDependenciesTest(unittest.TestCase):
+    def test_compiler_and_baking_changes_invalidate_objects(self):
+        source = c_layout.ROOT / "src/main/00154000.cpp"
+        deps = set(c_layout.compile_dependencies(source))
+        for path in (source, c_layout.ROOT / "tools/compile.py",
+                     c_layout.ROOT / "tools/rodata.py",
+                     c_layout.ROOT / "config/cflags.tsv"):
+            self.assertIn(path, deps)
+
+
 class RunAlignmentTest(unittest.TestCase):
+    def test_extra_eabi_argument_registers_for_gnu_as(self):
+        lines = ["addiu $a4, $a5, 4", "daddu $a6, $a7, $a0", "addu $t0, $t3, $t8", "glabel func_00100000"]
+        self.assertEqual(c_layout.assembler_registers(lines),
+                         ["addiu $8, $9, 4", "daddu $10, $11, $a0", "addu $12, $15, $t8", "glabel func_00100000"])
+
     def test_a_run_needs_only_the_alignment_its_directives_ask_for(self):
         self.assertEqual(c_layout.run_alignment(["glabel a", "nop"]), 4)
         self.assertEqual(c_layout.run_alignment([".align 3", "glabel a", ".align 2", "nop"]), 8)

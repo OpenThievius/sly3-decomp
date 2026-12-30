@@ -386,3 +386,11 @@ void func_0026F970(u8* self)
     *(s32*)(self + 0xE4) = -1;
     func_001C9118(self, 1);
 }
+
+struct Quad_0026D1E8 { u32 words[4]; } __attribute__((aligned(16)));
+void func_0026D1E8(u8* p, Quad_0026D1E8 value)
+{
+    f32 v=*(f32*)(p+0x19c);
+    *(Quad_0026D1E8*)(p+0x1a0)=value;
+    if (v<0.5f) *(f32*)(p+0x19c)=v+1.0f;
+}

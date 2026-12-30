@@ -7,7 +7,7 @@ s32 func_0024E370();
 s32 func_001C4018(s32);
 s32 func_001F4830();
 s32 func_00156690();
-s32 func_00156B00(s32);
+void func_00156B00(u8*);
 s32 func_001F4D28();
 void func_00156E60(s32, s32);
 void func_001573B0(s32, s32);
@@ -253,7 +253,7 @@ s32 func_00156AB0(char* self)
 
 void func_00156AD0(s32 arg0) {
     func_001F4D28();
-    func_00156B00(arg0);
+    func_00156B00((u8*)arg0);
 }
 
 void func_00156DC0(char *self)
@@ -704,4 +704,95 @@ void func_00155E30(s32 address, s32 key)
     *(u8**)(object + 0x140) = self;
     func_0014DC98(object, 6);
     func_0014DC98(object, 4);
+}
+
+extern void func_001C7DC8(void*);
+extern void func_0015BE30(void*);
+extern void* func_001D2470(s32*);
+extern f32 func_002407D8(void*);
+extern void func_0015D100(void*);
+void func_0015CCE8(u8* self)
+{
+    func_001C7DC8(self);
+    func_0015BE30(self + 0x120);
+    if (*(s32*)(self + 0x244))
+    {
+        s32 params[2];
+        params[0] = 0x100;
+        params[1] = 0x10;
+        *(void**)(self + 0x240) = func_001D2470(params);
+    }
+    *(f32*)(self + 0x210) = func_002407D8(self + 0xE0);
+    func_0015D100(self);
+}
+
+extern s32 func_0025E188();
+extern s32 func_00172CF8(void*);
+
+s32 func_00156D48(u8* self)
+{
+    void* object = *(void**)(self + 0x1108);
+    bool valid = false;
+    if (object) valid = func_00173428(object) != 0;
+    if (valid) {
+        s32 first = func_0025E188();
+        s32 second = func_00172CF8(*(void**)(self + 0x1108));
+        if (first == second || first == -1 || second == -1) return 1;
+    }
+    return 0;
+}
+
+void func_00156368(void*, f32* value)
+{
+    *value -= 350.0f;
+}
+
+void* func_001F4A80(u8*);
+void func_00262770(void*, void*);
+void func_002643D0(void*, void*);
+void func_00156B00(u8* self)
+{
+    u8* first = *(u8**)(self + 0xF84);
+    u8* base = (u8*)func_001F4A80(self);
+    if (first != 0)
+    {
+        func_00262770(first, base);
+        func_002643D0(first, base + 0x150);
+    }
+    u8* group = *(u8**)(self + 0xF90);
+    if (group != 0)
+    {
+        u8* second = *(u8**)(group + 0xB0);
+        if (second != 0) func_002643D0(second, base + 0x150);
+        u8* third = *(u8**)(group + 0xAC);
+        if (third != 0)
+        {
+            func_00262770(third, base);
+            func_002643D0(third, base + 0x150);
+        }
+    }
+}
+
+struct Entry_154460 { u8 pad0[0xC]; s32 value, other; u8 pad18[0x24 + 4]; };
+extern Entry_154460 D_00343098[];
+extern void func_001F4498(void*, f32);
+extern void func_00154350(void*, s32*, s32);
+void func_00154460(void* self, s32 index)
+{
+    s32 value = index == -1 ? 0 : D_00343098[index].value;
+    if ((D_0036DBE0 ^ 2) == 0 && index == 25) value = 26;
+    s32 current = func_001F4430((s32)self);
+    func_001F4438((s32)self, current - value);
+    if ((D_0036DBE0 ^ 2) == 0 && func_001F4430((s32)self) <= 0)
+        func_001548E8(self, 0, 0);
+}
+void func_00154608(void* self, s32* index)
+{
+    s32 i = *index;
+    if (i == -1) return;
+    func_001F4498(self, (f32)D_00343098[i].other);
+    if (func_001F4430((s32)self) > 0) return;
+    func_001540A0();
+    func_00154350(self, index, 0);
+    if ((D_0036DBE0 ^ 2) == 0) func_001548E8(self, 0, 0);
 }

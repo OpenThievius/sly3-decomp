@@ -66,3 +66,12 @@ f32 func_001BB6D0(State_001BB6D0* self)
     func_001BB228(self->b, self->value, self->c, a, b, 0, &result, 0, 0);
     return result;
 }
+
+s32 func_001BADC0(u8* self)
+{
+    s32 result = 0;
+    u8* other = *(u8**)(self + 0x218);
+    if (other && 0.7f < *(f32*)(other + 0x88))
+        result = 1;
+    return result;
+}

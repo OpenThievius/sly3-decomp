@@ -36,6 +36,17 @@ def sources():
     return sorted((ROOT / "src").rglob("*.cpp")) if (ROOT / "src").exists() else []
 
 
+def compile_dependencies(src):
+    """Files that affect a compiled and baked source object."""
+    tools = ("c_layout.py", "compile.py", "toolchain.py", "rodata.py",
+             "elf.py", "check.py", "versions.py")
+    return ([src, ROOT / "config" / "cflags.tsv",
+             ROOT / "config" / "us" / "symbol_addrs.txt",
+             ROOT / "config" / "us" / "functions.tsv"]
+            + [ROOT / "tools" / name for name in tools]
+            + sorted((ROOT / "include").rglob("*.h")))
+
+
 def compile_sources(jobs):
     """{source: object path} for every src/ file, compiled where it changed."""
     out = {}
@@ -44,7 +55,7 @@ def compile_sources(jobs):
     def one(src):
         obj = ROOT / "build" / "us" / "src" / src.relative_to(ROOT / "src").with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        deps = [src, ROOT / "config" / "cflags.tsv"] + sorted((ROOT / "include").rglob("*.h"))
+        deps = compile_dependencies(src)
         if not obj.exists() or obj.stat().st_mtime < max(d.stat().st_mtime for d in deps if d.exists()):
             try:
                 cc.compile_file(src, obj)
@@ -158,6 +169,16 @@ def run_alignment(lines):
     return max([4] + [1 << b for b in bits])
 
 
+def assembler_registers(lines):
+    """Translate splat's EABI register names for GNU as."""
+    out = []
+    for line in lines:
+        line = re.sub(r"\$a([4-7])\b", lambda m: "$%d" % (int(m.group(1)) + 4), line)
+        line = re.sub(r"\$t([0-3])\b", lambda m: "$%d" % (int(m.group(1)) + 12), line)
+        out.append(line)
+    return out
+
+
 def layout(ld_script, objects):
     """Write the runs of disassembly and the linker script with the C placed. Returns (script, run sources)."""
     placed, aliases = placements(objects)
@@ -188,7 +209,7 @@ def layout(ld_script, objects):
             raise LayoutError("a run of disassembly would start at 0x%X, which is not %d-byte aligned, "
                               "as its .align directives need" % (start, need))
         path = text_dir / ("run_%08X.s" % start)
-        write_if_changed(path, "\n".join(body) + "\n")
+        write_if_changed(path, "\n".join(assembler_registers(body)) + "\n")
         runs.append(path)
         entries.append("        . = 0x%X;" % (start - text_start))
         entries.append("        %s(.text);" % path.relative_to(ROOT).with_suffix(".s.o"))

@@ -17,7 +17,7 @@ extern void func_00253728(u8*,s32,s32,s32,u8*);
 extern void func_00253690(u8*,s32,s32,s32,u8*);
 extern void func_0024B330(void*, void*, s32, s32, void*, void*);
 extern void func_0012BC20(void*);
-extern void func_00252B60(void*, s32, void*);
+extern void* func_00252B60(void*, s32, void*);
 void* func_00252D80(void* self, void* list) ;
 void func_002537F0(u8* a, s32 p1, s32 p2, s32 p3);
 void func_00253830(u8* a, s32 p1, s32 p2, s32 p3);
@@ -329,10 +329,10 @@ void func_00253A28(u8* self)
 
 typedef u32 Quad_251AD0 __attribute__((mode(TI)));
 extern void func_001C0F18(void*, void*, Quad_251AD0);
-extern s32 func_001BADC0();
+extern s32 func_001BADC0(u8*);
 void func_00251AD0(u8* self)
 {
-    if (*(s32*)(self + 0x4C8) && func_001BADC0()) {
+    if (*(s32*)(self + 0x4C8) && func_001BADC0(self)) {
         u8* object = *(u8**)(self + 0x218);
         if (!(*(u64*)(*(u8**)(object + 0x4C) + 0x120) &
               0x2000000000000000ULL))
@@ -362,4 +362,106 @@ void* func_00253400(void* self, u8* source)
     s32 result = func_00252C48(&value, state);
     func_0024AEF8(self, result, 0x100f, state);
     return self;
+}
+
+extern void* func_001D2538(s32*);
+extern void func_001C0370(void*, void*);
+extern void func_001C12B0(void*);
+void func_00251A58(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x4C8) == value) return;
+    *(s32*)(self + 0x4C8) = value;
+    if (value) {
+        if (*(void**)(self + 0x4CC) == 0) {
+            s32 request[2];
+            request[0] = 0x420;
+            request[1] = 0x10;
+            void* p = func_001D2538(request);
+            *(void**)(self + 0x4CC) = p;
+            func_001C0370(p, self);
+        }
+    } else {
+        func_001C12B0(*(void**)(self + 0x4CC));
+    }
+}
+struct Bits_00252AD0 { u8 bytes[16]; };
+extern u8 D_00475440[];
+Bits_00252AD0* func_00252AD0(Bits_00252AD0* out, s32 index)
+{
+    Bits_00252AD0 bits = *(Bits_00252AD0*)D_00475440;
+    if (index != -1) {
+        bits.bytes[index / 8] |= 1 << (index & 7);
+    }
+    *out = bits;
+    return out;
+}
+
+void* func_00252B60(void* out, s32 count, void* indices)
+{
+    Bits_00252AD0 bits = *(Bits_00252AD0*)D_00475440;
+    for (s32 i = 0; i < count; ++i) {
+        Bits_00252AD0 next;
+        func_00252AD0(&next, ((s32*)indices)[i]);
+        for (s32 j = 0; j < 16; ++j)
+            bits.bytes[j] |= next.bytes[j];
+    }
+    *(Bits_00252AD0*)out = bits;
+    return out;
+}
+
+extern void* func_00259590(s32);
+extern void func_002592A0(void*);
+void func_00253540(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
+{
+    s32 bits[4];
+    func_00252D80(bits, list);
+    u8* object = (u8*)func_002554C0(self, bits);
+    *(s32*)object = 3;
+    *(u8**)(object + 4) = (u8*)func_00259590(0x110);
+    func_002592A0(*(void**)(object + 4));
+    **(s32**)(object + 4) = a;
+    *(s32*)(*(u8**)(object + 4) + 0x40) = b;
+    *(s32*)(*(u8**)(object + 4) + 0x80) = c;
+    *(s32*)(*(u8**)(object + 4) + 0xC0) = d;
+    *(s32*)(object + 0xC) = 8;
+}
+
+void func_002535F0(s32 self, void* list, s32 a, s32 b, s32 c, s32 d)
+{
+    s32 bits[4];
+    func_00252D80(bits, list);
+    void* previous = func_002554C0(self, bits);
+    func_00253540(self, list, a, b, c, d);
+    func_00254C00(previous, (void*)self);
+}
+
+extern void func_0023CE08(void*);
+extern void func_0011B028(s32*, void*);
+extern void func_00256470(s32, void*);
+extern void func_00203030(void*);
+void func_002529F8(u8* self)
+{
+    func_0023CE08(self);
+    func_0011B028(&D_00479B5C, self);
+    s32 owner = *(s32*)(self + 0x3D8);
+    if (owner)
+        func_00256470(owner, self);
+    *(f32*)(self + 0x1158) = D_0036BB98;
+    if (*(u8**)(self + 0x17C8)) {
+        func_00203030(*(u8**)(self + 0x17C8));
+        u8* object = *(u8**)(self + 0x17C8);
+        u8* descriptor = *(u8**)(object + 0xC);
+        void (*callback)(void*) = *(void (**)(void*))(descriptor + 0x14);
+        callback(object + *(s16*)(descriptor + 0x10));
+        *(u8**)(self + 0x17C8) = 0;
+    }
+}
+
+void func_002534C0(void* self, s32 a, void* b, void* c)
+{
+    char local[0x10];
+    func_00252D80(local, (void*)a);
+    void* object = func_002554C0((s32)self, local);
+    func_00253468((s32)self, a, (s32)b, (s32)c);
+    func_00254C00((s32)object, (s32)self);
 }

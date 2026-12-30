@@ -379,3 +379,33 @@ void func_00260FE8(u8* self)
     func_00261050(self,1);
     if (*(s32*)(self + 0x68) == -1) func_00261070(self,1);
 }
+
+extern s32 D_0036DBE0[];
+extern void func_001C7DC8(u8*);
+extern void func_001C9118(void*, s32);
+extern s32 func_002BC640(void*, s32);
+extern s32 func_002BC648(void*, s32);
+struct Dispatch_260930 {
+    u8 pad0[0x1C0];
+    s16 offset;
+    u16 pad1C2;
+    void (*call)(void*);
+};
+void func_00260930(u8* self)
+{
+    func_001C7DC8(self);
+    *(u8**)(self + 0xB8) = self;
+    *(s32*)(self + 0x98) = -1;
+    f32 x = (f32)func_002BC640(D_0036DBE0, *(s32*)(self + 0x84) * D_0036DBE0[1] / 640);
+    f32 y = (f32)func_002BC648(D_0036DBE0, *(s32*)(self + 0x88) * D_0036DBE0[2] / 480);
+    *(f32*)(self + 0x8C) = 2048.0f - x * 0.5f;
+    *(f32*)(self + 0x90) = 2048.0f - y * 0.5f;
+    if (self[0x5D]) {
+        Dispatch_260930* d = *(Dispatch_260930**)(self + 0xC);
+        d->call(self + d->offset);
+    }
+    func_001C9118(self, 1);
+    u32 flags = *(u32*)(self + 0x3C);
+    if (!(flags & 1)) *(u32*)flags |= 0x202;
+    else *(u32*)(self + 0x3C) = flags | 0x202;
+}

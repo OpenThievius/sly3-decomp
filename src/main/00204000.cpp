@@ -152,3 +152,50 @@ void func_00207FA0(u8* self, s32 mode, u8* data)
         break;
     }
 }
+
+extern void func_0023EDD0();
+extern void func_0018B1E0(u8*);
+extern void func_00206188(u8*,u8*,u8*,s32,s32,s32,s32*);
+void func_00206C10(u8* self, u8* config)
+{
+    func_0023EDD0();
+    u8* object = *(u8**)(*(u8**)(config + 4) + 0xDC);
+    u8* table = *(u8**)(object + 0x60);
+    u8* vt = *(u8**)(table + 0xC);
+    typedef s32 (*Callback)(u8*);
+    if ((*(Callback*)(vt + 0x214))(table + *(s16*)(vt + 0x210))) {
+        for (u32 i = 0; i < 4; ++i) {
+            u8* node = self + 0x190 + i * 0x60;
+            if (*(s32*)(config + 0xC0) != *(s32*)(*(u8**)config + 0xA4)) {
+                func_0018B1E0(config);
+            }
+            u8* values = config + 0x78;
+            func_00206188(self, node, config, *(s32*)(values + 4), *(s32*)(values + 0xC), *(s32*)(values + 0xC), (s32*)(node + 4));
+        }
+    }
+}
+
+s32 func_00205888(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef u8* (*Query)(u8*);
+    u8* result = (*(Query*)(table + 0x124))(self + *(s16*)(table + 0x120));
+    return *(f32*)(result + 0x28) > 0.5f;
+}
+
+typedef unsigned int Quad_206F58 __attribute__((mode(TI)));
+extern void func_0023E290(u8*, s32, s32);
+extern Quad_206F58 func_001C9428(void*, s32, Quad_206F58);
+extern void func_0023E940(u8*, Quad_206F58, f32);
+
+void func_00206F58(u8* self, s32 arg, s32 context)
+{
+    u32 i = 0;
+    func_0023E290(self, arg, context);
+    do
+    {
+        u8* record = self + 0x190 + i * 0x60;
+        Quad_206F58 value = func_001C9428(self, 0, *(Quad_206F58*)(record + 0x40));
+        func_0023E940(self, value, *(f32*)(record + 0x14));
+    } while (++i < 4);
+}

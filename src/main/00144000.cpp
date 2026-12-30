@@ -103,8 +103,8 @@ void func_00146E70(char* self, s32 a, s32 b)
     }
 }
 
-void func_00146EE8(s32 arg0, s32 arg1) {
-    func_0017E1B8(&D_00475480, 4, arg1, arg0);
+s32 func_00146EE8(s32 arg0, s32 arg1, s32, u8*, s32) {
+    return func_0017E1B8(&D_00475480, 4, arg1, arg0);
 }
 
 void func_00146FD0(char *self, s32 value) {
@@ -338,4 +338,19 @@ bool func_00145080(u8* self, s32 other, s32 value, Vector_145080 vector, float s
     func_0014CB98(object, scale);
     func_0014D1F0(object, self);
     return true;
+}
+
+extern u8 D_00320178[];
+extern u8 D_003201A0[];
+struct Entry_00146F18 { s32 first; s32 second; s32 done; };
+void func_00146F18(u8* self)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x274); ++i) {
+        Entry_00146F18* entry = (Entry_00146F18*)(self + 0x244 + i * 0xC);
+        if (!entry->done) {
+            entry->first = (s32)func_00146EE8((s32)self, entry->first, 3, D_00320178, 0);
+            entry->second = (s32)func_00146EE8((s32)self, entry->second, 0x2D, D_003201A0, 1);
+            entry->done = 1;
+        }
+    }
 }

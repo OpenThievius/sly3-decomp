@@ -488,3 +488,43 @@ void func_00244E78(u8* self, s32 value)
         func_00245320(self, 0x20, 0x20);
     }
 }
+
+void func_00245100(u8* state, f32 a, f32 b)
+{
+    if (b <= a) {
+        b = a + 1.0f;
+        *(f32*)(state + 0x34) = b;
+    } else {
+        *(f32*)(state + 0x34) = b;
+    }
+    *(f32*)(state + 0x30) = a;
+}
+
+extern f32 D_00341FF0[];
+extern f32 func_0011EE68(f32*, f32);
+void func_00244E08(u8* self, f32 input)
+{
+    f32 value = func_0011EE68(D_00341FF0, input);
+    if ((s32)(value * 1024.0f) != (s32)(*(f32*)(self + 0x10) * 1024.0f)) {
+        *(f32*)(self + 0x10) = value;
+        func_00245320(self, 16, 16);
+    }
+}
+
+struct State_246230 {
+    u8 pad0[0x88];
+    s32 slots[6];
+    u8 padA0[0x3BC - 0xA0];
+    u32 mask;
+};
+extern void func_00245320(State_246230*, s32, s32);
+void func_00246230(State_246230* self, u32 index, s32 value)
+{
+    if (index >= 6) return;
+    s32 slot = value % 0x168;
+    if (slot < 0) slot += 0x168;
+    if (slot == self->slots[index]) return;
+    self->mask |= 1U << index;
+    self->slots[index] = slot;
+    func_00245320(self, 0x100, 0x100);
+}

@@ -314,3 +314,62 @@ void func_00274A50(u8* self, void* value)
     func_00273AB0(*(void**)(self + 0x24), value, &result, 0);
     func_0022EEA0(*(void**)(object + 0x108), result, 0, 0, 0, 0, *(float*)(self + 0xC8), self + 0xC8);
 }
+s32 func_00277610(u8* self)
+{
+    s32 mode = *(s32*)(self + 0x13C);
+    if (mode == 10) goto yes;
+    if (mode < 11) {
+        if (mode == 6) goto yes;
+    } else if (mode == 13) goto yes;
+    return 0;
+yes:
+    return 1;
+}
+
+extern void func_0023AE08(void*);
+extern void func_00240E58(s32,s32,s32);
+void func_00276DF8(u8* self)
+{
+    func_0023AE08(self);
+    *(s32*)(self+0x158)=10;
+    *(f32*)(self+0x150)=3000.0f;
+    func_00240E58((s32)self,0x03ffffff,2);
+    *(s32*)(self+0x138)=-1;
+    *(s32*)(self+0x130)=-1;
+    u32 p=*(u32*)(self+0x3c);
+    if (!(p&1)) *(u32*)p |= 6;
+    else *(u32*)(self+0x3c)=p|6;
+}
+
+extern u8 D_0034A040[];
+extern void* func_001D24D0(void*, void*);
+void* func_002746B0(u8* self, s32 mode) {
+    if (mode == 1) {
+        void* current = *(void**)(self + 0x130);
+        if (current == D_0034A040) {
+            s32 request[2];
+            request[0] = 0x30;
+            request[1] = 0x10;
+            *(void**)(self + 0x130) = func_001D24D0(request, current);
+        }
+    }
+    return *(void**)(self + 0x130);
+}
+
+typedef unsigned int Quad_277EB0 __attribute__((mode(TI)));
+extern void func_001C7A00(void*, s32, s32);
+extern void func_00277C08(void*, s32, s32, s32, Quad_277EB0, f32);
+struct State_277EB0 {
+    u8 pad[0xC];
+    u8* table;
+    u8 pad2[0x154 - 0x10];
+    s32 a, b, c;
+};
+void func_00277EB0(State_277EB0* self, f32 value)
+{
+    func_001C7A00(self, 0, 0x13);
+    u8* table = self->table;
+    typedef u8* (*Fn)(void*);
+    func_00277C08(self, self->a, self->b, self->c,
+                  *(Quad_277EB0*)((*(Fn*)(table + 0x124))((u8*)self + *(s16*)(table + 0x120)) + 0x30), value);
+}

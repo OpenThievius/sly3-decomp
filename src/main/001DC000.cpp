@@ -193,3 +193,27 @@ void func_001DD858(u8* self)
     if (!p || func_00138AC8((s32)p) || func_001A9478(&D_00475480,-1))
         func_001E4A20(self,0);
 }
+
+extern void func_00152488(void*);
+extern void func_00258958(void*);
+extern s32 func_0023DDA0(void*, s32, s32);
+extern void func_001C1410(void*, void*, void*);
+extern void func_00271EE8(void*);
+extern void func_00155190(void*, s32);
+extern s32 func_00130100(void*, s32, s32, s32, void*);
+extern u8 D_003174C0[];
+extern void func_001DCCF0(void*, f32);
+void func_001DCD88(u8* self)
+{
+    func_00152488(self);
+    func_00258958(self + 0x1470);
+    func_00258958(self + 0x15A0);
+    func_00258958(self + 0x1680);
+    *(s32*)(self + 0x1190) = func_0023DDA0(self, 0x22, 1);
+    func_001C1410(self, self + 0x1770, self + 0x1870);
+    func_00271EE8(self + 0x18E0);
+    func_00155190(self, 0x2F);
+    s32 entry = func_0023DDA0(self, 0x23, 0xC);
+    if (entry) *(s32*)(self + 0x1B10) = func_00130100(self, entry, 1, 8, D_003174C0);
+    func_001DCCF0(self, 1.0f);
+}

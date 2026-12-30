@@ -97,6 +97,17 @@ s32 func_0018C878(char* self)
     return v;
 }
 
+void func_0018CF78(char* self, s32 value)
+{
+    char* table = *(char**)(self + 0x18);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 0);
+    char* entry = *(char**)(self + 0xC);
+    *(char**)(self + 0xC) = entry + 0x10;
+    *(u64*)entry = (u64)value | (1ULL << 59);
+    *(u64*)(entry + 8) = 0;
+}
+
 void func_0018CFE0(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -331,4 +342,28 @@ void func_0018C1A8(u8* self)
         *(u8**)(self + 0x4C) = 0;
     }
     *(s32*)(self + 0x48) = -1;
+}
+
+void func_0018CAA0(u8* self,u32 value)
+{
+    func_0018C878(self,1,1);
+    u8* p = *(u8**)(self+0xc);
+    *(u8**)(self + 0xC) = p + 16;
+    *(s32*)p = value & 255;
+    *(s32*)(p + 4) = (value & 0xFF00) >> 8;
+    *(s32*)(p + 8) = (value >> 16) & 255;
+    *(s32*)(p + 12) = value >> 24;
+}
+
+void func_0018FD10(void*, void*, void*, s32, s32, void*, void*);
+void func_0018FE80(u8* self, s32 key, void* context, u8* other)
+{
+    s32 i = 0;
+    while (i < *(s32*)(self + 0x38)) {
+        s32* id = (s32*)(*(u8**)(self + 0x40) + i * 0x28);
+        u8* entry = *(u8**)(self + 0x3C) + i * 0x14;
+        if (*id == key)
+            func_0018FD10(self, entry, id, 0, 0, context, other + 0x50);
+        ++i;
+    }
 }

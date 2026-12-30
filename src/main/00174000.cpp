@@ -16,7 +16,7 @@ void func_00175678(s32, s32);
 void func_00176210(s32, s32);
 void func_00177098(s32, s32);
 s32 func_001C7340();
-s32 func_001C9118(s32, s32);
+void func_001C9118(void*, s32);
 s32 func_0011AF60(s32 *, s32);
 s32 func_001C78A0();
 extern s32 D_00479B98;
@@ -122,7 +122,7 @@ void func_001771D0(void) {
 
 void func_001771F0(s32 arg0) {
     func_001C7340();
-    func_001C9118(arg0, 1);
+    func_001C9118((void*)arg0, 1);
 }
 
 void func_00177220(s32 arg0) {
@@ -643,4 +643,82 @@ s32 func_00175008(s32 value)
     if (state == 0 || state == 9)
         return -1;
     return value % 16;
+}
+
+struct PacketState { u32 unused[2]; void* start; u8* cursor; };
+void func_001747A0(PacketState* self, u32 value)
+{
+    s32 reset = 0;
+    if (self->start) {
+        func_001748F8(self);
+        reset = 1;
+    }
+    u8* cursor = self->cursor;
+    self->cursor = cursor + 0x10;
+    *(u64*)cursor = ((u64)value << 32) | 0x50000000;
+    *(u64*)(cursor + 8) = 0;
+    if (reset) {
+        self->start = self->cursor;
+        self->cursor += 0x10;
+        *(u64*)self->start = 0x10000000;
+        *(u64*)((u8*)self->start + 8) = 0;
+    }
+}
+
+void func_00174708(PacketState* self, s32 low, u32 high)
+{
+    s32 reset = 0;
+    if (self->start) {
+        func_001748F8(self);
+        reset = 1;
+    }
+    u8* cursor = self->cursor;
+    self->cursor = cursor + 0x10;
+    *(u64*)cursor = ((u64)high << 32) | ((s64)low | 0x40000000);
+    *(u64*)(cursor + 8) = 0;
+    if (reset) {
+        self->start = self->cursor;
+        self->cursor += 0x10;
+        *(u64*)self->start = 0x10000000;
+        *(u64*)((u8*)self->start + 8) = 0;
+    }
+}
+
+extern s32 func_0028FD70(u8*);
+extern void func_0011AF38(void*, s32);
+
+void func_00177520(u8* self)
+{
+    (void)func_0028FD70(self);
+    *(s32*)(self + 0xE0) = 1;
+    *(s32*)(self + 0xE4) = -1;
+    *(s32*)(self + 0xF8) = -1;
+    *(f32*)(self + 0xEC) = 10.0f;
+    *(f32*)(self + 0xE8) = 10.0f;
+    *(f32*)(self + 0x124) = -1.0f;
+    func_0011AF38(self + 0xFC, 0x108);
+    func_001C9118(self, 0);
+    s32 flags = *(s32*)(self + 0x3C);
+    if ((flags ^ 1) & 1) {
+        *(s32*)flags |= 2;
+    } else {
+        *(s32*)(self + 0x3C) = flags | 2;
+    }
+}
+
+typedef long long Vector_174238 __attribute__((vector_size(16)));
+extern s32 func_00173B70(void*, Vector_174238);
+s32 func_00174238(u8* self, void* arg)
+{
+    s64 flags = self[0x2F];
+    if ((s32)flags & 1) {
+        u8* state = *(u8**)((u8*)arg + 0x14);
+        if (!*(s32*)(state + 0x40)) {
+            u8* table = *(u8**)(self + 0xC);
+            typedef u8* (*Call)(void*);
+            u8* result = (*(Call*)(table + 0x124))(self + *(s16*)(table + 0x120));
+            return func_00173B70(arg, *(Vector_174238*)(result + 0x30));
+        }
+    }
+    return 0;
 }

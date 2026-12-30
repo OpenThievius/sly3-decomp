@@ -24,7 +24,7 @@ extern s32 D_00475480;
 void func_001C4FF8(s32, s32);
 s32 func_001C5868(s32);
 s32 func_0028FDE0();
-s32 func_001C78A0();
+void func_001C78A0(u8*);
 s32 func_001C5A40(s32);
 s32 func_001C7938();
 s32 func_001C5DA8(s32 *, s32);
@@ -107,7 +107,7 @@ void func_001C5300(s32 arg0) {
 }
 
 void func_001C5330(s32 arg0) {
-    func_001C78A0();
+    func_001C78A0((u8*)arg0);
     func_001C5868(arg0);
 }
 
@@ -562,4 +562,52 @@ s32 func_001C4018(u8 *self)
         return *(s32 *)(self + 0x18) == 1;
     if (func_001F43C8(*(void **)self) <= 0) return 2;
     return *(s32 *)(self + 4) != 7;
+}
+
+extern u8 D_00317EB8[], D_00317EF8[];
+extern void func_001C70D8(void*, void*);
+extern void func_001C71B0(void*);
+extern void* func_0025E070(s32);
+extern void func_001C7130(void*, void*, s32, s32);
+extern void func_001C6F30(void*);
+void func_001C6EA8(u8* self)
+{
+    *(s32*)self = 0;
+    *(s32*)(self + 0x1C4) = 0;
+    func_001C70D8(self, D_00317EB8);
+    func_001C70D8(self, D_00317EF8);
+    func_001C71B0(self);
+    func_001C7130(self, func_0025E070(0x23), 0x1A8, 0x23);
+    func_001C6F30(self);
+}
+
+struct SlotOwner_001C5E08 { u8 pad[0x4988]; s32 slots[256]; u32 active; u8 gap[8]; s32 count; s32* data; u8 rest[4]; };
+extern void func_00292034(void*, s32, s32);
+extern s32 func_001C5C18(s32*, s32);
+void func_001C5E08(SlotOwner_001C5E08* self)
+{
+    if (!self->active) return;
+    self->active = 0;
+    func_00292034((u8*)self + 0x4DA0, 0, 0x20);
+    func_00292034(self->data, 0, self->count * 32);
+    for (u32 i = 0; i < 256; ++i) {
+        s32 slot = self->slots[i];
+        if (slot) func_001C5C18((s32*)self, slot);
+    }
+}
+
+extern void func_0015B6B0(void*, void*);
+void func_001C78A0(u8* self)
+{
+    u64 flags = *(u64*)(self + 0x28) | (1ULL << 56);
+    *(u64*)(self + 0x28) = flags;
+    typedef s32 (*Query)(void*);
+    s32 result = (flags & (1ULL << 60))
+        ? (*(Query*)(*(u8**)(self + 0xC) + 0xD4))(self + *(s16*)(*(u8**)(self + 0xC) + 0xD0))
+        : 0;
+    if (result)
+        func_0015B6B0(&D_00475480, (void*)result);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*, s32, void*);
+    (*(Call*)(table + 0x24))(self + *(s16*)(table + 0x20), 0, self);
 }

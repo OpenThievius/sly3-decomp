@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "common.h"
+extern void func_00284DC8(void*, s32);
 s32 func_0025D350(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_00475480;
 s32 func_001858D0(s32 *, s32, s32, s32, s32, s32);
@@ -429,4 +430,122 @@ void func_002830D0(u8 *self)
     *(s32 *)(self + 0x40) = -1;
     *(s32 *)(self + 0x44) = -1;
     ++((Global_2830D0 *)&D_00475480)->count;
+}
+
+extern void func_0023C580(void*);
+extern s32 func_0013B500(u8*, s32);
+
+struct StateEntry_002804E8
+{
+    s32 id;
+    u8* item;
+    u8 rest[0x18];
+};
+
+void func_002804E8(u8* self)
+{
+    func_0023C580(self);
+    for (s32 i = 0; i < *(s32*)(self + 0x174); ++i) {
+        StateEntry_002804E8* nodes = *(StateEntry_002804E8**)(self + 0x178);
+        u8* item = (u8*)func_0017E1B8(&D_00475480, 4, nodes[i].id, self);
+        if (item && func_0013B500(item, 0x13))
+            (*(StateEntry_002804E8**)(self + 0x178))[i].item = item;
+    }
+}
+
+void func_00283F20(u8* self)
+{
+    u8* source = *(u8**)(self + 0x14);
+    f32 first = *(f32*)(source + 0x78);
+    *(s32*)(self + 0x20) = 0;
+    *(f32*)(self + 0x1C) = first;
+    *(f32*)(self + 0x24) = *(f32*)(source + 0x7C);
+    *(f32*)(self + 0x28) = *(f32*)(source + 0x80);
+    *(s32*)(self + 0x2C) = *(s32*)(source + 0x88);
+    *(s32*)(self + 0x30) = -1;
+    func_00284DC8(self, 1);
+}
+
+extern void func_0023AE08(void*);
+void func_00281AD0(u8* self)
+{
+    func_0023AE08(self);
+    s32 flags = *(s32*)(self + 0x3C);
+    *(s32*)(self + 0x134) = 49;
+    *(f32*)(self + 0x138) = 300.0f;
+    *(f32*)(self + 0x13C) = 500.0f;
+    *(s32*)(self + 0x190) = -1;
+    *(s32*)(self + 0x158) = -1;
+    if ((flags ^ 1) & 1)
+        *(s32*)flags |= 10;
+    else
+        *(s32*)(self + 0x3C) = flags | 10;
+    *(s32*)(self + 0x19C) = 255;
+    *(u64*)(self + 0x128) &= ~(u64)8;
+    *(s32*)(self + 0x1A0) = 255;
+    *(f32*)(self + 0x1AC) = 5000.0f;
+}
+
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(void*, void*);
+struct StateRequest_281888
+{
+    u32 header[4];
+    u32 size;
+    u32 alignment;
+    u32 pad[2];
+};
+void func_00281888(u8* self, void* other)
+{
+    StateRequest_281888 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x2000;
+    params[1] = alignment;
+    *(void**)(self + 0x178) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    params[0] = *(u32*)(self + 0x174) << 5;
+    params[1] = alignment;
+    *(void**)(self + 0x178) = func_001D24D0(params, *(void**)(self + 0x178));
+    func_001D2798(&request, 2);
+}
+
+extern void func_0023C580(void*);
+void func_00281B78(u8* self)
+{
+    func_0023C580(self);
+    {
+        u8* item = *(u8**)(self + 0x14C);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
+    {
+        u8* item = *(u8**)(self + 0x150);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
+    {
+        u8* item = *(u8**)(self + 0x154);
+        if (item) {
+            s32 flags = *(s32*)(item + 0x3C);
+            if ((flags ^ 1) & 1)
+                *(s32*)flags &= ~8;
+            else
+                *(s32*)(item + 0x3C) = flags & ~8;
+        }
+    }
 }

@@ -267,3 +267,14 @@ void func_00141500(u8* self)
     func_00146058(self);
     func_00146360(self);
 }
+
+extern s32 func_00156388(u8*);
+s32 func_00140628(u8* self)
+{
+    if (*(s32*)(self + 0x214)) return 0;
+    switch (*(s32*)(self + 0x1520)) {
+    case 10: return 5;
+    case 15: return 15;
+    default: return func_00156388(self);
+    }
+}
