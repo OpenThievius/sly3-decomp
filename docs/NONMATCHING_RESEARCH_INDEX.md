@@ -1202,7 +1202,7 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001C9118`](../nonmatching/func_001C9118.cpp) | Packed mode update: 24 of 33 words differ at identical offsets in both regions; the compiled C is two words longer. Remains unlinked. |
+| [`func_001C9118`](../nonmatching/func_001C9118.cpp) | Representing the mode and enabled flag as bit fields reduces the difference to 15 of 31 words in both regions, with the correct function size. Mask construction and enabled-bit extraction still differ. Remains unlinked. |
 
 ## Candidate 00237298
 
