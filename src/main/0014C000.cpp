@@ -622,3 +622,23 @@ s32 func_0014FEB0(State_14FEB0* self, u16 value)
     }
     return 0;
 }
+
+extern void func_00292540(s32*, s32, s32, s32 (*)(s32, s32));
+
+void func_0014CD78(void* unused, s32* count, s32* values)
+{
+    s32 n = *count;
+    if (n >= 2)
+    {
+        func_00292540(values, n, 4, func_0014CD60);
+        s32* end = values + n;
+        s32* out = values;
+        s32* current = values;
+        while (current < end)
+        {
+            if (*out != *current) *++out = *current;
+            ++current;
+        }
+        *count = out - values + 1;
+    }
+}
