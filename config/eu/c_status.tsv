@@ -1526,6 +1526,7 @@ func_0013DDE8	func_0013DDE8	match
 func_0013EB08	func_0013EB08	match
 func_0013EC70	func_0013EC70	match
 func_0013EE08	func_0013EE08	match
+func_0013F128	func_0013F128	match	rodata
 func_0013F1B8	func_0013F1B8	match
 func_0013F1C8	func_0013F1C8	match
 func_0013F290	func_0013F290	match
