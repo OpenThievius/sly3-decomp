@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Near miss: the mask traversal has an extra scheduled nop in the loop.
+// With -malign-loops=2, both regions differ in four of 19 words.
+// The window flags remain unchanged.
 #include "common.h"
 
 struct MaskNode {
