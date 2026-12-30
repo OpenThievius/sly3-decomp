@@ -1603,3 +1603,10 @@ windows retain exact regional checks with their file-wide flags.
 - [`func_0012C820`](../nonmatching/func_0012C820.cpp) — Both
   regions differ in 6 of 50 words. The saved source and value registers
   are allocated in the opposite order. The draft remains unlinked.
+
+## Packed initialization copy
+
+- [`func_00177488`](../nonmatching/func_00177488.cpp) — With
+  `-malign-loops=2`, both regions differ in 5 of 38 words. The copy
+  loop and final store are scheduled differently. The source window
+  retains its existing flags and the draft stays unlinked.
