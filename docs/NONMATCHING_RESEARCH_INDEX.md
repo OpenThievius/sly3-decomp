@@ -1491,3 +1491,9 @@ confirm the pairing despite the different function sizes.
   instructions starting at retail offset +0x8. The listed entry begins with
   the previous function’s stack restore and a nop. The ordinary C++ body
   remains unlinked pending a reliable boundary correction.
+
+## State value cleanup
+
+- [`func_00283550`](../nonmatching/func_00283550.cpp) models the value
+  operations and cleanup. Both regions produce a 112-byte frame and
+  an extra saved register against retail’s 96-byte frame. Unlinked.
