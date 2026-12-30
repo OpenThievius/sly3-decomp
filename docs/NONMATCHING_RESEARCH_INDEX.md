@@ -1596,3 +1596,9 @@ windows retain exact regional checks with their file-wide flags.
 - [`func_00170018`](../nonmatching/func_00170018.cpp) — Both regions differ in 1
   of 64 words. The indexed store adds its operands in a different
   order. Remains unlinked.
+
+## Reference assignment draft
+
+- [`func_0012C820`](../nonmatching/func_0012C820.cpp) — Both
+  regions differ in 6 of 50 words. The saved source and value registers
+  are allocated in the opposite order. The draft remains unlinked.
