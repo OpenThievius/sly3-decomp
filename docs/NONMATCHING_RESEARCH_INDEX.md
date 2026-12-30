@@ -230,7 +230,7 @@ into `src/`.
 - `func_0019AEF8` — Near miss: nested pointer loads allocate the intermediate to v1 rather than retail v0; the byte-mask operation also omits retail's sign-extension pair.
 - `func_0019B940` — Near miss: the loop fill logic is correct, but GCC schedules the store before the counter decrement and emits a different branch target/loop layout.
 - `func_0019BE90` — No additional research note recorded.
-- `func_001C2018` — No additional research note recorded.
+- [`func_001C2018`](../nonmatching/func_001C2018.cpp) — Initializes fourteen records. With GNU assembly at O1, the store order matches and the loop differs by one missing nop and its branch displacement. US and PAL remain unlinked.
 - `func_001C7ED8` — Near miss after two passes. Both forms use the correct returned object and field values, but SN GCC assigns the node pointer and copied field to the opposite registers from retail and schedules the stores differently.
 - [`func_001C92F8`](../nonmatching/func_001C92F8.cpp) — Updates bit 54 of the 64-bit field at +0x28. Both regions differ in 12 of 14 compared words because the compiler constructs the mask differently.
 - `func_001CBAA0` — Unlinked attempt. Loop branch delay differs.
