@@ -1666,3 +1666,9 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0015B790`](../nonmatching/func_0015B790.cpp) | Intended for `src/main/00158000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 29 of 36 words. The draft saves and restores the active iterator and traverses the list through its link offset. Passing the owner to the reset helper corrected the call setup. Five initialization orders did not resolve the stack slots and loop layout. Compare the iterator representation with `func_0011B028` before revisiting. Remains unlinked. |
+
+## Global table allocation
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00236AE0`](../nonmatching/func_00236AE0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 2 of 39 words. The draft allocates and clears both tables. Reordering the request and global initialization stores increased the distance. The remaining difference concerns register selection during initialization. Remains unlinked. |
