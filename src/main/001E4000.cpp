@@ -376,3 +376,28 @@ void func_001E6348(u8* self)
     if (func_0011B0C0(&D_0047A26C, self))
         func_0011B028(&D_0047A26C, self);
 }
+
+struct __attribute__((packed)) Pair_1E6280 { u64 value; };
+struct Frame_1E6280 {
+    Pair_1E6280 first;
+    u8 pad0[8];
+    Pair_1E6280 second;
+    u8 pad1[8];
+    s32 args[4];
+};
+extern void func_0022D740(u8*, s32);
+void func_001E6280(u8* self, s32 a)
+{
+    Frame_1E6280 frame;
+    frame.first = *(Pair_1E6280*)(self + 0x1C0);
+    frame.second = *(Pair_1E6280*)(self + 0x1D0);
+    func_0022D740(self, a);
+    *(Pair_1E6280*)(self + 0x1C0) = frame.first;
+    *(Pair_1E6280*)(self + 0x1D0) = frame.second;
+    s32* args = frame.args;
+    s32 count = *(s32*)(self + 0xD8);
+    args[0] = count * 16 - 16;
+    args[1] = 0x10;
+    void* result = func_001D2538(args);
+    *(void**)(self + 0x1DC) = result;
+}

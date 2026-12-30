@@ -1340,7 +1340,7 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final call. The extra argument in the experiment causes a load of the length from the temporary array. The linked callee only reads the request pointer; using its one-argument signature instead differs in 11 of 36 words. Remains unlinked. |
+| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Resolved in `src/main/001E4000.cpp`. Using the one-argument allocation helper and storing the size before alignment matches US and PAL. |
 
 ## Wrapper constant corrections
 
