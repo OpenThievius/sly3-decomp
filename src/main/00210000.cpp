@@ -42,7 +42,7 @@ extern s32 D_004D2E38;
 extern s32 D_004D2F10;
 s32 func_00210C90(void *, s32);
 
-extern void func_00210C08(void* a0, void* a1);
+extern void func_00210C08(u8*, u8*, f32);
 struct P104_00210BD8 { u8 x[0x104]; };
 extern P104_00210BD8 D_00348068[];
 struct Self_2136D8 { u8 pad[0x230]; s32 f230; s32 f234; };
@@ -399,7 +399,7 @@ void func_00213FD0(char *self)
 
 Foo* func_00210658(Foo* self, u32 a1, u32 a2, void* a3) { func_00169C90(self, a1, a2); self->f1C = &D_00362A50; self->f8 = 0xF; *(void**)((char*)self + 0x20) = a3; return self; }
 void func_00210A60(s32 p0, s32 p1) { func_00210C90(p0, 0x3); *(s32*)((u8*)(p0) + 0x20) = 0; }
-void func_00210BD8(void* a0, s32 a1) { func_00210C08(a0, (void*)&D_00348068[a1]); }
+void func_00210BD8(void* a0, s32 a1, f32 value) { func_00210C08((u8*)a0, (u8*)&D_00348068[a1], value); }
 void func_00210D58(s32 p0) { func_00210D78(p0, 0, 0); }
 void func_002136D8(Self_2136D8* self, void* list) { s32 tmp[4]; func_0024B330(tmp, list, 6, 6, &self->f230, &self->f234); func_0012BC20(tmp); func_00213728(self, 0); }
 
@@ -543,4 +543,17 @@ void func_00213BE8(u8* self, void* other)
     params[1] = alignment;
     *(void**)(self + 0x1d4) = func_001D24D0(params, *(void**)(self + 0x1d4));
     func_001D2798(&request, 2);
+}
+
+void func_00210C08(u8* self, u8* other, f32 value)
+{
+    if (!func_00210DE0(self)) return;
+    s32 state = *(s32*)(self + 8);
+    if (state == 5 || state == 0 || *(s32*)other <= 0) return;
+    *(f32*)(self + 0x14) = value;
+    *(u8**)(self + 0xC) = other;
+    *(s32*)(self + 0x10) = 0;
+    *(f32*)(self + 0x18) = *(f32*)(other + 8);
+    *(s32*)(self + 8) = -1;
+    func_00210C90(self, 2);
 }
