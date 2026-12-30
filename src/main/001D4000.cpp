@@ -596,3 +596,13 @@ void func_001D5AB8(u8* self)
     *(s32*)(self + 0x1B4) = *(s16*)(*(u8**)(self + 0x4C) + 0x98);
     func_001D69D8(self);
 }
+
+extern void func_0013BEC0(u8*, s32, u8*);
+extern void func_001D6110(void*, s32);
+void func_001D5EA8(u8* self, s32 event, u8* item)
+{
+    func_0013BEC0(self, event, item);
+    if (event == 4 && item == *(u8**)(self + 0x1A4) &&
+        *(s32*)(item + 0x14) == *(s32*)(self + 0x184))
+        func_001D6110(self, 4);
+}
