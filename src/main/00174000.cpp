@@ -722,3 +722,20 @@ s32 func_00174238(u8* self, void* arg)
     }
     return 0;
 }
+
+extern s32 D_00474F50;
+extern s32 D_00474F58[];
+extern s32 func_00175070(s32);
+extern void* func_001750B0(s32);
+extern void func_001747A0(void*, s32);
+extern s32 func_00168AB0(void*, s32, s32, void*);
+void func_00175110(s32 id, s32 group, void* value)
+{
+    if (func_00175070(group) <= 0) {
+        for (s32 i = 0; i < D_00474F50; ++i)
+            func_001747A0(value, D_00474F58[i]);
+    }
+    u8* object = (u8*)func_001750B0(id);
+    func_00168AB0(object, 0, 0, value);
+    *(s32*)(object + 0x448) = 1;
+}
