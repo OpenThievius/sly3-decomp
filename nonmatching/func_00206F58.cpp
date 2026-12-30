@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Unlinked: the saved-register store and object move swap in the prologue.
+// With -fno-strength-reduce, the saved-register store and object move
+// swap in the prologue in both regions. The window flags remain unchanged.
 #include "common.h"
 
 typedef unsigned int Quad_206F58 __attribute__((mode(TI)));

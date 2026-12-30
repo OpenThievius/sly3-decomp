@@ -973,3 +973,20 @@ s32 func_001F57E0(s32, s32 value)
     }
 #endif
 }
+
+void func_001F4498(u8* self, f32 value)
+{
+    f32 total = *(f32*)(self + 0x17C) + value * D_0036BB9C;
+    s32 amount = (s32)total;
+    *(f32*)(self + 0x17C) = total;
+    if (amount) {
+        s32 remaining = *(s32*)(self + 0x174) - amount;
+        s32 limit = *(s32*)(self + 0x178);
+        if (remaining < limit)
+            limit = remaining;
+        if (limit <= 0)
+            limit = 0;
+        *(f32*)(self + 0x17C) = total - (f32)amount;
+        *(s32*)(self + 0x174) = limit;
+    }
+}
