@@ -658,3 +658,31 @@ void* func_00130100(void* a0, void* a1, void* a2, void* a3, void* a4)
     func_0028ECE0(a0, a1, result);
     return result;
 }
+
+struct StateRequest_00131050 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0028FDE0(void*, void*);
+void func_00131050(u8* self, void* other)
+{
+    StateRequest_00131050 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0xc0;
+    params[1] = 0x10;
+    *(void**)(self + 0xd4) = func_001D2670(params);
+    params[0] = 0x80;
+    params[1] = 0x10;
+    *(void**)(self + 0xe0) = func_001D2670(params);
+    func_0028FDE0(self, other);
+    params[0] = *(u32*)(self + 0xd0) * 0x18;
+    params[1] = 0x10;
+    *(void**)(self + 0xd4) = func_001D24D0(params, *(void**)(self + 0xd4));
+    params[0] = *(u32*)(self + 0xdc) << 4;
+    params[1] = 0x10;
+    *(void**)(self + 0xe0) = func_001D24D0(params, *(void**)(self + 0xe0));
+    func_001D2798(&request, 2);
+}

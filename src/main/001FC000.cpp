@@ -704,3 +704,31 @@ State_1FDE70* func_001FDE70(State_1FDE70* self, void* first, void* second) {
     values->second = 0;
     return self;
 }
+
+struct StateRequest_1FD198 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001519C8(void*, void*);
+extern void func_001FCF10(void*, void*);
+void func_001FD198(u8* self, void* other)
+{
+    StateRequest_1FD198 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x380;
+    params[1] = alignment;
+    *(void**)(*(u8**)(self + 0x20) + 0xc) = func_001D2670(params);
+    func_001519C8(self, other);
+    func_001FCF10(*(u8**)(self + 0x20), other);
+    u8* child = *(u8**)(self + 0x20);
+    s32 size = *(s16*)(child + 0xa) * 0x1c;
+    void* old = *(void**)(child + 0xc);
+    params[0] = size;
+    params[1] = alignment;
+    void* result = func_001D24D0(params, old);
+    *(void**)(*(u8**)(self + 0x20) + 0xc) = result;
+    func_001D2798(&request, 2);
+}
