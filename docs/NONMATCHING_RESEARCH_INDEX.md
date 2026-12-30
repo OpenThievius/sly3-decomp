@@ -1354,7 +1354,7 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final callback arguments. The compiler loads the length through the temporary array and schedules the pointer differently. Remains unlinked. |
+| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final call. The extra argument in the experiment causes a load of the length from the temporary array. The linked callee only reads the request pointer; using its one-argument signature instead differs in 11 of 36 words. Remains unlinked. |
 
 ## Wrapper constant corrections
 

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Near miss: the final argument setup differs in four words in both regions.
+// The second argument is a scheduling experiment. The linked callee reads
+// only the request pointer; the one-argument form differs in eleven words.
 #include "common.h"
 struct __attribute__((packed)) Pair_1E6280 { u64 value; };
 struct Frame_1E6280 {
