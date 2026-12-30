@@ -667,3 +667,18 @@ void func_00249338(u8* self)
     if (!(f&1)) *(s32*)f &= -0x41;
     else *(s32*)(r2+0x3c)=f & -0x41;
 }
+
+extern u8 D_00475480[];
+extern s32 func_0013B500(void*, s32);
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+void func_0024BCC0(u8* self)
+{
+    if (func_0013B500(**(u8***)(self + 0xA8), 0x34)) {
+        *(void**)(self + 0xAC) = func_0017E1B8(D_00475480, 0x405, 0x40F, 0);
+        *(void**)(self + 0xB0) = func_0017E1B8(D_00475480, 0x405, 0x412, 0);
+    }
+    *(void**)(self + 0xA4) = func_0017E1B8(D_00475480, 0x405, 0x6D3, 0);
+    *(s32*)(self + 0x30) = func_0017E208(D_00475480, 0x405, 0x2B, 0, 0x10, self + 0x34);
+    func_0024BD80((OwnerB_0024BD80*)self);
+}
