@@ -858,7 +858,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001C5630`](../nonmatching/func_001C5630.cpp) | Interpolation agrees; the division delay and branch offset differ. |
+| [`func_001C5630`](../nonmatching/func_001C5630.cpp) | An early return improves the US comparison from 23 to 18 differing words of 40. The arithmetic and saved registers agree, but division scheduling and branch layout still differ. |
 | [`func_001C8F58`](../nonmatching/func_001C8F58.cpp) | Initialization agrees; a floating point delay differs. |
 | [`func_00178200`](../nonmatching/func_00178200.cpp) | State transitions agree; conditional branch scheduling differs. |
 | [`func_00173E00`](../nonmatching/func_00173E00.cpp) | Mode selection agrees; the selected pointer uses a different register. |
