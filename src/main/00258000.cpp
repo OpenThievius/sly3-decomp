@@ -473,3 +473,20 @@ void func_002592A8(f32* out, u8* self, s32 first, s32 second)
     out[0] = a;
     out[1] = b - a;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void func_002B5958(void*);
+extern void func_00137588(s32, s32, s32, void*, f32, f32);
+extern void func_0013BD00(void*, void*);
+void func_002594E0(u8* self, s32 a, s32 b, u8* out)
+{
+    func_00292034(out, 0, 0x40);
+    func_00292034(out, 0, 0x40);
+    func_002B5958(out);
+    *(u8**)(out + 0x28) = self;
+    *(s32*)(out + 0x20) = a;
+    *(s32*)(out + 0x30) = b;
+    func_00137588(*(s32*)(self + 0x40), a, b, out + 0x24, 0.0f, 1.0f);
+    func_0013BD00(*(void**)(out + 0x24), out);
+    *(u8**)(out + 0x2C) = self + 0x40;
+}

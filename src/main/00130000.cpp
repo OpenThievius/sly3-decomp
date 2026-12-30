@@ -686,3 +686,25 @@ void func_00131050(u8* self, void* other)
     *(void**)(self + 0xe0) = func_001D24D0(params, *(void**)(self + 0xe0));
     func_001D2798(&request, 2);
 }
+
+typedef long long Quad_131BB0 __attribute__((vector_size(16)));
+extern Quad_131BB0 D_00317560;
+extern void func_00256828(void*, s32, s32, Quad_131BB0);
+extern void func_00170360(void*);
+extern s32 func_002533C0(void*, s32);
+void func_00131BB0(u8* self)
+{
+    func_00131598(self);
+    if (func_002533C0(*(void**)(self + 0x10), 1)) {
+        func_00256828(*(void**)(self + 0x10), 0, 0, D_00317560);
+        func_00170360(*(void**)(*(u8**)(self + 0x10) + 0x10D0));
+        void* value = *(void**)(*(u8**)(self + 0x10) + 0x1138);
+        if (value) *(void**)(self + 0x38) = value;
+    }
+    u8* owner = *(u8**)(self + 0x10);
+    func_0028F068((s32)owner, *(s32*)(owner + 0x48), 1);
+    if (!*(s32*)(self + 0x38)) {
+        owner = *(u8**)(self + 0x10);
+        func_0028F068((s32)owner, *(s32*)(owner + 0x4C), 1);
+    }
+}
