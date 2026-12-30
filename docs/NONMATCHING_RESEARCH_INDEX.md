@@ -1556,3 +1556,9 @@ windows retain exact regional checks with their file-wide flags.
 | --- | --- |
 | [`func_00276E80`](../nonmatching/func_00276E80.cpp) | The compiler reverses the coordinate stores and reuses the pointer. Retail reloads it between stores. Remains unlinked. |
 | [`func_00163388`](../nonmatching/func_00163388.cpp) | The compiler counts down through a pointer. Retail uses an index and shifts it in the loop branch delay slot. Remains unlinked. |
+
+## Array compaction follow-up
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001FC520`](../nonmatching/func_001FC520.cpp) | The loop differs in the allocation of s4 and s5 to the starting pointer and pass counter. Several loop forms preserve the same difference. Remains unlinked. |
