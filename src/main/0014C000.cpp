@@ -540,3 +540,27 @@ void func_0014CB98(u8* self, f32 value)
     f32 result = D_0036BB98 + value;
     *(f32*)(self + 0x134) = current < result ? current : result;
 }
+
+struct StateRequest_0014D3F0 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(u8*, void*);
+extern void func_0014DB68(void*);
+void func_0014D3F0(u8* self, void* other)
+{
+    StateRequest_0014D3F0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x580;
+    params[1] = alignment;
+    *(void**)(self + 0x134) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    func_0014DB68(self);
+    params[0] = *(u32*)(self + 0x130) * 0x2c;
+    params[1] = alignment;
+    *(void**)(self + 0x134) = func_001D24D0(params, *(void**)(self + 0x134));
+    func_001D2798(&request, 2);
+}
