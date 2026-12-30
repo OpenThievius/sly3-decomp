@@ -318,7 +318,6 @@ into `src/`.
 - `func_0012B560` — No additional research note recorded.
 - `func_0012D240` — Initializes inline fields, copies an unaligned 64-bit value and one word, then copies a 128-bit block to +0xE0. Three source/type layouts were tried. The packed member now emits retail's ldl/ldr/sdl/sdr and the quad copy is exact, but field initialization, source-word stores, and zero-fill ordering still differ.
 - `func_0012F600` — Resolved in [src/main/0012C000.cpp](../src/main/0012C000.cpp): using the project vector type and reloading the destination pointer matches both regions.
-- `func_00130100` — Near miss: register save order and quadword copy scheduling differ from retail.
 - `func_00131358` — The body is otherwise aligned, but GCC omits the two transfer-delay nops between mtc1/cvt.s.w pairs, moving the early-exit branch eight bytes earlier.
 - `func_001313B8` — Appends an id, two signed-int-to-float conversions, and a float to one of eight 16-byte entries. Three assignment orderings preserve the result, but GCC shifts the index before the count update and cannot match retail's FP conversion register/order sequence and field-store order.
 - `func_001328B0` — Near miss: the control flow and accesses now match. GCC synthesizes the 64-bit mask in six instructions; retail uses seven, shifting the early-exit branch by four bytes. See the handoff in the local recovery archive.
