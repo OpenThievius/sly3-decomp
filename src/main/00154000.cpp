@@ -772,3 +772,27 @@ void func_00156B00(u8* self)
         }
     }
 }
+
+struct Entry_154460 { u8 pad0[0xC]; s32 value, other; u8 pad18[0x24 + 4]; };
+extern Entry_154460 D_00343098[];
+extern void func_001F4498(void*, f32);
+extern void func_00154350(void*, s32*, s32);
+void func_00154460(void* self, s32 index)
+{
+    s32 value = index == -1 ? 0 : D_00343098[index].value;
+    if ((D_0036DBE0 ^ 2) == 0 && index == 25) value = 26;
+    s32 current = func_001F4430((s32)self);
+    func_001F4438((s32)self, current - value);
+    if ((D_0036DBE0 ^ 2) == 0 && func_001F4430((s32)self) <= 0)
+        func_001548E8(self, 0, 0);
+}
+void func_00154608(void* self, s32* index)
+{
+    s32 i = *index;
+    if (i == -1) return;
+    func_001F4498(self, (f32)D_00343098[i].other);
+    if (func_001F4430((s32)self) > 0) return;
+    func_001540A0();
+    func_00154350(self, index, 0);
+    if ((D_0036DBE0 ^ 2) == 0) func_001548E8(self, 0, 0);
+}
