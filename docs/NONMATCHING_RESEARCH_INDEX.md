@@ -493,7 +493,8 @@ into `src/`.
 
 - `func_0021D948` — Initializes a group of records. Both regions differ in three
   of 37 words: the initial global address and float constant are loaded in a
-  different order.
+  different order. The call argument now uses the helper’s byte-pointer type
+  so the draft compiles.
 - `func_00198798` — Initializes float and integer fields. Both regions differ
   in nine of 30 words as the integer stores move ahead of the float stores.
 - `func_00151C98` — Searches a bounded list. Both regions differ in 22 of 30
@@ -1554,3 +1555,23 @@ windows retain exact regional checks with their file-wide flags.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001FC520`](../nonmatching/func_001FC520.cpp) | The loop differs in the allocation of s4 and s5 to the starting pointer and pass counter. Several loop forms preserve the same difference. Remains unlinked. |
+
+## Switch predicate
+
+- `func_00277640` — The recovered switch differs in 4 of 15 words
+  in both regions. GCC emits 60 bytes against retail's 52, and the
+  jump table differs. The draft remains unlinked.
+
+## Related signed switch drafts
+
+- `func_001E9FF0` — A signed selector produces a jump table.
+  Both regions differ in 6 of 28 words. The return blocks and table
+  targets still differ from retail.
+- `func_0022CFA8` — The related signed switch also differs in 6 of
+  28 words in both regions. Return-block ordering remains unresolved.
+
+## List traversal draft
+
+- `func_00138C70` — The reconstructed list walk differs in 6 of
+  21 words in US and PAL. The loads and branch-likely instructions
+  are scheduled differently in the traversal. The draft stays unlinked.
