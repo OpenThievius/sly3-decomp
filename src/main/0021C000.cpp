@@ -567,3 +567,22 @@ void* func_0021CDA8(s32 context, ...)
     func_0021CBC0(context, arguments, result);
     return result;
 }
+
+extern s32 func_001F43F0(void*);
+extern s32 func_001F43C8(void*);
+extern s32 func_001F4458(void*);
+extern s32 func_001F4430(void*);
+
+void func_0021E028(u8* self)
+{
+    s32 count = func_001F43F0(*(void**)(self + 0x13C));
+    if (count > 0) {
+        s32 value = func_001F43C8(*(void**)(self + 0x13C));
+        *(f32*)(self + 0x124) = (f32)value / (f32)count;
+    } else *(f32*)(self + 0x124) = 0.0f;
+    count = func_001F4458(*(void**)(self + 0x13C));
+    if (count > 0) {
+        s32 value = func_001F4430(*(void**)(self + 0x13C));
+        *(f32*)(self + 0x12C) = (f32)value / (f32)count;
+    } else *(f32*)(self + 0x12C) = 0.0f;
+}
