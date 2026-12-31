@@ -789,3 +789,21 @@ Value_125928* func_00125928(Value_125928* self, void* unused, u8* input)
     func_0012BC20(&first);
     return self;
 }
+
+void* func_00125110(u8* self, void* unused, u8* input)
+{
+    f32 local[3];
+    u8* curve = *(u8**)(input + 4);
+    u8* bounds = *(u8**)(input + 0xC);
+    func_0012BAE8(local, input + 0x10);
+    f32 t = local[1];
+    f32 value = *(f32*)curve + t * (*(f32*)(curve + 4) + t * *(f32*)(curve + 8));
+    f32 low = *(f32*)bounds;
+    f32 high = *(f32*)(bounds + 4);
+    if (value < low) value = low;
+    else if (high < value) value = high;
+    *(f32*)(self + 4) = value;
+    *(s16*)self = 0x14;
+    func_0012BC20(local);
+    return self;
+}

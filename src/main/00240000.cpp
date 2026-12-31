@@ -607,3 +607,22 @@ void func_002412C8(u8* self, float value)
         func_00241460(self, -1.0f / value);
     }
 }
+
+extern void func_00241460(u8*, f32);
+extern void func_002413E0(u8*, f32);
+void func_00241338(u8* self, f32 value)
+{
+    if (value <= 0.0f) {
+        func_00241460(self, 0.0f);
+        func_002413E0(self, 1.0f);
+        return;
+    }
+    if (*(u64*)(self + 0x28) & ((u64)1 << 52)) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(void*);
+        Call callback = *(Call*)(table + 0x44);
+        callback(self + *(s16*)(table + 0x40));
+        *(f32*)(self + 0x104) = 0.0f;
+    }
+    func_00241460(self, 1.0f / value);
+}
