@@ -1943,3 +1943,10 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0012ACC8`](../nonmatching/func_0012ACC8.cpp) | Window `00128000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 57 words. Splitting the key assignment into two calls brought the body closer. Reference release reloads the stack pointer and uses an extra instruction. Pointer types and alternate decrement forms did not resolve scheduling. Remains unlinked. |
+
+## Initialization and variadic allocation follow-up
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012D240`](../nonmatching/func_0012D240.cpp) | Window `0012C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 14 of 27 words. Modeling the two cleared subobjects brought their stores into the right order. The initial field stores and unaligned copy still differ in scheduling. Direct stores and a header helper were also tried. Investigate the initial member layout and initialization order. Remains unlinked. |
+| [`func_0021CCD0`](../nonmatching/func_0021CCD0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 27 of 54 words. The variadic forwarding, resize and cleanup calls are in place. The frame and register saves still differ. A parameter pointer aligned the frame slots but increased the word distance. Investigate the argument save area and local request lifetime. Remains unlinked. |
