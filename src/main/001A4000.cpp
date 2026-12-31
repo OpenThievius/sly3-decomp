@@ -548,3 +548,41 @@ void func_001A4E50(u8* self) {
         if (state == *(s32*)(self + 0x34)) return;
     }
 }
+
+extern s32 func_00254B80(char*);
+extern void func_001A5138(void*);
+void func_001A5510(u8* self) {
+    func_002389A0();
+    s32 active = func_00254B80(*(char**)(self + 0x10));
+    func_001A5138(self);
+    while (!func_00238AA8(self)) {
+        s32 state = *(s32*)(self + 0x30);
+        switch (state) {
+        case 0:
+            if (active) func_001A5038((s32)self, 2);
+            else if (*(s32*)(self + 0x40)) func_001A5038((s32)self, 1);
+            break;
+        case 1:
+            if (active) {
+                func_001A5038((s32)self, 2);
+            } else {
+                s32 value = *(s32*)(self + 0x40);
+                if (value) {
+                    if (value != *(s32*)(*(u8**)(self + 0x18) + 0x30)) {
+                        func_001A5038((s32)self, -1);
+                        func_001A5038((s32)self, 1);
+                    } else if (func_00238AD0(self)) {
+                        func_001A5038((s32)self, 0);
+                    }
+                } else {
+                    func_001A5038((s32)self, 0);
+                }
+            }
+            break;
+        case 2:
+            if (!active) func_001A5038((s32)self, 0);
+            break;
+        }
+        if (state == *(s32*)(self + 0x30)) break;
+    }
+}
