@@ -1820,3 +1820,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00246D08`](../nonmatching/func_00246D08.cpp) | Intended for `src/main/00244000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 57 words, with three extra words. The draft initializes the settings grid and sets the paired timestamps. Explicit loop counters and alternative global types increased the distance. Investigate the call argument setup and final store scheduling. Remains unlinked. |
+
+## Settings instance initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00246040`](../nonmatching/func_00246040.cpp) | Intended for `src/main/00244000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 9 of 55 words. The draft initializes the instance and checks the shared settings. Alternate loop forms and disabled strength reduction increased the distance. Investigate the six-value initialization loop and the settings lookup scheduling. Remains unlinked. |
