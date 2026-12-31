@@ -1808,3 +1808,15 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00205750`](../nonmatching/func_00205750.cpp) | Intended for `src/main/00200000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 4 of 59 words. The draft clears the two handles and conditionally updates each state. Changing pointer lifetimes and floating point literal forms did not resolve two pairs of call scheduling differences. Investigate the argument types and scheduling around the update calls. Remains unlinked. |
+
+## Control setting restoration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00298400`](../nonmatching/func_00298400.cpp) | Intended for `src/lib/00298000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 4 of 26 words. The draft saves, changes, reads and restores the control setting. Separate locals and a larger buffer left the same differences. Reading the result before restoration changed scheduling and increased the distance. Investigate the saved register width and stack layout. Remains unlinked. |
+
+## Shared settings initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00246D08`](../nonmatching/func_00246D08.cpp) | Intended for `src/main/00244000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 57 words, with three extra words. The draft initializes the settings grid and sets the paired timestamps. Explicit loop counters and alternative global types increased the distance. Investigate the call argument setup and final store scheduling. Remains unlinked. |
