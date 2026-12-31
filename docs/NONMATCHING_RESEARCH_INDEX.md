@@ -1703,3 +1703,9 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0021CA90`](../nonmatching/func_0021CA90.cpp) | Intended for `src/main/0021C000.cpp` with its existing flags. US and PAL differ in 12 of 36 words. The draft computes the bucket, takes an entry from the free range and links it at the head. Store order and entry address variations did not resolve register allocation and scheduling. Investigate the entry address calculation next. Remains unlinked. |
+
+## Owned node lookup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001C8768`](../nonmatching/func_001C8768.cpp) | Intended for `src/main/001C8000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 17 words at identical offsets. The draft checks the first value, then follows nodes belonging to the owner. Eight alternate loop and return forms did not resolve branch scheduling and register allocation. Inspect the initial and loop exit control flow next. Remains unlinked. |
