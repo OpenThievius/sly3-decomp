@@ -644,3 +644,38 @@ void func_0023DDF0(void* owner, void* pool, void** entry)
         *entry = block;
     }
 }
+
+typedef unsigned int Quad_23C660 __attribute__((mode(TI)));
+extern void func_001C8168(void*);
+extern s32 func_001ED678(Quad_23C660, s32);
+extern void func_0023C750(void*, s32);
+extern f32 D_0036BB9C;
+void func_0023C660(u8* self)
+{
+    func_001C8168(self);
+    u8* owner = *(u8**)(self + 0xD8);
+    s32 active = owner ? *(s32*)(owner + 0xDC) : 0;
+    if (active) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef u8* (*Get)(void*);
+        u8* result = ((Get)*(void**)(table + 0x124))(self + *(s16*)(table + 0x120));
+        func_0023C750(self, func_001ED678(*(Quad_23C660*)(result + 0x30), 1));
+    }
+    f32 speed = *(f32*)(self + 0x108);
+    if (speed != 0.0f) {
+        f32 value = *(f32*)(self + 0x104) + D_0036BB9C * speed;
+        *(f32*)(self + 0x104) = value;
+        if (value <= 0.0f) {
+            *(f32*)(self + 0x104) = 0.0f;
+            *(f32*)(self + 0x108) = 0.0f;
+            u8* table = *(u8**)(self + 0xC);
+            typedef void (*Call)(void*);
+            ((Call)*(void**)(table + 0x4C))(self + *(s16*)(table + 0x48));
+            return;
+        }
+        if (value >= 1.0f) {
+            *(f32*)(self + 0x104) = 1.0f;
+            *(f32*)(self + 0x108) = 0.0f;
+        }
+    }
+}
