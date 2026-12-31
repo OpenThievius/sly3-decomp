@@ -422,3 +422,26 @@ void func_00152720(u8* self) {
     ChildTable_152720* t = *(ChildTable_152720**)((u8*)second + 0xC);
     t->run((u8*)second + t->offset);
 }
+
+struct Table_152DC0 { u8 pad[0x3B8]; s16 offset; u8 pad1[2]; void (*finish)(void*); };
+extern void func_001BDBB0(void*, s32);
+extern void func_001F4548(u8*, s32);
+extern s32 func_001F4350(void*, s32);
+extern void func_00241B18(void*, s32, void*);
+extern void func_00238568(u8*);
+extern void func_00137628(void**);
+extern void func_00156B00(u8*);
+void func_00152DC0(u8* self, s32 mode) {
+    if (mode == -1) func_001BDBB0(self + 0xF60, -1);
+    func_001F4548(self, mode);
+    s32 active = func_001F4350(self, -1);
+    func_00241B18(self, active ? 0 : -1, 0);
+    if (active) func_00238568(self + 0x29C);
+    Table_152DC0* table = *(Table_152DC0**)(self + 0xC);
+    table->finish(self + table->offset);
+    if (!active) {
+        func_00137628((void**)(self + 0x13F8));
+        *(s32*)(self + 0x13FC) = -1;
+    }
+    if (mode != -1) func_00156B00(self);
+}
