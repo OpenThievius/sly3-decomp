@@ -4906,6 +4906,7 @@ func_00286D70	func_00287410	match
 func_00286D90	func_00287430	match
 func_00286DD8	func_00287478	match
 func_00286FC0	func_00287660	match
+func_00287000	func_002876A0	match
 func_002875C0	func_00287C60	match
 func_00287620	func_00287CC0	match
 func_002876E8	func_00287D88	match
