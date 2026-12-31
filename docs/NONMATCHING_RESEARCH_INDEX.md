@@ -1844,3 +1844,10 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00234A58`](../nonmatching/func_00234A58.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 143 of 211 words and the jump tables differ. The draft reconstructs both dispatches and the allocation paths. Reloading the first entry count and writing the group count within the first switch reduced the distance from 191 words. The stack frame remains 16 bytes smaller. Investigate saved values and switch layout. Remains unlinked. |
+
+## Temporary value selection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00126500`](../nonmatching/func_00126500.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 11 of 49 words. Moving the result tag before the temporary buffer and reversing the null branch reduced the distance from 38 words. The selection and index paths still need scheduling investigation. Remains unlinked. |
+| [`func_001261D0`](../nonmatching/func_001261D0.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 14 of 51 words. The same temporary layout improves the earlier 40-word distance. The conditional type argument and selection paths remain different. Investigate against the paired candidate. Remains unlinked. |
