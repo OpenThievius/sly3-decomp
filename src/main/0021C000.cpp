@@ -499,3 +499,29 @@ void func_0021FA38(u8* self)
         if (item == D_0038AE90) func_0021FAE0(self, 2);
     }
 }
+
+extern void func_00262280(void*, s32);
+extern void func_00262450(void*, s32);
+void func_0021F948(u8* self, s32 selected)
+{
+    *(s32*)(self + 0x58) = selected;
+    for (s32 i = 0; i < *(s32*)(self + 0x5C); ++i) {
+        u8* entry = *(u8**)(self + 0x60) + i * 0x20;
+        s32 value;
+        if (*(s32*)entry == selected) value = *(s32*)(entry + 0xC);
+        else {
+            s32 flags = *(s32*)(entry + 0x1C);
+            if (flags & 4) value = *(s32*)(entry + 8);
+            else if (flags & 2) value = *(s32*)(entry + 4);
+            else value = -1;
+        }
+        s32 previous = *(s32*)(entry + 0x10);
+        if (value != previous) {
+            void* owner = *(void**)(self + 0x34);
+            if (owner && previous != -1) func_00262280(owner, previous);
+            *(s32*)(entry + 0x10) = value;
+            owner = *(void**)(self + 0x34);
+            if (owner && value != -1) func_00262450(owner, value);
+        }
+    }
+}
