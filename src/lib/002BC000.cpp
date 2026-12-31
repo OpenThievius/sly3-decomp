@@ -1408,3 +1408,45 @@ f32 func_002BE298(u8* self, f32 value)
     s32 q = func_002BC648((S_002BE360*)self, *(s32*)(self + 8));
     return value + (f32)(0x800 - q / 2);
 }
+
+struct AllocationRequest_002BCE58 { s32 size; s32 align; };
+extern void* func_001D2538(AllocationRequest_002BCE58*);
+void func_002BCE58(void* pointer, s32 mode)
+{
+    u8* self = (u8*)pointer;
+    u8* current = *(u8**)(self + 0xD4);
+    s32 old = *(s32*)(current + 0x10);
+    if (old == mode || old != 0)
+        return;
+    u8* object = (u8*)func_002BCAD8(self, 1);
+    *(s32*)(object + 0x10) = mode;
+    AllocationRequest_002BCE58 request;
+    switch (mode) {
+    case 1: request.size = 0x20; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    case 2: *(s32*)(object + 0x30) = -1; return;
+    case 3: request.size = 0x30; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    default: return;
+    }
+}
+
+void func_002BD8C8(void* pointer, s32 mode)
+{
+    u8* self = (u8*)pointer;
+    u8* current = *(u8**)(self + 0xD4);
+    s32 old = *(s32*)(current + 0x10);
+    if (old == mode || old != 0)
+        return;
+    u8* object = (u8*)func_002BD548(self, 1);
+    *(s32*)(object + 0x10) = mode;
+    AllocationRequest_002BCE58 request;
+    switch (mode) {
+    case 1: request.size = 0x20; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    case 2: *(s32*)(object + 0x30) = -1; return;
+    case 3: request.size = 0x30; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    default: return;
+    }
+}

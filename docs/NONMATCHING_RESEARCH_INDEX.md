@@ -1920,3 +1920,9 @@ All six remain unlinked.
 - `func_00236AE0` is linked in `src/main/00234000.cpp`. Chaining the
   final zero assignments resolves the two register choices in both regions.
   The historical draft remains for reference.
+
+## Paired allocation helpers
+
+- `func_002BCE58` and `func_002BD8C8` are linked in
+  `src/lib/002BC000.cpp`. Keeping the allocation call in each size case
+  matches the scheduling in both regions. The historical drafts remain.
