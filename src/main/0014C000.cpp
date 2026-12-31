@@ -642,3 +642,24 @@ void func_0014CD78(void* unused, s32* count, s32* values)
         *count = out - values + 1;
     }
 }
+
+typedef u32 Quad_14C7F0 __attribute__((mode(TI)));
+extern void func_001C7A00(u8*, s32, s32);
+extern void func_0023D938(void*, Quad_14C7F0);
+extern void func_0023D9D0(void*, Quad_14C7F0);
+extern void func_0023EBF8(void*, s32);
+extern void func_0023EC98(void*, s32);
+extern u8 D_00317560[];
+void func_0014C7F0(u8* self, u8* other)
+{
+    *(u8**)(self + 0x1CC) = other;
+    func_001C7A00(self, *(s32*)(other + 0x18) == 1 ? 0 : (s32)other, 3);
+    func_0023D938(self, *(Quad_14C7F0*)D_00317560);
+    func_0023D9D0(self, *(Quad_14C7F0*)D_00317560);
+    func_0023EBF8(self, 1);
+    func_0023EC98(self, 1);
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*, s32, s32, s32, s32, s32);
+    Call callback = *(Call*)(table + 0x1C);
+    callback(self + *(s16*)(table + 0x18), 0x1E, 0, 0, 0, 0);
+}

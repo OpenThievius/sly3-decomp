@@ -409,3 +409,25 @@ void func_00260930(u8* self)
     if (!(flags & 1)) *(u32*)flags |= 0x202;
     else *(u32*)(self + 0x3C) = flags | 0x202;
 }
+
+extern void func_00261050(void*, s32);
+extern void func_00261070(void*, s32);
+void func_00260F18(u8* self, s32 mode, s32 value, s32 extra)
+{
+    if (*(s32*)(self + 0x48) == 0) func_00261070(self, 1);
+    func_00261050(self, 2);
+    *(s32*)(self + 0x68) = extra;
+    *(s32*)(self + 0x64) = mode;
+    *(s32*)(self + 0x60) = value;
+    if (mode == -1) {
+        if (*(s32*)(self + 0x48) != 2 || *(s32*)(self + 0x6C) != value) {
+            func_00261070(self, 1);
+            func_00261070(self, 2);
+        }
+    } else if (*(s32*)(self + 0x48) == 1) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(void*);
+        Call callback = *(Call*)(table + 0x94);
+        callback(self + *(s16*)(table + 0x90));
+    }
+}
