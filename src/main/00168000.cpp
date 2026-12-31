@@ -686,3 +686,25 @@ s32 func_00168098(u8* self, f32 value, f32 end, f32* out)
     }
     return result;
 }
+
+struct Node_169CE0 { void* owner; s32 priority, pad; Node_169CE0* next; };
+struct Table_169CE0 {
+    u8 pad[8]; s16 startOffset; void (*start)(void*);
+    s16 stopOffset; void (*stop)(void*);
+};
+extern void func_0011AFC0(void*, void*, void*);
+void func_00169CE0(Node_169CE0* self) {
+    u8* owner = (u8*)self->owner;
+    Node_169CE0* old = *(Node_169CE0**)(owner + 0x300);
+    Node_169CE0* node = old;
+    while (node && node->priority >= self->priority) node = node->next;
+    func_0011AFC0(owner + 0x300, node, self);
+    if (*(Node_169CE0**)((u8*)self->owner + 0x300) != old) {
+        if (old) {
+            Table_169CE0* t = *(Table_169CE0**)((u8*)old + 0x1C);
+            t->stop((u8*)old + t->stopOffset);
+        }
+        Table_169CE0* t = *(Table_169CE0**)((u8*)self + 0x1C);
+        t->start((u8*)self + t->startOffset);
+    }
+}
