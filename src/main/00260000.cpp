@@ -446,6 +446,36 @@ void func_00260F18(u8* self, s32 mode, s32 value, s32 extra)
     }
 }
 
+extern void func_00267348(void*);
+extern void func_00267370(void*, s32, f32, s32);
+void func_00261580(u8* self, s32 key, f32 value)
+{
+    if (key == 0x37B) {
+        func_00267348(*(void**)(self + 0x74));
+        return;
+    }
+    for (s32 i = 0; i < *(u16*)(self + 0x70); ++i) {
+        u8* group = *(u8**)(self + 0x74) + i * 0x30;
+        for (s32 j = 0; j < *(u16*)group; ++j) {
+            u8* entry = *(u8**)(group + 4) + j * 0x14;
+            s32 selected = -1;
+            if (key != *(s32*)(entry + 0x10)) continue;
+            {
+                u16 size = *(u16*)(group + 2);
+                s32 k = 0;
+                if (size) {
+                    do {
+                        selected = *(s16*)(*(u8**)(group + 8) + k * 0x18 + 8) != -1 ? k : selected;
+                        ++k;
+                    } while (k < size);
+                }
+                if (selected >= 0) func_00267370(group, selected, value, 0);
+            }
+        }
+    }
+}
+
+
 extern void func_00262E98(void*, s32, s32, s32, s32, s32);
 void func_00262370(void* self, s32 id, s32 value)
 {
