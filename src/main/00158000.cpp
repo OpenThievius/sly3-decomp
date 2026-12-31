@@ -545,3 +545,29 @@ void func_0015AB18(u8* self, s32 id, s32 value)
         func_0015A038(self, 0);
     }
 }
+
+extern void func_0015A038(void*, s32);
+extern s32 func_00248858(void*, s32);
+extern s32 func_00138AC8(void*);
+extern void func_00137688(void*);
+extern u8 D_00474FF0[];
+void func_00159EA0(u8* self)
+{
+    switch (*(s32*)(self + 0x130)) {
+    case 0:
+        func_0015A038(self, 1);
+        break;
+    case 3:
+        if (!func_00248858(D_00474FF0, *(s32*)(self + 0x150)))
+            func_0015A038(self, 2);
+        break;
+    case 2: {
+        void* object = *(void**)(self + 0x140);
+        if (!object || func_00138AC8(object)) {
+            func_00137688(self + 0x140);
+            func_0015A038(self, -1);
+        }
+        break;
+    }
+    }
+}
