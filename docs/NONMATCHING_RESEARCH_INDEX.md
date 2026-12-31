@@ -1826,3 +1826,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00262280`](../nonmatching/func_00262280.cpp) | Intended for `src/main/00260000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 3 of 59 words. Modeling the signed 16-bit state field and reversing the key comparison resolved the load and branch operands. Guarded loops and pointer traversal changed the layout without improving the result. Investigate the state pointer load around the empty-count branch. Remains unlinked. |
+
+## Combined stream loading
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00234EA0`](../nonmatching/func_00234EA0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 51 of 161 words. The first 114 words agree except for four branch displacements. The final traversal and two empty count loops still differ in layout. Explicit loop forms did not improve the result. Inspect the final traversal and the calls around the optional context before linking. Remains unlinked. |
