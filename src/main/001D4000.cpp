@@ -641,3 +641,30 @@ void func_001D5228()
     }
     func_002214F0(&D_0046FAA0, 0);
 }
+
+extern void func_0023AE08(void*);
+extern s32 D_003242E8[];
+void func_001D5978(void* self)
+{
+    u8* a = (u8*)self;
+    func_0023AE08(self);
+    *(f32*)(a + 0x130) = 400.0f;
+    *(f32*)(a + 0x134) = 800.0f;
+    *(f32*)(a + 0x138) = 2.0f;
+    *(f32*)(a + 0x13C) = 6.0f;
+    *(f32*)(a + 0x140) = 6.0f;
+    *(f32*)(a + 0x144) = 10.0f;
+    *(f32*)(a + 0x148) = 1.0f;
+    for (s32 i = 0; i < 6; ++i) {
+        u8* entry = a + 0x15C + i * 0xC;
+        *(s32*)(entry + 8) = D_003242E8[i];
+        *(s32*)entry = -1;
+    }
+    u32 encoded = *(u32*)(a + 0x3C);
+    *(f32*)(a + 0x1AC) = 300.0f;
+    *(f32*)(a + 0x1B0) = 1000.0f;
+    *(s32*)(a + 0x200) = -1;
+    *(s32*)(a + 0x210) = -1;
+    if (!(encoded & 1)) *(u32*)encoded |= 2;
+    else *(u32*)(a + 0x3C) = encoded | 2;
+}

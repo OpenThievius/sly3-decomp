@@ -639,3 +639,23 @@ void func_00256BB0(f32 value, void* object)
 {
     *(f32*)((u8*)object + 0x58) = value * 0.017453294f;
 }
+
+extern s32 func_002BF698(void*);
+void* func_002579A0(void* self, void* query)
+{
+    u8* a = (u8*)self;
+    u8* b = (u8*)query;
+    s32 best = 0x7FFFFFFF;
+    u8* result = 0;
+    for (s32 i = 0; i < *(s32*)(a + 0x11E8); ++i) {
+        u8* entry = a + 0x11EC + i * 0xA0;
+        if (*(s32*)entry == *(s32*)(b + 0x250) && (*(u32*)(entry + 4) & *(u32*)(b + 0x254))) {
+            s32 value = func_002BF698(entry + 4);
+            if (value < best) {
+                result = entry;
+                best = value;
+            }
+        }
+    }
+    return result;
+}
