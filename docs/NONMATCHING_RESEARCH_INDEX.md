@@ -1832,3 +1832,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00234EA0`](../nonmatching/func_00234EA0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 51 of 161 words. The first 114 words agree except for four branch displacements. The final traversal and two empty count loops still differ in layout. Explicit loop forms did not improve the result. Inspect the final traversal and the calls around the optional context before linking. Remains unlinked. |
+
+## Stream conversion loops
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00233EA8`](../nonmatching/func_00233EA8.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 59 of 131 words. Using the 64-bit header field reduced the distance from 120 words. Reloading the buffer address and size around conversion calls improved the loop layout. The remaining conversion loops need investigation. Remains unlinked. |
