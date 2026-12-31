@@ -668,3 +668,27 @@ void func_001D5978(void* self)
     if (!(encoded & 1)) *(u32*)encoded |= 2;
     else *(u32*)(a + 0x3C) = encoded | 2;
 }
+
+typedef unsigned int Quad_1D5B98 __attribute__((mode(TI)));
+extern void func_001D65A8(f32);
+extern void func_001D6110(void*, s32);
+extern f32 func_0022DFA0(void*);
+extern f32 func_0022F3F8(u8*);
+extern s32 func_0022E148(s32, s32, s32, f32);
+void func_001D5B98(void* self)
+{
+    u8* a = (u8*)self;
+    func_001D65A8(1.0f);
+    if (*(u8**)(a + 0x14C)) {
+        func_001D6110(self, 1);
+        *(f32*)(a + 0x154) = func_0022DFA0(*(u8**)(a + 0x14C));
+        *(f32*)(a + 0x158) = func_0022F3F8(*(u8**)(a + 0x14C));
+        Quad_1D5B98 result;
+        func_0022E148((s32)*(u8**)(a + 0x14C), (s32)&result, 0, *(f32*)(a + 0x154));
+        u8* table = *(u8**)(a + 0xC);
+        typedef void (*Call)(void*, Quad_1D5B98);
+        ((Call)*(void**)(table + 0x114))(a + *(s16*)(table + 0x110), result);
+    } else {
+        func_001D6110(self, 0);
+    }
+}
