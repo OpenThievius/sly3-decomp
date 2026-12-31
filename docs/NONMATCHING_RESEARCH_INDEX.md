@@ -2025,3 +2025,16 @@ All six remain unlinked.
 | --- | --- |
 | [`func_0012D908`](../nonmatching/func_0012D908.cpp) | Window `0012C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 19 of 62 words. The float reads and stores align, but the saved registers for the owner, stream and frame counter differ. Moving the counter declaration and changing the bit loop did not help. Remains unlinked. |
 | [`func_0012E7E0`](../nonmatching/func_0012E7E0.cpp) | Same window and flags. US and PAL differ in 11 of 67 words. The signed mask and halfword reads align. The owner and stream occupy different saved registers. Moving the pointer initialization and changing mask types did not help. Remains unlinked. |
+
+- [`func_001FD540`](../nonmatching/func_001FD540.cpp) and
+  [`func_001FD6A0`](../nonmatching/func_001FD6A0.cpp) target
+  `src/main/001FC000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  Both drafts differ in 14 of 45 words in US and PAL. They model the
+  reference-count update and replacement allocation. Reordering the
+  allocation request stores did not improve the first draft. Check the
+  request layout and saved pointer lifetimes next. Both remain unlinked.
+- [`func_0020ABA0`](../nonmatching/func_0020ABA0.cpp) targets
+  `src/main/00208000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL each differ in 19 of 38 words. The draft models the two
+  distance paths and blend calculation. Check floating-point scheduling
+  and the constant layout next. Remains unlinked.
