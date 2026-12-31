@@ -393,7 +393,7 @@ void func_0024D9D8(u8* self)
 }
 
 void func_001F3C48(void*);
-extern f32 D_0036BB98;
+extern f32 D_0036BB98[];
 void func_0024DA88(u8* self)
 {
     func_001F3C48(self);
@@ -404,9 +404,9 @@ void func_0024DA88(u8* self)
     f32 value = func_002A3EE8(pair[1], pair[0]);
     func_0024E878(self, value);
     s32 flags = *(s32*)(self + 0x3C);
-    *(f32*)(self + 0x21C) = D_0036BB98;
+    *(f32*)(self + 0x21C) = D_0036BB98[0];
     *(s32*)(self + 0x218) = 0;
-    *(f32*)(self + 0x284) = D_0036BB98;
+    *(f32*)(self + 0x284) = D_0036BB98[0];
     if ((flags ^ 1) & 1) {
         *(s32*)flags |= 0x10;
     } else {
@@ -451,4 +451,27 @@ void func_0024C118(void* ptr)
         else
             func_00262540(self->target, 0x3C2, value);
     }
+}
+
+typedef unsigned int Quad_24F0B0 __attribute__((mode(TI)));
+union Value_24F0B0 { Quad_24F0B0 quad; f32 f[4]; };
+struct Table_24F0B0 {
+    u8 pad[0x120]; s16 getOffset; void* (*get)(void*);
+    u8 pad128[0x20]; s16 setOffset; void (*set)(void*, Quad_24F0B0);
+};
+extern f32 func_002A3EE8(f32, f32);
+extern f32 func_0011E3B8(f32);
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+extern f32 D_0036BB98[];
+void func_0024F0B0(u8* self) {
+    Table_24F0B0* table = *(Table_24F0B0**)(self + 0xC);
+    u8* item = (u8*)table->get(self + table->getOffset);
+    f32 angle = func_0011E3B8(*(f32*)(self + 0x1BC) - func_002A3EE8(*(f32*)(item + 4), *(f32*)item));
+    Value_24F0B0 value;
+    value.quad = *(Quad_24F0B0*)(*(u8**)(self + 0x4C) + 0xB0);
+    if (func_0011E598(0.0f, angle, D_0036BB98[1], (f32*)(self + 0x204), &value.f[2]) == 0.0f) {
+        value.f[2] = func_0011E3B8((2.0f * angle) / D_0036BB98[1]);
+    }
+    table = *(Table_24F0B0**)(self + 0xC);
+    table->set(self + table->setOffset, value.quad);
 }
