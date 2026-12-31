@@ -2038,3 +2038,10 @@ All six remain unlinked.
   US and PAL each differ in 19 of 38 words. The draft models the two
   distance paths and blend calculation. Check floating-point scheduling
   and the constant layout next. Remains unlinked.
+
+- [`func_00238220`](../nonmatching/func_00238220.cpp) targets
+  `src/main/00234000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 8 of 58 words. Sharing the conversion block
+  after the character range tests reduced the difference from 38 words.
+  The remaining differences concern register allocation and return
+  scheduling. The draft remains unlinked.
