@@ -537,3 +537,29 @@ void func_00196050(s32 a, void* b)
     func_00195C50(a, b, 0xA, D_0036E500, 9, D_0036E5A0, 0xFF);
     func_00195B18();
 }
+
+extern u64 D_0036DC10[];
+extern s32 D_0036DC90;
+extern u8 D_0036E630[], D_0036E650[];
+extern void func_0018C750(void*);
+extern void func_00174538(void*, s32, void*);
+extern void func_0018CA08(char*, s32, s32, s32);
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018C798(char*);
+void func_00195B18()
+{
+    u64 first = D_0036DC10[D_0036DC90];
+    u64 second = D_0036DC10[1 - D_0036DC90];
+    u8 state[0x30], other[0x30];
+    func_0018C750(state);
+    func_00174538(state, 2, D_0036E630);
+    func_0018CA08((char*)state, 0, 1, 14);
+    s64 base = 0xD500UL << 19;
+    func_0018CCC0(state, 7, ((s64)(s32)(second & 0x1FF) << 5) | (((second >> 16) & 0x3F) << 14) | base);
+    func_0018C798((char*)state);
+    func_0018C750(other);
+    func_00174538(other, 2, D_0036E650);
+    func_0018CA08((char*)other, 0, 1, 14);
+    func_0018CCC0(other, 7, ((s64)(s32)(first & 0x1FF) << 5) | (((first >> 16) & 0x3F) << 14) | base);
+    func_0018C798((char*)other);
+}
