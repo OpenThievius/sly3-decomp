@@ -315,3 +315,23 @@ void func_0019CD48(u8* self, s32 id) {
     else
         *(f32*)(self + 0x1F0) = D_00321FD4;
 }
+
+typedef long long Vector_19F4B0 __attribute__((vector_size(16)));
+extern Vector_19F4B0 D_00317560;
+extern Vector_19F4B0* func_0019F2D0(void*, Vector_19F4B0);
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, Vector_19F4B0, Vector_19F4B0, s32);
+extern void func_00179E58(void*, s32, s32, Vector_19F4B0, Vector_19F4B0, f32, f32);
+extern void func_0019E8F0(void*, Vector_19F4B0*, s32);
+void func_0019F4B0(u8* self, u8* object)
+{
+    if (!object || !*(s32*)(self + 0x190)) return;
+    u8* table = *(u8**)(object + 0xC);
+    typedef u8* (*Get)(void*);
+    u8* result = ((Get)*(void**)(table + 0x124))(object + *(s16*)(table + 0x120));
+    Vector_19F4B0* value = func_0019F2D0(self, *(Vector_19F4B0*)(result + 0x30));
+    func_00240CB0(self, 0, object, 0x100, *(s32*)(self + 0x190), 0, *value, D_00317560, 0);
+    void* other = *(void**)(self + 0x198);
+    if (other) func_00179E58(other, 4, 0, D_00317560, *value, 0.0f, 0.0f);
+    func_0019E8F0(self, value, 2);
+    *(s32*)(self + 0x194) = 0;
+}
