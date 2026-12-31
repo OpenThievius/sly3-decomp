@@ -679,3 +679,31 @@ void func_0023C660(u8* self)
         }
     }
 }
+
+struct NodeTable_23CE08 {
+    u8 pad[0xC0]; s16 stopOffset; void (*stop)(void*);
+};
+struct OwnerTable_23CE08 {
+    u8 pad[0x1B0]; s16 stopOffset; void (*stop)(void*);
+};
+extern void func_001C85C0(void*);
+extern void func_00211F18(void*);
+extern u32 D_00479938;
+void func_0023CE08(u8* self) {
+    u32 scratch[4] __attribute__((aligned(16)));
+    func_001C85C0(self);
+    func_00211F18(self);
+    u8* node = *(u8**)(self + 0x54);
+    while (node != *(u8**)(self + 0x60)) {
+        NodeTable_23CE08* table = *(NodeTable_23CE08**)(node + 0xC);
+        table->stop(node + table->stopOffset);
+        node = *(u8**)(node + 0x24);
+    }
+    u8* owner = *(u8**)(self + 0xDC);
+    if (owner && *(u8**)(owner + 0x60) == self) {
+        OwnerTable_23CE08* table = *(OwnerTable_23CE08**)(self + 0xC);
+        table->stop(self + table->stopOffset);
+        func_0011B028((s32*)&D_00479938, *(void**)(self + 0xDC));
+    }
+    func_002BE8D0(scratch, 2);
+}
