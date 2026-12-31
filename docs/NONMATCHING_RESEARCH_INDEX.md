@@ -1993,3 +1993,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0019B518`](../nonmatching/func_0019B518.cpp) | Window `00198000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 43 of 58 words. Modeling the floating-point test as an inline integer result aligns the prologue and saved-field operations. The calls and later branches remain shifted. A direct condition scored 55 words, and changing the frame layout did not help. Investigate the two condition blocks and their scheduling. Remains unlinked. |
+
+## Conditional formatted output
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0025F018`](../nonmatching/func_0025F018.cpp) | Window `0025C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 11 of 32 words. The guards, calls and epilogue agree. Temporary placement and saved registers differ. Moving the format pointer or changing the temporary layout increased the distance. Investigate the lifetime of the format pointer and result. Remains unlinked. |
