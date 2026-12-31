@@ -681,3 +681,21 @@ void func_002561C0(u8* self, s32 value)
         }
     }
 }
+
+extern void* func_002577A0(void*, void*);
+extern void func_00257B80(void*);
+
+void func_002578D8(u8* self, s32 value, void* first, void* second, s32 kind)
+{
+    u32 count = *(u32*)(self + 0x11E8);
+    if (count < 8) {
+        u8* item = self + 0x11EC + count * 0xA0;
+        func_00292034(item, 0, 0xA0);
+        *(s32*)item = value;
+        *(s32*)(item + 4) = kind;
+        if (func_002577A0(first, item + 8) && func_002577A0(second, item + 0x10)) {
+            func_00257B80(item);
+            ++*(u32*)(self + 0x11E8);
+        }
+    }
+}
