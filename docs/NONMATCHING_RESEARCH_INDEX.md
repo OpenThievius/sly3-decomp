@@ -1937,3 +1937,9 @@ All six remain unlinked.
 
 - `func_0021CDA8` is linked in `src/main/0021C000.cpp`. The existing
   variadic forwarding convention supplies the argument block in both regions.
+
+## Reference release research
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012ACC8`](../nonmatching/func_0012ACC8.cpp) | Window `00128000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 57 words. Splitting the key assignment into two calls brought the body closer. Reference release reloads the stack pointer and uses an extra instruction. Pointer types and alternate decrement forms did not resolve scheduling. Remains unlinked. |

@@ -1450,3 +1450,32 @@ void func_002BD8C8(void* pointer, s32 mode)
     default: return;
     }
 }
+
+struct Color_002BD1F0 { u32 words[4]; };
+extern Color_002BD1F0 D_00321300;
+extern f32 D_00321310;
+extern void* func_002BCCF0(void*, s32);
+void func_002BD1F0(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BCCF0(self, 1);
+    if (*(s32*)current == mode || *(s32*)(*(u8**)(self + 0xD4) + 0xC0))
+        return;
+    *(s32*)current = mode;
+    switch (mode) {
+    case 2: *(Color_002BD1F0*)(current + 0x30) = D_00321300; break;
+    case 1: *(f32*)(current + 0x30) = D_00321310; break;
+    }
+}
+
+extern void* func_002BD760(void*, s32);
+void func_002BDC60(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BD760(self, 1);
+    if (*(s32*)current == mode || *(s32*)(*(u8**)(self + 0xD4) + 0xC0))
+        return;
+    *(s32*)current = mode;
+    switch (mode) {
+    case 2: *(Color_002BD1F0*)(current + 0x30) = D_00321300; break;
+    case 1: *(f32*)(current + 0x30) = D_00321310; break;
+    }
+}
