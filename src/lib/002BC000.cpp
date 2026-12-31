@@ -1479,3 +1479,36 @@ void func_002BDC60(u8* self, s32 mode)
     case 1: *(f32*)(current + 0x30) = D_00321310; break;
     }
 }
+
+
+struct ShortMode_002BDA38 { u32 words[2]; };
+struct LongMode_002BDA38 { u32 words[3]; };
+extern ShortMode_002BDA38 D_00321360;
+extern u32 D_00321368;
+extern LongMode_002BDA38 D_00321370;
+
+void func_002BDA38(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BD7E8(self, 1);
+    if (*(s32*)(current + 0x1C) == mode || *(s32*)(current + 0x1C) != -1)
+        return;
+    *(s32*)(current + 0x1C) = mode;
+    switch (mode) {
+    case 1: *(ShortMode_002BDA38*)current = D_00321360; break;
+    case 2: *(u32*)current = D_00321368; break;
+    case 7: *(LongMode_002BDA38*)current = D_00321370; break;
+    }
+}
+
+void func_002BCFC8(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BCD78(self, 1);
+    if (*(s32*)(current + 0x1C) == mode || *(s32*)(current + 0x1C) != -1)
+        return;
+    *(s32*)(current + 0x1C) = mode;
+    switch (mode) {
+    case 1: *(ShortMode_002BDA38*)current = D_00321360; break;
+    case 2: *(u32*)current = D_00321368; break;
+    case 7: *(LongMode_002BDA38*)current = D_00321370; break;
+    }
+}
