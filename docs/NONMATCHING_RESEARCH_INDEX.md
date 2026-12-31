@@ -1866,3 +1866,15 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00203078`](../nonmatching/func_00203078_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 21 of 52 words, with the correct frame and call argument origins. Adding a separate traversal cursor increased the distance. Investigate the stack context layout and callback scheduling. Remains unlinked. |
+
+## Pool entry insertion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002554C0`](../nonmatching/func_002554C0_followup.cpp) | Intended for `src/main/00254000.cpp` with its existing flags. US and PAL differ in 13 of 43 words. Post-incrementing the count and shifting the old index reduced the distance from 25 words. The copy and call positions still differ in register allocation. Remains unlinked. |
+
+## Ordered selection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001FBA28`](../nonmatching/func_001FBA28_followup.cpp) | Intended for `src/main/001F8000.cpp` with its existing flags. US and PAL differ in 18 of 56 words. Reloading the list count gives the correct frame, and separating the early return improved the branch layout. Investigate register allocation around the selection loop. Remains unlinked. |
