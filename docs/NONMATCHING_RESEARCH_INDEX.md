@@ -1786,3 +1786,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001CAC30`](../nonmatching/func_001CAC30.cpp) | Intended for `src/main/001C8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 1 of 55 words. Alternate state access and array expressions left one addition operand order unresolved. Investigate the state table's type and address calculation. Remains unlinked. |
+
+## Motion limit update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0011E730`](../nonmatching/func_0011E730.cpp) | Intended for `src/main/0011C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 11 of 65 words and PAL in 12 of 65. Correcting the call to the velocity helper substantially improved the result. Alternative multiplication grouping worsened it. Investigate branch and floating-point scheduling. Remains unlinked. |
