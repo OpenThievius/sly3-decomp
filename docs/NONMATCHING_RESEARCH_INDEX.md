@@ -1768,3 +1768,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0020E770`](../nonmatching/func_0020E770.cpp) | Intended for `src/main/0020C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 7 of 57 words. Modeling the slot array and using the post-increment reduced the difference to prologue and address scheduling. Investigate the initial save and pool address order. Remains unlinked. |
+
+## Indexed entry initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0025EB00`](../nonmatching/func_0025EB00.cpp) | Intended for `src/main/0025C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 12 of 47 words. Setting the allocation size before alignment reduced the distance from 16 words. Alternate index calculations and load order did not improve it. Investigate the saved-register allocation and request stack layout. Remains unlinked. |
