@@ -2637,6 +2637,7 @@ func_001A1800	func_001A1AA0	match
 func_001A1828	func_001A1AC8	match
 func_001A1850	func_001A1AF0	match
 func_001A18F0	func_001A1B90	match
+func_001A19A0	func_001A1C40	match
 func_001A1D70	func_001A2010	match
 func_001A1E58	func_001A20F8	match
 func_001A1ED0	func_001A2170	match
