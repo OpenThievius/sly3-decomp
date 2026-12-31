@@ -559,3 +559,36 @@ s32 func_001374B0(s32 a, s32 b, s32 c, s32 d, f32 x, f32 y, s32* out)
     else func_00136908(a, b, 0.0f, 1.0f, d, out);
     return func_00137D08(*out, c, 0, x, y);
 }
+
+extern void func_002389A0(void);
+extern s32 func_00238AD0(void*);
+extern s32 func_00238AA8(void*);
+extern void func_0024E920(u8*, s32);
+void func_001354A8(u8* self) {
+    func_002389A0();
+    for (;;) {
+        s32 state = *(s32*)(self + 0x34);
+        switch (state) {
+        case 0:
+            if (func_00238AD0(self)) func_001355C8(self, 1);
+            break;
+        case 1:
+            if (!func_00238AA8(self)) {
+                s32 result = func_00135758(self);
+                if (result) {
+                    *(s32*)(self + 0x3C) = result;
+                    func_001355C8(self, 2);
+                }
+            }
+            break;
+        case 2:
+            if (func_00238AD0(self) && !func_00238AA8(self)) func_001355C8(self, 1);
+            break;
+        case 3:
+            if (func_00238AD0(self)) func_001355C8(self, -1);
+            break;
+        }
+        if (state == *(s32*)(self + 0x34)) break;
+    }
+    func_0024E920(*(u8**)(self + 0x10), *(s32*)(self + 0x30));
+}
