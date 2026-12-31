@@ -431,3 +431,30 @@ f32 func_0028A698(s32 self)
     f32 x=*(f32*)(p+0x70);
     return x==0.0f ? 0.0f : 1.0f/x;
 }
+
+extern void func_00169E28(void*);
+extern void func_0011D048(void*, void*, void*);
+extern void func_00288950(void*, s32);
+extern void func_00167960(void*, f32);
+extern void func_001679E0(void*, f32);
+extern void func_00166A40(void*);
+void func_002883C0(u8* self)
+{
+    func_00169E28(self);
+    *(f32*)(self + 0x3C) = -6.2831855f;
+    *(f32*)(self + 0x40) = 6.2831855f;
+    u8* object = *(u8**)(self + 0x28);
+    *(f32*)(self + 0x44) = *(f32*)(object + 0x1D0);
+    *(f32*)(self + 0x48) = *(f32*)(object + 0x1D4);
+    *(s32*)(self + 0x34) = 0;
+    *(s32*)(self + 0x38) = 0;
+    u8* table = *(u8**)(object + 0xC);
+    typedef void* (*Get)(void*);
+    void* value = ((Get)*(void**)(table + 0x124))(object + *(s16*)(table + 0x120));
+    func_0011D048(value, self + 0x2C, self + 0x30);
+    *(f32*)(self + 0x30) = *(f32*)(*(u8**)(self + 0x28) + 0x2C4);
+    func_00288950(self, 0);
+    func_00167960(*(void**)self, 1.5f);
+    func_001679E0(*(void**)self, 49.0f);
+    func_00166A40(*(void**)self);
+}
