@@ -490,3 +490,34 @@ void func_002594E0(u8* self, s32 a, s32 b, u8* out)
     func_0013BD00(*(void**)(out + 0x24), out);
     *(u8**)(out + 0x2C) = self + 0x40;
 }
+
+extern f32 D_0036BB98;
+extern s32 func_00259BD8(void*);
+void func_00259A40(u8* self) {
+    if (*(s32*)(self + 0xC) <= 0) {
+        s32 active = func_00259BD8(self);
+        s32 state;
+        do {
+            state = *(s32*)(self + 4);
+            switch (state) {
+            case 0:
+                if (active) func_00259CA8(self, 1);
+                break;
+            case 1:
+                if (!active) {
+                    func_00259CA8(self, 0);
+                } else if (D_0036BB98 - *(f32*)(self + 8) > 0.1f) {
+                    u8* object = *(u8**)self;
+                    u8* table = *(u8**)(object + 0xC);
+                    s32 (*check)(void*, s32) = *(s32 (**)(void*, s32))(table + 0x284);
+                    if (!check(object + *(s16*)(table + 0x280), 0x4000))
+                        func_00259CA8(self, 2);
+                }
+                break;
+            case 2:
+                if (!active) func_00259CA8(self, 0);
+                break;
+            }
+        } while (*(s32*)(self + 4) != state);
+    }
+}
