@@ -806,3 +806,27 @@ s32 func_00156400(u8* self)
     }
     return 7;
 }
+
+typedef unsigned int Quad_155AF0 __attribute__((mode(TI)));
+extern void func_0023A9F0(void*, void*);
+extern f32 func_0011E560(f32, f32);
+extern void func_0024E878(void*, f32);
+extern f32 D_0036BB9C;
+void func_00155AF0(void* self)
+{
+    u8* a = (u8*)self;
+    u8* table = *(u8**)(a + 0xC);
+    typedef void* (*Get)(void*);
+    void* value = ((Get)*(void**)(table + 0x37C))(a + *(s16*)(table + 0x378));
+    func_0023A9F0(*(void**)(a + 0x1140), value);
+    u8* item = *(u8**)(a + 0x218);
+    if (item) {
+        u8* object = *(u8**)(item + 0x4C);
+        table = *(u8**)(object + 0xC);
+        typedef Quad_155AF0 (*Read)(void*);
+        Quad_155AF0 result = ((Read)*(void**)(table + 0x13C))(object + *(s16*)(table + 0x138));
+        f32* amount = (f32*)((u8*)&result + 8);
+        *amount = func_0011E560(*amount, 10.0f);
+        func_0024E878(self, *(f32*)(a + 0x1BC) + *amount * D_0036BB9C);
+    }
+}
