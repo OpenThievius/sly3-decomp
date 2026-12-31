@@ -1975,3 +1975,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00133388`](../nonmatching/func_00133388.cpp) | Window `00130000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 1 of 98 words. Explicit range guards and switch case order resolved the control flow. One branch targets the instruction after the expected delay padding. Guard clauses, reordered comparisons and alternate assembler optimization levels did not resolve it. Investigate the shared floating-point condition block. Remains unlinked. |
+
+## Conditional item update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0015BBB8`](../nonmatching/func_0015BBB8.cpp) | Window `00158000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 57 words. The calls and stack frame agree. Changing the flag width or passing the temporary by value increased the difference. Investigate the temporary argument load and floating-point comparison. Remains unlinked. |
