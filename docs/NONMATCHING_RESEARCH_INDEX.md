@@ -2018,3 +2018,10 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0021C0F0`](../nonmatching/func_0021C0F0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 41 words. The byte-indexed checksum improved on the pointer loop, which differed in 29 words. The loop address calculation, scheduling and saved values still differ. Investigate the countdown and entry pointer lifetimes. Remains unlinked. |
+
+## Compact animation decoding
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012D908`](../nonmatching/func_0012D908.cpp) | Window `0012C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 19 of 62 words. The float reads and stores align, but the saved registers for the owner, stream and frame counter differ. Moving the counter declaration and changing the bit loop did not help. Remains unlinked. |
+| [`func_0012E7E0`](../nonmatching/func_0012E7E0.cpp) | Same window and flags. US and PAL differ in 11 of 67 words. The signed mask and halfword reads align. The owner and stream occupy different saved registers. Moving the pointer initialization and changing mask types did not help. Remains unlinked. |
