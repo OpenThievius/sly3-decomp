@@ -1999,3 +1999,10 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0025F018`](../nonmatching/func_0025F018.cpp) | Window `0025C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 11 of 32 words. The guards, calls and epilogue agree. Temporary placement and saved registers differ. Moving the format pointer or changing the temporary layout increased the distance. Investigate the lifetime of the format pointer and result. Remains unlinked. |
+
+## Paired virtual queries
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001BB730`](../nonmatching/func_001BB730.cpp) | Window `001B8000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 7 of 32 words. Reloading the owner after the virtual call aligned the frame and subsequent call. The virtual call setup still differs in register allocation and scheduling. Typed state and alternate argument expressions did not resolve it. Remains unlinked. |
+| [`func_001BB7B0`](../nonmatching/func_001BB7B0.cpp) | Same window and flags. US and PAL differ in 7 of 32 words. The parallel query has the same virtual call setup difference. Remains unlinked. |
