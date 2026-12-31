@@ -170,3 +170,19 @@ s32 func_001E4F40(u8* self, void* other)
     }
     return 0;
 }
+
+typedef unsigned int Quad_001E2388 __attribute__((mode(TI)));
+extern s32 D_00370AC0;
+extern void func_001DE690(void*, s32);
+void func_001E2388(u8* self, s32 first, s32 second, f32 value, Quad_001E2388 vector)
+{
+    s32 initial = D_00370AC0;
+    *(s32*)(self + 6560) = first;
+    *(s32*)(self + 6564) = second;
+    *(s32*)(self + 6384) = initial;
+    func_001DE690(self, 16);
+    *(Quad_001E2388*)(self + 6608) = vector;
+    *(f32*)(self + 6692) = value;
+    *(s32*)(self + 6684) = 1;
+    *(s32*)(self + 6688) = 0;
+}
