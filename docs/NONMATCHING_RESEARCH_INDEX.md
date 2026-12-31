@@ -2012,3 +2012,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00262540`](../nonmatching/func_00262540.cpp) | Window `00260000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 16 of 37 words. The search and callback are modeled. Check the callback signature and loop scheduling against the neighboring linked search. Remains unlinked. |
+
+## Entry checksum update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0021C0F0`](../nonmatching/func_0021C0F0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 41 words. The byte-indexed checksum improved on the pointer loop, which differed in 29 words. The loop address calculation, scheduling and saved values still differ. Investigate the countdown and entry pointer lifetimes. Remains unlinked. |
