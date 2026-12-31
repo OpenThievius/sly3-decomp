@@ -649,3 +649,40 @@ void func_001874E8(void* object)
         func_0027FCC8(*(u8**)(self + 0xC0));
     }
 }
+
+extern void func_001D2770(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001C7D98(void*, s32);
+extern void func_00119830(s32);
+extern void func_001D2798(void*, s32);
+struct Request_185EB8 { s32 size, alignment; };
+void func_00185EB8(void* self, s32 mode)
+{
+    u8* a = (u8*)self;
+    u32 context[4] __attribute__((aligned(16)));
+    Request_185EB8 request;
+    func_001D2770(context);
+    Request_185EB8* params = &request;
+    params->size = 0x280;
+    params->alignment = 0x10;
+    *(void**)(a + 0x9C) = func_001D25B0(params);
+    params->size = 0x380;
+    params->alignment = 0x10;
+    *(void**)(a + 0xA4) = func_001D25B0(params);
+    params->size = 0x20;
+    params->alignment = 0x10;
+    *(void**)(a + 0x48) = func_001D25B0(params);
+    func_001C7D98(self, mode);
+    params->size = *(s32*)(a + 0x98) * 0x14;
+    params->alignment = 0x10;
+    *(void**)(a + 0x9C) = func_001D24D0(params, *(void**)(a + 0x9C));
+    params->size = *(s32*)(a + 0xA0) * 0x1C;
+    params->alignment = 0x10;
+    *(void**)(a + 0xA4) = func_001D24D0(params, *(void**)(a + 0xA4));
+    params->size = *(s32*)(a + 0x44) * 4;
+    params->alignment = 0x10;
+    *(void**)(a + 0x48) = func_001D24D0(params, *(void**)(a + 0x48));
+    func_00119830(mode);
+    func_001D2798(context, 2);
+}
