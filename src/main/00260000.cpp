@@ -34,6 +34,20 @@ s32 func_00260558(char* self, s32 kind)
     return func_002643C8();
 }
 
+extern u8 D_00327ED0[];
+extern void func_00261250();
+extern s32 func_00260758(u8*, s32);
+extern s32 func_00271530(u8*, u32, void*, ...);
+void func_002605B8(u8* self)
+{
+    func_00261250();
+    if (func_00260758(self, 0x37B)) {
+        func_00271530(self + 0x128, 4, D_00327ED0, *(s32*)(self + 0x120));
+        func_00271530(self + 0x12C, 4, D_00327ED0, *(s32*)(self + 0x124));
+        func_00271530(self + 0x130, 4, D_00327ED0, *(s32*)(self + 0x124) - *(s32*)(self + 0x120));
+    }
+}
+
 s32 func_00260640(char* self, s32 kind)
 {
     switch (kind) {
@@ -442,19 +456,5 @@ void func_00262370(void* self, s32 id, s32 value)
             u8* item = *(u8**)(entry + 4) + j * 0x14;
             if (id == *(s32*)(item + 0x10)) func_00262E98(self, i, 0, value, 0, 0);
         }
-    }
-}
-
-extern u8 D_00327ED0[];
-extern void func_00261250();
-extern s32 func_00260758(u8*, s32);
-extern s32 func_00271530(u8*, u32, void*, ...);
-void func_002605B8(u8* self)
-{
-    func_00261250();
-    if (func_00260758(self, 0x37B)) {
-        func_00271530(self + 0x128, 4, D_00327ED0, *(s32*)(self + 0x120));
-        func_00271530(self + 0x12C, 4, D_00327ED0, *(s32*)(self + 0x124));
-        func_00271530(self + 0x130, 4, D_00327ED0, *(s32*)(self + 0x124) - *(s32*)(self + 0x120));
     }
 }
