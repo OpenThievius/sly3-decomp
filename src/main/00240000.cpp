@@ -626,3 +626,19 @@ void func_00241338(u8* self, f32 value)
     }
     func_00241460(self, 1.0f / value);
 }
+
+extern u8* func_00242500(void*, s32, s32, s32);
+extern void* func_00130190(void*, void*, void*, void*, f32, f32);
+
+void func_00242748(u8* self, s32 id, s32 mode, f32 first, f32 second)
+{
+    u8* entry = func_00242500(self, 4, id, mode);
+    if (entry) {
+        *(s32*)(entry + 0x14) = id;
+        *(f32*)(entry + 0x1C) = first;
+        *(f32*)(entry + 0x20) = second;
+    } else if (id != -1) {
+        func_00130190(*(void**)(self + 0x20), *(void**)(self + 0x24),
+                      (void*)mode, (void*)id, first, second);
+    }
+}
