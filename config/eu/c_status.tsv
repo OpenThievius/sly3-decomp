@@ -3217,6 +3217,7 @@ func_001DD858	func_001DDCD0	match
 func_001DD8C0	func_001DDD38	match
 func_001DF7E8	func_001DFC60	match
 func_001DF838	func_001DFCB0	match
+func_001E0660	func_001E0AD8	match
 func_001E08F8	func_001E0D70	match	rodata
 func_001E0988	func_001E0E00	match
 func_001E0B10	func_001E0F88	match
