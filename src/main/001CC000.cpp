@@ -285,3 +285,26 @@ void* func_001CDD78(u8* self, u8* source)
     }
     return head;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void func_00271628(void*, void*);
+void func_001CE8F0(void* input, void* output)
+{
+    u8* a = (u8*)input;
+    u8* b = (u8*)output;
+    func_00292034(b, 0, 0x5C);
+    func_00271628(b, a + 0x20);
+    *(s32*)(b + 0x44) = *(s32*)(a + 0x10);
+    if (*(u16*)(a + 0x14) & 1) *(u32*)(b + 0x48) |= 1;
+    if (*(u16*)(a + 0x14) & 2) *(u32*)(b + 0x48) |= 2;
+    if (*(u16*)(a + 0x14) & 4) *(u32*)(b + 0x48) |= 4;
+    if (*(u16*)(a + 0x14) & 8) *(u32*)(b + 0x48) |= 8;
+    if (*(u16*)(a + 0x14) & 0x20) *(u32*)(b + 0x48) |= 0x10;
+    if (*(u16*)(a + 0x14) & 0x80) *(u32*)(b + 0x48) |= 0x20;
+    if (*(u16*)(a + 0x14) & 0x800) *(u32*)(b + 0x48) |= 0x40;
+    if (*(u16*)(a + 0x14) & 0x1000) *(u32*)(b + 0x48) |= 0x80;
+    b[0x4A] = a[5]; b[0x4B] = a[4]; *(u16*)(b + 0x4C) = *(u16*)(a + 6);
+    b[0x4E] = a[3]; b[0x4F] = a[2]; b[0x50] = a[1];
+    b[0x52] = a[0xD]; b[0x53] = a[0xC]; *(u16*)(b + 0x54) = *(u16*)(a + 0xE);
+    b[0x56] = a[0xB]; b[0x57] = a[0xA]; b[0x58] = a[9];
+}
