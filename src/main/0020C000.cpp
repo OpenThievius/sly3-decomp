@@ -319,3 +319,34 @@ void func_0020E3E8(u8* self, s32* mode, u8* object) {
     }
     func_0020BC78(self);
 }
+
+typedef long long Quad_20F508 __attribute__((vector_size(16)));
+extern u8* D_0038AE90;
+extern s32 D_00348018[];
+extern s32 func_001FE728(void*, s32);
+void func_0020F508(u8* self) {
+    u8* object = *(u8**)(self + 0x200);
+    if (!object) {
+        u8* parent = *(u8**)(self + 0x1F4);
+        if (parent) object = *(u8**)(parent + 0x150);
+    }
+    if (!object) return;
+    {
+        s32 saved = *(s32*)(object + 0xE0);
+        s32 flags = D_00348018[*(s32*)(D_0038AE90 + 0x1C64)];
+        *(s32*)(object + 0xE0) = 0;
+        if (flags & 1) {
+            u8* table = *(u8**)(object + 0xC);
+            void (*apply)(void*, Quad_20F508) = *(void (**)(void*, Quad_20F508))(table + 0x114);
+            apply(object + *(s16*)(table + 0x110), *(Quad_20F508*)(*(u8**)(self + 0x1F8) + 0x70));
+            func_001FE728(object, 1);
+        }
+        if (flags & 2) {
+            u8* table = *(u8**)(object + 0xC);
+            void (*apply)(void*, Quad_20F508) = *(void (**)(void*, Quad_20F508))(table + 0x114);
+            apply(object + *(s16*)(table + 0x110), *(Quad_20F508*)(*(u8**)(self + 0x1FC) + 0x70));
+            func_001FE728(object, 1);
+        }
+        *(s32*)(object + 0xE0) = saved;
+    }
+}
