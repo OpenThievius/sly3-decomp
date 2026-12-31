@@ -725,3 +725,22 @@ void func_00248DF8(u8* self)
     }
     *(f32*)(self + 0x1D4) = D_00326EC8;
 }
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+typedef unsigned int Quad_24BE88 __attribute__((mode(TI)));
+extern s32 func_0027F258(void*, Quad_24BE88);
+
+void func_0024BE88(u8* self)
+{
+    *(s32*)(self + 0xB8) = 0;
+    s32 entries[16];
+    s32 count = func_0017E208(D_00475480, 0x505, 0x16, 0, 0x10, entries);
+    s32* entry = entries;
+    s32 index = 0;
+    while (index < count) {
+        if (func_0027F258((void*)*entry, *(Quad_24BE88*)(self + 0x20))) break;
+        ++entry;
+        ++index;
+    }
+    if (index < count) *(s32*)(self + 0xB8) = 1;
+}

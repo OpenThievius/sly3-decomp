@@ -2060,3 +2060,14 @@ All six remain unlinked.
   state restoration around the call. Changing the argument types did not
   improve the result. Check the saved state type and call ordering next.
   The draft remains unlinked.
+
+## Owner state cleanup
+
+- [`func_001328B0`](../nonmatching/func_001328B0.cpp) targets
+  `src/main/00130000.cpp` with
+  `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+  US and PAL differ in 14 of 32 words. The frame and outer calls align.
+  Reusing the owner across the middle call improved on repeated direct
+  accesses. The remaining differences concern argument scheduling and
+  the 64-bit flag clear. Check the owner lifetime and flag field type
+  next. The draft remains unlinked.
