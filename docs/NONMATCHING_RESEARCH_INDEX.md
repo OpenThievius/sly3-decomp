@@ -1709,3 +1709,23 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001C8768`](../nonmatching/func_001C8768.cpp) | Intended for `src/main/001C8000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 17 words at identical offsets. The draft checks the first value, then follows nodes belonging to the owner. Eight alternate loop and return forms did not resolve branch scheduling and register allocation. Inspect the initial and loop exit control flow next. Remains unlinked. |
+
+## Pool lookup and registration
+
+The six drafts search registered pools, then register an available pool when
+space remains. Each stores the pool and slot indices through output pointers.
+The US and PAL checks show the same six differing words near registration.
+The drafts use the existing `-Os -G0 -fno-exceptions -fno-rtti` flags.
+Pointer subtraction, explicit multiplication, signedness and changes to the
+count and output stores did not resolve the remaining register scheduling.
+Investigate how the registration count is retained across the output stores.
+All six remain unlinked.
+
+| Candidate | Intended source |
+| --- | --- |
+| [`func_002B3930`](../nonmatching/func_002B3930.cpp) | `src/lib/002B0000.cpp`, 6 of 69 words in US and PAL |
+| [`func_002B3CD8`](../nonmatching/func_002B3CD8.cpp) | `src/lib/002B0000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4098`](../nonmatching/func_002B4098.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4458`](../nonmatching/func_002B4458.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4818`](../nonmatching/func_002B4818.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4BD8`](../nonmatching/func_002B4BD8.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
