@@ -1796,3 +1796,15 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0016FE30`](../nonmatching/func_0016FE30.cpp) | Intended for `src/main/0016C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 54 words. Restoring the 256-entry stack buffer reduced the distance from 25 words. Moving the cursor initialization before the query worsened allocation. Investigate cursor and count register allocation and address operand order. Remains unlinked. |
+
+## Allocation request initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0011B290`](../nonmatching/func_0011B290.cpp) | Intended for `src/main/00118000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 90 words. Restoring the request size and alignment before each allocation reduced the distance to two adjacent scheduling differences. Typed fields, a shared size local and an explicit result local did not improve it. Investigate the natural request and result types around the first allocation store. Remains unlinked. |
+
+## Paired state updates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00205750`](../nonmatching/func_00205750.cpp) | Intended for `src/main/00200000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 4 of 59 words. The draft clears the two handles and conditionally updates each state. Changing pointer lifetimes and floating point literal forms did not resolve two pairs of call scheduling differences. Investigate the argument types and scheduling around the update calls. Remains unlinked. |
