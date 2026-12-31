@@ -385,3 +385,28 @@ void func_00219F70(u8* self, void* enabled, void* entry, s32 value)
         }
     }
 }
+
+struct Entry_21AA68 { s32 id; void* object; s32 extra; };
+extern void* func_001D2538(s32*);
+void func_0021AA68(u8* self) {
+    func_001C7DC8(self);
+    s32 i = 0;
+    if (*(s32*)(self + 0x40) > 0) {
+        do {
+            Entry_21AA68* entry = *(Entry_21AA68**)(self + 0x44) + i;
+            ++i;
+            entry->object = func_0017E1B8(D_00475480, 5, entry->id, 0);
+        } while (i < *(s32*)(self + 0x40));
+    }
+    s32 request[2];
+    request[1] = 16;
+    request[0] = *(s32*)(self + 0x4C) * 12;
+    *(void**)(self + 0x50) = func_001D2538(request);
+    func_001C9118(self, 1);
+    u32 value = *(u32*)(self + 0x3C);
+    if ((value ^ 1) & 1) {
+        *(u32*)value |= 2;
+    } else {
+        *(u32*)(self + 0x3C) = value | 2;
+    }
+}
