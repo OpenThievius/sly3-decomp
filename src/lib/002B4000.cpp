@@ -1021,3 +1021,89 @@ void* func_002B5D18(u8* self)
     func_002B5958(self+0xfc0);
     return self;
 }
+
+union Part_2B41 { u32 word; u16 half; };
+struct Fields_2B41 { u32 prevId:4; u32 prevIndex:11; u32 spare:1; u32 nextId:4; u32 nextIndex:11; u32 high:1; };
+extern void func_002B4098(u32, u32*, s32*);
+void func_002B41C8(u8* self, u8** head)
+{
+    Part_2B41 id;
+    Part_2B41 index;
+    func_002B4098((u32)self, &id.word, (s32*)&index.word);
+    u8* old = *head;
+    if (old) {
+        Fields_2B41* fields = (Fields_2B41*)(old + 4);
+        fields->prevId = id.half;
+        fields->prevIndex = index.half;
+    }
+    Part_2B41 nextId;
+    Part_2B41 nextIndex;
+    func_002B4098((u32)*head, &nextId.word, (s32*)&nextIndex.word);
+    Fields_2B41* fields = (Fields_2B41*)(self + 4);
+    fields->nextId = nextId.half;
+    fields->nextIndex = nextIndex.half;
+    *head = self;
+}
+
+extern void func_002B4458(u32, u32*, s32*);
+void func_002B4588(u8* self, u8** head)
+{
+    Part_2B41 id;
+    Part_2B41 index;
+    func_002B4458((u32)self, &id.word, (s32*)&index.word);
+    u8* old = *head;
+    if (old) {
+        Fields_2B41* fields = (Fields_2B41*)(old + 4);
+        fields->prevId = id.half;
+        fields->prevIndex = index.half;
+    }
+    Part_2B41 nextId;
+    Part_2B41 nextIndex;
+    func_002B4458((u32)*head, &nextId.word, (s32*)&nextIndex.word);
+    Fields_2B41* fields = (Fields_2B41*)(self + 4);
+    fields->nextId = nextId.half;
+    fields->nextIndex = nextIndex.half;
+    *head = self;
+}
+
+extern void func_002B4818(u32, u32*, s32*);
+void func_002B4948(u8* self, u8** head)
+{
+    Part_2B41 id;
+    Part_2B41 index;
+    func_002B4818((u32)self, &id.word, (s32*)&index.word);
+    u8* old = *head;
+    if (old) {
+        Fields_2B41* fields = (Fields_2B41*)(old + 4);
+        fields->prevId = id.half;
+        fields->prevIndex = index.half;
+    }
+    Part_2B41 nextId;
+    Part_2B41 nextIndex;
+    func_002B4818((u32)*head, &nextId.word, (s32*)&nextIndex.word);
+    Fields_2B41* fields = (Fields_2B41*)(self + 4);
+    fields->nextId = nextId.half;
+    fields->nextIndex = nextIndex.half;
+    *head = self;
+}
+
+extern void func_002B4BD8(u32, u32*, s32*);
+void func_002B4D08(u8* self, u8** head)
+{
+    Part_2B41 id;
+    Part_2B41 index;
+    func_002B4BD8((u32)self, &id.word, (s32*)&index.word);
+    u8* old = *head;
+    if (old) {
+        Fields_2B41* fields = (Fields_2B41*)(old + 4);
+        fields->prevId = id.half;
+        fields->prevIndex = index.half;
+    }
+    Part_2B41 nextId;
+    Part_2B41 nextIndex;
+    func_002B4BD8((u32)*head, &nextId.word, (s32*)&nextIndex.word);
+    Fields_2B41* fields = (Fields_2B41*)(self + 4);
+    fields->nextId = nextId.half;
+    fields->nextIndex = nextIndex.half;
+    *head = self;
+}
