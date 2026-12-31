@@ -475,6 +475,37 @@ void func_00261580(u8* self, s32 key, f32 value)
     }
 }
 
+typedef u32 Quad_002628B8 __attribute__((mode(TI)));
+struct AllocDispatch_002628B8 {
+    u32 unused[2];
+    s16 offset;
+    u16 padding;
+    void* (*allocate)(void*, s32, s32, s32, s32, s32);
+};
+
+void func_002628B8(u8* self, s32 key, u8* value)
+{
+    u16 count = *(u16*)(self + 0x70);
+    for (s32 i = 0; i < count; ++i) {
+        u8* group = *(u8**)(self + 0x74) + i * 0x30;
+        u16 entries = *(u16*)group;
+        for (s32 j = 0; j < entries; ++j) {
+            u8* entry = j * 0x14 + *(u8**)(group + 4);
+            if (*(s32*)(entry + 0x10) != key) continue;
+            if (!*(u8**)(group + 0x2C)) {
+                u8* allocator = *(u8**)(self + 0xB4);
+                AllocDispatch_002628B8* dispatch = *(AllocDispatch_002628B8**)allocator;
+                u8* data = (u8*)dispatch->allocate(allocator + dispatch->offset, 0x20, 0x29, i, entries, count);
+                *(u8**)(group + 0x2C) = data;
+            }
+            u8* data = *(u8**)(group + 0x2C);
+            *(Quad_002628B8*)data = *(Quad_002628B8*)value;
+            *(Quad_002628B8*)(data + 0x10) = *(Quad_002628B8*)(value + 0x10);
+            return;
+        }
+    }
+}
+
 extern void func_002673D0(void*);
 extern void func_002673F8(void*, s32, f32, s32);
 void func_002616B8(u8* self, s32 key, f32 value)
