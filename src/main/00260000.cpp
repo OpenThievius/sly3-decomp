@@ -431,3 +431,16 @@ void func_00260F18(u8* self, s32 mode, s32 value, s32 extra)
         callback(self + *(s16*)(table + 0x90));
     }
 }
+
+extern void func_00262E98(void*, s32, s32, s32, s32, s32);
+void func_00262370(void* self, s32 id, s32 value)
+{
+    u8* a = (u8*)self;
+    for (s32 i = 0; i < *(u16*)(a + 0x70); ++i) {
+        u8* entry = *(u8**)(a + 0x74) + i * 0x30;
+        for (s32 j = 0; j < *(u16*)entry; ++j) {
+            u8* item = *(u8**)(entry + 4) + j * 0x14;
+            if (id == *(s32*)(item + 0x10)) func_00262E98(self, i, 0, value, 0, 0);
+        }
+    }
+}
