@@ -807,3 +807,33 @@ void* func_00125110(u8* self, void* unused, u8* input)
     func_0012BC20(local);
     return self;
 }
+
+extern s32 func_0017E1D8(s32, s32, s32, s32, s32);
+
+void* func_00126138(void* output, void*, u8* input)
+{
+    s16 value[8];
+    value[0] = -1;
+    u8* object = *(u8**)(input + 0xC);
+    u8* selected = *(s16*)(input + 0x10) ? *(u8**)(*(u8**)(input + 0x14) + 4) : object;
+    s32 key = *(s32*)(input + 4);
+    func_0012B768(value, (void*)func_0017E1D8((s32)D_00475480, object ? 1 : 5,
+        key, (s32)object, selected ? *(s32*)(selected + 0x38) : *(s32*)(D_00475480 + 0x4634)));
+    func_0012AF00(output, value);
+    func_0012BC20(value);
+    return output;
+}
+
+void* func_00126470(void* output, void*, u8* input)
+{
+    s16 value[8];
+    value[0] = -1;
+    u8* object = *(u8**)(input + 0xC);
+    u8* selected = *(s16*)(input + 0x10) ? *(u8**)(*(u8**)(input + 0x14) + 4) : object;
+    s32 key = *(s32*)(input + 4);
+    func_0012B768(value, (void*)func_0017E1D8((s32)D_00475480, 4,
+        key, (s32)object, selected ? *(s32*)(selected + 0x38) : *(s32*)(D_00475480 + 0x4634)));
+    func_0012AF00(output, value);
+    func_0012BC20(value);
+    return output;
+}
