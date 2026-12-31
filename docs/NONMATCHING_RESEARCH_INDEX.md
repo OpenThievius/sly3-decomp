@@ -1747,3 +1747,18 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0019E4F8`](../nonmatching/func_0019E4F8.cpp) | Intended for `src/main/0019C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 2 of 47 words, a prologue scheduling swap. Moving the item load after the scale call reduced the distance from 9 words. Remains unlinked. |
+
+## Random position and arithmetic helpers
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0020DEF8`](../nonmatching/func_0020DEF8.cpp) | Intended for `src/main/0020C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 6 of 50 words. Explicit output store order resolved four words. Alternate scalar lifetimes did not resolve the two bound register assignments. Inspect the random call's argument lifetimes next. Remains unlinked. |
+| [`func_0029C3C8`](../nonmatching/func_0029C3C8.cpp) | Intended for `src/lib/0029C000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 22 words. Pointer and integer address forms agree on the remaining save width and instruction order. Investigate the saved address's type and lifetime. Remains unlinked. |
+| [`func_0029C420`](../nonmatching/func_0029C420.cpp) | Intended for `src/lib/0029C000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 25 words. Moving the sign change to the second value resolved two words. Investigate the saved address and call argument scheduling. Remains unlinked. |
+
+## Position callback and state initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001BB860`](../nonmatching/func_001BB860.cpp) | Intended for `src/main/001B8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 15 of 47 words, with two extra words. Modeling the contiguous callback frame improved the stack offsets. Investigate argument and return-value scheduling. Remains unlinked. |
+| [`func_00288BA8`](../nonmatching/func_00288BA8.cpp) | Intended for `src/main/00288000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 6 of 43 words. Modeling the fields and changing the independent initialization order reduced the difference to scheduling swaps. Investigate the global entry copy and store order. Remains unlinked. |
