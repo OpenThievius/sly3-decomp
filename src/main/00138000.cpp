@@ -976,3 +976,26 @@ void func_0013BD88(u8* self, s32 key)
         link = (u8**)(node + 8);
     }
 }
+
+struct Pattern_138CC8 { s32 first, second; };
+extern void func_00138C70(s32, u8*, u8*, s32);
+void func_00138CC8(s32 context, u8* owner, s32 count, Pattern_138CC8* patterns) {
+    s32 i = 0;
+    if (i < *(s32*)(owner + 0x40)) do {
+        u8* item = *(u8**)(owner + 0x44) + i * 0x100;
+        for (s32 j = 0; j < count; ++j) {
+            Pattern_138CC8* pattern = patterns + j;
+            s32 itemFirst = *(s32*)(item + 0x9C);
+            s32 first = pattern->first;
+            if (itemFirst == first || first == -1) {
+                s32 itemSecond = *(s32*)(item + 0x94);
+                s32 second = pattern->second;
+                if (itemSecond == second || second == -1) {
+                    func_00138C70(context, owner, item, j);
+                    break;
+                }
+            }
+        }
+        ++i;
+    } while (i < *(s32*)(owner + 0x40));
+}
