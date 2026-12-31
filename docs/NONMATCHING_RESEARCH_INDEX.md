@@ -1742,12 +1742,6 @@ All six remain unlinked.
 | --- | --- |
 | [`func_001317B0`](../nonmatching/func_001317B0.cpp) | Intended for `src/main/00130000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 8 of 40 words. The draft follows the state loop, owner update and optional notification. Reversing the final condition and moving the notification value load did not improve the match. Investigate the owner and state access order around the callbacks. Remains unlinked. |
 
-## Timed item updates
-
-| Candidate | Recorded difference or next step |
-| --- | --- |
-| [`func_0019E4F8`](../nonmatching/func_0019E4F8.cpp) | Intended for `src/main/0019C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 2 of 47 words, a prologue scheduling swap. Moving the item load after the scale call reduced the distance from 9 words. Remains unlinked. |
-
 ## Random position and arithmetic helpers
 
 | Candidate | Recorded difference or next step |
