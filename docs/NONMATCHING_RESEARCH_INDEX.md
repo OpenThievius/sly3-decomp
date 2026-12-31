@@ -1838,3 +1838,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00233EA8`](../nonmatching/func_00233EA8.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 59 of 131 words. Using the 64-bit header field reduced the distance from 120 words. Reloading the buffer address and size around conversion calls improved the loop layout. The remaining conversion loops need investigation. Remains unlinked. |
+
+## Stream dispatch reconstruction
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00234A58`](../nonmatching/func_00234A58.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 143 of 211 words and the jump tables differ. The draft reconstructs both dispatches and the allocation paths. Reloading the first entry count and writing the group count within the first switch reduced the distance from 191 words. The stack frame remains 16 bytes smaller. Investigate saved values and switch layout. Remains unlinked. |
