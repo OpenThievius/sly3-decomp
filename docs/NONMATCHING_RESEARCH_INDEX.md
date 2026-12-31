@@ -1697,3 +1697,9 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00196768`](../nonmatching/func_00196768.cpp) | Intended for `src/main/00194000.cpp` with its existing flags. US differs in 12 of 43 words and PAL in 14 of 43. The draft converts both values and updates the packed field. Testing the conversion helper's float signature corrected the call setup. Six field access and evaluation orders did not resolve the remaining packing and register differences. Remains unlinked. |
+
+## Hash bucket insertion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0021CA90`](../nonmatching/func_0021CA90.cpp) | Intended for `src/main/0021C000.cpp` with its existing flags. US and PAL differ in 12 of 36 words. The draft computes the bucket, takes an entry from the free range and links it at the head. Store order and entry address variations did not resolve register allocation and scheduling. Investigate the entry address calculation next. Remains unlinked. |
