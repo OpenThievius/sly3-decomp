@@ -1957,3 +1957,15 @@ All six remain unlinked.
 | --- | --- |
 | [`func_002B30A8`](../nonmatching/func_002B30A8.cpp) | Window `002B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 35 words. The calls and conditional initialization agree. Register saves and instruction scheduling still differ. Splitting the state calls and assignments did not resolve the frame. Investigate the lifetime of the saved object pointer. Remains unlinked. |
 | [`func_002849A8`](../nonmatching/func_002849A8.cpp) | Window `00284000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 10 of 57 words. The callback and item update calls agree. Caching the child pointer increased the difference to 48 words. A typed entry produced the same distance. Investigate register allocation around the callback and loop. Remains unlinked. |
+
+## State transition table
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0016D840`](../nonmatching/func_0016D840.cpp) | Window `0016C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 48 of 64 words. Modeling the five-value table as a local copy and reloading the state after the callback gives the closest structurally faithful draft. An early-return layout scored 45 words but moved the calls away from their expected positions. Investigate the signed range checks and the lifetime of the table copy. Remains unlinked. |
+
+## List update iteration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001B0650`](../nonmatching/func_001B0650.cpp) | Window `001B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 28 of 60 words. The iterator links and callback sequence are modeled, with matching prologue and epilogue. A cached node reduced the instruction count by one. An inline iterator constructor and destructor increased the difference to 35 words. Investigate iterator initialization order and node address calculation. Remains unlinked. |
