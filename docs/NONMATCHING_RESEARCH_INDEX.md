@@ -2080,3 +2080,13 @@ All six remain unlinked.
 | [`func_00149458`](../nonmatching/func_00149458.cpp) | Intended for `src/main/00148000.cpp`. US and PAL each differ in 4 of 46 words with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. The frame matches. The compiler constructs the same 64-bit packet constant differently. Both `-Os` and `-O2` retain the difference, while disabling scheduling increases it. The draft remains unlinked. |
 | [`func_00198810`](../nonmatching/func_00198810.cpp) | Intended for `src/main/00198000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 3 of 73 words. The frame matches. Allocation and resize operations agree, with a different order for a load and two stores. Separate result and count variables did not change the scheduling. The draft remains unlinked. |
 | [`func_00263118`](../nonmatching/func_00263118.cpp) | Intended for `src/main/00260000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 2 of 43 words. The frame matches. Alternate loop forms retain the same scheduling difference. The draft remains unlinked. |
+
+## State restoration scheduling
+
+[`func_0010EDC8`](../nonmatching/func_0010EDC8.cpp) targets
+`src/main/0010C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+An explicit stack record reduced the US and PAL differences from 15 to
+2 of 40 words. The frame and calls agree. The remaining difference is
+the order of the saved argument move and constant setup. Reordering
+initialization and varying pointer expressions did not resolve it.
+The draft remains unlinked.

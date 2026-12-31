@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Near miss: The frame and calls match; the stack sentinel and local value stores are scheduled in a different order.
 #include "common.h"
-struct Temp_0010EDC8 { u8 pad[0x10]; s32 value; u8 tail[0x0C]; };
+
 extern void* func_0024B2B8(void*, s32, void*, void*, ...);
 extern void func_0012BC20(void*);
 extern void func_0012BDD8(void*, s32);
-extern void func_002136D8(void*, void*);
 extern void* func_0012AF00(void*, void*);
-void* func_0010EDC8(void* a0, void* a1, s32, void* a3)
+extern void func_002136D8(void*, void*);
+
+struct Stack_0010EDC8 { s16 result[8]; u8 local[16]; s32 value; u8 tail[12]; };
+void* func_0010EDC8(void* out, void* object, s32, void* arg)
 {
-    Temp_0010EDC8 local;
-    s16 type;
-    local.value = 0x8006;
-    type = -1;
-    func_0024B2B8(&local, 1, a3, &local.value, &type);
-    func_0012BC20(&local);
-    func_0012BDD8(&local, 0x22);
-    func_002136D8(a1, &type);
-    func_0012AF00(a0, &local);
-    func_0012BC20(&local);
-    func_0012BC20(&type);
-    return a0;
+    Stack_0010EDC8 stack;
+    stack.value = 0x8006;
+    stack.result[0] = -1;
+    func_0024B2B8(stack.local, 1, arg, &stack.value, stack.result);
+    func_0012BC20(stack.local);
+    func_0012BDD8(stack.local, 0x22);
+    func_002136D8(object, stack.result);
+    func_0012AF00(out, stack.local);
+    func_0012BC20(stack.local);
+    func_0012BC20(stack.result);
+    return out;
 }
