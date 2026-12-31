@@ -1781,12 +1781,6 @@ All six remain unlinked.
 | --- | --- |
 | [`func_00165430`](../nonmatching/func_00165430.cpp) | Intended for `src/main/00164000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 70 words and PAL in 9 of 70. Changing the clamp expression reduced the US distance from 13 words. Investigate floating-point comparison and branch scheduling. Remains unlinked. |
 
-## State transition callbacks
-
-| Candidate | Recorded difference or next step |
-| --- | --- |
-| [`func_001CAC30`](../nonmatching/func_001CAC30.cpp) | Intended for `src/main/001C8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 1 of 55 words. Alternate state access and array expressions left one addition operand order unresolved. Investigate the state table's type and address calculation. Remains unlinked. |
-
 ## Motion limit update
 
 | Candidate | Recorded difference or next step |
