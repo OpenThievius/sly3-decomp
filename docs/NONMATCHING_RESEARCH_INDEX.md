@@ -1219,7 +1219,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_00238308`](../nonmatching/func_00238308.cpp) | Both regions differ in nine of 39 words. Byte extraction agrees; the loop comparison and return address use different scheduling, and the candidate is four bytes longer. Remains unlinked. |
+| [`func_00238308`](../nonmatching/func_00238308.cpp) | Linked in `src/main/00238000.cpp` for both regions. Removing the inferred return address makes the existing conversion loop exact. The historical draft remains for reference. |
 
 ## Candidate 0023A168
 

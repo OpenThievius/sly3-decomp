@@ -1071,3 +1071,17 @@ void func_0023AE08(void* self)
     flags |= 0x100;
     *(s64*)(a + 0x128) = flags;
 }
+
+extern int func_002715F8(char*);
+extern int func_00238220(int);
+void func_00238308(char* src, unsigned short* dst) {
+    int count = func_002715F8(src);
+    int i;
+    for (i = 0; i < count; ++i) {
+        unsigned int value = func_00238220((unsigned char)src[i]);
+        unsigned int low = value & 255;
+        unsigned int high = (value >> 8) & 255;
+        dst[i] = high | (low << 8);
+    }
+    dst[i] = 0;
+}
