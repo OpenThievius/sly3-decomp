@@ -1878,3 +1878,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001FBA28`](../nonmatching/func_001FBA28_followup.cpp) | Intended for `src/main/001F8000.cpp` with its existing flags. US and PAL differ in 18 of 56 words. Reloading the list count gives the correct frame, and separating the early return improved the branch layout. Investigate register allocation around the selection loop. Remains unlinked. |
+
+## Linked and indexed lookup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00202C90`](../nonmatching/func_00202C90_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 13 of 40 words. The linked and indexed searches have the correct frame and call position. Alternative loop forms increased the distance. Investigate the return path register allocation and the extra load. Remains unlinked. |
