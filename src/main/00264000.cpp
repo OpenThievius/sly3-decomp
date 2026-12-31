@@ -251,3 +251,24 @@ void func_002646F8(u8* self, u8* other)
     }
     func_002643F8(other);
 }
+
+extern void func_00292034(void*, s32, s32);
+extern f32 func_002BE228(void*, f32);
+extern f32 func_002BE230(void*, f32);
+extern s32 D_0036DBE0[];
+void func_00265308(void* self, void* output, void* input)
+{
+    u8* a = (u8*)self;
+    u8* b = (u8*)output;
+    u8* c = (u8*)input;
+    func_00292034(b, 0, 0x40);
+    *(f32*)b = func_002BE228(D_0036DBE0, *(f32*)c * (f32)D_0036DBE0[1] * 0.0015625f);
+    *(f32*)(b + 4) = func_002BE230(D_0036DBE0, *(f32*)(c + 4) * (f32)D_0036DBE0[2] * 0.0020833334f);
+    *(f32*)(b + 0x10) = func_002BE228(D_0036DBE0, *(f32*)(c + 8) * (f32)D_0036DBE0[1] * 0.0015625f);
+    *(f32*)(b + 0x14) = func_002BE230(D_0036DBE0, *(f32*)(c + 0xC) * (f32)D_0036DBE0[2] * 0.0020833334f);
+    *(f32*)(b + 0x20) = func_002BE228(D_0036DBE0, *(f32*)(c + 0x10) * (f32)D_0036DBE0[1] * 0.0015625f) + *(f32*)(a + 0x64) + 786432.0f;
+    f32 value = func_002BE230(D_0036DBE0, *(f32*)(c + 0x14) * (f32)D_0036DBE0[2] * 0.0020833334f) + *(f32*)(a + 0x68);
+    *(f32*)(b + 0x28) = 1.0f;
+    *(f32*)(b + 0x3C) = 1.0f;
+    *(f32*)(b + 0x24) = value + 786432.0f;
+}
