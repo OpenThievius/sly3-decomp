@@ -530,3 +530,21 @@ s32 func_001A4318(u8* self)
         *(f32*)(p + 0x1080) = D_0036BB98 + 0.25f;
     return 0;
 }
+
+void func_001A4E50(u8* self) {
+    func_002389A0();
+    for (;;) {
+        if (func_00238AA8(self)) return;
+        s32 state = *(s32*)(self + 0x34);
+        switch (state) {
+        case 0:
+            if (*(s32*)(self + 0x40)) func_001A4CD0((s32)self, 1);
+            else if (func_00238AD0(self)) func_001A4CD0((s32)self, -1);
+            break;
+        case 1:
+            if (func_00238AD0(self)) func_001A4CD0((s32)self, -1);
+            break;
+        }
+        if (state == *(s32*)(self + 0x34)) return;
+    }
+}
