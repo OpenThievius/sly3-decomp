@@ -426,3 +426,53 @@ void func_001F8D58(u8* self, void* other)
     *(void**)(self + 0x1b0) = func_001D24D0(params, *(void**)(self + 0x1b0));
     func_001D2798(&request, 2);
 }
+
+extern s32 func_001FE728(void*, s32);
+extern void func_001F7588(void*);
+void func_001F91C0(u8* self, s32 state)
+{
+    if (*(s32*)(self + 0x130) != state) {
+        if (state == 1) {
+            u8* owner = *(u8**)(self + 0x16C);
+            if (owner) {
+                u8* table = *(u8**)(owner + 0xC);
+                typedef void (*Call)(u8*, u8*);
+                ((Call)*(u32*)(table + 0x2C4))(owner + *(s16*)(table + 0x2C0), self);
+            }
+            void* item = *(void**)(self + 0x194);
+            if (item) func_001FE728(item, 1);
+            u8* table = *(u8**)(self + 0xC);
+            typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+            ((Call)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            table = *(u8**)(self + 0xC);
+            typedef void (*Finish)(u8*, s32);
+            ((Finish)*(u32*)(table + 0x284))(self + *(s16*)(table + 0x280), -1);
+        } else {
+            func_001F7588(self);
+        }
+    }
+}
+
+void func_001F92E0(u8* self, s32 state)
+{
+    if (*(s32*)(self + 0x130) != state) {
+        if (state == 1) {
+            u8* owner = *(u8**)(self + 0x16C);
+            if (owner) {
+                u8* table = *(u8**)(owner + 0xC);
+                typedef void (*Call)(u8*, u8*);
+                ((Call)*(u32*)(table + 0x2C4))(owner + *(s16*)(table + 0x2C0), self);
+            }
+            void* item = *(void**)(self + 0x194);
+            if (item) func_001FE728(item, 1);
+            u8* table = *(u8**)(self + 0xC);
+            typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+            ((Call)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            table = *(u8**)(self + 0xC);
+            typedef void (*Finish)(u8*, s32);
+            ((Finish)*(u32*)(table + 0x284))(self + *(s16*)(table + 0x280), -1);
+        } else {
+            func_001F7588(self);
+        }
+    }
+}
