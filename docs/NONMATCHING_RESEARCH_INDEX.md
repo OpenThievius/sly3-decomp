@@ -2071,3 +2071,9 @@ All six remain unlinked.
   accesses. The remaining differences concern argument scheduling and
   the 64-bit flag clear. Check the owner lifetime and flag field type
   next. The draft remains unlinked.
+
+## Indexed vector arguments
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00240538`](../nonmatching/func_00240538.cpp) | Intended for `src/main/00240000.cpp`. The callee uses three indexed 128-bit values, which the draft passes by value. US and PAL each differ in 45 of 48 words with the source window's `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1` flags. The pointer-based call was replaced after inspecting the callee. Next, compare loop index and argument scheduling. The draft remains unlinked. |
