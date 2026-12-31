@@ -711,3 +711,29 @@ void func_00237298(u8* self, f32 a, f32 b)
         func_00237168(self);
     }
 }
+
+struct Alloc_234900 { u8 pad[8]; s16 offset, pad2; void* (*allocate)(void*, s32, s32); };
+extern void func_00118DA0(void*, s32, void*);
+extern u32 func_00119048(void*);
+void func_00234900(void* stream, void** allocator, u8* output) {
+    func_00118DA0(stream, 8, output);
+    if (output[6]) {
+        Alloc_234900* table = (Alloc_234900*)*allocator;
+        void* data = table->allocate((u8*)allocator + table->offset, output[6] * 4, 0x2F);
+        *(void**)(output + 0xC) = data;
+        for (s32 i = 0; i < output[6]; i++) {
+            u32 index = func_00119048(stream);
+            (*(u8***)(output + 0xC))[i] = (u8*)D_00474F9C + index * 0x28;
+        }
+    }
+    if (output[7]) {
+        Alloc_234900* table = (Alloc_234900*)*allocator;
+        void* data = table->allocate((u8*)allocator + table->offset, output[7] * 4, 0x2F);
+        *(void**)(output + 0x10) = data;
+        for (s32 i = 0; i < output[7]; i++) {
+            u32 index = func_00119048(stream);
+            if (index == 0xFFFF) (*(u8***)(output + 0x10))[i] = 0;
+            else (*(u8***)(output + 0x10))[i] = (u8*)D_00474FA4 + (index << 5);
+        }
+    }
+}
