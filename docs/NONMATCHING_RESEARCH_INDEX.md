@@ -1774,3 +1774,15 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0025EB00`](../nonmatching/func_0025EB00.cpp) | Intended for `src/main/0025C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 12 of 47 words. Setting the allocation size before alignment reduced the distance from 16 words. Alternate index calculations and load order did not improve it. Investigate the saved-register allocation and request stack layout. Remains unlinked. |
+
+## Frame timing update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00165430`](../nonmatching/func_00165430.cpp) | Intended for `src/main/00164000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 70 words and PAL in 9 of 70. Changing the clamp expression reduced the US distance from 13 words. Investigate floating-point comparison and branch scheduling. Remains unlinked. |
+
+## State transition callbacks
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001CAC30`](../nonmatching/func_001CAC30.cpp) | Intended for `src/main/001C8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 1 of 55 words. Alternate state access and array expressions left one addition operand order unresolved. Investigate the state table's type and address calculation. Remains unlinked. |
