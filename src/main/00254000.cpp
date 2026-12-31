@@ -659,3 +659,25 @@ void* func_002579A0(void* self, void* query)
     }
     return result;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void func_0019A2D0(u8*, s32*);
+extern void* func_002387A8(u8*, s32);
+
+void func_002561C0(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x324) != value) {
+        *(s32*)(self + 0x324) = value;
+        func_00292034(self + 0x318, 0, 0xC);
+        u8* item = (u8*)func_002387A8(self + 0x29C, 0xC8);
+        if (item && *(s32*)(item + 0x30) == 1) {
+            s32 data[4];
+            func_00292034(data, 0, 0x10);
+            data[0] = -1;
+            func_0019A2D0(item, data);
+            func_00292034(self + 0x318, 0, 0xC);
+            data[0] = 1;
+            func_0019A2D0(item, data);
+        }
+    }
+}
