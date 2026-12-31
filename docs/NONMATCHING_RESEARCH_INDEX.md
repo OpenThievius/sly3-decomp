@@ -957,7 +957,7 @@ These attempts remain unlinked and do not count toward progress.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00102F50`](../nonmatching/func_00102F50.cpp) | Using a vector type reduced the US difference to 11 of 42 words. Argument setup and the scalar to vector conversion still differ. PAL also differs in 11 of 42 words. |
-| [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | Allocation and copy agree; US and PAL differ in 13 of 40 words, chiefly saved registers and scheduling. Remains unlinked. |
+| [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | The historical draft remains for reference. The implementation in `src/main/0015C000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Library allocation requests
 
@@ -1131,7 +1131,7 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001FC5E0`](../nonmatching/func_001FC5E0.cpp) | Buffer allocation and virtual dispatch are reconstructed. Register scheduling and request setup differ; the compiled function is 200 bytes versus 188 retail. Remains unlinked. |
+| [`func_001FC5E0`](../nonmatching/func_001FC5E0.cpp) | The historical draft remains for reference. The implementation in `src/main/001FC000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Candidate 0028EC08
 
@@ -1651,7 +1651,7 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The retail layout follows `func_001FE0C0` with different field offsets and request size. The adapted C differs in 14 of 38 words in US and PAL. Register allocation and scheduling remain unresolved. |
-| [`func_00223918`](../nonmatching/func_00223918.cpp) | The retail layout follows `func_0015E1D0` with different field offsets, sizes and one call. The adapted C differs in 13 of 40 words in US and PAL. Saved registers and scheduling remain unresolved. |
+| [`func_00223918`](../nonmatching/func_00223918.cpp) | The historical draft remains for reference. The implementation in `src/main/00220000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Linked-list removal and reference release
 

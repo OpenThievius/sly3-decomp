@@ -669,3 +669,26 @@ void func_00223308(s32 enabled, s32 mode) {
         }
     }
 }
+
+struct StateRequest_223918 { u8 context[16]; u32 size, align; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(void*, void*);
+
+void func_00223918(u8* self, void* other)
+{
+    StateRequest_223918 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x5C00;
+    params[1] = alignment;
+    *(void**)(self + 0x17C) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    params[0] = *(u32*)(self + 0x178) * 0x170;
+    params[1] = alignment;
+    *(void**)(self + 0x17C) = func_001D24D0(params, *(void**)(self + 0x17C));
+    func_001D2798(&request, 2);
+}

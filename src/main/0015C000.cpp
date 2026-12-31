@@ -750,3 +750,26 @@ void func_0015C340(u8* self, s32 value)
         ((void (*)(u8*))(*(void**)(item + 0x34)))(self + *(s16*)(item + 0x30));
     }
 }
+
+struct StateRequest_15E1D0 { u8 context[16]; u32 size, align; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001C7D98(void*, void*);
+
+void func_0015E1D0(u8* self, void* other)
+{
+    StateRequest_15E1D0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0xC00;
+    params[1] = alignment;
+    *(void**)(self + 0x48) = func_001D2670(params);
+    func_001C7D98(self, other);
+    params[0] = *(u32*)(self + 0x44) * 12;
+    params[1] = alignment;
+    *(void**)(self + 0x48) = func_001D24D0(params, *(void**)(self + 0x48));
+    func_001D2798(&request, 2);
+}
