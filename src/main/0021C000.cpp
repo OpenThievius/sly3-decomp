@@ -554,3 +554,16 @@ void func_0021E588(u8* self)
         func_00262848(self, value);
     }
 }
+
+extern void* func_001D25B0(void*);
+extern void func_0021CBC0(s32, void*, void*);
+void* func_0021CDA8(s32 context, ...)
+{
+    char* arguments = (char*)__builtin_next_arg(context) - 7 * sizeof(u64);
+    u32 request[2];
+    request[0] = 8;
+    request[1] = 0x10;
+    void* result = func_001D25B0(request);
+    func_0021CBC0(context, arguments, result);
+    return result;
+}

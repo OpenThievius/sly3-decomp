@@ -1932,3 +1932,8 @@ All six remain unlinked.
 - `func_001B6F10` is linked in `src/main/001B4000.cpp`. The callback
   payload at offset `0x20` is a 128-bit value. Modeling it follows the
   neighboring initialization pattern and matches both regions.
+
+## Variadic allocation wrapper
+
+- `func_0021CDA8` is linked in `src/main/0021C000.cpp`. The existing
+  variadic forwarding convention supplies the argument block in both regions.
