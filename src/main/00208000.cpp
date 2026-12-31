@@ -508,3 +508,29 @@ void func_00209BA0(u8* self)
             func_0018E0B8(entry + 0x70);
     }
 }
+
+extern u8 D_004798D0[];
+extern void func_0011E1F0(void*, void*);
+void func_0020BDC0(u8* self)
+{
+    s32 count = *(s32*)self - 1;
+    *(s32*)self = count;
+    if (count == 0) {
+        u8* node = *(u8**)(self + 0xE4);
+        if (node) {
+            do {
+                u8* object = *(u8**)node;
+                u8* table = *(u8**)(object + 0xC);
+                typedef void (*Notify)(u8*, s32, u8*);
+                ((Notify)*(u32*)(table + 0x2C))(object + *(s16*)(table + 0x28), 9, self);
+                u8* next = *(u8**)(node + 8);
+                func_0011E1F0(D_004798D0, node);
+                node = next;
+            } while (node);
+        }
+        *(void**)(self + 0xE4) = 0;
+        u8* table = *(u8**)(self + 0xE8);
+        typedef void (*Finish)(u8*);
+        ((Finish)*(u32*)(table + 0x4C))(self + *(s16*)(table + 0x48));
+    }
+}
