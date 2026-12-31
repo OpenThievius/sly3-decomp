@@ -1890,3 +1890,15 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0015F3D8`](../nonmatching/func_0015F3D8_followup.cpp) | Intended for `src/main/0015C000.cpp` with its existing flags. US and PAL differ in 15 of 46 words. Identifying the global configuration and removing an inferred argument corrected the frame and reduced the distance from 39 words. The configuration copy still differs in scheduling. Remains unlinked. |
+
+## Dispatch argument payload
+
+- `func_001F48A0` is linked in `src/main/001F4000.cpp`. The two
+  argument pointers form the callback payload, following the independently
+  matched dispatch pattern. The historical draft remains for reference.
+
+## State initialization variants
+
+- `func_0021E588` is linked in `src/main/0021C000.cpp`. Its active
+  configuration uses a different scale from `func_0021BC58`. GNU as O1
+  preserves all 44 existing matches in the window in both regions.

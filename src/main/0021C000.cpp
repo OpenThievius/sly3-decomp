@@ -525,3 +525,32 @@ void func_0021F948(u8* self, s32 selected)
         }
     }
 }
+
+extern s32 D_00326000[];
+extern f32 D_00325FE0[];
+extern void func_00292034(void*, s32, s32);
+extern void func_00262848(void*, void*);
+void func_0021E588(u8* self)
+{
+    if ((u32)(*(s32*)(self + 0x94) - 8) < 2) {
+        u32 value[8] __attribute__((aligned(16)));
+        if (*(s32*)(self + 0x130) == 0 || *(s32*)(self + 0x134) == -1) {
+            func_00292034(value, 0, 0x20);
+            ((f32*)value)[3] = 1.0f;
+            ((f32*)value)[0] = 1.0f;
+        } else {
+            func_00292034(value, 0, 0x20);
+            f32* source = D_00325FE0 + 4 * *(s32*)(self + 0x134);
+            ((f32*)value)[0] = 0.75f;
+            ((f32*)value)[4] = source[0];
+            ((f32*)value)[5] = source[1];
+            ((f32*)value)[3] = 0.75f;
+        }
+        s32 index = *(s32*)(self + 0x134);
+        if (index == -1)
+            *(s32*)(self + 0x94) = 8;
+        else
+            *(s32*)(self + 0x94) = D_00326000[index];
+        func_00262848(self, value);
+    }
+}

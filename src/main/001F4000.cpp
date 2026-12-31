@@ -990,3 +990,13 @@ void func_001F4498(u8* self, f32 value)
         *(s32*)(self + 0x174) = limit;
     }
 }
+
+struct Table_001F48A0 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*, s32, s32, s32, void*, s32); };
+void func_001F48A0(u8* self, s32 first, s32 second)
+{
+    struct Payload { s32* first; s32* second; } payload;
+    payload.first = &first;
+    payload.second = &second;
+    Table_001F48A0* table = *(Table_001F48A0**)(self + 0xC);
+    table->call(self + table->offset, 0xF, 0, 2, &payload, 0);
+}
