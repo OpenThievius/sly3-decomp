@@ -1792,3 +1792,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0011E730`](../nonmatching/func_0011E730.cpp) | Intended for `src/main/0011C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 11 of 65 words and PAL in 12 of 65. Correcting the call to the velocity helper substantially improved the result. Alternative multiplication grouping worsened it. Investigate branch and floating-point scheduling. Remains unlinked. |
+
+## Object allocation callbacks
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00149638`](../nonmatching/func_00149638.cpp) | Intended for `src/main/00148000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 56 words. Returning early for the inactive case reduced the distance from 10 words. Investigate callback dispatch register allocation and branch scheduling. Remains unlinked. |
