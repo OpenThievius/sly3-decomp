@@ -1950,3 +1950,10 @@ All six remain unlinked.
 | --- | --- |
 | [`func_0012D240`](../nonmatching/func_0012D240.cpp) | Window `0012C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 14 of 27 words. Modeling the two cleared subobjects brought their stores into the right order. The initial field stores and unaligned copy still differ in scheduling. Direct stores and a header helper were also tried. Investigate the initial member layout and initialization order. Remains unlinked. |
 | [`func_0021CCD0`](../nonmatching/func_0021CCD0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 27 of 54 words. The variadic forwarding, resize and cleanup calls are in place. The frame and register saves still differ. A parameter pointer aligned the frame slots but increased the word distance. Investigate the argument save area and local request lifetime. Remains unlinked. |
+
+## State setup and item updates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002B30A8`](../nonmatching/func_002B30A8.cpp) | Window `002B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 35 words. The calls and conditional initialization agree. Register saves and instruction scheduling still differ. Splitting the state calls and assignments did not resolve the frame. Investigate the lifetime of the saved object pointer. Remains unlinked. |
+| [`func_002849A8`](../nonmatching/func_002849A8.cpp) | Window `00284000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 10 of 57 words. The callback and item update calls agree. Caching the child pointer increased the difference to 48 words. A typed entry produced the same distance. Investigate register allocation around the callback and loop. Remains unlinked. |
