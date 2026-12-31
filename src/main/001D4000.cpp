@@ -21,7 +21,7 @@ s32 func_001D3960(s32 *, s32, s32, s32, s32);
 s32 func_001D3818(s32 *, s32, s32);
 s32 func_00283F70(s32 *);
 extern s32 D_004BC230;
-s32 func_001D6820(void *, s32, void *);
+void func_001D6820(void *, u8 *, f32 *);
 s32 func_001D69D8(void *);
 s32 func_0023C580();
 s32 func_0013BD00(s32, void *);
@@ -156,8 +156,8 @@ void func_001D5B18(char *self)
 {
     func_0023C580();
     func_001D69D8(self);
-    func_001D6820(self, *(s32 *)(self + 0x16C), self + 0x1AC);
-    func_001D6820(self, *(s32 *)(self + 0x190), self + 0x1B0);
+    func_001D6820(self, *(u8 **)(self + 0x16C), (f32*)(self + 0x1AC));
+    func_001D6820(self, *(u8 **)(self + 0x190), (f32*)(self + 0x1B0));
 }
 
 void func_001D5B68(s32 arg0) {
@@ -690,5 +690,26 @@ void func_001D5B98(void* self)
         ((Call)*(void**)(table + 0x114))(a + *(s16*)(table + 0x110), result);
     } else {
         func_001D6110(self, 0);
+    }
+}
+
+struct SampleValue_1D6820 { f32 x[4]; } __attribute__((aligned(16)));
+struct SampleTable_1D6820 { u8 pad[0x18]; s16 offset; void (*sample)(void*, f32*, s32, f32, f32); };
+struct SampleObject_1D6820 { s32 pad; void* object; };
+extern SampleObject_1D6820* func_00136EE0(void*, void*, s32, s32);
+void func_001D6820(void* self, u8* arg, f32* out) {
+    if (arg) {
+        SampleObject_1D6820* item = func_00136EE0(arg, self, 1, 1);
+        if (item) {
+            void* obj = item->object;
+            SampleTable_1D6820* table = *(SampleTable_1D6820**)obj;
+            SampleValue_1D6820 first, second;
+            table->sample((u8*)obj + table->offset, first.x, 0, 0.0f, 1.0f);
+            obj = item->object;
+            table = *(SampleTable_1D6820**)obj;
+            table->sample((u8*)obj + table->offset, second.x, 0, *(f32*)(arg + 0x64), 1.0f);
+            f32 diff = __builtin_fabsf(second.x[0] - first.x[0]);
+            *out = (diff / *(f32*)(arg + 0x64)) * *(f32*)(arg + 0x68);
+        }
     }
 }
