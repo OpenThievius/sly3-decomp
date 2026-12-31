@@ -31,7 +31,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | [`func_00181330`](../src/main/00180000.cpp) | Resolved in the linked source. Earlier attempts differed in the color store scheduling. |
 
-| [`func_0022B090`](../nonmatching/func_0022B090.cpp) | Transition callbacks and stores match in US except for the boolean calculation: GCC uses xori and andi where retail uses andi and sltiu. PAL remains unverified as exact. Remains unlinked. |
+| [`func_0022B090`](../nonmatching/func_0022B090.cpp) | The [follow-up](../nonmatching/func_0022B090_followup.cpp) differs in 2 of 47 words in both regions. An integer comparison brings the boolean calculation closer. The remaining difference is the order and form of the bit test. Remains unlinked. |
 
 | [`func_00242830`](../nonmatching/func_00242830.cpp) | Both regions differ in the vector copy and first counter update: temporary registers and scheduling differ. The remaining pool initialization follows the linked helper. Remains unlinked. |
 
