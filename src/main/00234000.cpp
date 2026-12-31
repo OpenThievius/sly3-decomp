@@ -801,3 +801,38 @@ void func_002347C8(void* stream, s32 context, u32 mode)
     s32 remaining = D_00474F98 - D_00474F48;
     if (D_00474F48 < remaining) D_00474F48 = remaining;
 }
+
+extern void func_00118DA0(void*, s32, void*);
+extern void func_00118DF0(void*, s32);
+extern s32 func_00151C98(s32, void*);
+extern s32 func_00151D10(s32, void*);
+struct Alloc_234648 { u8 pad[8]; s16 offset; u8 rest[2]; void* (*allocate)(void*, s32, s32); };
+void func_00234648(void* stream, void** allocator, u8* output)
+{
+    u32 first[64] __attribute__((aligned(16)));
+    u32 second[128] __attribute__((aligned(16)));
+    func_00118DA0(stream, 0x18, output);
+    func_00118DA0(stream, ((s8*)output)[6] * 2, first);
+    func_00118DA0(stream, ((s8*)output)[7] * 4, second);
+    if (!func_00151C98(((s8*)output)[6], first) || !func_00151D10(((s8*)output)[7], second)) {
+        if (output[4] != 1) {
+            func_00118DF0(stream, *(s32*)(output + 0x10));
+            *(void**)(output + 0x14) = 0;
+        }
+        output[4] = 0;
+        return;
+    }
+    if (output[4] != 1) {
+        u8* found = (u8*)func_00236C18(*(s32*)output);
+        if (found) {
+            *(void**)(output + 0x14) = *(void**)(found + 0x14);
+            func_00118DF0(stream, *(s32*)(output + 0x10));
+        } else {
+            Alloc_234648* table = (Alloc_234648*)*allocator;
+            void* data = table->allocate((u8*)allocator + table->offset, *(s32*)(output + 0x10), 0x2F);
+            *(void**)(output + 0x14) = data;
+            func_00118DA0(stream, *(s32*)(output + 0x10), data);
+        }
+    }
+    *(u32*)(output + 0x18) = (*(u32*)(output + 0x10) + 15) >> 4;
+}
