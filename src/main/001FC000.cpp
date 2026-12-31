@@ -827,3 +827,25 @@ void func_001FE550(u8* self, u8* other)
         (*(void (**)(u8*))(table + 0xC))(obj + *(s16*)(table + 8));
     }
 }
+
+struct Color_1FDB80 { u32 words[4]; };
+extern void* func_001FDC18(void*, s32);
+extern Color_1FDB80 D_00347F20;
+extern f32 D_00347F30;
+void func_001FDB80(u8* self, s32 mode)
+{
+    u8* owner = *(u8**)(self + 0x20);
+    u8* current = *(u8**)(owner + 0x1C);
+    if (*(s32*)(current + 0x24) != mode) {
+        u8* state = (u8*)func_001FDC18(self, 1);
+        *(s32*)(state + 0x24) = mode;
+        switch (mode) {
+        case 2:
+            *(Color_1FDB80*)state = D_00347F20;
+            break;
+        case 1:
+            *(f32*)state = D_00347F30;
+            break;
+        }
+    }
+}
