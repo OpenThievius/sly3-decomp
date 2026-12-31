@@ -1987,3 +1987,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0017CA18`](../nonmatching/func_0017CA18.cpp) | Window `0017C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 26 of 64 words. The text construction and output calls agree. The saved context and initial branches differ. PAL references for the two text constants still need mapping. Remains unlinked. |
+
+## Wrapped update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0019B518`](../nonmatching/func_0019B518.cpp) | Window `00198000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 43 of 58 words. Modeling the floating-point test as an inline integer result aligns the prologue and saved-field operations. The calls and later branches remain shifted. A direct condition scored 55 words, and changing the frame layout did not help. Investigate the two condition blocks and their scheduling. Remains unlinked. |
