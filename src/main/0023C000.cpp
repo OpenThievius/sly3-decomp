@@ -622,3 +622,25 @@ s32 func_0023E178(u8* self, u8* other)
     }
     return 0;
 }
+
+void func_0023DDF0(void* owner, void* pool, void** entry)
+{
+    u8* item = (u8*)*entry;
+    if (item) {
+        u8* p = (u8*)pool;
+        u8* o = (u8*)owner;
+        s32 index = (item - *(u8**)(p + 0x44)) >> 8;
+        u8* block = 0;
+        if (index >= 0 && index < *(s32*)(o + 0x40)) {
+            block = *(u8**)(o + 0x44) + (index << 8);
+        } else {
+            u8* other = *(u8**)(p + 0x10);
+            index = (item - *(u8**)(other + 0x44)) >> 8;
+            if (index >= 0 && index < *(s32*)(other + 0x40))
+                block = *(u8**)(*(u8**)(o + 0x10) + 0x44) + (index << 8);
+        }
+        if (*(u8**)(block + 0x88) == item + 0x80) *(u8**)(block + 0x88) = block + 0x80;
+        if (*(u8**)(block + 0x8C) == item + 0x84) *(u8**)(block + 0x88) = block + 0x84;
+        *entry = block;
+    }
+}
