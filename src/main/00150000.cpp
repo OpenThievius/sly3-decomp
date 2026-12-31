@@ -356,3 +356,28 @@ void func_00153498(u8* self)
     if (*(s32*)(self + 0x50C) != -1) func_001B56F0(self + 0x500);
     if (*(s32*)(self + 0x1014) != -1) func_001BF990(self + 0x1010);
 }
+
+extern void func_0024DB18(void*);
+extern void func_001C20A8(void*);
+extern void func_00155ED8(void*, s32);
+extern void func_002093E8(void*);
+extern void func_00153EA0(void*, s32);
+extern void func_00154350(void*, void*, s32);
+void func_00152828(void* self)
+{
+    u8* a = (u8*)self;
+    func_0024DB18(self);
+    u8* table = *(u8**)(a + 0xC);
+    typedef void (*Call)(void*);
+    ((Call)*(void**)(table + 0x334))(a + *(s16*)(table + 0x330));
+    func_001C20A8(a + 0xE40);
+    func_00155ED8(self, 0);
+    func_002093E8(a + 0x940);
+    func_00153EA0(self, 0);
+    for (s32 index = 0; index < 3; ++index)
+        func_00154350(self, a + 0x1250 + index * 0xC, 0);
+    *(s32*)(a + 0x1274) = 0;
+    table = *(u8**)(a + 0xC);
+    typedef void (*FinalCall)(void*, s32);
+    ((FinalCall)*(void**)(table + 0x31C))(a + *(s16*)(table + 0x318), -1);
+}
