@@ -335,3 +335,29 @@ void func_0019F4B0(u8* self, u8* object)
     func_0019E8F0(self, value, 2);
     *(s32*)(self + 0x194) = 0;
 }
+
+extern void func_0019E1A0(void*);
+extern void func_0019C570(void*, s32);
+extern void func_001854C8(void*, s32, void*);
+extern void func_0019BA10(void*, void*);
+extern f32 D_0036BB98;
+extern u8 D_0036C700[];
+void func_0019E060(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x1F0);
+    if (old == state) return;
+    if (old == 1 && *(void**)(self + 0x1F8)) func_0019E1A0(self);
+    *(s32*)(self + 0x1F0) = state;
+    *(f32*)(self + 0x1F4) = D_0036BB98;
+    switch (state) {
+    case 1:
+        *(s32*)(*(u8**)(self + 0x1F8) + 0x2F0) = *(s32*)(self + 0x1FC);
+        func_0019C570(*(void**)(self + 0x1F8), 3);
+        break;
+    case 2:
+        func_001854C8(D_0036C700, 0x4A, self);
+        break;
+    }
+    void* entry = state == -1 ? 0 : self + 0x200 + state * 0x10;
+    func_0019BA10(self, entry);
+}
