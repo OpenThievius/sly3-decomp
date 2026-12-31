@@ -1902,3 +1902,15 @@ All six remain unlinked.
 - `func_0021E588` is linked in `src/main/0021C000.cpp`. Its active
   configuration uses a different scale from `func_0021BC58`. GNU as O1
   preserves all 44 existing matches in the window in both regions.
+
+- `func_001FDFD0` is linked in `src/main/001FC000.cpp`. Modeling the
+  three-word state values and the word-sized scalar cases matches both regions.
+
+## Entry search and replacement
+
+- [`func_001B6E58`](../nonmatching/func_001B6E58_followup.cpp) is intended
+  for `src/main/001B4000.cpp` with its existing flags. US and PAL differ
+  in 11 of 46 words. The replacement and callback paths agree after the
+  search. Pointer and explicit loop variants increased the difference to
+  41 or 42 words. Investigate the index calculation and search scheduling.
+  Remains unlinked.

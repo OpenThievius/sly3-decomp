@@ -849,3 +849,23 @@ void func_001FDB80(u8* self, s32 mode)
         }
     }
 }
+
+struct Pair_001FDFD0 { u32 words[3]; };
+extern u32 D_00347F60, D_00347F78;
+extern Pair_001FDFD0 D_00347F68, D_00347F80;
+extern void* func_001FE0C0(void*, s32);
+void func_001FDFD0(u8* self, s32 mode)
+{
+    u8* owner = *(u8**)(self + 0x20);
+    u8* current = *(u8**)(owner + 0x1C);
+    if (*(s32*)(current + 0x1C) != mode) {
+        u8* state = (u8*)func_001FE0C0(self, 1);
+        *(s32*)(state + 0x1C) = mode;
+        switch (mode) {
+        case 2: *(u32*)state = D_00347F60; break;
+        case 7: *(Pair_001FDFD0*)state = D_00347F68; break;
+        case 1: *(u32*)state = D_00347F78; break;
+        case 10: *(Pair_001FDFD0*)state = D_00347F80; break;
+        }
+    }
+}
