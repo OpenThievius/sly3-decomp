@@ -2077,3 +2077,4 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00240538`](../nonmatching/func_00240538.cpp) | Intended for `src/main/00240000.cpp`. The callee uses three indexed 128-bit values, which the draft passes by value. US and PAL each differ in 45 of 48 words with the source window's `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1` flags. The pointer-based call was replaced after inspecting the callee. Next, compare loop index and argument scheduling. The draft remains unlinked. |
+| [`func_00149458`](../nonmatching/func_00149458.cpp) | Intended for `src/main/00148000.cpp`. US and PAL each differ in 4 of 46 words with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. The frame matches. The compiler constructs the same 64-bit packet constant differently. Both `-Os` and `-O2` retain the difference, while disabling scheduling increases it. The draft remains unlinked. |
