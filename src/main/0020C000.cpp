@@ -293,3 +293,29 @@ bool func_0020E4B0(u8* self)
     (*(void (**)(u8*))(table + 0x34))(self + *(s16*)(table + 0x30));
     return true;
 }
+
+struct Table_20E3E8 { s16 offset; u8 pad[2]; void (*start)(void*); };
+extern void func_0020BC78(void*);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_001FE728(void*, s32);
+extern void func_00202D30(char*, s32);
+void func_0020E3E8(u8* self, s32* mode, u8* object) {
+    func_0020BDA8();
+    if (object && func_0013B500(object, 0x2D) && !*(s32*)(object + 0xD8)) {
+        *(u8**)(self + 0xF4) = object;
+        s32 value = *mode;
+        *(s32*)(self + 0xF0) = value;
+        if (value == 0) {
+            u8* item = (u8*)func_001FE728(object, 1);
+            *(u8**)(self + 0xF8) = item;
+            u8* table = *(u8**)(item + 0xC);
+            void (*start)(void*) = *(void (**)(void*))(table + 0xC);
+            start(item + *(s16*)(table + 8));
+            u8* parent = *(u8**)(self + 0x10);
+            *(s32*)(*(u8**)(self + 0xF8) + 0x14) = *(s32*)(parent + 0x14);
+            func_00202D30((char*)*(u8**)(self + 0xF8), (s32)self);
+            *(s32*)(*(u8**)(self + 0xF8) + 0x60) = *(s32*)(*(u8**)(self + 0x10) + 0x60);
+        }
+    }
+    func_0020BC78(self);
+}
