@@ -830,3 +830,34 @@ void func_00155AF0(void* self)
         func_0024E878(self, *(f32*)(a + 0x1BC) + *amount * D_0036BB9C);
     }
 }
+
+struct Table_156578 { u8 pad[0x318]; s16 offset; u8 pad1[2]; void (*apply)(void*, s32); };
+extern void func_00156690(void*);
+extern u8 D_00475480[];
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern s32 func_0013B500(void*, s32);
+extern void func_0023AC58(void*);
+extern void func_00137588(s32, s32, s32, u8*, f32, f32);
+extern void func_00137628(void**);
+extern void func_0023AAE8(u8*, s32, s32, s32, u8**);
+void func_00156578(u8* self, s32 id, s32 value, s32 mode) {
+    if (id == -1) {
+        func_00156690(self);
+        return;
+    }
+    void* object = func_0017E1B8(D_00475480, 1, id, self);
+    if (!object) return;
+    if (func_0013B500(object, 0x82)) {
+        Table_156578* table = *(Table_156578**)(self + 0xC);
+        table->apply(self + table->offset, mode);
+        func_0023AC58(self + 0x1140);
+        func_00137588((s32)object, (s32)self, value, self + 0x113C, 0.0f, 1.0f);
+        return;
+    }
+    if (func_0013B500(object, 0x84)) {
+        Table_156578* table = *(Table_156578**)(self + 0xC);
+        table->apply(self + table->offset, mode);
+        func_00137628((void**)(self + 0x113C));
+        func_0023AAE8((u8*)object, (s32)self, -1, value, (u8**)(self + 0x1140));
+    }
+}
