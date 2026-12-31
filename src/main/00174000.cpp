@@ -739,3 +739,13 @@ void func_00175110(s32 id, s32 group, void* value)
     func_00168AB0(object, 0, 0, value);
     *(s32*)(object + 0x448) = 1;
 }
+
+struct Table_1772D8 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*, s32, s32, s32, void*, s32); };
+void func_001772D8(u8* self, s32 first, s32 second)
+{
+    struct Payload { s32* first; s32* second; } payload;
+    payload.first = &first;
+    payload.second = &second;
+    Table_1772D8* table = *(Table_1772D8**)(self + 0xC);
+    table->call(self + table->offset, 0x14, 0, 2, &payload, 0);
+}

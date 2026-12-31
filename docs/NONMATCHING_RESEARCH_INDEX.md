@@ -664,7 +664,7 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Resolved and linked in `src/main/00184000.cpp`; US and PAL match. Earlier attempts differed in branch layout and temporary registers. |
-| [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Argument storage and callback setup are scheduled differently. Remains unlinked. |
+| [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Linked in `src/main/00174000.cpp` for both regions. A payload containing pointers to the arguments matches the callback setup. The historical draft remains for reference. |
 
 ## Registry cleanup follow-up
 
