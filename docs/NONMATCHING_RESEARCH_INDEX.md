@@ -481,9 +481,10 @@ into `src/`.
 - `func_002529F8` — Releases an object and clears its pointer. Both
   regions differ in three word positions: the object pointer is loaded
   into a different register and moved into the argument register.
-- `func_00187E90` — Initializes state fields and increments a global
-  counter. Both regions differ in 13 word positions due to store order
-  and the counter address calculation.
+- `func_00187E90` — Linked in `src/main/00184000.cpp` for both
+  regions. Using the structured global and scheduling the last state
+  assignment first resolved the earlier store and address differences.
+  The historical draft remains for reference.
 - `func_0017C730` — Looks up a bounded index. Both regions differ in
   two word positions due to scheduling of the index addition and subtraction.
 - [`func_002539E0`](../nonmatching/func_002539E0.cpp) — Visits 26 records.

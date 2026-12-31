@@ -686,3 +686,20 @@ void func_00185EB8(void* self, s32 mode)
     func_00119830(mode);
     func_001D2798(context, 2);
 }
+
+void func_00187E90(u8* self)
+{
+    func_001C7340(self);
+    *(f32*)(self + 0xB8) = 240.0f;
+    *(f32*)(self + 0xBC) = 360.0f;
+    *(s32*)(self + 0x44) = -1;
+    *(s32*)(self + 0xF8) = -1;
+    *(s32*)(self + 0x4C) = -1;
+    *(s32*)(self + 0xFC) = 0;
+    *(s32*)(self + 0xA8) = -1;
+    *(s32*)(self + 0xAC) = -1;
+    *(s32*)(self + 0xB0) = -1;
+    *(s32*)(self + 0xB4) = -1;
+    *(s32*)(self + 0xC0) = -1;
+    ++((G_00475480*)&D_00475480)->x402C;
+}
