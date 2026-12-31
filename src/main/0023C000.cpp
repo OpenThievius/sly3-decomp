@@ -707,3 +707,35 @@ void func_0023CE08(u8* self) {
     }
     func_002BE8D0(scratch, 2);
 }
+
+struct NodeTable_23CEC0 { u8 pad[0xC8]; s16 offset; void (*update)(void*); };
+struct OwnerTable_23CEC0 { u8 pad[0x1B0]; s16 offset; void (*update)(void*); };
+extern void func_001C85E8();
+extern void func_00211F90(void*);
+extern s32 func_0011B0C0(u32*, void*);
+extern void func_0011AF60(u32*, void*);
+extern u32 D_00479938;
+extern void func_002BE8D0(void*, s32);
+void func_0023CEC0(u8* self) {
+    u32 scratch[4] __attribute__((aligned(16)));
+    func_001C85E8();
+    if (*(u64*)(self + 0x128) & 8) {
+        u32 value = *(u32*)(self + 0x3C);
+        if ((value ^ 1) & 1) value = *(u32*)value;
+        if (value & 8) func_00211F90(self);
+    }
+    u8* node = *(u8**)(self + 0x54);
+    while (node != *(u8**)(self + 0x60)) {
+        NodeTable_23CEC0* table = *(NodeTable_23CEC0**)(node + 0xC);
+        table->update(node + table->offset);
+        node = *(u8**)(node + 0x24);
+    }
+    u8* owner = *(u8**)(self + 0xDC);
+    if (owner && *(u8**)(owner + 0x60) == self) {
+        if (func_0011B0C0(&D_00479938, owner) == 0)
+            func_0011AF60(&D_00479938, *(u8**)(self + 0xDC));
+        OwnerTable_23CEC0* table = *(OwnerTable_23CEC0**)(self + 0xC);
+        table->update(self + table->offset);
+    }
+    func_002BE8D0(scratch, 2);
+}

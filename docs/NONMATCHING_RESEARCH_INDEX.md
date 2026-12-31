@@ -1804,3 +1804,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00163408`](../nonmatching/func_00163408.cpp) | Intended for `src/main/00160000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 57 words. Indexing the entries reduced the distance from 16 words. Pointer iteration and alternate index expressions did not improve it. Investigate the remaining address and branch scheduling. Remains unlinked. |
+
+## Bounded entry collection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0016FE30`](../nonmatching/func_0016FE30.cpp) | Intended for `src/main/0016C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 54 words. Restoring the 256-entry stack buffer reduced the distance from 25 words. Moving the cursor initialization before the query worsened allocation. Investigate cursor and count register allocation and address operand order. Remains unlinked. |
