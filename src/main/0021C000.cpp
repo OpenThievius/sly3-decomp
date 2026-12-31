@@ -480,3 +480,22 @@ void func_0021F5F8(u8* self)
         *(s32*)(item + 0x1C) = (*(s32*)(item + 0x1C) & ~4) | ((second & 1) << 2);
     }
 }
+
+extern s32 D_00475480;
+extern void* D_00370AC0;
+extern void* D_0036B250;
+extern void* D_0038AE90;
+extern void* func_001F4AD0(void*, s32);
+extern void func_0021FAE0(void*, s32);
+void func_0021FA38(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(u8*);
+    ((Call)*(u32*)(table + 0x54))(self + *(s16*)(table + 0x50));
+    void* item = func_001F4AD0(&D_00475480, 0);
+    if (item) {
+        if (item == D_00370AC0) { func_0021FAE0(self, 0); return; }
+        if (item == D_0036B250) { func_0021FAE0(self, 1); return; }
+        if (item == D_0038AE90) func_0021FAE0(self, 2);
+    }
+}
