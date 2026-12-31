@@ -638,7 +638,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | The candidate is exact in both regions with `-fno-schedule-insns`. That setting changes six compiled functions in the source window. Remains unlinked. |
+| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | Linked in `src/main/001BC000.cpp` for both regions with the existing flags. Correcting the return type and caller resolves the scheduling difference. The historical draft remains for reference. |
 | [`func_001F69F8`](../nonmatching/func_001F69F8.cpp) | Result branches and return scheduling differ. Remains unlinked. |
 
 ## State traversal candidates
@@ -1614,6 +1614,8 @@ windows retain exact regional checks with their file-wide flags.
   The draft remains unlinked.
 
 ## Source window 001BC000 scheduling follow-up
+
+The following was the earlier scheduling investigation. The function is now linked with its corrected return type.
 
 With `-fno-schedule-insns`, the candidate for `func_001BE4F8`
 compares exactly in both regions. The option changes six already linked
