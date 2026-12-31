@@ -573,3 +573,27 @@ void func_00222588(s32 output)
     }
     func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_004BC244 + 0x40)));
 }
+
+struct State_002201D8 {
+    u8 pad[0x50];
+    s32 value, unused;
+    struct Entry { s32 a, b; } entries[72];
+};
+extern s32 func_0021F350(s32);
+extern s32 func_0021F410(s32);
+extern void func_002200B8(void*, s32);
+void func_002201D8(State_002201D8* self) {
+    for (s32 i = 0; i < self->entries[0].a; ++i) self->entries[i].b = -1;
+    self->entries[0].a = 0;
+    if (self->value == 0) {
+        for (s32 i = 6; i < 0x43; ++i) {
+            if (func_0021F350(i) && !func_0021F410(i)) {
+                s32 count = self->entries[0].a;
+                if ((u32)count >= 0x44) break;
+                self->entries[count].b = i;
+                self->entries[0].a = count + 1;
+            }
+        }
+    }
+    func_002200B8(self, *(s32*)((u8*)self + 0x274));
+}
