@@ -308,3 +308,25 @@ void func_001CE8F0(void* input, void* output)
     b[0x52] = a[0xD]; b[0x53] = a[0xC]; *(u16*)(b + 0x54) = *(u16*)(a + 0xE);
     b[0x56] = a[0xB]; b[0x57] = a[0xA]; b[0x58] = a[9];
 }
+
+extern void func_001CEF70(s32*);
+extern void func_001D0630(void*, void*);
+extern void func_001CF430(void*, s32);
+extern void func_0021D290(void*);
+extern void func_0021D360(void*);
+void func_001CF640(u8* self, s32 flags) {
+    if (*(s32*)(self + 8) == 5 && D_004793C8 != 0) {
+        func_001CEF70((s32*)(self + 0x13960));
+        for (s32 i = 0; i < 3; ++i)
+            func_001D0630(self, self + 0x24 + i * 0x6864);
+        *(s32*)(self + 0xC) = 6;
+        func_001CF430(self, 6);
+        if (flags & 0x20) {
+            void* object = *(void**)(self + 0x13954);
+            if (object) {
+                func_0021D290(object);
+                func_0021D360(*(void**)(self + 0x13954));
+            }
+        }
+    }
+}
