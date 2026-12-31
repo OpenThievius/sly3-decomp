@@ -2006,3 +2006,9 @@ All six remain unlinked.
 | --- | --- |
 | [`func_001BB730`](../nonmatching/func_001BB730.cpp) | Window `001B8000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 7 of 32 words. Reloading the owner after the virtual call aligned the frame and subsequent call. The virtual call setup still differs in register allocation and scheduling. Typed state and alternate argument expressions did not resolve it. Remains unlinked. |
 | [`func_001BB7B0`](../nonmatching/func_001BB7B0.cpp) | Same window and flags. US and PAL differ in 7 of 32 words. The parallel query has the same virtual call setup difference. Remains unlinked. |
+
+## Formatting window follow-ups
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00262540`](../nonmatching/func_00262540.cpp) | Window `00260000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 16 of 37 words. The search and callback are modeled. Check the callback signature and loop scheduling against the neighboring linked search. Remains unlinked. |
