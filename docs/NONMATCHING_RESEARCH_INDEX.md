@@ -1926,3 +1926,9 @@ All six remain unlinked.
 - `func_002BCE58` and `func_002BD8C8` are linked in
   `src/lib/002BC000.cpp`. Keeping the allocation call in each size case
   matches the scheduling in both regions. The historical drafts remain.
+
+## Object callback initialization
+
+- `func_001B6F10` is linked in `src/main/001B4000.cpp`. The callback
+  payload at offset `0x20` is a 128-bit value. Modeling it follows the
+  neighboring initialization pattern and matches both regions.

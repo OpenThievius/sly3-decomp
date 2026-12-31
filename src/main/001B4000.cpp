@@ -187,3 +187,33 @@ void func_001B7190(u8* self, s32 value)
     *(s32*)(tail + 2) = 0;
     *(s32*)(self + 0x190) = 1;
 }
+
+typedef unsigned int Quad_001B6F10 __attribute__((mode(TI)));
+extern void* func_001FBE30(s32, s32);
+extern void func_001C7A00(void*, s32, s32);
+extern void func_00241338(void*, f32);
+extern u8 D_00317490[];
+extern Quad_001B6F10 D_00317560;
+void* func_001B6F10(s32, s32 enabled, u8* options)
+{
+    if (!enabled) return 0;
+    u8* object = (u8*)func_001FBE30(enabled, 0);
+    if (object) {
+        func_001C7A00(object, 0, 0);
+        u8* table = *(u8**)(object + 0xc);
+        typedef void (*Call)(void*);
+        ((Call)*(void**)(table + 0x4c))(object + *(s16*)(table + 0x48));
+        func_00241338(object, 0.25f);
+        table = *(u8**)(object + 0xc);
+        typedef void (*Set)(void*, void*);
+        typedef void (*SetQuad)(void*, Quad_001B6F10);
+        ((SetQuad)*(void**)(table + 0x114))(object + *(s16*)(table + 0x110), *(Quad_001B6F10*)(options + 0x20));
+        table = *(u8**)(object + 0xc);
+        ((Set)*(void**)(table + 0x11c))(object + *(s16*)(table + 0x118), D_00317490);
+        table = *(u8**)(object + 0xc);
+        ((SetQuad)*(void**)(table + 0x144))(object + *(s16*)(table + 0x140), D_00317560);
+        table = *(u8**)(object + 0xc);
+        ((SetQuad)*(void**)(table + 0x14c))(object + *(s16*)(table + 0x148), D_00317560);
+    }
+    return object;
+}
