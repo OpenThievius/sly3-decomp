@@ -682,3 +682,31 @@ void func_0024BCC0(u8* self)
     *(s32*)(self + 0x30) = func_0017E208(D_00475480, 0x405, 0x2B, 0, 0x10, self + 0x34);
     func_0024BD80((OwnerB_0024BD80*)self);
 }
+
+extern void func_0013BD88(void*, s32);
+extern void func_0013BD00(void*, s32);
+void func_002495E0(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x120);
+    if (state != old && !*(s32*)(self + 0x124)) {
+        *(s32*)(self + 0x124) = 1;
+        typedef void (*Notify)(u8*, s32, u8*);
+        typedef void (*Event)(u8*, s32, s32, s32, s32, s32);
+        if (old) {
+            if (state) {
+                u8* table = *(u8**)(self + 0xC);
+                ((Notify)*(u32*)(table + 0x24))(self + *(s16*)(table + 0x20), 1, self);
+            }
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+            func_0013BD88(self, *(s32*)(self + 0x120));
+        }
+        *(s32*)(self + 0x120) = state;
+        if (state) {
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            func_0013BD00(self, *(s32*)(self + 0x120));
+        }
+        *(s32*)(self + 0x124) = 0;
+    }
+}
