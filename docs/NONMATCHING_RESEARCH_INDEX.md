@@ -877,7 +877,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001FE550`](../nonmatching/func_001FE550.cpp) | Callback traversal agrees; saved registers and prologue scheduling differ. |
 
 ## Reset and comparison follow-up
 

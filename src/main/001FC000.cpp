@@ -812,3 +812,18 @@ void func_001FC6A0(u8* self)
     func_001FC520(self, 0, (state.cursor - start) >> 2, (u8**)start);
     func_001D2798(&request, 2);
 }
+
+extern void func_0028FE20(u8*, u8*);
+void func_001FE550(u8* self, u8* other)
+{
+    s32 first = *(s32*)(self + 0xE0);
+    s32 second = *(s32*)(self + 0xE4);
+    func_0028FE20(self, other);
+    *(s32*)(self + 0xE0) = first;
+    *(s32*)(self + 0xE4) = second;
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); i++) {
+        u8* obj = (*(u8***)(self + 0xD4))[i];
+        u8* table = *(u8**)(obj + 0x18);
+        (*(void (**)(u8*))(table + 0xC))(obj + *(s16*)(table + 8));
+    }
+}
