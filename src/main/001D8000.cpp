@@ -528,3 +528,26 @@ void func_001DBD08(u8* self, Record_001DBD08* record)
         }
     }
 }
+
+extern void func_0014F0A0(void*, s32, void*);
+extern void func_001DB098(void*);
+extern void func_00291BE8(s32, s32, s32, s32, s32);
+void func_001DB490(u8* self)
+{
+    switch (*(s32*)self) {
+    case 2:
+        func_0014F0A0(self + 0x50, *(s32*)(self + 0x94), self + 0x70);
+        if (!*(s32*)(self + 0x94)) {
+            if (*(s32*)(self + 0x74) == 0x10)
+                func_00291BE8(*(s32*)(self + 0x84), 0x1000, 0, *(s32*)(self + 0x78), *(s32*)(self + 0x7C));
+            else
+                func_00291BE8(*(s32*)(self + 0x84), *(s32*)(self + 0x88), *(s32*)(self + 0x84), 0, 0);
+            *(s32*)self = 3;
+        }
+        break;
+    case 3:
+        func_001DB098(self + 0x70);
+        func_0014F0A0(self + 0x50, *(s32*)(self + 0x94), self + 0x70);
+        break;
+    }
+}
