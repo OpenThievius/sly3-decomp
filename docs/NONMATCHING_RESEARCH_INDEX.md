@@ -70,7 +70,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_0013CC90`](../nonmatching/func_0013CC90.cpp) | Clears a state flag and dispatches through the object's callback table. The body matches; three entry instructions are scheduled differently. Five natural loop forms did not resolve the entry scheduling. |
 
 
-| [func_0022F450](../nonmatching/func_0022F450.cpp) | State allocation and flag updates match except for five words in the second tagged flag update, which uses a different temporary register. Both regions remain unlinked. |
+| [func_0022F450](../nonmatching/func_0022F450.cpp) | Linked in `src/main/0022C000.cpp` for both regions. Naming the flag slot resolves the temporary register difference. The historical draft remains for reference. |
 
 ## Draft #22 retained candidates
 
@@ -459,7 +459,7 @@ into `src/`.
 - `func_0028A7D0` — Now linked and exact in both regions. Recomputing the record address from the index matches retail. The historical attempt remains in `nonmatching/`.
 
 
-- func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
+- func_0022F450 — Linked in `src/main/0022C000.cpp` for both regions after naming the flag slot.
 
 
 - `func_001757D0` — Initializes a record and links it into a list. Both regional checks differ in seven epilogue words: the compiler schedules the global address and saved link with different registers. The initialization and allocation match.

@@ -488,3 +488,30 @@ f32 func_0022E0B8(u8* self, f32 value)
     if (value < low) return low;
     return high < value ? high : value;
 }
+
+s32 func_001D27F0(s32);
+s32 func_0022FDE0(s32, u8*);
+void func_0022DB08(u8*);
+void func_001C9118(u8*, s32);
+s32 func_0022F450(s32 address, s32 mode)
+{
+    u8* self = (u8*)address;
+    if (*(s32*)(self + 0x16C) == 0) {
+        *(s32*)(self + 0x16C) = func_0022FDE0(func_001D27F0(0x90), self);
+        func_0022DB08(self);
+        func_001C9118(self, 0);
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) *(s32*)flags &= ~0x40;
+        else *(s32*)(self + 0x3C) = flags & ~0x40;
+        s32* slot = (s32*)(self + 0x3C);
+        s32 second = *slot;
+        if ((second ^ 1) & 1) *(s32*)second |= 0xC;
+        else *slot = second | 0xC;
+    } else if (mode == 1) {
+        func_001C9118(self, 0);
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) *(s32*)flags |= 4;
+        else *(s32*)(self + 0x3C) = flags | 4;
+    }
+    return *(s32*)(self + 0x16C);
+}
