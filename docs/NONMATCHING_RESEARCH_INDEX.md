@@ -1735,3 +1735,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_002A0520`](../nonmatching/func_002A0520.cpp) | Intended for `src/lib/002A0000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 5 of 27 words. The draft handles the blocking and polling paths. Alternate early returns and loop forms increased the distance or left it unchanged. Investigate the saved-register width and allocation around the wait calls. Remains unlinked. |
+
+## State update initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001317B0`](../nonmatching/func_001317B0.cpp) | Intended for `src/main/00130000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 8 of 40 words. The draft follows the state loop, owner update and optional notification. Reversing the final condition and moving the notification value load did not improve the match. Investigate the owner and state access order around the callbacks. Remains unlinked. |
