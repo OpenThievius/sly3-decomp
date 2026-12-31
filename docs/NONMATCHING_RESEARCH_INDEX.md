@@ -1884,3 +1884,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00202C90`](../nonmatching/func_00202C90_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 13 of 40 words. The linked and indexed searches have the correct frame and call position. Alternative loop forms increased the distance. Investigate the return path register allocation and the extra load. Remains unlinked. |
+
+## State initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0015F3D8`](../nonmatching/func_0015F3D8_followup.cpp) | Intended for `src/main/0015C000.cpp` with its existing flags. US and PAL differ in 15 of 46 words. Identifying the global configuration and removing an inferred argument corrected the frame and reduced the distance from 39 words. The configuration copy still differs in scheduling. Remains unlinked. |
