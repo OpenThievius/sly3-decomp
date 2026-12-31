@@ -566,3 +566,32 @@ void func_00246708(u8* self)
             *(s64*)(self + 0x68) += D_00474FF0.first - D_00474FF0.second;
     }
 }
+
+typedef unsigned int Quad_247588 __attribute__((mode(TI)));
+extern void func_00248DF8(u8*);
+extern void func_00248740(void*);
+extern void func_0027ED18(u8*);
+extern void func_00173E48(u8*, Quad_247588, u8*, u8**);
+extern void func_00244CA8(void*, f32);
+extern u8 D_004BC220[];
+extern Quad_247588 D_00317560;
+void func_00247588(u8* self)
+{
+    func_00248DF8(self);
+    func_00248740(self);
+    func_0027ED18(D_004BC220);
+    func_00173E48(0, D_00317560, 0, (u8**)(self + 0x74));
+    u8* node = *(u8**)(self + 0x4C);
+    while (node) {
+        if (node != *(u8**)(self + 0x238)) {
+            s32 index = *(s32*)(self + 0x214);
+            u8* current = index > 0 ? *(u8**)(self + 0x214 + index * 4) : 0;
+            if (node != current) func_00244CA8(node, 0.0f);
+        }
+        node = *(u8**)(node + 0x3C);
+    }
+    *(s32*)(self + 0x68) = 3;
+    *(s32*)(self + 0x60) = 0;
+    *(s32*)(self + 0x13C) = 0;
+    *(s32*)(self + 0x5C) = 0;
+}
