@@ -542,3 +542,34 @@ apply:
     *(s32*)(self + 0x128) = count;
     func_0021EDC0(self);
 }
+
+extern u8* D_0046FBC0;
+extern u8* D_004BC244;
+
+void func_002224E0(s32 output)
+{
+    if (D_0046FBC0) {
+        func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_0046FBC0 + 0x64)));
+        return;
+    }
+    s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+    if (mode != 0) {
+        mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode != 2) return;
+    }
+    func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_004BC244 + 0x44)));
+}
+
+void func_00222588(s32 output)
+{
+    if (D_0046FBC0) {
+        func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_0046FBC0 + 0x60)));
+        return;
+    }
+    s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+    if (mode != 0) {
+        mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode != 2) return;
+    }
+    func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_004BC244 + 0x40)));
+}
