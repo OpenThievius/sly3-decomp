@@ -1721,6 +1721,7 @@ func_001552D8	func_001552D0	match
 func_00155308	func_00155300	match
 func_00155310	func_00155308	match	rodata
 func_00155AB8	func_00155AB0	match
+func_00155AF0	func_00155AE8	match
 func_00155CE0	func_00155CD8	match
 func_00155D00	func_00155CF8	match
 func_00155E30	func_00155E28	match
