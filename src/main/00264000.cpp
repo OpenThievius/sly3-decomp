@@ -272,3 +272,25 @@ void func_00265308(void* self, void* output, void* input)
     *(f32*)(b + 0x3C) = 1.0f;
     *(f32*)(b + 0x24) = value + 786432.0f;
 }
+
+struct __attribute__((aligned(16))) Quad_2655C0 { f32 words[4]; };
+extern void func_00265308(void*, void*, void*);
+extern void func_00265660(void*, void*, s32);
+void func_002655C0(void* self, void* input, s32 mode)
+{
+    u8* a = (u8*)self;
+    Quad_2655C0 values[2];
+    Quad_2655C0 output[4];
+    values[0] = ((Quad_2655C0*)input)[0];
+    values[1] = ((Quad_2655C0*)input)[1];
+    f32 x = values[0].words[0];
+    f32 y = values[0].words[3];
+    *(f32*)(a + 0x7C) = x;
+    *(f32*)(a + 0x80) = y;
+    f32 scale = *(f32*)(a + 0x88);
+    values[0].words[0] = x * scale;
+    values[0].words[3] = y * scale;
+    values[1].words[1] += *(f32*)(a + 0x84) * y;
+    func_00265308(self, output, values);
+    func_00265660(self, output, mode);
+}
