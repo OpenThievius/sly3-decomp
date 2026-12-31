@@ -636,3 +636,27 @@ void func_001CAB30(u8* self)
     }
     func_00239DB8(item, D_00323850[mode]);
 }
+
+extern void func_001CAD10(void*, s32);
+extern f32 D_0036BB98;
+void func_001C9F00(void* self)
+{
+    u8* a = (u8*)self;
+    s32 old;
+    do {
+        old = *(s32*)(a + 0x1C4);
+        if (func_001CAFC8((Values_1CAFC8*)self)) func_001CA030((char*)self, 1);
+        switch (*(s32*)(a + 0x1C4)) {
+        case 0:
+            if (*(f32*)(*(u8**)(a + 0x134) + 8) >= 1.0f) func_001CAD10(self, 1);
+            break;
+        case 1:
+            if (*(f32*)(*(u8**)(a + 0x134) + 8) < 1.0f) func_001CAD10(self, 0);
+            break;
+        case 2:
+            if (D_0036BB98 - *(f32*)(a + 0x1CC) > 0.25f && *(f32*)(a + 0x200) == 0.0f)
+                func_001CAD10(self, 0);
+            break;
+        }
+    } while (*(s32*)(a + 0x1C4) != old);
+}
