@@ -1690,7 +1690,6 @@ The alternate candidate checks use
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00195760`](../nonmatching/func_00195760.cpp) | Intended for `src/main/00194000.cpp` with its existing flags. US and PAL differ in 3 of 41 words. The draft uses a 32-bit access to the hardware register, while the retail access is 64-bit. Wider integer operations were rejected by the compiler or changed scheduling. Establish the original register type before linking. Remains unlinked. |
-| [`func_00248DF8`](../nonmatching/func_00248DF8.cpp) | Intended for `src/main/00248000.cpp` with its existing GNU assembler and strength reduction flags. US and PAL differ in 4 of 39 words. The nested loops and calls agree in structure. Five loop forms and alternate argument types did not resolve the saved register and frame differences. Investigate the call signatures next. Remains unlinked. |
 
 ## Packed display values
 
