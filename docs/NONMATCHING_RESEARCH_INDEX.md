@@ -2045,3 +2045,18 @@ All six remain unlinked.
   after the character range tests reduced the difference from 38 words.
   The remaining differences concern register allocation and return
   scheduling. The draft remains unlinked.
+
+## Callback dispatch and state restoration
+
+- [`func_001BE408`](../nonmatching/func_001BE408.cpp) targets
+  `src/main/001BC000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 11 of 39 words. Modeling the read-only vector and
+  dispatch table reduced the difference from 31 words. The remaining
+  differences concern zero stores and dispatch pointer reload scheduling.
+  Check the object and callback types next. The draft remains unlinked.
+- [`func_00299198`](../nonmatching/func_00299198.cpp) targets
+  `src/lib/00298000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 16 of 31 words. The draft models the conditional
+  state restoration around the call. Changing the argument types did not
+  improve the result. Check the saved state type and call ordering next.
+  The draft remains unlinked.

@@ -1088,3 +1088,23 @@ void func_001A28C8(u8* self, s32 state)
         *(s32*)(self + 0x17C) = 0;
     }
 }
+
+typedef unsigned int Quad_1A19A0 __attribute__((mode(TI)));
+extern void func_00243738();
+extern void func_0011CCF8(void*, s32, void*);
+extern void func_0023EFA0(void*, void*, void*, Quad_1A19A0, void*);
+extern u8 D_003221A0, D_003221B0;
+extern Quad_1A19A0 D_00317560;
+
+void func_001A19A0(u8* self)
+{
+    func_00243738();
+    if (*(s32*)(self + 0x188) && !*(s32*)(self + 0x178)) {
+        u32 work[12];
+        u8* table = *(u8**)(self + 0xC);
+        typedef void* (*GetValue)(void*);
+        void* value = ((GetValue)*(void**)(table + 0x124))(self + *(s16*)(table + 0x120));
+        func_0011CCF8(value, 0, work);
+        func_0023EFA0(self, work, &D_003221A0, D_00317560, &D_003221B0);
+    }
+}
