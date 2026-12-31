@@ -3430,7 +3430,9 @@ func_001F9060	func_001F94D8	match
 func_001F9128	func_001F95A0	match
 func_001F9130	func_001F95A8	match
 func_001F9188	func_001F9600	match
+func_001F91C0	func_001F9638	match
 func_001F9278	func_001F96F0	match
+func_001F92E0	func_001F9758	match
 func_001F9398	func_001F9810	match
 func_001F94D0	func_001F9948	match
 func_001F94F0	func_001F9968	match
