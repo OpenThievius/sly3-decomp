@@ -1762,3 +1762,9 @@ All six remain unlinked.
 | --- | --- |
 | [`func_001BB860`](../nonmatching/func_001BB860.cpp) | Intended for `src/main/001B8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 15 of 47 words, with two extra words. Modeling the contiguous callback frame improved the stack offsets. Investigate argument and return-value scheduling. Remains unlinked. |
 | [`func_00288BA8`](../nonmatching/func_00288BA8.cpp) | Intended for `src/main/00288000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 6 of 43 words. Modeling the fields and changing the independent initialization order reduced the difference to scheduling swaps. Investigate the global entry copy and store order. Remains unlinked. |
+
+## Indexed pool setup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0020E770`](../nonmatching/func_0020E770.cpp) | Intended for `src/main/0020C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 7 of 57 words. Modeling the slot array and using the post-increment reduced the difference to prologue and address scheduling. Investigate the initial save and pool address order. Remains unlinked. |
