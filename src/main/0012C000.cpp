@@ -330,8 +330,28 @@ void func_0012EED8(s32 unused, s32 a, s32 b)
     func_00117B98(a, b + 10, 4, 0x11);
 }
 
-void func_0012EF00(s32 arg0, s32 arg1) {
-    func_00117B98(arg1, arg0, 4, D_0036B238);
+s32 func_0012EF00(s32 arg0, s32 arg1) {
+    return func_00117B98(arg1, arg0, 4, D_0036B238);
+}
+
+extern s32** func_002BBBC8(s32**);
+extern s32** func_002BBC00(s32**);
+extern s32** func_002BBC88(s32**);
+
+s32 func_0012EF30(s32 mode, s32 allocator)
+{
+    switch (mode) {
+    case 0:
+        D_0036B238 = 0x14;
+        return (s32)func_002BBC00((s32**)func_0012EF00(8, allocator));
+    case 1:
+        D_0036B238 = 0x13;
+        return (s32)func_002BBBC8((s32**)func_0012EF00(0xC, allocator));
+    case 2:
+        D_0036B238 = 0x15;
+        return (s32)func_002BBC88((s32**)func_0012EF00(0x14, allocator));
+    }
+    return 0;
 }
 
 void func_0012EFE0(void* self, s32 value)
