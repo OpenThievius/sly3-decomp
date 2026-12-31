@@ -1969,3 +1969,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_001B0650`](../nonmatching/func_001B0650.cpp) | Window `001B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 28 of 60 words. The iterator links and callback sequence are modeled, with matching prologue and epilogue. A cached node reduced the instruction count by one. An inline iterator constructor and destructor increased the difference to 35 words. Investigate iterator initialization order and node address calculation. Remains unlinked. |
+
+## Follow-on state update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00133388`](../nonmatching/func_00133388.cpp) | Window `00130000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 1 of 98 words. Explicit range guards and switch case order resolved the control flow. One branch targets the instruction after the expected delay padding. Guard clauses, reordered comparisons and alternate assembler optimization levels did not resolve it. Investigate the shared floating-point condition block. Remains unlinked. |
