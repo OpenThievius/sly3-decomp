@@ -544,3 +544,27 @@ void func_00163408(u8* self) {
         }
     } while (*(s32*)(self + 0x190) != state);
 }
+
+extern void* func_002387A8(u8*, s32);
+extern void func_00292034(void*, s32, s32);
+extern void func_0019A2D0(u8*, s32*);
+extern void func_001F4548(u8*, s32);
+
+void func_00162810(u8* self, s32 value)
+{
+    if (value != *(s32*)(self + 0x130)) {
+        u8* item = (u8*)func_002387A8(self + 0x29C, 0xC8);
+        s32 data[4];
+        if (value == -1) {
+            func_00292034(data, 0, 0x10);
+            data[0] = 0;
+            if (item) func_0019A2D0(item, data);
+        }
+        func_001F4548(self, value);
+        if (value != -1) {
+            func_00292034(data, 0, 0x10);
+            data[0] = 0x14;
+            if (item) func_0019A2D0(item, data);
+        }
+    }
+}
