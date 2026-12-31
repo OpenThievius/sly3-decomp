@@ -398,3 +398,20 @@ void func_002848D0(u8* self) {
         }
     }
 }
+
+typedef unsigned int Quad_00287000 __attribute__((mode(TI)));
+extern void* func_0023DDA0(void*, s32, s32);
+extern Quad_00287000 func_0028E910(s32, s32, Quad_00287000);
+extern void* func_002BA818(void*, Quad_00287000);
+void func_00287000(u8* self)
+{
+    u8* entry = (u8*)func_0023DDA0(self, 638, 13);
+    if (!entry) return;
+    Quad_00287000 value = func_0028E910(*(s32*)(self + 440),
+        *(s32*)(entry + 160), *(Quad_00287000*)(self + 448));
+    func_002BA818(entry + 48, value);
+    *(f32*)(entry + 60) = 1.0f;
+    u8* table = *(u8**)(self + 12);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 164))(self + *(s16*)(table + 160));
+}
