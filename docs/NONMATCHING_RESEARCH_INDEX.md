@@ -1650,7 +1650,7 @@ The alternate candidate checks use
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The retail layout follows `func_001FE0C0` with different field offsets and request size. The adapted C differs in 14 of 38 words in US and PAL. Register allocation and scheduling remain unresolved. |
+| [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The corrected owner pointer is at +0x20. The draft follows `func_001FE0C0` with different field offsets and request size. US and PAL each differ in 13 of 38 words with the window’s `-Os -G0 -fno-exceptions -fno-rtti` flags. Request forms and argument types were tested. Register allocation and scheduling remain unresolved. |
 | [`func_00223918`](../nonmatching/func_00223918.cpp) | The historical draft remains for reference. The implementation in `src/main/00220000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Linked-list removal and reference release
@@ -2078,3 +2078,4 @@ All six remain unlinked.
 | --- | --- |
 | [`func_00240538`](../nonmatching/func_00240538.cpp) | Intended for `src/main/00240000.cpp`. The callee uses three indexed 128-bit values, which the draft passes by value. US and PAL each differ in 45 of 48 words with the source window's `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1` flags. The pointer-based call was replaced after inspecting the callee. Next, compare loop index and argument scheduling. The draft remains unlinked. |
 | [`func_00149458`](../nonmatching/func_00149458.cpp) | Intended for `src/main/00148000.cpp`. US and PAL each differ in 4 of 46 words with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. The frame matches. The compiler constructs the same 64-bit packet constant differently. Both `-Os` and `-O2` retain the difference, while disabling scheduling increases it. The draft remains unlinked. |
+| [`func_00198810`](../nonmatching/func_00198810.cpp) | Intended for `src/main/00198000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 3 of 73 words. The frame matches. Allocation and resize operations agree, with a different order for a load and two stores. Separate result and count variables did not change the scheduling. The draft remains unlinked. |
