@@ -544,3 +544,25 @@ void func_001A97B8(u8* self)
     *(u8**)(self + 0x1110) = *(u8**)(self + 0x1108);
     *(u8**)(self + 0x1114) = *(u8**)(self + 0x110C);
 }
+
+extern void func_0012F3D0(s32);
+extern void func_0012F410(s32);
+void func_001ADCA0(u8* self, s32 mask)
+{
+    if (*(s32*)(self + 0x1AEC)) {
+        if (mask & 1) func_0012F3D0(*(s32*)(self + 0x1AEC));
+        else func_0012F410(*(s32*)(self + 0x1AEC));
+        if (mask & 2) func_0012F3D0(*(s32*)(self + 0x1AF0));
+        else func_0012F410(*(s32*)(self + 0x1AF0));
+        if (mask & 4) func_0012F3D0(*(s32*)(self + 0x1AF4));
+        else func_0012F410(*(s32*)(self + 0x1AF4));
+        if (mask & 8) func_0012F3D0(*(s32*)(self + 0x1AF8));
+        else func_0012F410(*(s32*)(self + 0x1AF8));
+        if (mask & 16) func_0012F3D0(*(s32*)(self + 0x1AFC));
+        else func_0012F410(*(s32*)(self + 0x1AFC));
+        if (mask & 32) func_0012F3D0(*(s32*)(self + 0x1B04));
+        else func_0012F410(*(s32*)(self + 0x1B04));
+        if (mask & 64) func_0012F3D0(*(s32*)(self + 0x1B00));
+        else func_0012F410(*(s32*)(self + 0x1B00));
+    }
+}
