@@ -1820,3 +1820,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00246040`](../nonmatching/func_00246040.cpp) | Intended for `src/main/00244000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 9 of 55 words. The draft initializes the instance and checks the shared settings. Alternate loop forms and disabled strength reduction increased the distance. Investigate the six-value initialization loop and the settings lookup scheduling. Remains unlinked. |
+
+## State table reset
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00262280`](../nonmatching/func_00262280.cpp) | Intended for `src/main/00260000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 3 of 59 words. Modeling the signed 16-bit state field and reversing the key comparison resolved the load and branch operands. Guarded loops and pointer traversal changed the layout without improving the result. Investigate the state pointer load around the empty-count branch. Remains unlinked. |
