@@ -2687,6 +2687,7 @@ func_001A4B28	func_001A4DC8	match
 func_001A4C28	func_001A4EC8	match
 func_001A4C60	func_001A4F00	match
 func_001A4C90	func_001A4F30	match
+func_001A4E50	func_001A50F0	match
 func_001A4F08	func_001A51A8	match
 func_001A4F90	func_001A5230	match
 func_001A4FC8	func_001A5268	match
