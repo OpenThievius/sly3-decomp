@@ -3536,6 +3536,7 @@ func_001FD7B0	func_001FDC10	match
 func_001FD940	func_001FDDA0	match
 func_001FD988	func_001FDDE8	match
 func_001FDB70	func_001FDFD0	match
+func_001FDB80	func_001FDFE0	match
 func_001FDCB0	func_001FE110	match
 func_001FDCE8	func_001FE148	match
 func_001FDD20	func_001FE180	match
