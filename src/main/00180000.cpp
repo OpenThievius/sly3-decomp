@@ -541,3 +541,20 @@ s32 func_00182FB8()
     if (D_0036C690) return 0;
     return ((*(u32*)0x12001000 >> 13) & 1) ^ 1;
 }
+
+extern u8 D_0036BF10[], D_0036C2D0[];
+extern void* D_00344FA0[];
+extern s32 D_0036DBFC;
+extern void func_00292034(void*, s32, s32);
+extern void func_00196AA8(void*, s32, s32);
+extern void func_00181118(void*, void*, void*);
+void func_001807A0() {
+    u32 scratch[0x630 / 4] __attribute__((aligned(16)));
+    func_00292034(D_0036BF10, 0, 0x3C0);
+    func_00292034(D_0036C2D0, 0, 0xC);
+    func_00196AA8(scratch, D_0036DBFC * 2, D_0036DBFC * 3);
+    for (s32 i = 0; i < 3; ++i) {
+        void* item = D_00344FA0[i];
+        if (item) func_00181118(D_0036BF10 + i * 0x140, item, scratch);
+    }
+}
