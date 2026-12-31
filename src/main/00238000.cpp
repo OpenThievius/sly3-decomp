@@ -1042,3 +1042,32 @@ void func_0023A070(u8* self, s32 key)
         func_0023A428(self, 0);
     }
 }
+
+extern void func_001C7340();
+extern void func_001C9118(void*, s32);
+extern void func_0011AF38(void*, s32);
+void func_0023AE08(void* self)
+{
+    u8* a = (u8*)self;
+    func_001C7340();
+    func_001C9118(self, 0);
+    func_0011AF38(a + 0x54, 0x24);
+    *(f32*)(a + 0x104) = 1.0f;
+    a[0x124] = 10;
+    a[0x125] = 20;
+    u8* parent = *(u8**)(a + 0x10);
+    *(f32*)(a + 0x114) = 400.0f;
+    s32 enabled;
+    if (parent) {
+        s64 shifted = *(s64*)(parent + 0x128) << 29;
+        s32 upper = (s32)(shifted >> 32);
+        enabled = upper & 1;
+    } else {
+        enabled = 1;
+    }
+    s64 flags = *(s64*)(a + 0x128) & ~8L;
+    flags |= (s64)enabled << 3;
+    *(s32*)(a + 0x118) = -1;
+    flags |= 0x100;
+    *(s64*)(a + 0x128) = flags;
+}
