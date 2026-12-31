@@ -186,3 +186,39 @@ void func_001E2388(u8* self, s32 first, s32 second, f32 value, Quad_001E2388 vec
     *(s32*)(self + 6684) = 1;
     *(s32*)(self + 6688) = 0;
 }
+
+extern void func_001309D8(void*);
+extern s32 func_0028F068(s32, s32, s32);
+extern void func_0023FC90(void*, s32);
+extern void func_001C7A00(void*, s32, s32);
+extern void func_0013CD10(void*, void*);
+extern s32 D_00475480;
+extern f32 D_0036BB98;
+void func_001E0660(u8* self)
+{
+    func_001309D8(self + 0x1544);
+    func_001309D8(self + 0x1548);
+    func_001309D8(self + 0x154C);
+    func_001309D8(self + 0x1550);
+    func_001309D8(self + 0x1740);
+    func_001309D8(self + 0x1744);
+    func_001309D8(self + 0x1750);
+    func_001309D8(self + 0x1754);
+    func_001309D8(self + 0x1758);
+    func_001309D8(self + 0x175C);
+
+    u8* object = *(u8**)(self + 0x1540);
+    if (object) {
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(void*, s32, s32, s32, s32, s32);
+        (*(Call*)(table + 0x1C))(object + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+        u8* state = *(u8**)(*(u8**)(self + 0x1540) + 0x190);
+        func_0028F068((s32)state, *(s32*)(state + 0x48), *(s32*)(self + 0x1554));
+        func_0028F068((s32)state, *(s32*)(state + 0x4C), *(s32*)(self + 0x1558));
+        func_0023FC90(state, 0);
+        func_001C7A00(state, 0, 15);
+        *(u8**)(self + 0x156C) = state;
+        *(f32*)(self + 0x1570) = D_0036BB98;
+        func_0013CD10(&D_00475480, self);
+    }
+}
