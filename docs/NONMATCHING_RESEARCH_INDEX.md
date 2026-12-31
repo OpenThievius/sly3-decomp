@@ -725,7 +725,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001C7130`](../nonmatching/func_001C7130.cpp) | Entry fields and call are understood. GCC adds a return register move and uses a different condition and load layout. |
+| [`func_001C7130`](../nonmatching/func_001C7130.cpp) | The [follow-up](../nonmatching/func_001C7130_followup.cpp) differs in 8 of 27 words in both regions. A void return, the pool argument and an explicit active condition match the body and store order. The prologue schedules the zero before the saved registers. Disabling the second scheduling pass reduces the difference to five words but changes 28 other functions in the window. Remains unlinked. |
 | [`func_0023A718`](../nonmatching/func_0023A718.cpp) | The conditional virtual calls are understood. GCC keeps the saved pointer in a register rather than the retail stack slot, reducing the frame. |
 | [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | Resolved and linked in `src/main/001A8000.cpp`. A switch over states 2, 6 and 7 matches both regions. |
 
