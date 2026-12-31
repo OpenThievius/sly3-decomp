@@ -1981,3 +1981,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0015BBB8`](../nonmatching/func_0015BBB8.cpp) | Window `00158000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 57 words. The calls and stack frame agree. Changing the flag width or passing the temporary by value increased the difference. Investigate the temporary argument load and floating-point comparison. Remains unlinked. |
+
+## Conditional text output
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0017CA18`](../nonmatching/func_0017CA18.cpp) | Window `0017C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 26 of 64 words. The text construction and output calls agree. The saved context and initial branches differ. PAL references for the two text constants still need mapping. Remains unlinked. |
