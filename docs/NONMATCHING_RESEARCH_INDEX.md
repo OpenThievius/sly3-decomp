@@ -1914,3 +1914,9 @@ All six remain unlinked.
   search. Pointer and explicit loop variants increased the difference to
   41 or 42 words. Investigate the index calculation and search scheduling.
   Remains unlinked.
+
+## Table initialization
+
+- `func_00236AE0` is linked in `src/main/00234000.cpp`. Chaining the
+  final zero assignments resolves the two register choices in both regions.
+  The historical draft remains for reference.

@@ -836,3 +836,18 @@ void func_00234648(void* stream, void** allocator, u8* output)
     }
     *(u32*)(output + 0x18) = (*(u32*)(output + 0x10) + 15) >> 4;
 }
+
+extern void* func_001D25B0(void*);
+void func_00236AE0()
+{
+    s32 request[2];
+    request[0] = 0xfff4;
+    request[1] = 0x10;
+    D_00474FB8 = (s32**)func_001D25B0(request);
+    func_00292034(D_00474FB8, 0, 0xfff4);
+    request[0] = 0xfff4;
+    request[1] = 0x10;
+    D_00474FC0 = (s32**)func_001D25B0(request);
+    func_00292034(D_00474FC0, 0, 0xfff4);
+    D_00474FB4 = D_00474FBC = 0;
+}
