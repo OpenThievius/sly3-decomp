@@ -1798,3 +1798,9 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00149638`](../nonmatching/func_00149638.cpp) | Intended for `src/main/00148000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 56 words. Returning early for the inactive case reduced the distance from 10 words. Investigate callback dispatch register allocation and branch scheduling. Remains unlinked. |
+
+## State entry selection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00163408`](../nonmatching/func_00163408.cpp) | Intended for `src/main/00160000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 57 words. Indexing the entries reduced the distance from 16 words. Pointer iteration and alternate index expressions did not improve it. Investigate the remaining address and branch scheduling. Remains unlinked. |
