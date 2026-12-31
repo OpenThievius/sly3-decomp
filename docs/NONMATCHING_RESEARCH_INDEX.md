@@ -1803,7 +1803,7 @@ All six remain unlinked.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_00163408`](../nonmatching/func_00163408.cpp) | Intended for `src/main/00160000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 57 words. Indexing the entries reduced the distance from 16 words. Pointer iteration and alternate index expressions did not improve it. Investigate the remaining address and branch scheduling. Remains unlinked. |
+| [`func_00163408`](../nonmatching/func_00163408.cpp) | Intended for `src/main/00160000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 1 of 57 words. Indexing the entries reduced the distance from 16 words. Reversing the loop comparison resolved the branch operand order. Investigate the remaining zero initialization instruction. Remains unlinked. |
 
 ## Bounded entry collection
 

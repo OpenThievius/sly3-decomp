@@ -24,5 +24,5 @@ void func_00163408(u8* self) {
                 }
             }
         }
-    } while (state != *(s32*)(self + 0x190));
+    } while (*(s32*)(self + 0x190) != state);
 }
