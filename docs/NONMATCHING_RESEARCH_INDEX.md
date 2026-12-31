@@ -1854,3 +1854,15 @@ All six remain unlinked.
 | --- | --- |
 | [`func_00126500`](../nonmatching/func_00126500.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 11 of 49 words. Moving the result tag before the temporary buffer and reversing the null branch reduced the distance from 38 words. The selection and index paths still need scheduling investigation. Remains unlinked. |
 | [`func_001261D0`](../nonmatching/func_001261D0.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 14 of 51 words. The same temporary layout improves the earlier 40-word distance. The conditional type argument and selection paths remain different. Investigate against the paired candidate. Remains unlinked. |
+
+## Matrix generation updates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0014BD58`](../nonmatching/func_0014BD58_followup.cpp) | Intended for `src/main/00148000.cpp` with its existing flags. US and PAL differ in 24 of 56 words. Modeling the generation counter and four vector rows gives the correct frame. Returning a matrix by value and sharing the temporary did not improve scheduling. Investigate the matrix helper's signature and copy ordering. Remains unlinked. |
+
+## Traversal context restoration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00203078`](../nonmatching/func_00203078_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 21 of 52 words, with the correct frame and call argument origins. Adding a separate traversal cursor increased the distance. Investigate the stack context layout and callback scheduling. Remains unlinked. |
