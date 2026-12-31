@@ -818,7 +818,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001A9568`](../nonmatching/func_001A9568.cpp) | Query logic agrees; branch layout and materialization of the global offset differ. |
+| [`func_001A9568`](../nonmatching/func_001A9568.cpp) | The [follow-up](../nonmatching/func_001A9568_followup.cpp) corrects the mode conditions and differs in 14 of 24 words in both regions. Branch layout and global address calculation remain different. Intended for `src/main/001A8000.cpp` with its existing flags. Remains unlinked. |
 
 ## Status traversal follow-up
 
