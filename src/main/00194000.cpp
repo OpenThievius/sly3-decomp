@@ -482,6 +482,7 @@ void func_00196B88(u8* self)
 extern void func_0018C750(void*);
 extern void func_0018CA08(char*, s32, s32, s32);
 extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
 extern void func_0018C810(u8*, s32);
 void func_00195A98(s32 self, void* a, s32 b)
 {
@@ -545,6 +546,7 @@ extern void func_0018C750(void*);
 extern void func_00174538(void*, s32, void*);
 extern void func_0018CA08(char*, s32, s32, s32);
 extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
 extern void func_0018C798(char*);
 void func_00195B18()
 {
@@ -562,4 +564,16 @@ void func_00195B18()
     func_0018CA08((char*)other, 0, 1, 14);
     func_0018CCC0(other, 7, ((s64)(s32)(first & 0x1FF) << 5) | (((first >> 16) & 0x3F) << 14) | base);
     func_0018C798((char*)other);
+}
+
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
+void func_00196D28(s64 a, s64 b, s64 c, s32 d, s64 e, s32 f, u8* target)
+{
+    func_0018CA08((char*)target, 0, 1, 0xE);
+    func_0018CCC0(target, 0x50, (a << 32) | (b << 48) | (c << 56));
+    func_0018CCC0(target, 0x51, 0);
+    func_0018CCC0(target, 0x52, (s64)d | (e << 32));
+    func_0018CCC0(target, 0x53, 0);
+    func_0018CF78((char*)target, f);
 }
