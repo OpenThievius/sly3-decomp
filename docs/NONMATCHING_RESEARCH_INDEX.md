@@ -1729,3 +1729,9 @@ All six remain unlinked.
 | [`func_002B4458`](../nonmatching/func_002B4458.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
 | [`func_002B4818`](../nonmatching/func_002B4818.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
 | [`func_002B4BD8`](../nonmatching/func_002B4BD8.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+
+## Queue wait
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002A0520`](../nonmatching/func_002A0520.cpp) | Intended for `src/lib/002A0000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 5 of 27 words. The draft handles the blocking and polling paths. Alternate early returns and loop forms increased the distance or left it unchanged. Investigate the saved-register width and allocation around the wait calls. Remains unlinked. |
