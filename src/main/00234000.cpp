@@ -737,3 +737,67 @@ void func_00234900(void* stream, void** allocator, u8* output) {
         }
     }
 }
+
+extern s32 func_001191E0(void*);
+extern u32 func_00234500();
+extern void func_00118DF0(void*, s32);
+extern u32 func_00119048(void*);
+extern void* func_001D2670(void*);
+extern void func_00233EA8(void*, s32, void*);
+extern s32 D_00474FA0, D_00474FA4, D_00474F4C;
+struct Request_234518 { s32 size; s32 alignment; };
+void func_00234518(void* stream, s32 context, u32 mode)
+{
+    s32 position = func_001191E0(stream);
+    if (func_00234500() != mode) {
+        func_00118DF0(stream, position);
+        return;
+    }
+    u32 count = func_00119048(stream);
+    D_00474FA0 = count;
+    Request_234518 request;
+    request.size = count << 5;
+    request.alignment = 0x10;
+    D_00474FA4 = (s32)func_001D2670(&request);
+    D_00474F4C = 0;
+    for (s32 i = 0; i < D_00474FA0; ++i) {
+        s32 offset = i * 0x20;
+        u8* entry = (u8*)D_00474FA4 + offset;
+        func_00233EA8(stream, context, entry);
+        if (((u8*)D_00474FA4)[offset + 4] == 1) ++D_00474F4C;
+    }
+    s32 remaining = D_00474FA0 - D_00474F4C;
+    if (D_00474F4C < remaining) D_00474F4C = remaining;
+}
+
+extern s32 func_001191E0(void*);
+extern u32 func_00234500();
+extern void func_00118DF0(void*, s32);
+extern u32 func_00119048(void*);
+extern void* func_001D2670(void*);
+extern void func_00234648(void*, s32, void*);
+extern s32 D_00474F98, D_00474F9C, D_00474F48;
+struct Request_2347C8 { s32 size; s32 alignment; };
+void func_002347C8(void* stream, s32 context, u32 mode)
+{
+    s32 position = func_001191E0(stream);
+    if (func_00234500() != mode) {
+        func_00118DF0(stream, position);
+        return;
+    }
+    u32 count = func_00119048(stream);
+    D_00474F98 = count;
+    Request_2347C8 request;
+    request.size = count * 0x28;
+    request.alignment = 0x10;
+    D_00474F9C = (s32)func_001D2670(&request);
+    D_00474F48 = 0;
+    for (s32 i = 0; i < D_00474F98; ++i) {
+        s32 offset = i * 0x28;
+        u8* entry = (u8*)D_00474F9C + offset;
+        func_00234648(stream, context, entry);
+        if (((u8*)D_00474F9C)[offset + 4] == 1) ++D_00474F48;
+    }
+    s32 remaining = D_00474F98 - D_00474F48;
+    if (D_00474F48 < remaining) D_00474F48 = remaining;
+}
