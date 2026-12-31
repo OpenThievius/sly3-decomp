@@ -735,3 +735,40 @@ void func_001311F0(u8* self)
         } while (i < *(s32*)(self + 0xD0));
     }
 }
+
+extern s32 func_00259D50(void*);
+void func_00132A50(void* pointer)
+{
+    u8* self = (u8*)pointer;
+    if (*(s32*)(self + 0x30) == 1) func_00132C58(self, 4);
+    s32 old;
+    do {
+        old = *(s32*)(self + 0xD0);
+        switch (old) {
+        case 1: {
+            if (*(s32*)(*(u8**)(self + 0x10) + 0x218) &&
+                (*(s32*)(self + 0xCC) == 6 || *(s32*)(self + 0xCC) == 8 ||
+                 *(f32*)(self + 0xD4) + 0.15f < D_0036BB98)) {
+                func_00132BC0(self);
+            } else if (*(f32*)(self + 0xE4) <= D_0036BB98) {
+                func_00132C58(self, 2);
+            }
+            break;
+        }
+        case 2: {
+            u8* child = *(u8**)(self + 0x10);
+            if (*(s32*)(child + 0x218) || (D_0036BB98 - *(f32*)(self + 0xE0)) > 5.0f) {
+                func_00132BC0(self);
+            } else if (*(f32*)(self + 0xE0) <= D_0036BB98) {
+                if (*(s32*)(self + 0xCC) == 1)
+                    func_00132C58(self, 3);
+                else if (*(s32*)(self + 0x100)) {
+                    *(s32*)(self + 0x100) = 0;
+                    func_00259D50(child + 0x4B0);
+                }
+            }
+            break;
+        }
+        }
+    } while (old != *(s32*)(self + 0xD0));
+}
