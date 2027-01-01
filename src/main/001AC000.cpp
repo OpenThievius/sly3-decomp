@@ -81,3 +81,55 @@ s32 func_001AF200(u8* self)
     default: return 11;
     }
 }
+
+extern void func_00155D60();
+void func_001AFB10(u8* self, s32* output)
+{
+    func_00155D60();
+    switch (*(s32*)(self + 0x19E0)) {
+    case 0: case 1: case 2: case 6: case 10: case 0x17:
+        *output = 1;
+    }
+}
+
+extern s32 func_001B5C78(void*, s32*);
+extern s32 func_001C4088(void*, s32*);
+extern s32 func_001BD718(void*, s32*);
+extern void func_0024DF48(u8*, s32, s32);
+
+struct Modes_001ADBE0 { u8 pad[0x1850]; s32 indexed[1]; };
+
+void func_001ADBE0(u8* self)
+{
+    s32 value = 0;
+    s32 mode = *(s32*)(self + 0x19E0);
+    s32 result;
+    switch (mode) {
+    case -1: goto empty;
+    case 8: goto first;
+    case 5: goto second;
+    case 3: goto third;
+    case 0x11: goto direct;
+    default: goto indexed;
+    }
+empty:
+    result = 0;
+    goto finish;
+first:
+    result = func_001B5C78(self + 0x500, &value);
+    goto finish;
+second:
+    result = func_001C4088(self + 0xE40, &value);
+    goto finish;
+third:
+    result = func_001BD718(self + 0x320, &value);
+    goto finish;
+direct:
+    result = *(s32*)(self + 0x560);
+    goto finish;
+indexed:
+    result = ((Modes_001ADBE0*)self)->indexed[mode];
+finish:
+    if (!result) result = *(s32*)(self + 0x1850);
+    func_0024DF48(self, result, value);
+}
