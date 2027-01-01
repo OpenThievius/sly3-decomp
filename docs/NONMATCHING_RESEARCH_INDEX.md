@@ -2221,3 +2221,13 @@ offset. Ordering the cases and separating the invalid labels reproduced
 the instruction layout. The remaining work is to distinguish the early
 invalid destination from the final default in the generated tables.
 The draft remains unlinked.
+
+## State classification
+
+[`func_001A9260`](../nonmatching/func_001A9260.cpp) targets
+`src/main/001A8000.cpp` with the default `-O2 -G0 -fno-exceptions
+-fno-rtti` flags. In the source window, US and PAL differ in 6 of 46
+words. The standalone draft differs in 20 of 46 words because register
+allocation changes. The switch layout and initial ownership checks
+agree in the source window. Explicit state checks improved on the
+conditional expression. The draft remains unlinked.
