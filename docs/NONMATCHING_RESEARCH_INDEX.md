@@ -13,7 +13,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001CF058`](../nonmatching/func_001CF058.cpp) | Initialization stores and the -1 value are scheduled differently; the candidate remains unlinked. |
+| [`func_001CF058`](../nonmatching/func_001CF058.cpp) | Typed floating-point fields and reordered initialization reproduce 28 of 30 words in US and PAL. The remaining two words swap a saved-register store and register move in the prologue. Scheduling flags and argument types did not resolve the order. The draft remains unlinked. |
 | [`func_002577A0`](../nonmatching/func_002577A0.cpp) | Ratio calculation is modeled; loop scheduling and branch targets differ. Remains unlinked. |
 
 | Candidate | Recorded difference or next step |
