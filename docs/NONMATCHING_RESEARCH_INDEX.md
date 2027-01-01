@@ -2509,3 +2509,9 @@ keeps the existing behavior for equality branches.
 
 `func_0028A6E0` is linked in `src/main/00288000.cpp`. The source window
 opts into preserving the load delay for the backward pointer traversal.
+
+## Linked table lookup
+
+`func_00202C90` is linked in `src/main/00200000.cpp`. Reading the
+callback offset as a signed halfword and testing the count through the
+owner preserve the observed loop and callback instructions.

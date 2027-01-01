@@ -336,3 +336,42 @@ void func_00203030(u8* self)
         node = *(u8**)(node + 0x24);
     }
 }
+
+struct Node_00202C90 {
+    u8 pad[4];
+    u8* item;
+    u8 rest[28];
+    Node_00202C90* next;
+};
+struct Table_00202C90 {
+    u8 pad[0xD0];
+    s32 count;
+    u8** items;
+};
+struct State_00202C90 {
+    u8 pad[16];
+    Table_00202C90* table;
+    u8 rest[0x58];
+    Node_00202C90* head;
+};
+typedef void* (*Callback_00202C90)(u8*, State_00202C90*, s32, Table_00202C90*);
+
+void* func_00202C90(State_00202C90* self, s32 id)
+{
+    Node_00202C90* node = self->head;
+    while (node) {
+        if (*(s32*)(node->item + 4) == id)
+            return node;
+        node = node->next;
+    }
+    Table_00202C90* table = self->table;
+    for (s32 i = 0; i < self->table->count; ++i) {
+        u8* item = table->items[i];
+        if (*(s32*)(item + 4) == id) {
+            u8* desc = *(u8**)(item + 24);
+            Callback_00202C90 call = *(Callback_00202C90*)(desc + 28);
+            return call(item + *(s16*)(desc + 24), self, i, table);
+        }
+    }
+    return 0;
+}
