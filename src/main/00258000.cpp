@@ -542,3 +542,16 @@ void func_00258F38(u8* self)
     *(f32*)(self + 0x7C) = 500.0f;
     *(f32*)(self + 0x80) = 800.0f;
 }
+
+#include "common.h"
+void func_001739A8(void*);
+void func_0025BD20(u8* self)
+{
+    void* head = *(void**)(self + 0x4784);
+    if (head) {
+        do {
+            func_001739A8(head);
+            head = *(void**)(self + 0x4784);
+        } while (head);
+    }
+}

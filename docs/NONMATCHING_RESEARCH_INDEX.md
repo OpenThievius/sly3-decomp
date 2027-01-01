@@ -2515,3 +2515,9 @@ opts into preserving the load delay for the backward pointer traversal.
 `func_00202C90` is linked in `src/main/00200000.cpp`. Reading the
 callback offset as a signed halfword and testing the count through the
 owner preserve the observed loop and callback instructions.
+
+## Linked head cleanup
+
+`func_0025BD20` is linked in `src/main/00258000.cpp`. The source window
+opts into preserving the load delay before the loop branch when the
+assembler would otherwise move the stack restore.
