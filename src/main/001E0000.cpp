@@ -328,3 +328,73 @@ third:
 finish:
     return;
 }
+
+extern void func_001DE690(void*, s32);
+extern void func_001E04E8(void*);
+
+void func_001E0770(u8* self, s32 value)
+{
+    switch (value) {
+    case -1: goto blockMinus;
+    case 0: goto block0;
+    case 1: goto block1;
+    case 2: goto block2;
+    case 3: goto block3;
+    case 4: goto block4;
+    case 5: goto block5;
+    case 6: goto block6;
+    case 7: goto block7;
+    case 8: goto block8;
+    case 10: goto block10;
+    default: goto finish;
+    }
+blockMinus:
+    func_001DE690(self, -1);
+    goto finish;
+block0:
+    if (*(s32*)(self + 0x1540)) func_001DE690(self, 5);
+    else func_001DE690(self, 0);
+    goto finish;
+block1: {
+    s32 state = *(s32*)(self + 0x324);
+    if (state >= 16) goto reset;
+    if (state >= 14) goto update;
+reset:
+    func_001E04E8(self);
+update:
+    func_001DE690(self, 2);
+    goto finish;
+}
+block2:
+    func_001DE690(self, 14);
+    goto finish;
+block3:
+    func_001E04E8(self);
+    func_001DE690(self, 15);
+    goto finish;
+block4:
+    func_001DE690(self, 17);
+    goto finish;
+block5:
+    func_001E04E8(self);
+    func_001DE690(self, 18);
+    goto finish;
+block6:
+    func_001E04E8(self);
+    func_001DE690(self, 19);
+    goto finish;
+block7:
+    func_001E04E8(self);
+    func_001DE690(self, 20);
+    goto finish;
+block8:
+    func_001E04E8(self);
+    func_001DE690(self, 21);
+    goto finish;
+block10:
+    func_001E04E8(self);
+    func_001DE690(self, 10);
+    goto finish;
+finish:
+    return;
+}

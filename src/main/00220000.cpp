@@ -758,3 +758,50 @@ key7:
 finish:
     return;
 }
+
+extern u8 D_004BC230[];
+extern f32 D_0036BBD8;
+extern s32 func_002852B0(void*);
+extern void func_002214F0(u8*, s32);
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, s32);
+
+void func_00221810(u8* self, u32 value)
+{
+    if (value == *(u32*)(self + 0x38)) return;
+    *(u32*)(self + 0x38) = value;
+    *(f32*)(self + 0x3C) = D_0036BBD8;
+    if (*(s32*)(self + 0x50) == 2) return;
+    switch (value) {
+    case 0: goto first;
+    case 1:
+    case 2:
+    case 3: goto fourth;
+    case 4: goto second;
+    case 5:
+    case 6:
+    case 7: goto fifth;
+    default: goto finish;
+    }
+first:
+    if (*(s32*)(self + 0x58)) func_002214F0(self, 1);
+    goto finish;
+second:
+    if (!func_002852B0(D_004BC230)) func_002214F0(self, 0);
+    goto finish;
+fourth: {
+    s32 count = *(s32*)(self + 0x128);
+    if (count <= 0) goto finish;
+    func_002210C0(self, count - 1);
+    func_00244F08(func_002459F8(0x35), 0);
+    goto finish;
+}
+fifth: {
+    s32 count = *(s32*)(self + 0x128);
+    if (count >= *(s32*)(self + 0x58) - 1) goto finish;
+    func_002210C0(self, count + 1);
+    func_00244F08(func_002459F8(0x35), 0);
+}
+finish:
+    return;
+}
