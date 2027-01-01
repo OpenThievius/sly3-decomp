@@ -498,3 +498,25 @@ void func_001C3C20(u8* self)
         func_001C21F0(self, 9);
     }
 }
+
+extern f32 D_003457E4;
+extern f32 D_003457E8;
+
+void func_001C3D18(u8* self, u8* output)
+{
+    switch (*(s32*)(self + 4)) {
+    case 0: case 6: case 7: case 8: return;
+    case 4: case 0xD: {
+        f32 first = D_003457E4;
+        *(s32*)(output + 0x98) = 0;
+        *(f32*)(output + 0x94) = first;
+        return;
+    }
+    default: {
+        f32 first = D_003457E4;
+        f32 second = D_003457E8;
+        *(f32*)(output + 0x94) = first;
+        *(f32*)(output + 0x98) = second;
+    }
+    }
+}

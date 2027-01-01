@@ -515,3 +515,26 @@ s32 func_0022F450(s32 address, s32 mode)
     }
     return *(s32*)(self + 0x16C);
 }
+
+extern void func_0022CA70(void*, s32);
+
+void func_0022CF00(void* self, s32 mode)
+{
+    switch (mode) {
+    case -1: goto empty;
+    case 0: goto zero;
+    case 1: goto one;
+    case 2: goto two;
+    case 3: goto three;
+    case 9: goto nine;
+    case 5: goto five;
+    default: return;
+    }
+empty: func_0022CA70(self, -1); return;
+zero: func_0022CA70(self, 0); return;
+one: func_0022CA70(self, 3); return;
+two: func_0022CA70(self, 4); return;
+three: func_0022CA70(self, 5); return;
+nine: func_0022CA70(self, 7); return;
+five: func_0022CA70(self, 8);
+}
