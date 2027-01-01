@@ -658,3 +658,28 @@ check:
 lookup:
     return func_0025EBC0(&D_00475480, *(s32*)(entry + 0x14), *(s32*)(entry + 0x18), func_0025E198(D_00468D30));
 }
+
+extern f32 D_00326044;
+extern f32 D_0036BBD8;
+extern f32 D_0034903C;
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, s32);
+
+void func_0021ED28(s32 address, s32 mode, s32 value)
+{
+    u8* self = (u8*)address;
+    *(s32*)(self + 0x48) = value;
+    *(s32*)(self + 0x40) = mode;
+    if (mode == 0) goto zero;
+    if (mode > 0) goto other;
+    if (mode != -1) goto other;
+    *(f32*)(self + 0x44) = -10.0f;
+    return;
+zero:
+    *(f32*)(self + 0x44) = D_00326044;
+    func_00244F08(func_002459F8(0x29), 0);
+    return;
+other:
+    *(f32*)(self + 0x44) = D_0036BBD8 + D_0034903C;
+    func_00244F08(func_002459F8(0x36), 0);
+}
