@@ -35,7 +35,6 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | [`func_00242830`](../nonmatching/func_00242830.cpp) | Both regions differ in the vector copy and first counter update: temporary registers and scheduling differ. The remaining pool initialization follows the linked helper. Remains unlinked. |
 
-| [`func_0018CA08`](../nonmatching/func_0018CA08.cpp) | Entry packing and callback sequence are modeled. US comparison differs in the temporary registers and ordering of the packed stores; remains unlinked. |
 
 | [`func_00267970`](../nonmatching/func_00267970.cpp) | The indexed stores and branches match. US and PAL differ in three words: retail loads the final pointer into v0 and moves it to a0 in the call delay slot. Remains unlinked. |
 
@@ -497,7 +496,6 @@ into `src/`.
   of 37 words: the initial global address and float constant are loaded in a
   different order. The call argument now uses the helper’s byte-pointer type
   so the draft compiles.
-- `func_00198798` — Initializes float and integer fields. Both regions differ
   in nine of 30 words as the integer stores move ahead of the float stores.
 - `func_00151C98` — Searches a bounded list. Both regions differ in 22 of 30
   words; the loop uses different registers and scheduling and is one word longer.
@@ -980,7 +978,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 6 of 31 words around the constant stores. Reordering the field initializers reduced the difference from 9 words. The field values and final call agree. Remains unlinked. |
 
 
 
@@ -2348,4 +2345,18 @@ function is unlinked.
 
 - `func_00258F38` is linked in `src/main/00258000.cpp`. Declaring the
   float constants as read-only and loading them in source order matches
+  both regions.
+
+## Linked initialization fields
+
+- `func_00198798` is linked in `src/main/00198000.cpp`. Ordering the
+  independent field stores and treating the float constant as read-only
+  matches both regions.
+
+- `func_002643F8` is linked in `src/main/00264000.cpp`. Ordering the
+  independent field initializers resolves the store scheduling in both
+  regions.
+
+- `func_0018CA08` is linked in `src/main/0018C000.cpp`. Moving the
+  entry pointer store after the scalar fields resolves the scheduling in
   both regions.
