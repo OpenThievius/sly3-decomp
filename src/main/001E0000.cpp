@@ -398,3 +398,26 @@ block10:
 finish:
     return;
 }
+
+typedef unsigned int Quad_1E27B8 __attribute__((mode(TI)));
+extern void func_00155D60(void*, void*, f32);
+extern u8 D_00317560[];
+void func_001E27B8(f32 value, u8* self, u8* output)
+{
+    func_00155D60(self, output, value);
+    switch (*(u32*)(self + 0x1520)) {
+    case 0: case 1: case 10: case 11:
+        goto reset;
+    case 12:
+        *(s32*)output = 1;
+        *(Quad_1E27B8*)(output + 0x10) = *(Quad_1E27B8*)(self + 0x18B0);
+        *(Quad_1E27B8*)(output + 0x20) = *(Quad_1E27B8*)D_00317560;
+        goto duration;
+    default:
+        goto duration;
+    }
+reset:
+    *(s32*)output = 1;
+duration:
+    *(f32*)(output + 4) = 200.0f;
+}
