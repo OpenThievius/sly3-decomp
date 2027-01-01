@@ -607,3 +607,31 @@ f32 func_00134BE8(u8* self, f32 value)
 zero:
     return 0.0f;
 }
+
+typedef u8* (*LookupCallback_136EE0)(u8*, s32);
+u8* func_00136EE0(u8* self, u8* owner, s32 kind, s32 filter)
+{
+    s32 index = 0;
+    u8* entry;
+    if (index < *(s32*)(self + 0x4c)) do {
+        entry = *(u8**)(self + 0x50) + index * 8;
+        if (filter && !(*(s32*)entry & 0x40000000))
+            goto next;
+        {
+            s32 word = *(s32*)entry;
+            if (((word << 12) >> 12) != *(s32*)(owner + 0x18))
+                goto next;
+            if (word < 0)
+                goto next;
+            u8* table = *(u8**)(owner + 0xc);
+            u8* result = (*(LookupCallback_136EE0*)(table + 0x1bc))(
+                owner + *(s16*)(table + 0x1b8), (word << 2) >> 22);
+            if (*(s32*)(result + 0x94) != kind)
+                goto next;
+        }
+        return entry;
+next:
+        ++index;
+    } while (index < *(s32*)(self + 0x4c));
+    return 0;
+}
