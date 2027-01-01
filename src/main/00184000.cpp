@@ -703,3 +703,22 @@ void func_00187E90(u8* self)
     *(s32*)(self + 0xC0) = -1;
     ++((G_00475480*)&D_00475480)->x402C;
 }
+
+typedef long long Quad_184630 __attribute__((vector_size(16)));
+extern void func_0022E330(void*, Quad_184630*, s32, f32);
+extern void func_001DC7E0(void*, void*);
+extern void func_00184580(void*, void*, s32, s32, s32, f32, f32);
+Quad_184630 func_00184630(u8* self)
+{
+    Quad_184630 result;
+    u32 context[1];
+    s32 first, second;
+    func_0022E330(*(void**)(self + 0x40), &result, 0, *(f32*)(self + 0x70));
+    if (*(s32*)(self + 0x44)) {
+        func_001D2770(context);
+        func_001DC7E0(&first, &second);
+        func_00184580(self, &result, 0, first, second, 100.0f, -350.0f);
+        func_001D2798(context, 2);
+    }
+    return result;
+}
