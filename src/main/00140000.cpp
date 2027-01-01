@@ -315,3 +315,26 @@ void func_00142750(void* self)
         *(f32*)(object + 0x4E4) = D_00320070;
     }
 }
+
+extern void func_00154750(void*);
+extern s32 func_00154798(void*, s32);
+extern void func_0013E510(void*, s32);
+void func_00140438(u8* self)
+{
+    func_00154750(self);
+    if (*(s32*)(self + 0x1520) != 0xE) return;
+    s32 state = *(s32*)(self + 0x1294);
+    if (state < 4) return;
+    if (state >= 7) return;
+    s32 mode = *(s32*)(*(u8**)(self + 0x12A0) + 0x13C);
+    switch (mode) {
+    case 6:
+    case 8:
+    case 10:
+    case 0xD:
+    case 0xF:
+    case 0x10:
+        if (func_00154798(self, mode)) return;
+        func_0013E510(self, 0);
+    }
+}

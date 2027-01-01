@@ -586,3 +586,75 @@ void func_0021E028(u8* self)
         *(f32*)(self + 0x12C) = (f32)value / (f32)count;
     } else *(f32*)(self + 0x12C) = 0.0f;
 }
+
+extern void func_0021E028(void*);
+extern void func_00262450(void*, s32);
+extern void func_00261580(void*, s32, f32);
+extern void func_00262B60(void*, s32, void*);
+struct Table_21DF20 { s16 offset; u8 pad[0x1AE]; s16 adjust; u16 pad2; void (*call)(void*); };
+
+void func_0021DF20(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x138);
+    if (old == state) return;
+    if (old == -1) *(s32*)(self + 0x144) = old;
+    *(s32*)(self + 0x138) = state;
+    s32 event = -1;
+    switch (state) {
+    case -1: goto reset;
+    case 1: goto start;
+    case 2: goto two;
+    case 5: goto five;
+    case 6: goto six;
+    default: goto dispatch;
+    }
+reset: {
+    u8* table = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(table + 0x1B0);
+    void (*call)(void*) = *(void (**)(void*))(table + 0x1B4);
+    call(self + offset);
+    goto dispatch;
+}
+start:
+    func_0021E028(self);
+    *(f32*)(self + 0x120) = *(f32*)(self + 0x124);
+    *(f32*)(self + 0x128) = *(f32*)(self + 0x12C);
+    func_00262450(self, 0x3CA);
+    func_00261580(self, 0x3CA, *(f32*)(self + 0x120));
+    func_00262450(self, 0x3CB);
+    func_00261580(self, 0x3CB, *(f32*)(self + 0x128));
+    goto dispatch;
+two: event = 0x3C4; goto dispatch;
+five: event = 0x3C5; goto dispatch;
+six: event = 0x3C6;
+dispatch:
+    func_00262B60(self, event, self + 0x140);
+}
+
+extern u8 D_00343098[];
+extern s32 D_00475480;
+extern u8 D_00468D30[];
+extern s32 func_0021F410(s32);
+extern s32 func_0025E198(void*);
+extern s32 func_0025EBC0(void*, s32, s32, s32);
+
+s32 func_0021F350(s32 index)
+{
+    u8* entry = D_00343098 + index * 0x3C;
+    if (*(s32*)(entry + 0x14) == -1) return 0;
+    s32 selected = index;
+    switch (index) {
+    case 0x2A:
+    case 0x2B:
+    case 0x2D:
+    case 0x2E:
+    case 0x30:
+    case 0x31: selected = index - 1; goto check;
+    case 0x22: selected = 0x20; goto check;
+    default: goto lookup;
+    }
+check:
+    if (!func_0021F410(selected)) return 0;
+lookup:
+    return func_0025EBC0(&D_00475480, *(s32*)(entry + 0x14), *(s32*)(entry + 0x18), func_0025E198(D_00468D30));
+}
