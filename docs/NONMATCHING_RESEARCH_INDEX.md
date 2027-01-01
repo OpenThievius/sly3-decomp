@@ -2209,3 +2209,15 @@ and register scheduling still differ. The draft remains unlinked.
 `src/main/001C8000.cpp` with its configured flags. US and PAL differ in
 13 of 29 words. The switch table and branch layout still differ.
 The draft remains unlinked.
+
+## Regional type dispatch
+
+[`func_001F5020`](../nonmatching/func_001F5020.cpp) targets
+`src/main/001F4000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+Both regions reproduce all 86 instruction words, but the jump-table
+destinations still differ. The draft models the three dispatch tables,
+the object-dependent exceptions, and the five-position PAL return-ID
+offset. Ordering the cases and separating the invalid labels reproduced
+the instruction layout. The remaining work is to distinguish the early
+invalid destination from the final default in the generated tables.
+The draft remains unlinked.
