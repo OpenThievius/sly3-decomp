@@ -11,7 +11,7 @@ s32 func_001D27F0(s32);
 s32 func_00241AA0();
 s32 func_00256278(s32, s32);
 s32 func_00242830(s32, s32);
-void *func_00241B60();
+void *func_00241B60(u8* self);
 s32 func_0028F260(s32, void *, f32);
 s32 func_0013C958(s32);
 s32 func_002429C8();
@@ -158,9 +158,31 @@ void func_00241AD8(s32 arg0) {
     }
 }
 
-void func_00241C10(f32 x)
+extern s32 func_0013B500(void*, s32);
+
+void* func_00241B60(u8* self)
 {
-    void *p = func_00241B60();
+    u8* owner = *(u8**)(self + 0xD8);
+    if (!owner) return 0;
+    if (!*(void**)(owner + 0xDC)) {
+        s32 request[2];
+        request[0] = 0x70;
+        request[1] = 0x10;
+        u8* p = (u8*)func_001D2538(request);
+        *(void**)p = self;
+        if (func_0013B500(self, 0x33))
+            *(f32*)(p + 8) = 150.0f;
+        else
+            *(f32*)(p + 8) = 75.0f;
+        *(f32*)(p + 0xC) = 1.0f;
+        *(u8**)(*(u8**)(self + 0xD8) + 0xDC) = p;
+    }
+    return *(void**)(*(u8**)(self + 0xD8) + 0xDC);
+}
+
+void func_00241C10(u8* self, f32 x)
+{
+    void *p = func_00241B60(self);
     if (p) *(f32 *)((char *)p + 8) = x;
 }
 
@@ -177,15 +199,15 @@ f32 func_00241C40(void* self)
     return 0.0f;
 }
 
-void func_00241C70(f32 x)
+void func_00241C70(u8* self, f32 x)
 {
-    void *p = func_00241B60();
+    void *p = func_00241B60(self);
     if (p) * (f32 *)((char *)p + 0xC) = x;
 }
 
-void func_00241CD0(f32 x)
+void func_00241CD0(u8* self, f32 x)
 {
-    void *p = func_00241B60();
+    void *p = func_00241B60(self);
     if (p) * (f32 *)((char *)p + 4) = x;
 }
 
