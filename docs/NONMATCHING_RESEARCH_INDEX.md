@@ -2458,3 +2458,9 @@ the call resolves the prologue scheduling in both regions.
 record includes 16 bytes of unused stack space to match the observed
 frame. The meaning of that space remains unknown. The argument order
 follows the existing callers and both regions match.
+
+## Linked predicate
+
+`func_00283340` is linked in `src/main/00280000.cpp`. Combining the
+second sentinel check with the object predicate preserves the retail
+branch sequence and normalizes the result.
