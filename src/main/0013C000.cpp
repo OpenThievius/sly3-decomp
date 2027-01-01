@@ -631,3 +631,27 @@ block5:
 finish:
     return;
 }
+
+extern void func_001CBAA0(void*, s32);
+extern void func_0011B028(void*, void*);
+
+void func_0013CBD8(u8* self)
+{
+    u8* node = *(u8**)(self + 0x44D0);
+    while (node) {
+        *(u64*)(node + 0x70) &= ~0x10ULL;
+        u8* owner = *(u8**)(node + 0x60);
+        u8* table = *(u8**)(owner + 0xC);
+        void (*first)(void*, s32) = *(void (**)(void*, s32))(table + 0x1D4);
+        first(owner + *(s16*)(table + 0x1D0), 0);
+        func_001CBAA0(self, *(s32*)(node + 0x68));
+        *(s32*)(node + 0x68) = 0;
+        u8* secondOwner = *(u8**)(node + 0x60);
+        u8* secondTable = *(u8**)(secondOwner + 0xC);
+        void (*second)(void*) = *(void (**)(void*))(secondTable + 0x1F4);
+        second(secondOwner + *(s16*)(secondTable + 0x1F0));
+        *(u64*)(node + 0x70) &= ~2ULL;
+        func_0011B028(self + 0x44D0, node);
+        node = *(u8**)(self + 0x44D0);
+    }
+}
