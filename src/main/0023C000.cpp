@@ -293,7 +293,7 @@ void func_0023C750(char* self, char* owner)
 
 typedef long long Vector_23CC40 __attribute__((vector_size(16)));
 extern void func_0023CBE0(char*);
-extern void func_0018E800(f32, f32, void*, Vector_23CC40, s32, void*);
+extern void func_0018E800(f32, void*, Vector_23CC40, s32, f32, void*);
 
 void func_0023CC40(char* self)
 {
@@ -301,8 +301,8 @@ void func_0023CC40(char* self)
     if (*(u8*)(self + 0x2C) & *(u32*)(pool + 0x3E04)) {
         func_0023CBE0(self);
         f32 value = *(f32*)(self + 0x104);
-        func_0018E800(value, value, self + 0x70,
-                      *(Vector_23CC40*)(pool + 0x3ED0), 0,
+        func_0018E800(value, self + 0x70, *(Vector_23CC40*)(pool + 0x3ED0),
+                      0, value,
                       *(void**)(self + 0x10C));
     }
 }
@@ -621,4 +621,121 @@ s32 func_0023E178(u8* self, u8* other)
             return 1;
     }
     return 0;
+}
+
+void func_0023DDF0(void* owner, void* pool, void** entry)
+{
+    u8* item = (u8*)*entry;
+    if (item) {
+        u8* p = (u8*)pool;
+        u8* o = (u8*)owner;
+        s32 index = (item - *(u8**)(p + 0x44)) >> 8;
+        u8* block = 0;
+        if (index >= 0 && index < *(s32*)(o + 0x40)) {
+            block = *(u8**)(o + 0x44) + (index << 8);
+        } else {
+            u8* other = *(u8**)(p + 0x10);
+            index = (item - *(u8**)(other + 0x44)) >> 8;
+            if (index >= 0 && index < *(s32*)(other + 0x40))
+                block = *(u8**)(*(u8**)(o + 0x10) + 0x44) + (index << 8);
+        }
+        if (*(u8**)(block + 0x88) == item + 0x80) *(u8**)(block + 0x88) = block + 0x80;
+        if (*(u8**)(block + 0x8C) == item + 0x84) *(u8**)(block + 0x88) = block + 0x84;
+        *entry = block;
+    }
+}
+
+typedef unsigned int Quad_23C660 __attribute__((mode(TI)));
+extern void func_001C8168(void*);
+extern s32 func_001ED678(Quad_23C660, s32);
+extern void func_0023C750(void*, s32);
+extern f32 D_0036BB9C;
+void func_0023C660(u8* self)
+{
+    func_001C8168(self);
+    u8* owner = *(u8**)(self + 0xD8);
+    s32 active = owner ? *(s32*)(owner + 0xDC) : 0;
+    if (active) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef u8* (*Get)(void*);
+        u8* result = ((Get)*(void**)(table + 0x124))(self + *(s16*)(table + 0x120));
+        func_0023C750(self, func_001ED678(*(Quad_23C660*)(result + 0x30), 1));
+    }
+    f32 speed = *(f32*)(self + 0x108);
+    if (speed != 0.0f) {
+        f32 value = *(f32*)(self + 0x104) + D_0036BB9C * speed;
+        *(f32*)(self + 0x104) = value;
+        if (value <= 0.0f) {
+            *(f32*)(self + 0x104) = 0.0f;
+            *(f32*)(self + 0x108) = 0.0f;
+            u8* table = *(u8**)(self + 0xC);
+            typedef void (*Call)(void*);
+            ((Call)*(void**)(table + 0x4C))(self + *(s16*)(table + 0x48));
+            return;
+        }
+        if (value >= 1.0f) {
+            *(f32*)(self + 0x104) = 1.0f;
+            *(f32*)(self + 0x108) = 0.0f;
+        }
+    }
+}
+
+struct NodeTable_23CE08 {
+    u8 pad[0xC0]; s16 stopOffset; void (*stop)(void*);
+};
+struct OwnerTable_23CE08 {
+    u8 pad[0x1B0]; s16 stopOffset; void (*stop)(void*);
+};
+extern void func_001C85C0(void*);
+extern void func_00211F18(void*);
+extern u32 D_00479938;
+void func_0023CE08(u8* self) {
+    u32 scratch[4] __attribute__((aligned(16)));
+    func_001C85C0(self);
+    func_00211F18(self);
+    u8* node = *(u8**)(self + 0x54);
+    while (node != *(u8**)(self + 0x60)) {
+        NodeTable_23CE08* table = *(NodeTable_23CE08**)(node + 0xC);
+        table->stop(node + table->stopOffset);
+        node = *(u8**)(node + 0x24);
+    }
+    u8* owner = *(u8**)(self + 0xDC);
+    if (owner && *(u8**)(owner + 0x60) == self) {
+        OwnerTable_23CE08* table = *(OwnerTable_23CE08**)(self + 0xC);
+        table->stop(self + table->stopOffset);
+        func_0011B028((s32*)&D_00479938, *(void**)(self + 0xDC));
+    }
+    func_002BE8D0(scratch, 2);
+}
+
+struct NodeTable_23CEC0 { u8 pad[0xC8]; s16 offset; void (*update)(void*); };
+struct OwnerTable_23CEC0 { u8 pad[0x1B0]; s16 offset; void (*update)(void*); };
+extern void func_001C85E8();
+extern void func_00211F90(void*);
+extern s32 func_0011B0C0(u32*, void*);
+extern void func_0011AF60(u32*, void*);
+extern u32 D_00479938;
+extern void func_002BE8D0(void*, s32);
+void func_0023CEC0(u8* self) {
+    u32 scratch[4] __attribute__((aligned(16)));
+    func_001C85E8();
+    if (*(u64*)(self + 0x128) & 8) {
+        u32 value = *(u32*)(self + 0x3C);
+        if ((value ^ 1) & 1) value = *(u32*)value;
+        if (value & 8) func_00211F90(self);
+    }
+    u8* node = *(u8**)(self + 0x54);
+    while (node != *(u8**)(self + 0x60)) {
+        NodeTable_23CEC0* table = *(NodeTable_23CEC0**)(node + 0xC);
+        table->update(node + table->offset);
+        node = *(u8**)(node + 0x24);
+    }
+    u8* owner = *(u8**)(self + 0xDC);
+    if (owner && *(u8**)(owner + 0x60) == self) {
+        if (func_0011B0C0(&D_00479938, owner) == 0)
+            func_0011AF60(&D_00479938, *(u8**)(self + 0xDC));
+        OwnerTable_23CEC0* table = *(OwnerTable_23CEC0**)(self + 0xC);
+        table->update(self + table->offset);
+    }
+    func_002BE8D0(scratch, 2);
 }

@@ -431,3 +431,106 @@ f32 func_0028A698(s32 self)
     f32 x=*(f32*)(p+0x70);
     return x==0.0f ? 0.0f : 1.0f/x;
 }
+
+extern void func_00169E28(void*);
+extern void func_0011D048(void*, void*, void*);
+extern void func_00288950(void*, s32);
+extern void func_00167960(void*, f32);
+extern void func_001679E0(void*, f32);
+extern void func_00166A40(void*);
+void func_002883C0(u8* self)
+{
+    func_00169E28(self);
+    *(f32*)(self + 0x3C) = -6.2831855f;
+    *(f32*)(self + 0x40) = 6.2831855f;
+    u8* object = *(u8**)(self + 0x28);
+    *(f32*)(self + 0x44) = *(f32*)(object + 0x1D0);
+    *(f32*)(self + 0x48) = *(f32*)(object + 0x1D4);
+    *(s32*)(self + 0x34) = 0;
+    *(s32*)(self + 0x38) = 0;
+    u8* table = *(u8**)(object + 0xC);
+    typedef void* (*Get)(void*);
+    void* value = ((Get)*(void**)(table + 0x124))(object + *(s16*)(table + 0x120));
+    func_0011D048(value, self + 0x2C, self + 0x30);
+    *(f32*)(self + 0x30) = *(f32*)(*(u8**)(self + 0x28) + 0x2C4);
+    func_00288950(self, 0);
+    func_00167960(*(void**)self, 1.5f);
+    func_001679E0(*(void**)self, 49.0f);
+    func_00166A40(*(void**)self);
+}
+
+extern f32 D_00329830;
+extern u8 D_0034A150[];
+
+void func_0028B1B0(u8* self, u8* item)
+{
+    switch (*(s16*)(item + 0x98)) {
+    case 0: case 1: case 2: case 3:
+    case 0xE: case 0xF: case 0x10: case 0x11:
+    case 0x15: case 0x16:
+        break;
+    default: {
+        f32 value = D_00329830;
+        u8* text = D_0034A150;
+        *(f32*)(item + 0x84) = value;
+        *(u8**)(item + 0x8C) = text;
+        *(f32*)(item + 0x80) = value;
+        *(u8**)(item + 0x88) = text;
+        break;
+    }
+    }
+    *(u16*)(item + 0x9A) = 0;
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0x19C))(self + *(s16*)(table + 0x198), 4);
+}
+
+struct __attribute__((packed)) Entry_288BA8 { u64 a, b, c; };
+struct State_288BA8 { s32 first; u8 padding[0x4C]; s32 value, second, third, fourth; u8 nested[0x20]; };
+extern void func_002BFE30(void*);
+extern void func_002BFED8(void*, s32, void*, void*);
+extern s32 func_00288C58(void*, s32);
+extern const Entry_288BA8 D_003297A0;
+State_288BA8* func_00288BA8(State_288BA8* self)
+{
+    func_002BFE30(self->nested);
+    self->first = -1;
+    self->second = -1;
+    self->third = -1;
+    self->fourth = -1;
+    Entry_288BA8 entry = D_003297A0;
+    self->value = 0;
+    func_002BFED8(self->nested, 3, &entry, &D_004C4080);
+    func_00288C58(self, 0);
+    return self;
+}
+
+#include "common.h"
+
+extern s32 func_001D24D0(s32*, u8*);
+extern void func_002896D0(u8*, u8*);
+
+void func_0028A6E0(u8* self, s32 enabled)
+{
+    *(s32*)(self + 0x688) = enabled;
+    if (enabled)
+    {
+        if (!*(s32*)(self + 0x670))
+        {
+            s32 request[2];
+            request[0] = 0x100;
+            request[1] = 0x10;
+            *(s32*)(self + 0x670) = func_001D24D0(request, self + 0x470);
+            request[0] = 0x100;
+            request[1] = 0x10;
+            *(s32*)(self + 0x674) = func_001D24D0(request, self + 0x570);
+        }
+
+    }
+    u8* node = *(u8**)(self + 0x678);
+    while (node)
+    {
+        func_002896D0(self, node);
+        node = *(u8**)(node + 0xA4);
+    }
+}

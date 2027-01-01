@@ -1042,3 +1042,75 @@ void func_0023A070(u8* self, s32 key)
         func_0023A428(self, 0);
     }
 }
+
+extern void func_001C7340();
+extern void func_001C9118(void*, s32);
+extern void func_0011AF38(void*, s32);
+void func_0023AE08(void* self)
+{
+    u8* a = (u8*)self;
+    func_001C7340();
+    func_001C9118(self, 0);
+    func_0011AF38(a + 0x54, 0x24);
+    *(f32*)(a + 0x104) = 1.0f;
+    a[0x124] = 10;
+    a[0x125] = 20;
+    u8* parent = *(u8**)(a + 0x10);
+    *(f32*)(a + 0x114) = 400.0f;
+    s32 enabled;
+    if (parent) {
+        s64 shifted = *(s64*)(parent + 0x128) << 29;
+        s32 upper = (s32)(shifted >> 32);
+        enabled = upper & 1;
+    } else {
+        enabled = 1;
+    }
+    s64 flags = *(s64*)(a + 0x128) & ~8L;
+    flags |= (s64)enabled << 3;
+    *(s32*)(a + 0x118) = -1;
+    flags |= 0x100;
+    *(s64*)(a + 0x128) = flags;
+}
+
+extern int func_002715F8(char*);
+extern int func_00238220(int);
+void func_00238308(char* src, unsigned short* dst) {
+    int count = func_002715F8(src);
+    int i;
+    for (i = 0; i < count; ++i) {
+        unsigned int value = func_00238220((unsigned char)src[i]);
+        unsigned int low = value & 255;
+        unsigned int high = (value >> 8) & 255;
+        dst[i] = high | (low << 8);
+    }
+    dst[i] = 0;
+}
+
+extern void func_002BE8D0(void*, s32);
+void func_0023BF10(u8* self, s32 mask)
+{
+    s32 original = mask;
+    if (mask & 4)
+    {
+        s32 raw = *(s32*)(self + 0x3C);
+        s32 flags = ((raw ^ 1) & 1) ? *(s32*)raw : raw;
+        if (flags & 0x20)
+            mask &= ~4;
+    }
+    s32 raw = *(s32*)(self + 0x3C);
+    if ((raw ^ 1) & 1)
+        *(s32*)raw &= ~mask;
+    else
+        *(s32*)(self + 0x3C) = raw & ~mask;
+
+    u8* node = *(u8**)(self + 0x54);
+    while (node != *(u8**)(self + 0x60))
+    {
+        u8* table = *(u8**)(node + 0xC);
+        (*(void (**)(u8*, s32))(table + 0x1A4))
+            (node + *(s16*)(table + 0x1A0), original);
+        node = *(u8**)(node + 0x24);
+    }
+    u32 scratch[4] __attribute__((aligned(16)));
+    func_002BE8D0(scratch, 2);
+}

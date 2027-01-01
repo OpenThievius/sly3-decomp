@@ -217,3 +217,53 @@ void func_001DCD88(u8* self)
     if (entry) *(s32*)(self + 0x1B10) = func_00130100(self, entry, 1, 8, D_003174C0);
     func_001DCCF0(self, 1.0f);
 }
+
+extern void func_00152448(void*);
+extern void func_001C8970(void*, s32, void*, s32);
+extern void* func_001D2538(s32*);
+extern s32 func_0023DDA0(void*, s32, s32);
+extern void func_001A5EA8(void*);
+extern u32 D_00345FD8[];
+void func_001DCB90(void* self)
+{
+    u8* a = (u8*)self;
+    func_00152448(self);
+    func_001C8970(self, 0x7F, D_00345FD8, 0);
+    s32 request[2];
+    request[0] = 0xE0;
+    request[1] = 0x10;
+    *(u8**)(a + 0x1748) = (u8*)func_001D2538(request);
+    *(s32*)(*(u8**)(a + 0x1748) + 4) = func_0023DDA0(self, 0x24C, 6);
+    *(s32*)(*(u8**)(a + 0x1748) + 0x30) = func_0023DDA0(self, 0x24D, 6);
+    *(s32*)(*(u8**)(a + 0x1748) + 0x80) = func_0023DDA0(self, 0x24E, 1);
+    func_001A5EA8(*(u8**)(a + 0x1748));
+    request[0] = 0xE0;
+    request[1] = 0x10;
+    *(u8**)(a + 0x174C) = (u8*)func_001D2538(request);
+    *(s32*)(*(u8**)(a + 0x174C) + 4) = func_0023DDA0(self, 0x24F, 6);
+    *(s32*)(*(u8**)(a + 0x174C) + 0x30) = func_0023DDA0(self, 0x250, 6);
+    *(s32*)(*(u8**)(a + 0x174C) + 0x80) = func_0023DDA0(self, 0x251, 1);
+    func_001A5EA8(*(u8**)(a + 0x174C));
+    *(s32*)(a + 0x1730) = *(s32*)(*(u8**)(a + 0x1748) + 0x80);
+    *(s32*)(a + 0x1734) = func_0023DDA0(self, 0x24E, 6);
+    *(s32*)(a + 0x1738) = *(s32*)(*(u8**)(a + 0x174C) + 0x80);
+    *(s32*)(a + 0x173C) = func_0023DDA0(self, 0x251, 6);
+}
+
+typedef long long Vector_001DC770 __attribute__((vector_size(16)));
+extern s32* func_00211110(s32*);
+extern void func_00211170(s32*, void*);
+extern void func_0018E800(f32, void*, Vector_001DC770, s32, f32, void*);
+extern u8 D_00479350[];
+
+void func_001DC770(u8* self)
+{
+    s32 temp[0x104] __attribute__((aligned(16)));
+    if (*(s32*)(self + 0xB8)) {
+        func_00211110(temp);
+        func_00211170(temp, self + 0x70);
+    } else {
+        func_0018E800(1.0f, self + 0x70, *(Vector_001DC770*)D_00479350,
+                      0, 1.0f, 0);
+    }
+}

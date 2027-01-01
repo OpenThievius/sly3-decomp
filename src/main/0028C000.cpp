@@ -181,3 +181,78 @@ u32 func_0028EFD8(u32 value)
     default: return 0;
     }
 }
+
+s32 func_0028F068(s32, s32, s32);
+
+void func_0028F260(s32 first, u8* second)
+{
+    s16 type = *(u16*)(second + 0x98) - 3;
+    switch (type) {
+    case 4:
+    case 8: goto eight;
+    case 10: goto twelve;
+    case 17: goto nineteen;
+    case 0: goto one;
+    default: return;
+    }
+eight:
+    func_0028F068(first, (s32)second, 8);
+    return;
+twelve:
+    func_0028F068(first, (s32)second, 12);
+    return;
+nineteen:
+    func_0028F068(first, (s32)second, 19);
+    return;
+one:
+    func_0028F068(first, (s32)second, 1);
+}
+
+void func_0028F2E0(s32 first, u8* second)
+{
+    s16 type = *(u16*)(second + 0x98) - 1;
+    switch (type) {
+    case 7:
+    case 9: goto pair;
+    case 11: goto thirteen;
+    case 18: goto twenty;
+    case 0: goto three;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 10:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    default: goto finish;
+    }
+pair: {
+    s16 sub = *(s16*)(second + 0x9A);
+    if (sub == 2) {
+        func_0028F068(first, (s32)second, 11);
+        goto finish;
+    }
+    if (sub != 1) goto finish;
+    func_0028F068(first, (s32)second, 7);
+    goto finish;
+}
+thirteen:
+    if (*(s16*)(second + 0x9A) != 2) goto finish;
+    func_0028F068(first, (s32)second, 13);
+    goto finish;
+twenty:
+    if (*(s16*)(second + 0x9A) != 2) goto finish;
+    func_0028F068(first, (s32)second, 20);
+    goto finish;
+three:
+    func_0028F068(first, (s32)second, 3);
+finish:
+    return;
+}

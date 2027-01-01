@@ -547,3 +547,91 @@ s32 func_00135758(u8* self)
         *(f32*)(item + 0x1080) = D_0036BB98 + 0.25f;
     return 0;
 }
+
+extern s32 func_00137D08(s32, s32, s32, f32, f32);
+s32 func_001374B0(s32 a, s32 b, s32 c, s32 d, f32 x, f32 y, s32* out)
+{
+    s32 local;
+    if (!out) out = &local;
+    local = (s32)func_00137448((List_00137448*)a, b);
+    s32 result = local;
+    if (result) *out = result;
+    else func_00136908(a, b, 0.0f, 1.0f, d, out);
+    return func_00137D08(*out, c, 0, x, y);
+}
+
+extern void func_002389A0(void);
+extern s32 func_00238AD0(void*);
+extern s32 func_00238AA8(void*);
+extern void func_0024E920(u8*, s32);
+void func_001354A8(u8* self) {
+    func_002389A0();
+    for (;;) {
+        s32 state = *(s32*)(self + 0x34);
+        switch (state) {
+        case 0:
+            if (func_00238AD0(self)) func_001355C8(self, 1);
+            break;
+        case 1:
+            if (!func_00238AA8(self)) {
+                s32 result = func_00135758(self);
+                if (result) {
+                    *(s32*)(self + 0x3C) = result;
+                    func_001355C8(self, 2);
+                }
+            }
+            break;
+        case 2:
+            if (func_00238AD0(self) && !func_00238AA8(self)) func_001355C8(self, 1);
+            break;
+        case 3:
+            if (func_00238AD0(self)) func_001355C8(self, -1);
+            break;
+        }
+        if (state == *(s32*)(self + 0x34)) break;
+    }
+    func_0024E920(*(u8**)(self + 0x10), *(s32*)(self + 0x30));
+}
+
+f32 func_00134BE8(u8* self, f32 value)
+{
+    switch (*(u32*)(self + 0x30)) {
+    case 0:
+    case 4: goto zero;
+    case 1: return value;
+    case 2: return 1.0f;
+    case 3:
+    case 5: return 1.0f - value;
+    default: goto zero;
+    }
+zero:
+    return 0.0f;
+}
+
+typedef u8* (*LookupCallback_136EE0)(u8*, s32);
+u8* func_00136EE0(u8* self, u8* owner, s32 kind, s32 filter)
+{
+    s32 index = 0;
+    u8* entry;
+    if (index < *(s32*)(self + 0x4c)) do {
+        entry = *(u8**)(self + 0x50) + index * 8;
+        if (filter && !(*(s32*)entry & 0x40000000))
+            goto next;
+        {
+            s32 word = *(s32*)entry;
+            if (((word << 12) >> 12) != *(s32*)(owner + 0x18))
+                goto next;
+            if (word < 0)
+                goto next;
+            u8* table = *(u8**)(owner + 0xc);
+            u8* result = (*(LookupCallback_136EE0*)(table + 0x1bc))(
+                owner + *(s16*)(table + 0x1b8), (word << 2) >> 22);
+            if (*(s32*)(result + 0x94) != kind)
+                goto next;
+        }
+        return entry;
+next:
+        ++index;
+    } while (index < *(s32*)(self + 0x4c));
+    return 0;
+}

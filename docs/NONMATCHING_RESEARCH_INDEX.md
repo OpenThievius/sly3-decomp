@@ -13,7 +13,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001CF058`](../nonmatching/func_001CF058.cpp) | Initialization stores and the -1 value are scheduled differently; the candidate remains unlinked. |
+| [`func_001CF058`](../nonmatching/func_001CF058.cpp) | Typed floating-point fields and reordered initialization reproduce 28 of 30 words in US and PAL. The remaining two words swap a saved-register store and register move in the prologue. Scheduling flags and argument types did not resolve the order. The draft remains unlinked. |
 | [`func_002577A0`](../nonmatching/func_002577A0.cpp) | Ratio calculation is modeled; loop scheduling and branch targets differ. Remains unlinked. |
 
 | Candidate | Recorded difference or next step |
@@ -31,11 +31,10 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 
 | [`func_00181330`](../src/main/00180000.cpp) | Resolved in the linked source. Earlier attempts differed in the color store scheduling. |
 
-| [`func_0022B090`](../nonmatching/func_0022B090.cpp) | Transition callbacks and stores match in US except for the boolean calculation: GCC uses xori and andi where retail uses andi and sltiu. PAL remains unverified as exact. Remains unlinked. |
+| [`func_0022B090`](../nonmatching/func_0022B090.cpp) | The [follow-up](../nonmatching/func_0022B090_followup.cpp) differs in 2 of 47 words in both regions. An integer comparison brings the boolean calculation closer. The remaining difference is the order and form of the bit test. Remains unlinked. |
 
 | [`func_00242830`](../nonmatching/func_00242830.cpp) | Both regions differ in the vector copy and first counter update: temporary registers and scheduling differ. The remaining pool initialization follows the linked helper. Remains unlinked. |
 
-| [`func_0018CA08`](../nonmatching/func_0018CA08.cpp) | Entry packing and callback sequence are modeled. US comparison differs in the temporary registers and ordering of the packed stores; remains unlinked. |
 
 | [`func_00267970`](../nonmatching/func_00267970.cpp) | The indexed stores and branches match. US and PAL differ in three words: retail loads the final pointer into v0 and moves it to a0 in the call delay slot. Remains unlinked. |
 
@@ -70,7 +69,7 @@ Tracked drafts remain in `nonmatching/`. Local draft recovery location on the ma
 | [`func_0013CC90`](../nonmatching/func_0013CC90.cpp) | Clears a state flag and dispatches through the object's callback table. The body matches; three entry instructions are scheduled differently. Five natural loop forms did not resolve the entry scheduling. |
 
 
-| [func_0022F450](../nonmatching/func_0022F450.cpp) | State allocation and flag updates match except for five words in the second tagged flag update, which uses a different temporary register. Both regions remain unlinked. |
+| [func_0022F450](../nonmatching/func_0022F450.cpp) | Linked in `src/main/0022C000.cpp` for both regions. Naming the flag slot resolves the temporary register difference. The historical draft remains for reference. |
 
 ## Draft #22 retained candidates
 
@@ -79,7 +78,6 @@ word distances use each destination source window’s flags.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001F4DD8`](../nonmatching/func_001F4DD8.cpp) | Both regions match with `-fno-schedule-insns`. That option changes 24 linked functions in the source window, so the candidate remains unlinked. |
 | [`func_00261528`](../nonmatching/func_00261528.cpp) | Divides the input, clamps it and dispatches the result. The body matches; retail has two leading nops before the division, which the compiler does not emit. No padding was forced. |
 | [`func_002389C0`](../nonmatching/func_002389C0.cpp) | Initializes the owner and increments references along the linked list. GCC omits the load delay nop before the loop branch, shifting the exit targets by one word. Two loop forms gave the same result. |
 | [`func_001A0A78`](../nonmatching/func_001A0A78.cpp) | State initialization is reconstructed. GCC schedules the floating comparison immediately after mtc1; retail has an interlock nop. The remaining branch targets consequently differ. |
@@ -96,7 +94,7 @@ word distances use each destination source window’s flags.
 | [`func_001D5EA8`](../nonmatching/func_001D5EA8.cpp) | Guarded callback: eight of 28 words differ. The comparison and saved register allocation still differ; four source forms gave the same result. |
 | [`func_0027E2E8`](../nonmatching/func_0027E2E8.cpp) | Cursor updates differ in 16 of 26 words with the window flags. Disabling instruction scheduling reduces this to four words in both regions but changes 25 linked functions. |
 | [`func_0027E3A8`](../nonmatching/func_0027E3A8.cpp) | Preliminary header and size calculation. The compiler output differs in 28 of 30 words. Review the reconstruction before further scheduling work. |
-| [`func_00236EB0`](../nonmatching/func_00236EB0.cpp) | Factory and callback setup match except for register allocation in the indexed table address: 6 of 41 words differ. |
+| [`func_00236EB0`](../nonmatching/func_00236EB0.cpp) | Factory and callback setup match except for register allocation in the indexed table address: 6 of 41 words differ. Separating the factory lookup, reversing the multiplication operands and using a typed factory table did not improve the distance. An unsigned index increased the difference to 32 of 42 words. US and PAL agree on the signed form. |
 | [`func_0028A6E0`](../nonmatching/func_0028A6E0.cpp) | Pool initialization and list traversal are close; the loop branch layout still differs, with 10 of 42 words differing. |
 | [`func_00281178`](../nonmatching/func_00281178.cpp) | Frees a linked list. The loop differs by a nop after the call, shifting the branch and return; 9 of 19 words differ by position. |
 | [`func_00246A40`](../nonmatching/func_00246A40.cpp) | Callback paths match, but GCC saves the return address after the sign extension and loads the mask before moving the object pointer: 6 of 33 words differ. |
@@ -120,7 +118,7 @@ word distances use each destination source window’s flags.
 | [`func_001862D0`](../nonmatching/func_001862D0.cpp) | The chain update matches except for the nop after loading the next node; the loop branch and subsequent addresses shift by four bytes. |
 | [`func_001E6348`](../nonmatching/func_001E6348.cpp) | Resolved and linked in `src/main/001E4000.cpp`: the cleanup call also runs when the optional item is absent, restoring the branch in both regions. The earlier attempt remains for reference. |
 
-| [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Entry search matches the loop and calls; four of 34 words differ in the indexed address and load registers. Integer and pointer indexing did not change allocation. |
+| [`func_001E4F40`](../nonmatching/func_001E4F40.cpp) | Resolved and linked in [001E0000.cpp](../src/main/001E0000.cpp). Adding the shifted index after loading the base preserves the retail address calculation in both regions. |
 
 | [`func_001F65F0`](../nonmatching/func_001F65F0.cpp) | State initialization and tagged flag update match except for two of 30 words in both regions: the mask and one sentinel store exchange order. |
 
@@ -154,7 +152,7 @@ into `src/`.
 | [`func_001D0478`](../nonmatching/func_001D0478.cpp) | The formatting call arguments are scheduled differently. |
 | [`func_001D3960`](../nonmatching/func_001D3960.cpp) | saved registers and callback loop scheduling differ. |
 | [`func_001E66D8`](../nonmatching/func_001E66D8.cpp) | the remainder adjustment and final comparison use different registers and branches. |
-| [`func_00237D48`](../nonmatching/func_00237D48.cpp) | floating-point register allocation and the final branch schedule differ with the source window's GNU assembler flags. |
+| [`func_00237D48`](../src/main/00234000.cpp) | Linked in both regions. Comparing the first flag against the initial floating-point result reproduces the register allocation. The [earlier draft](../nonmatching/func_00237D48.cpp) remains for reference. |
 | [`func_002715F8`](../nonmatching/func_002715F8.cpp) | the compiled loop contains one additional nop. |
 | [`func_0027A610`](../nonmatching/func_0027A610.cpp) | with -Os and GNU assembler -O1, the floating-point clamp branches differ from retail. Keep the candidate unlinked. |
 | [`func_00283340`](../nonmatching/func_00283340.cpp) | the final predicate branch and boolean result are scheduled differently. |
@@ -216,8 +214,8 @@ into `src/`.
 - `func_00163F28` — Near miss: linked-list clearing and the likely loop branch match, but GCC's function is 4 bytes larger and the entry/loop branch targets are displaced.
 - `func_001653E0` — Near miss after three passes. It clears the supplied word, writes 1.0 to the eight floats at D_0036BB98 offsets +0x28,+0x18,+0x1C,+0x20,+0x2C, +0x30,+0x38,+0x34, then calls func_00165570(self). Reordering stores matches retail's write order, but GCC anchors the first address at D_0036BB98+0x28 (lui v1/addiu v0) instead of forming the base address in v0 and using positive offsets. The differing address setup and prologue order remain after three passes.
 - `func_00166C70` — Now linked and exact in US and PAL. The historical attempt remains in `nonmatching/func_00166C70.cpp`; shared return paths and a direct pointer-difference return match the retail scheduling.
-- `func_00169808` — Near miss after three forms. A null-safe wrapper checks func_0013B500(self, 0x33), then dispatches through the object at self+0x0C using signed offset +0x3C0 and method +0x3C4, returning a normalized bool. The best form has the retail frame and calls, but GCC branches-likely when testing the helper result, keeps the dispatch pointer in v1 instead of v0, and normalizes the callback result with sltu rather than retail's branch. See the handoff in the local recovery archive.
-- `func_00180980` — Clamps the history slot to [0,3], stores the current value in two adjacent fields, increments count, and scales two floats. Three forms reproduce most code, but clamp branch/register layout and final f0/f1 allocation still differ.
+- [`func_00169808`](../nonmatching/func_00169808.cpp) — Checks the receiver and dispatches a callback with an adjusted pointer. US and PAL differ in 10 of 23 words. Separate early returns improved the branch layout. The callback result and register scheduling still differ. Intended for `src/main/00168000.cpp` with its existing flags. Remains unlinked.
+- [`func_00180980`](../nonmatching/func_00180980.cpp) — The [follow-up](../nonmatching/func_00180980_followup.cpp) differs in 5 of 23 words in both regions. Using the first current value for both history stores brings the remaining difference into the clamp entry. Alternate clamp forms did not improve it. Remains unlinked.
 - `func_001809E0` — Decrements count, clamps the history slot to [0,3], then restores two floats from that slot. The current form reloads the second field into f0 as in retail. An unused integer parameter improves the comparison from 8 to 6 differing words in both regions, though the bounds branch and clamp register differ.
 - `func_001818C8` — No additional research note recorded.
 - `func_00181A90` — No additional research note recorded.
@@ -234,7 +232,6 @@ into `src/`.
 - `func_001CDD30` — List append loop differs in branch and head-load scheduling after three forms.
 - `func_001D8FD8` — No additional research note recorded.
 - `func_001E0B10` — No additional research note recorded.
-- `func_001E5070` — Unlinked attempt. Global load alignment and store order differ.
 - `func_001E5FC8` — No additional research note recorded.
 - `func_001EA478` — Near miss: retail shares the epilogue and has a second branch around the helper call; GCC duplicates the epilogue after the call.
 - [`func_00203030`](../nonmatching/func_00203030.cpp) — Scoped cleanup and list traversal agree in intent. Both regions differ in 10 of 18 words after a missing load-delay nop shifts the branch and epilogue.
@@ -399,7 +396,8 @@ into `src/`.
 - `func_0011EE68` — Already linked in `src/main/0011C000.cpp`; the historical nonmatching candidate uses a different argument order. The linked implementation passes both regional checks.
 - `func_0015CCE8` — Resolved and linked in `src/main/00154000.cpp`; US and PAL match. Earlier attempts differed in the flag load register.
 - `func_0015FCF8` — Near miss after one fast pass. The calls and state test are correct, but GCC selects a branch-likely early exit; retail uses an ordinary branch and keeps the constant-one setup in its delay slot. The C object is 100 bytes versus retail's 96. See the handoff in the local recovery archive.
-- `func_001A9998` — Initializes zeroed float fields and copies D_0036BB98 into two fields. GCC emits the stores at +0x10 and +0x14 before +0x08 and +0x04; retail uses the order +0x0C, +0x08, +0x04, +0x00, +0x14, +0x10. Reordering the source did not alter GCC's chosen order after three attempts.
+- `func_001A9998` is linked in `src/main/001A8000.cpp`. Ordering the
+  zero stores and the final two constant stores resolves both regions.
 - `func_001D0D30` — Global address construction and branch layout differ. Replace the absolute address in this draft with the named global before any future attempt.
 
 ## Useful nonmatching — priority (40)
@@ -459,19 +457,21 @@ into `src/`.
 - `func_0028A7D0` — Now linked and exact in both regions. Recomputing the record address from the index matches retail. The historical attempt remains in `nonmatching/`.
 
 
-- func_0022F450 — The allocation path and flag updates differ in five register selections with the source window flags.
+- func_0022F450 — Linked in `src/main/0022C000.cpp` for both regions after naming the flag slot.
 
 
-- `func_001757D0` — Initializes a record and links it into a list. Both regional checks differ in seven epilogue words: the compiler schedules the global address and saved link with different registers. The initialization and allocation match.
+  regions differ in four of 40 words with the `00174000` window flags.
+  Using the request initializer and reading the global link before storing
+  the allocation reduced the earlier seven-word difference. The saved
+  register restore and allocation store still differ in order. Remains
+  unlinked.
 
 - `func_001C81B8` — Clears a flag through a tagged pointer unless the owner blocks it. Both regional checks differ in 25 of 31 word positions; pointer selection and conditional mask scheduling still need work.
 - `func_00277128` — Dispatches a state callback for modes 1 and 2. Both regions differ in nine of 23 word positions: the compiler uses a different receiver register and combines the mode bounds. The third callback argument is the receiver in the retail call; its use by the callee is unconfirmed.
 
-- `func_00258F38` — Initializes five float fields. Keeping the two global values in locals reduces the comparison to 11 of 22 differing word positions in both regions; the constant loads and stores still move.
 
 - `func_00170EE0` — Polls a state and compares its result with a table entry. Resolved and linked in `src/main/00170000.cpp`: comparing the table entry directly restores the address register in both regions. The earlier attempt remains for reference.
 
-- `func_0020D348` — The corrected initializer forwards the quadword and scalar to `func_0020BC20`. Both regions now differ in 3 of 22 words, the order of the final three stores. Remains unlinked. Disabling instruction scheduling makes the candidate exact, but changes 6 of 22 linked functions in the source window. Loading the current value into a local in `func_0020C170` and reversing the comparison in `func_0020D6B8` recovers two under the experimental flags.
 
 - `func_00180A30` — Scales a value using a lookup entry or a fallback
   integer. Linked in `src/main/00180000.cpp` with GNU as O1 for the
@@ -481,9 +481,10 @@ into `src/`.
 - `func_002529F8` — Releases an object and clears its pointer. Both
   regions differ in three word positions: the object pointer is loaded
   into a different register and moved into the argument register.
-- `func_00187E90` — Initializes state fields and increments a global
-  counter. Both regions differ in 13 word positions due to store order
-  and the counter address calculation.
+- `func_00187E90` — Linked in `src/main/00184000.cpp` for both
+  regions. Using the structured global and scheduling the last state
+  assignment first resolved the earlier store and address differences.
+  The historical draft remains for reference.
 - `func_0017C730` — Looks up a bounded index. Both regions differ in
   two word positions due to scheduling of the index addition and subtraction.
 - [`func_002539E0`](../nonmatching/func_002539E0.cpp) — Visits 26 records.
@@ -494,7 +495,6 @@ into `src/`.
   of 37 words: the initial global address and float constant are loaded in a
   different order. The call argument now uses the helper’s byte-pointer type
   so the draft compiles.
-- `func_00198798` — Initializes float and integer fields. Both regions differ
   in nine of 30 words as the integer stores move ahead of the float stores.
 - `func_00151C98` — Searches a bounded list. Both regions differ in 22 of 30
   words; the loop uses different registers and scheduling and is one word longer.
@@ -627,7 +627,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The compiler uses different temporary registers and store scheduling; C is eight bytes longer. Remains unlinked. |
+| [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The C is 76 bytes against 72 retail bytes. Reordering the record stores reduced the US and PAL difference to 10 of 19 words. The temporary registers still differ. Remains unlinked. |
 | [`func_001D4658`](../nonmatching/func_001D4658.cpp) | The comparisons and return branches are scheduled differently. Remains unlinked. |
 | [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Resolved and linked in `src/main/001E0000.cpp`. Shared return and fallback labels reproduce both regions. |
 | [`func_00210F60`](../nonmatching/func_00210F60.cpp) | Resolved and linked in `src/main/00210000.cpp`. Separate call labels reproduce the retail branch layout in both regions. |
@@ -637,7 +637,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | The candidate is exact in both regions with `-fno-schedule-insns`. That setting changes six compiled functions in the source window. Remains unlinked. |
+| [`func_001BE4F8`](../nonmatching/func_001BE4F8.cpp) | Linked in `src/main/001BC000.cpp` for both regions with the existing flags. Correcting the return type and caller resolves the scheduling difference. The historical draft remains for reference. |
 | [`func_001F69F8`](../nonmatching/func_001F69F8.cpp) | Result branches and return scheduling differ. Remains unlinked. |
 
 ## State traversal candidates
@@ -663,7 +663,7 @@ into `src/`.
 | Candidate | Recorded difference |
 | --- | --- |
 | [`func_00186F90`](../nonmatching/func_00186F90.cpp) | Resolved and linked in `src/main/00184000.cpp`; US and PAL match. Earlier attempts differed in branch layout and temporary registers. |
-| [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Argument storage and callback setup are scheduled differently. Remains unlinked. |
+| [`func_001772D8`](../nonmatching/func_001772D8.cpp) | Linked in `src/main/00174000.cpp` for both regions. A payload containing pointers to the arguments matches the callback setup. The historical draft remains for reference. |
 
 ## Registry cleanup follow-up
 
@@ -724,7 +724,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001C7130`](../nonmatching/func_001C7130.cpp) | Entry fields and call are understood. GCC adds a return register move and uses a different condition and load layout. |
+| [`func_001C7130`](../nonmatching/func_001C7130.cpp) | The [follow-up](../nonmatching/func_001C7130_followup.cpp) differs in 8 of 27 words in both regions. A void return, the pool argument and an explicit active condition match the body and store order. The prologue schedules the zero before the saved registers. Disabling the second scheduling pass reduces the difference to five words but changes 28 other functions in the window. Remains unlinked. |
 | [`func_0023A718`](../nonmatching/func_0023A718.cpp) | The conditional virtual calls are understood. GCC keeps the saved pointer in a register rather than the retail stack slot, reducing the frame. |
 | [`func_001AAC30`](../nonmatching/func_001AAC30.cpp) | Resolved and linked in `src/main/001A8000.cpp`. A switch over states 2, 6 and 7 matches both regions. |
 
@@ -732,7 +732,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Calls and initialized values are understood. Integer constant loads and the global address load are scheduled differently among the float loads. Two source arrangements did not yield exact bytes. |
 
 ## State copy follow-up
 
@@ -783,7 +782,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001EFE58`](../nonmatching/func_001EFE58.cpp) | The final field at 0x1110 holds the integer offset 0x2080. Store order was refined; US and PAL still differ in float register allocation (10 of 54 words). Remains unlinked. |
 | [`func_002535F0`](../nonmatching/func_002535F0.cpp) | The call sequence agrees; register saves and prologue scheduling differ. |
 
 ## Conversion loop follow-up
@@ -810,14 +808,13 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001EA298`](../nonmatching/func_001EA298.cpp) | Conditional setup and constants agree; the compiler saves the input pointer and schedules the store differently. |
 | [`func_001C9290`](../nonmatching/func_001C9290.cpp) | Resolved in `src/main/001C8000.cpp`: the old draft tested bit 39, while retail tests bit 54. The corrected mask matches in US and PAL. |
 
 ## State query follow-up
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001A9568`](../nonmatching/func_001A9568.cpp) | Query logic agrees; branch layout and materialization of the global offset differ. |
+| [`func_001A9568`](../nonmatching/func_001A9568.cpp) | The [follow-up](../nonmatching/func_001A9568_followup.cpp) corrects the mode conditions and differs in 14 of 24 words in both regions. Branch layout and global address calculation remain different. Intended for `src/main/001A8000.cpp` with its existing flags. Remains unlinked. |
 
 ## Status traversal follow-up
 
@@ -843,7 +840,6 @@ into `src/`.
 | --- | --- |
 | `func_0023A070` | Resolved in src/main/00238000.cpp. The transition stores the sentinel before dispatch. |
 | [`func_0011AE28`](../nonmatching/func_0011AE28.cpp) | List removal and iterator updates agree; loop and branch scheduling differ. |
-| [`func_0014BFB0`](../nonmatching/func_0014BFB0.cpp) | Initialization agrees; constant registers and store scheduling differ. |
 
 ## Interpolation and dispatch follow-up
 
@@ -877,7 +873,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001FE550`](../nonmatching/func_001FE550.cpp) | Callback traversal agrees; saved registers and prologue scheduling differ. |
 
 ## Reset and comparison follow-up
 
@@ -957,14 +952,14 @@ These attempts remain unlinked and do not count toward progress.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_00102F50`](../nonmatching/func_00102F50.cpp) | Using a vector type reduced the US difference to 11 of 42 words. Argument setup and the scalar to vector conversion still differ. PAL also differs in 11 of 42 words. |
-| [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | Allocation and copy agree; US and PAL differ in 13 of 40 words, chiefly saved registers and scheduling. Remains unlinked. |
+| [`func_0015E1D0`](../nonmatching/func_0015E1D0.cpp) | The historical draft remains for reference. The implementation in `src/main/0015C000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Library allocation requests
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in three of 45 words: the allocation alignment constant and the size store use a different register order. Remains unlinked. |
-| [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same three word scheduling difference in both regions. Remains unlinked. |
+| [`func_002BCE58`](../nonmatching/func_002BCE58.cpp) | US and PAL differ in two of 45 words after moving alignment into the size cases. The stack argument move and alignment store exchange positions. Remains unlinked. |
+| [`func_002BD8C8`](../nonmatching/func_002BD8C8.cpp) | The paired helper has the same two-word scheduling difference after initializing alignment in each size case. Remains unlinked. |
 
 ## Library table resets
 
@@ -978,17 +973,10 @@ into their delay slots. All remain unlinked.
 - [`func_002BBAE8`](../nonmatching/func_002BBAE8.cpp)
 - [`func_002BBB58`](../nonmatching/func_002BBB58.cpp)
 
-## State record initialization
-
-| Candidate | Recorded difference |
-| --- | --- |
-| [`func_002126C8`](../nonmatching/func_002126C8.cpp) | US and PAL differ in 9 of 28 words: the two record pointers and several stores are scheduled differently. Remains unlinked. |
-
 ## Record field initialization
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_002643F8`](../nonmatching/func_002643F8.cpp) | US and PAL differ in 6 of 31 words around the constant stores. Reordering the field initializers reduced the difference from 9 words. The field values and final call agree. Remains unlinked. |
 
 
 
@@ -1032,12 +1020,6 @@ into their delay slots. All remain unlinked.
 | --- | --- |
 | [`func_001EBCD0`](../nonmatching/func_001EBCD0.cpp) | US and PAL differ in 11 of 27 words by position. The status uses a different register and the initial branch delay slot differs. Remains unlinked. |
 
-## Transform setup
-
-| Candidate | Recorded difference |
-| --- | --- |
-| [`func_001DC770`](../nonmatching/func_001DC770.cpp) | US and PAL differ in 2 of 27 words by position: the floating point move and zero argument are scheduled in the opposite order. Remains unlinked. |
-
 ## Candidate 001D5D90
 
 | Candidate | Recorded difference |
@@ -1047,7 +1029,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001F9570`](../nonmatching/func_001F9570.cpp) | Selector update: calls and field updates are reconstructed. The conditional counter update and branch layout differ; retail uses a branch likely and clears the counter in its delay slot. Remains unlinked. |
 
 ## Candidate 0023DEF8
 
@@ -1131,7 +1112,7 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001FC5E0`](../nonmatching/func_001FC5E0.cpp) | Buffer allocation and virtual dispatch are reconstructed. Register scheduling and request setup differ; the compiled function is 200 bytes versus 188 retail. Remains unlinked. |
+| [`func_001FC5E0`](../nonmatching/func_001FC5E0.cpp) | The historical draft remains for reference. The implementation in `src/main/001FC000.cpp` now matches US and PAL with the source window’s flags and is linked. |
 
 ## Candidate 0028EC08
 
@@ -1219,7 +1200,7 @@ into their delay slots. All remain unlinked.
 
 | Function | Remaining difference |
 | --- | --- |
-| [`func_00238308`](../nonmatching/func_00238308.cpp) | Both regions differ in nine of 39 words. Byte extraction agrees; the loop comparison and return address use different scheduling, and the candidate is four bytes longer. Remains unlinked. |
+| [`func_00238308`](../nonmatching/func_00238308.cpp) | Linked in `src/main/00238000.cpp` for both regions. Removing the inferred return address makes the existing conversion loop exact. The historical draft remains for reference. |
 
 ## Candidate 0023A168
 
@@ -1296,12 +1277,6 @@ confirm the pairing despite the different function sizes.
 | --- | --- |
 | [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | The callback receiver and method loads now match in US and PAL with the 00138000 source flags. The historical attempt remains for reference. |
 
-## Record initialization
-
-| Candidate | Remaining difference |
-| --- | --- |
-| [`func_001D7FD0`](../nonmatching/func_001D7FD0.cpp) | Both regions copy the two aligned records and call the initializer. The global float address and load are scheduled before the copies in C. Remains unlinked. |
-
 ## Linked copy and list removal
 
 | Candidate | Remaining difference |
@@ -1334,13 +1309,12 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_001E5070`](../nonmatching/func_001E5070.cpp) | US and PAL differ in two words: the stores at offsets 0x14C and 0x150 exchange order. The packed argument and call match. Remains unlinked. |
 
 ## Paired record restoration
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Both regions differ in four words around the final call. The extra argument in the experiment causes a load of the length from the temporary array. The linked callee only reads the request pointer; using its one-argument signature instead differs in 11 of 36 words. Remains unlinked. |
+| [`func_001E6280`](../nonmatching/func_001E6280.cpp) | Resolved in `src/main/001E4000.cpp`. Using the one-argument allocation helper and storing the size before alignment matches US and PAL. |
 
 ## Wrapper constant corrections
 
@@ -1583,13 +1557,14 @@ windows retain exact regional checks with their file-wide flags.
   regions differ in 9 of 54 words. Saved register allocation and the
   first allocation store are scheduled differently. Remains unlinked.
 
-- [`func_001701B0`](../nonmatching/func_001701B0.cpp) — Both regions differ in 1
-  of 60 words. The indexed store adds its operands in a different
-  order. Remains unlinked.
+- [`func_001701B0`](../nonmatching/func_001701B0.cpp) — Resolved and linked in
+  [00170000.cpp](../src/main/00170000.cpp).
+  Expressing the index as a shift preserves the retail addition order.
+  Both regional checks are exact.
 
-- [`func_00170018`](../nonmatching/func_00170018.cpp) — Both regions differ in 1
-  of 64 words. The indexed store adds its operands in a different
-  order. Remains unlinked.
+- [`func_00170018`](../nonmatching/func_00170018.cpp) — Resolved and linked in
+  [00170000.cpp](../src/main/00170000.cpp).
+  The shifted index preserves the retail addition order in both regions.
 
 ## Reference assignment draft
 
@@ -1614,6 +1589,8 @@ windows retain exact regional checks with their file-wide flags.
 
 ## Source window 001BC000 scheduling follow-up
 
+The following was the earlier scheduling investigation. The function is now linked with its corrected return type.
+
 With `-fno-schedule-insns`, the candidate for `func_001BE4F8`
 compares exactly in both regions. The option changes six already linked
 functions in the window, so the full US build still differs.
@@ -1635,7 +1612,6 @@ The alternate candidate checks use
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001A9998`](../nonmatching/func_001A9998.cpp) | US and PAL differ in 6 of 14 words. The zero stores at offsets 0 through 0x14 are scheduled in a different order, and the final two constant stores exchange positions. Ten source variants were tested with a shared floating-point zero. With `-fno-schedule-insns`, the retained source differs in five words in both regions, but 11 of the 42 linked functions in its source window differ in each region. The window flags remain unchanged. Remains unlinked. |
 
 ## State comparison wrapper
 
@@ -1647,5 +1623,911 @@ The alternate candidate checks use
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The retail layout follows `func_001FE0C0` with different field offsets and request size. The adapted C differs in 14 of 38 words in US and PAL. Register allocation and scheduling remain unresolved. |
-| [`func_00223918`](../nonmatching/func_00223918.cpp) | The retail layout follows `func_0015E1D0` with different field offsets, sizes and one call. The adapted C differs in 13 of 40 words in US and PAL. Saved registers and scheduling remain unresolved. |
+| [`func_001FDC18`](../nonmatching/func_001FDC18.cpp) | The corrected owner pointer is at +0x20. The draft follows `func_001FE0C0` with different field offsets and request size. US and PAL each differ in 13 of 38 words with the window’s `-Os -G0 -fno-exceptions -fno-rtti` flags. Request forms and argument types were tested. Register allocation and scheduling remain unresolved. |
+| [`func_00223918`](../nonmatching/func_00223918.cpp) | The historical draft remains for reference. The implementation in `src/main/00220000.cpp` now matches US and PAL with the source window’s flags and is linked. |
+
+## Linked-list removal and reference release
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0013BAC8`](../nonmatching/func_0013BAC8.cpp) | Intended for `src/main/00138000.cpp`. With `-Os -G0 -fno-exceptions -fno-rtti`, US and PAL both differ in 14 of 39 words. The candidate searches the list, unlinks a matching node, releases its value and returns the node to its pool. Tested the reference-count condition in both orders, without the pointer condition, and with an in-place decrement. Removing the pointer condition reduced the size but increased the word distance to 19. Investigate the call argument types and scheduling around the reference release next. Remains unlinked. |
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001493B0`](../nonmatching/func_001493B0.cpp) | Intended for `src/main/00148000.cpp` with its default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 4 of 41 words. The initial 32-bit packed argument differed in 20 words. Using a 64-bit argument and the larger local state corrected the frame and argument value. The remaining difference is constant construction. Investigate the original packing expression if evidence for it becomes available. Remains unlinked. |
+
+## Scoped list traversal
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0015B790`](../nonmatching/func_0015B790.cpp) | Intended for `src/main/00158000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 29 of 36 words. The draft saves and restores the active iterator and traverses the list through its link offset. Passing the owner to the reset helper corrected the call setup. Five initialization orders did not resolve the stack slots and loop layout. Compare the iterator representation with `func_0011B028` before revisiting. Remains unlinked. |
+
+## Global table allocation
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00236AE0`](../nonmatching/func_00236AE0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 2 of 39 words. The draft allocates and clears both tables. Reordering the request and global initialization stores increased the distance. The remaining difference concerns register selection during initialization. Remains unlinked. |
+
+## List value propagation
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001376D0`](../nonmatching/func_001376D0.cpp) | Intended for `src/main/00134000.cpp` with its existing flags. US and PAL differ in 4 of 26 words. Explicit loop structure reduced the initial scheduling difference. The remaining difference is in loop control. Saving the next link before the callback did not improve it. Remains unlinked. |
+
+## Display setup and matrix initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00195760`](../nonmatching/func_00195760.cpp) | Intended for `src/main/00194000.cpp` with its existing flags. US and PAL differ in 3 of 41 words. The draft uses a 32-bit access to the hardware register, while the retail access is 64-bit. Wider integer operations were rejected by the compiler or changed scheduling. Establish the original register type before linking. Remains unlinked. |
+
+## Packed display values
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00196768`](../nonmatching/func_00196768.cpp) | Intended for `src/main/00194000.cpp` with its existing flags. US differs in 12 of 43 words and PAL in 14 of 43. The draft converts both values and updates the packed field. Testing the conversion helper's float signature corrected the call setup. Six field access and evaluation orders did not resolve the remaining packing and register differences. Remains unlinked. |
+
+## Hash bucket insertion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0021CA90`](../nonmatching/func_0021CA90.cpp) | Intended for `src/main/0021C000.cpp` with its existing flags. US and PAL differ in 12 of 36 words. The draft computes the bucket, takes an entry from the free range and links it at the head. Store order and entry address variations did not resolve register allocation and scheduling. Investigate the entry address calculation next. Remains unlinked. |
+
+## Owned node lookup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001C8768`](../nonmatching/func_001C8768.cpp) | Intended for `src/main/001C8000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 17 words at identical offsets. The draft checks the first value, then follows nodes belonging to the owner. Eight alternate loop and return forms did not resolve branch scheduling and register allocation. Inspect the initial and loop exit control flow next. Remains unlinked. |
+
+## Pool lookup and registration
+
+The six drafts search registered pools, then register an available pool when
+space remains. Each stores the pool and slot indices through output pointers.
+The US and PAL checks show the same six differing words near registration.
+The drafts use the existing `-Os -G0 -fno-exceptions -fno-rtti` flags.
+Pointer subtraction, explicit multiplication, signedness and changes to the
+count and output stores did not resolve the remaining register scheduling.
+Investigate how the registration count is retained across the output stores.
+All six remain unlinked.
+
+| Candidate | Intended source |
+| --- | --- |
+| [`func_002B3930`](../nonmatching/func_002B3930.cpp) | `src/lib/002B0000.cpp`, 6 of 69 words in US and PAL |
+| [`func_002B3CD8`](../nonmatching/func_002B3CD8.cpp) | `src/lib/002B0000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4098`](../nonmatching/func_002B4098.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4458`](../nonmatching/func_002B4458.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4818`](../nonmatching/func_002B4818.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+| [`func_002B4BD8`](../nonmatching/func_002B4BD8.cpp) | `src/lib/002B4000.cpp`, 6 of 75 words in US and PAL |
+
+## Queue wait
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002A0520`](../nonmatching/func_002A0520.cpp) | Intended for `src/lib/002A0000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 5 of 27 words. The draft handles the blocking and polling paths. Alternate early returns and loop forms increased the distance or left it unchanged. Investigate the saved-register width and allocation around the wait calls. Remains unlinked. |
+
+## State update initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001317B0`](../nonmatching/func_001317B0.cpp) | Intended for `src/main/00130000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 8 of 40 words. The draft follows the state loop, owner update and optional notification. Reversing the final condition and moving the notification value load did not improve the match. Investigate the owner and state access order around the callbacks. Remains unlinked. |
+
+## Random position and arithmetic helpers
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0020DEF8`](../nonmatching/func_0020DEF8.cpp) | Intended for `src/main/0020C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 6 of 50 words. Explicit output store order resolved four words. Alternate scalar lifetimes did not resolve the two bound register assignments. Inspect the random call's argument lifetimes next. Remains unlinked. |
+| [`func_0029C3C8`](../nonmatching/func_0029C3C8.cpp) | Intended for `src/lib/0029C000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 22 words. Pointer and integer address forms agree on the remaining save width and instruction order. Investigate the saved address's type and lifetime. Remains unlinked. |
+| [`func_0029C420`](../nonmatching/func_0029C420.cpp) | Intended for `src/lib/0029C000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 25 words. Moving the sign change to the second value resolved two words. Investigate the saved address and call argument scheduling. Remains unlinked. |
+
+## Position callback and state initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001BB860`](../nonmatching/func_001BB860.cpp) | Intended for `src/main/001B8000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 15 of 47 words, with two extra words. Modeling the contiguous callback frame improved the stack offsets. Investigate argument and return-value scheduling. Remains unlinked. |
+
+## Indexed pool setup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0020E770`](../nonmatching/func_0020E770.cpp) | Intended for `src/main/0020C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 7 of 57 words. Modeling the slot array and using the post-increment reduced the difference to prologue and address scheduling. Investigate the initial save and pool address order. Remains unlinked. |
+
+## Indexed entry initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0025EB00`](../nonmatching/func_0025EB00.cpp) | Intended for `src/main/0025C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 12 of 47 words. Setting the allocation size before alignment reduced the distance from 16 words. Alternate index calculations and load order did not improve it. Investigate the saved-register allocation and request stack layout. Remains unlinked. |
+
+## Frame timing update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00165430`](../nonmatching/func_00165430.cpp) | Intended for `src/main/00164000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 70 words and PAL in 9 of 70. Changing the clamp expression reduced the US distance from 13 words. Investigate floating-point comparison and branch scheduling. Remains unlinked. |
+
+## Motion limit update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0011E730`](../nonmatching/func_0011E730.cpp) | Intended for `src/main/0011C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 11 of 65 words and PAL in 12 of 65. Correcting the call to the velocity helper substantially improved the result. Alternative multiplication grouping worsened it. Investigate branch and floating-point scheduling. Remains unlinked. |
+
+## Object allocation callbacks
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00149638`](../nonmatching/func_00149638.cpp) | Intended for `src/main/00148000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 56 words. Returning early for the inactive case reduced the distance from 10 words. Investigate callback dispatch register allocation and branch scheduling. Remains unlinked. |
+
+## Bounded entry collection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0016FE30`](../nonmatching/func_0016FE30.cpp) | Intended for `src/main/0016C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 9 of 54 words. Restoring the 256-entry stack buffer reduced the distance from 25 words. Moving the cursor initialization before the query worsened allocation. Investigate cursor and count register allocation and address operand order. Remains unlinked. |
+
+## Allocation request initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0011B290`](../nonmatching/func_0011B290.cpp) | Intended for `src/main/00118000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 90 words. Restoring the request size and alignment before each allocation reduced the distance to two adjacent scheduling differences. Typed fields, a shared size local and an explicit result local did not improve it. Investigate the natural request and result types around the first allocation store. Remains unlinked. |
+
+## Control setting restoration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00298400`](../nonmatching/func_00298400.cpp) | Intended for `src/lib/00298000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 4 of 26 words. The draft saves, changes, reads and restores the control setting. Separate locals and a larger buffer left the same differences. Reading the result before restoration changed scheduling and increased the distance. Investigate the saved register width and stack layout. Remains unlinked. |
+
+## Shared settings initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00246D08`](../nonmatching/func_00246D08.cpp) | Intended for `src/main/00244000.cpp` with its existing GNU assembler flags. US and PAL differ in 12 of 57 words, with three extra words. The draft initializes the settings grid and sets the paired timestamps. Explicit loop counters and alternative global types increased the distance. Investigate the call argument setup and final store scheduling. Remains unlinked. |
+
+## Settings instance initialization
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00246040`](../nonmatching/func_00246040.cpp) | Intended for `src/main/00244000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 9 of 55 words. The draft initializes the instance and checks the shared settings. Alternate loop forms and disabled strength reduction increased the distance. Investigate the six-value initialization loop and the settings lookup scheduling. Remains unlinked. |
+
+## State table reset
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00262280`](../nonmatching/func_00262280.cpp) | Intended for `src/main/00260000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 3 of 59 words. Modeling the signed 16-bit state field and reversing the key comparison resolved the load and branch operands. Guarded loops and pointer traversal changed the layout without improving the result. Investigate the state pointer load around the empty-count branch. Remains unlinked. |
+
+## Combined stream loading
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00234EA0`](../nonmatching/func_00234EA0.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 51 of 161 words. The first 114 words agree except for four branch displacements. The final traversal and two empty count loops still differ in layout. Explicit loop forms did not improve the result. Inspect the final traversal and the calls around the optional context before linking. Remains unlinked. |
+
+## Stream conversion loops
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00233EA8`](../nonmatching/func_00233EA8.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 59 of 131 words. Using the 64-bit header field reduced the distance from 120 words. Reloading the buffer address and size around conversion calls improved the loop layout. The remaining conversion loops need investigation. Remains unlinked. |
+
+## Stream dispatch reconstruction
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00234A58`](../nonmatching/func_00234A58.cpp) | Intended for `src/main/00234000.cpp` with its existing GNU assembler flags. US and PAL differ in 143 of 211 words and the jump tables differ. The draft reconstructs both dispatches and the allocation paths. Reloading the first entry count and writing the group count within the first switch reduced the distance from 191 words. The stack frame remains 16 bytes smaller. Investigate saved values and switch layout. Remains unlinked. |
+
+## Temporary value selection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00126500`](../nonmatching/func_00126500.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 11 of 49 words. Moving the result tag before the temporary buffer and reversing the null branch reduced the distance from 38 words. The selection and index paths still need scheduling investigation. Remains unlinked. |
+| [`func_001261D0`](../nonmatching/func_001261D0.cpp) | Intended for `src/main/00124000.cpp` with its existing flags. US and PAL differ in 14 of 51 words. The same temporary layout improves the earlier 40-word distance. The conditional type argument and selection paths remain different. Investigate against the paired candidate. Remains unlinked. |
+
+## Matrix generation updates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0014BD58`](../nonmatching/func_0014BD58_followup.cpp) | Intended for `src/main/00148000.cpp` with its existing flags. US and PAL differ in 24 of 56 words. Modeling the generation counter and four vector rows gives the correct frame. Returning a matrix by value and sharing the temporary did not improve scheduling. Investigate the matrix helper's signature and copy ordering. Remains unlinked. |
+
+## Traversal context restoration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00203078`](../nonmatching/func_00203078_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 21 of 52 words, with the correct frame and call argument origins. Adding a separate traversal cursor increased the distance. Investigate the stack context layout and callback scheduling. Remains unlinked. |
+
+## Pool entry insertion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002554C0`](../nonmatching/func_002554C0_followup.cpp) | Intended for `src/main/00254000.cpp` with its existing flags. US and PAL differ in 13 of 43 words. Post-incrementing the count and shifting the old index reduced the distance from 25 words. The copy and call positions still differ in register allocation. Remains unlinked. |
+
+## Ordered selection
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001FBA28`](../nonmatching/func_001FBA28_followup.cpp) | Intended for `src/main/001F8000.cpp` with its existing flags. US and PAL differ in 18 of 56 words. Reloading the list count gives the correct frame, and separating the early return improved the branch layout. Investigate register allocation around the selection loop. Remains unlinked. |
+
+## Linked and indexed lookup
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00202C90`](../nonmatching/func_00202C90_followup.cpp) | Intended for `src/main/00200000.cpp` with its existing flags. US and PAL differ in 13 of 40 words. The linked and indexed searches have the correct frame and call position. Alternative loop forms increased the distance. Investigate the return path register allocation and the extra load. Remains unlinked. |
+
+## State initialization
+
+- `func_0015F3D8` is linked in `src/main/0015C000.cpp`. Declaring
+  the configuration read-only and ordering the independent stores matches
+  both regions.
+
+## Dispatch argument payload
+
+- `func_001F48A0` is linked in `src/main/001F4000.cpp`. The two
+  argument pointers form the callback payload, following the independently
+  matched dispatch pattern. The historical draft remains for reference.
+
+## State initialization variants
+
+- `func_0021E588` is linked in `src/main/0021C000.cpp`. Its active
+  configuration uses a different scale from `func_0021BC58`. GNU as O1
+  preserves all 44 existing matches in the window in both regions.
+
+- `func_001FDFD0` is linked in `src/main/001FC000.cpp`. Modeling the
+  three-word state values and the word-sized scalar cases matches both regions.
+
+## Entry search and replacement
+
+- [`func_001B6E58`](../nonmatching/func_001B6E58_followup.cpp) is intended
+  for `src/main/001B4000.cpp` with its existing flags. US and PAL differ
+  in 11 of 46 words. The replacement and callback paths agree after the
+  search. Pointer and explicit loop variants increased the difference to
+  41 or 42 words. Investigate the index calculation and search scheduling.
+  Remains unlinked.
+
+## Table initialization
+
+- `func_00236AE0` is linked in `src/main/00234000.cpp`. Chaining the
+  final zero assignments resolves the two register choices in both regions.
+  The historical draft remains for reference.
+
+## Paired allocation helpers
+
+- `func_002BCE58` and `func_002BD8C8` are linked in
+  `src/lib/002BC000.cpp`. Keeping the allocation call in each size case
+  matches the scheduling in both regions. The historical drafts remain.
+
+## Object callback initialization
+
+- `func_001B6F10` is linked in `src/main/001B4000.cpp`. The callback
+  payload at offset `0x20` is a 128-bit value. Modeling it follows the
+  neighboring initialization pattern and matches both regions.
+
+## Variadic allocation wrapper
+
+- `func_0021CDA8` is linked in `src/main/0021C000.cpp`. The existing
+  variadic forwarding convention supplies the argument block in both regions.
+
+## Reference release research
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012ACC8`](../nonmatching/func_0012ACC8.cpp) | Window `00128000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 57 words. Splitting the key assignment into two calls brought the body closer. Reference release reloads the stack pointer and uses an extra instruction. Pointer types and alternate decrement forms did not resolve scheduling. Remains unlinked. |
+
+## Initialization and variadic allocation follow-up
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012D240`](../nonmatching/func_0012D240.cpp) | Window `0012C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 14 of 27 words. Modeling the two cleared subobjects brought their stores into the right order. The initial field stores and unaligned copy still differ in scheduling. Direct stores and a header helper were also tried. Investigate the initial member layout and initialization order. Remains unlinked. |
+| [`func_0021CCD0`](../nonmatching/func_0021CCD0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 27 of 54 words. The variadic forwarding, resize and cleanup calls are in place. The frame and register saves still differ. A parameter pointer aligned the frame slots but increased the word distance. Investigate the argument save area and local request lifetime. Remains unlinked. |
+
+## State setup and item updates
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_002B30A8`](../nonmatching/func_002B30A8.cpp) | Window `002B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 6 of 35 words. The calls and conditional initialization agree. Register saves and instruction scheduling still differ. Splitting the state calls and assignments did not resolve the frame. Investigate the lifetime of the saved object pointer. Remains unlinked. |
+| [`func_002849A8`](../nonmatching/func_002849A8.cpp) | Window `00284000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 10 of 57 words. The callback and item update calls agree. Caching the child pointer increased the difference to 48 words. A typed entry produced the same distance. Investigate register allocation around the callback and loop. Remains unlinked. |
+
+## State transition table
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0016D840`](../nonmatching/func_0016D840.cpp) | Window `0016C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 48 of 64 words. Modeling the five-value table as a local copy and reloading the state after the callback gives the closest structurally faithful draft. An early-return layout scored 45 words but moved the calls away from their expected positions. Investigate the signed range checks and the lifetime of the table copy. Remains unlinked. |
+
+## List update iteration
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001B0650`](../nonmatching/func_001B0650.cpp) | Window `001B0000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 28 of 60 words. The iterator links and callback sequence are modeled, with matching prologue and epilogue. A cached node reduced the instruction count by one. An inline iterator constructor and destructor increased the difference to 35 words. Investigate iterator initialization order and node address calculation. Remains unlinked. |
+
+## Follow-on state update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00133388`](../src/main/00130000.cpp) | Linked in both regions. Preserving floating-point branch padding at its label resolved the last differing word. The historical draft remains in nonmatching for reference. |
+
+## Conditional item update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0015BBB8`](../nonmatching/func_0015BBB8.cpp) | Window `00158000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US differs in 7 of 57 words. The calls and stack frame agree. Changing the flag width or passing the temporary by value increased the difference. Investigate the temporary argument load and floating-point comparison. Remains unlinked. |
+
+## Conditional text output
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0017CA18`](../nonmatching/func_0017CA18.cpp) | Window `0017C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US differs in 26 of 64 words. The text construction and output calls agree. The saved context and initial branches differ. PAL references for the two text constants still need mapping. Remains unlinked. |
+
+## Wrapped update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0019B518`](../nonmatching/func_0019B518.cpp) | Window `00198000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 43 of 58 words. Modeling the floating-point test as an inline integer result aligns the prologue and saved-field operations. The calls and later branches remain shifted. A direct condition scored 55 words, and changing the frame layout did not help. Investigate the two condition blocks and their scheduling. Remains unlinked. |
+
+## Conditional formatted output
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0025F018`](../nonmatching/func_0025F018.cpp) | Window `0025C000`, flags `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 11 of 32 words. The guards, calls and epilogue agree. Temporary placement and saved registers differ. Moving the format pointer or changing the temporary layout increased the distance. Investigate the lifetime of the format pointer and result. Remains unlinked. |
+
+## Paired virtual queries
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_001BB730`](../nonmatching/func_001BB730.cpp) | Window `001B8000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0`. US and PAL differ in 7 of 32 words. Reloading the owner after the virtual call aligned the frame and subsequent call. The virtual call setup still differs in register allocation and scheduling. Typed state and alternate argument expressions did not resolve it. Remains unlinked. |
+| [`func_001BB7B0`](../nonmatching/func_001BB7B0.cpp) | Same window and flags. US and PAL differ in 7 of 32 words. The parallel query has the same virtual call setup difference. Remains unlinked. |
+
+## Formatting window follow-ups
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00262540`](../nonmatching/func_00262540.cpp) | Window `00260000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 16 of 37 words. The search and callback are modeled. Check the callback signature and loop scheduling against the neighboring linked search. Remains unlinked. |
+
+## Entry checksum update
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0021C0F0`](../nonmatching/func_0021C0F0.cpp) | Window `0021C000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 15 of 41 words. The byte-indexed checksum improved on the pointer loop, which differed in 29 words. The loop address calculation, scheduling and saved values still differ. Investigate the countdown and entry pointer lifetimes. Remains unlinked. |
+
+## Compact animation decoding
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0012D908`](../nonmatching/func_0012D908.cpp) | Resolved in [src/main/0012C000.cpp](../src/main/0012C000.cpp). The indexed frame loop and full-word mask access match in both regions. The earlier draft is retained for reference. |
+| [`func_0012E7E0`](../nonmatching/func_0012E7E0.cpp) | Resolved in [src/main/0012C000.cpp](../src/main/0012C000.cpp). An indexed frame loop matches both regions. The earlier draft is retained for reference. |
+
+- [`func_001FD540`](../nonmatching/func_001FD540.cpp) and
+  [`func_001FD6A0`](../nonmatching/func_001FD6A0.cpp) target
+  `src/main/001FC000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  Both drafts differ in 14 of 45 words in US and PAL. They model the
+  reference-count update and replacement allocation. Reordering the
+  allocation request stores did not improve the first draft. Check the
+  request layout and saved pointer lifetimes next. Both remain unlinked.
+- [`func_0020ABA0`](../nonmatching/func_0020ABA0.cpp) targets
+  `src/main/00208000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL each differ in 19 of 38 words. The draft models the two
+  distance paths and blend calculation. Check floating-point scheduling
+  and the constant layout next. Remains unlinked.
+
+- [`func_00238220`](../nonmatching/func_00238220.cpp) targets
+  `src/main/00234000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 8 of 58 words. Sharing the conversion block
+  after the character range tests reduced the difference from 38 words.
+  The remaining differences concern register allocation and return
+  scheduling. The draft remains unlinked.
+
+## Callback dispatch and state restoration
+
+- [`func_001BE408`](../nonmatching/func_001BE408.cpp) targets
+  `src/main/001BC000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 11 of 39 words. Modeling the read-only vector and
+  dispatch table reduced the difference from 31 words. The remaining
+  differences concern zero stores and dispatch pointer reload scheduling.
+  Check the object and callback types next. The draft remains unlinked.
+- [`func_00299198`](../nonmatching/func_00299198.cpp) targets
+  `src/lib/00298000.cpp` with `-O2 -G0 -fno-exceptions -fno-rtti`.
+  US and PAL differ in 16 of 31 words. The draft models the conditional
+  state restoration around the call. Changing the argument types did not
+  improve the result. Check the saved state type and call ordering next.
+  The draft remains unlinked.
+
+## Owner state cleanup
+
+- [`func_001328B0`](../nonmatching/func_001328B0.cpp) targets
+  `src/main/00130000.cpp` with
+  `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+  US and PAL differ in 14 of 32 words. The frame and outer calls align.
+  Reusing the owner across the middle call improved on repeated direct
+  accesses. The remaining differences concern argument scheduling and
+  the 64-bit flag clear. Check the owner lifetime and flag field type
+  next. The draft remains unlinked.
+
+## Indexed vector arguments
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_00240538`](../nonmatching/func_00240538.cpp) | Intended for `src/main/00240000.cpp`. The callee uses three indexed 128-bit values, which the draft passes by value. US and PAL each differ in 45 of 48 words with the source window's `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1` flags. The pointer-based call was replaced after inspecting the callee. Next, compare loop index and argument scheduling. The draft remains unlinked. |
+| [`func_00149458`](../nonmatching/func_00149458.cpp) | Intended for `src/main/00148000.cpp`. US and PAL each differ in 4 of 46 words with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. The frame matches. The compiler constructs the same 64-bit packet constant differently. Both `-Os` and `-O2` retain the difference, while disabling scheduling increases it. The draft remains unlinked. |
+| [`func_00198810`](../nonmatching/func_00198810.cpp) | Linked in `src/main/00198000.cpp` for both regions. Reading the final allocation pointer before the stores resolves the scheduling difference. The historical draft remains for reference. |
+| [`func_00263118`](../nonmatching/func_00263118.cpp) | Linked in `src/main/00260000.cpp` for both regions. Loading the allocator pointer at +0xB4 resolves the two differing words. The historical draft remains for reference. |
+
+## State restoration scheduling
+
+[`func_0010EDC8`](../nonmatching/func_0010EDC8.cpp) targets
+`src/main/0010C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+An explicit stack record reduced the US and PAL differences from 15 to
+2 of 40 words. The frame and calls agree. The remaining difference is
+the order of the saved argument move and constant setup. Reordering
+initialization and varying pointer expressions did not resolve it.
+The draft remains unlinked.
+
+## Nested allocation resize
+
+[`func_001E4CB8`](../nonmatching/func_001E4CB8.cpp) uses the flags of
+`src/main/001E0000.cpp`, where the related `func_001E4F40` already
+resides. The default `-O2` flags for the nominal window produced a
+different frame and substantially more instructions. With
+`-Os -G0 -fno-exceptions -fno-rtti`, US and PAL differ in 71 of 111
+words and the frame matches. The initial allocation agrees. The nested
+resize loops still differ in scheduling and control flow. Pointer and
+index loop variants were compared. The draft remains unlinked.
+
+## State aggregation
+
+[`func_00260398`](../nonmatching/func_00260398.cpp) targets
+`src/main/00260000.cpp` with
+`-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+US and PAL differ in 34 of 111 words. The frame and most of the two
+collection loops agree. Explicit dispatch branches improved the result
+from 37 words. The final callback selection and register scheduling
+remain different. Pointer loops and separate counters did not improve
+the result. The draft remains unlinked.
+
+## Mask intersection count
+
+[`func_00253278`](../nonmatching/func_00253278.cpp) targets
+`src/main/00250000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 32 of 81 words. The 16-byte mask operators and
+stack frame agree. Reversing the intersection operands slightly
+improved register allocation. The bit-count loop still differs in
+registers and scheduling. The draft remains unlinked.
+
+## Mask membership
+
+[`func_00253190`](../nonmatching/func_00253190.cpp) targets
+`src/main/00250000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 6 of 57 words. Passing the mask by value
+reproduces the frame and loop instructions. The compiler still places
+the temporary masks in different stack slots. Changing operand order
+and local declarations did not resolve the difference. The draft
+remains unlinked.
+
+## Comparison dispatch
+
+[`func_001221B8`](../nonmatching/func_001221B8.cpp) targets
+`src/main/00120000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 3 of 26 words. Explicit branch labels reproduce
+the comparison and result paths. The table address setup and shift
+remain scheduled differently. The draft remains unlinked.
+
+## Library table traversal and conversion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0029D628`](../nonmatching/func_0029D628.cpp) | Targets `src/lib/00298000.cpp` with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 28 of 34 words. Using 64-bit node loads improved on the initial 32-bit loads. State byte addressing and branch scheduling still differ. The draft remains unlinked. |
+| [`func_0029CB50`](../nonmatching/func_0029CB50.cpp) | Targets `src/lib/0029C000.cpp` with the default flags. US and PAL differ in 18 of 40 words. Separating the type tests increased the code size. The classification call and shift operations agree in the shorter draft. The draft remains unlinked. |
+
+## State availability
+
+[`func_001BD830`](../nonmatching/func_001BD830.cpp) targets
+`src/main/001BC000.cpp` with the default flags. US and PAL differ in
+11 of 41 words. Explicit dispatch labels reproduce the jump table and
+most of the function. The final state comparisons still use different
+instructions and registers. The draft remains unlinked.
+
+## Object state availability
+
+[`func_002029E8`](../nonmatching/func_002029E8.cpp) targets
+`src/main/00200000.cpp` with the default flags. US and PAL differ in
+25 of 39 words. The frame agrees, but the jump table and the saved
+state around the predicate call remain different. Explicit labels
+and a shared result variable did not improve the match. The draft
+remains unlinked.
+
+## State identifier conversion
+
+[`func_0014ECD0`](../src/main/0014C000.cpp) is linked. Assigning the
+converted identifier to the lookup result reproduces the final branches
+and register allocation in US and PAL. The
+[earlier draft](../nonmatching/func_0014ECD0.cpp) remains for reference.
+
+## State availability predicate
+
+`func_001C3EC8` is linked in `src/main/001C0000.cpp`. Returning the
+final comparison directly matches both regional builds. The earlier
+draft remains available in the research directory.
+
+## Traversal context
+
+[`func_002028B8`](../nonmatching/func_002028B8.cpp) targets
+`src/main/00200000.cpp` with its configured flags. US and PAL differ in
+16 of 40 words. The stack frame and callback agree, but initialization
+and loop scheduling differ. Explicit loop forms did not resolve the
+difference. The draft remains unlinked.
+
+## Identifier selection
+
+[`func_001F52F0`](../src/main/001F4000.cpp) is linked. A nested switch
+for the shared state and a direct alternate return reproduce the dispatch
+and final branches in US and PAL. PAL retains its five-position offset.
+The [earlier draft](../nonmatching/func_001F52F0.cpp) remains for reference.
+
+## Paired buffer registration
+
+[`func_00298138`](../nonmatching/func_00298138.cpp) targets
+`src/lib/00298000.cpp` with its configured flags. US and PAL differ in
+9 of 24 words. The frame and calls agree, while the initial stack stores
+and register scheduling still differ. The draft remains unlinked.
+
+## Direction sign selection
+
+[`func_001CABB8`](../nonmatching/func_001CABB8.cpp) targets
+`src/main/001C8000.cpp` with its configured flags. US and PAL differ in
+13 of 29 words. The switch table and branch layout still differ.
+The draft remains unlinked.
+
+## Regional type dispatch
+
+[`func_001F5020`](../src/main/001F4000.cpp) is linked in the source window.
+The three dispatch tables and object-dependent exceptions match in both
+regions. Correcting two destinations in the final switch resolved the
+remaining table difference. PAL uses a five-position return-ID offset.
+The [earlier draft](../nonmatching/func_001F5020.cpp) remains for reference.
+
+## State classification
+
+[`func_001A9260`](../nonmatching/func_001A9260.cpp) targets
+`src/main/001A8000.cpp` with the default `-O2 -G0 -fno-exceptions
+-fno-rtti` flags. In the source window, US and PAL differ in 6 of 46
+words. The standalone draft differs in 20 of 46 words because register
+allocation changes. The switch layout and initial ownership checks
+agree in the source window. Explicit state checks improved on the
+conditional expression. The draft remains unlinked.
+
+## Context value selection
+
+[`func_0028C250`](../nonmatching/func_0028C250.cpp) targets
+`src/main/0028C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL standalone drafts differ in 32 of 37 words. The draft
+models the category selection, context offset and global stack lookup.
+Several explicit branch layouts improved the initial 36-word
+difference, but the compiler still orders the branches differently
+and folds the global array offset. The draft remains unlinked.
+
+## Paired state checks
+
+[`func_002149A0`](../nonmatching/func_002149A0.cpp) targets
+`src/main/00214000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti
+--assembler=gnu -Wa,-O1`. US and PAL differ in 18 of 54 words.
+The two loops and their calls agree apart from branch destinations.
+The draft emits 216 bytes against the expected 208, with extra
+branches around the result blocks. Explicit result labels improved
+the initial 44-word difference. The draft remains unlinked.
+
+## Tagged value comparison
+
+[`func_0012B818`](../nonmatching/func_0012B818.cpp) targets
+`src/main/00128000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 16 of 68 words in the source window. The draft
+compares scalar, floating-point and 64-byte values by tag. The jump
+table and return-block scheduling still differ. Reordering the
+floating-point cases increased the difference. The draft remains
+unlinked.
+
+## Object flag propagation
+
+[`func_00241F00`](../nonmatching/func_00241F00.cpp) targets
+`src/main/00240000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+The US and PAL standalone comparisons both differ in 8 of 48 words.
+The child traversal and notification calls match. Using a 64-bit flag
+value and narrowing the extracted bit improved the initial 41-word
+difference. The remaining differences are in the flag test and update.
+The draft remains unlinked.
+
+## Nested allocation copy
+
+[`func_00172608`](../nonmatching/func_00172608.cpp) targets
+`src/main/00170000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+Both regional comparisons differ in 10 of 65 words with those flags.
+Separating the allocation scope from its request and using an indexed
+loop improved the initial 17-word difference. Pointer iteration increased
+the difference. The draft remains unlinked.
+
+## State update and flag propagation
+
+[`func_0013A5B8`](../nonmatching/func_0013A5B8.cpp) targets
+`src/main/00138000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 13 of 51 words. The draft is 16 bytes
+longer than the retail function in each region. Early returns improved
+the comparison over a single shared state update. The virtual call
+paths and epilogue still need investigation. The draft remains unlinked.
+
+[`func_0023BE50`](../nonmatching/func_0023BE50.cpp) targets
+`src/main/00238000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 17 of 48 words. The tagged flag handling
+and child notification loop are modeled. Reordering the flag load and
+update, and moving the early return into the condition, did not improve
+the comparison. Compare the remaining register allocation with the
+linked `func_0023BF10`. The draft remains unlinked.
+
+## Indexed item removal
+
+[`func_0022B580`](../nonmatching/func_0022B580.cpp) targets
+`src/main/00228000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+US and PAL both differ in 9 of 60 words. The search, removal and
+notification paths match in structure. The byte count calculation and
+argument scheduling around the move still differ. The draft remains unlinked.
+
+## Matrix initialization
+
+[`func_0028F680`](../nonmatching/func_0028F680.cpp) targets
+`src/main/0028C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 22 of 43 words. Most instruction words agree
+when reordered, with a branch and an additional no-op still differing.
+Changing the assignment order and conditional layout did not resolve
+the scheduling. The draft remains unlinked.
+
+## Linked state initialization
+
+- `func_00288BA8` is linked in `src/main/00288000.cpp`. Ordering the
+  independent initialization stores resolves both regional builds.
+
+- `func_0022C188` is linked in `src/main/0022C000.cpp`. Moving the
+  independent integer stores after the float stores resolves both regions.
+
+- `func_0014BFB0` is linked in `src/main/00148000.cpp`. Grouping the
+  floating-point stores resolves the initialization in both regions.
+
+## Linked initializer variants
+
+- `func_001EFE58` is linked in `src/main/001EC000.cpp`. The
+  initialization follows the independently matched state initializer.
+
+- `func_0013D2D0` is linked in `src/main/0013C000.cpp`. Ordering the
+  shared integer initialization resolves the regional builds.
+
+- `func_001EA298` is linked in `src/main/001E8000.cpp`. The callback
+  always runs, with the preceding state update guarded by two checks.
+
+- `func_001AA118` is linked in `src/main/001A8000.cpp`. The final
+  state flags use a conditional store, and the initial fields follow
+  the verified store order.
+
+## Shared list counter
+
+`func_0011AF08` and `func_0011B108` have identical retail bytes in
+both regional builds. Both current drafts are four bytes longer than retail.
+The same loop implementation can be checked at both addresses once
+the branch scheduling is resolved. Neither function is linked.
+
+## Interpolation with derivative
+
+[`func_00118468`](../nonmatching/func_00118468.cpp) computes cubic
+interpolation and its derivative when the respective output pointers
+are present. With the window's existing flags, the 228-byte C body
+matches all 57 words after the two leading zero words in both regions.
+Retail spans 236 bytes. The leading words remain unresolved, so the
+function is unlinked.
+
+## Linked allocation copy
+
+- `func_00172608` is linked in `src/main/00170000.cpp`. Reading the old
+  allocation pointer before initializing the request resolves the remaining
+  scheduling differences in both regions.
+
+- `func_00213E90` is linked in `src/main/00210000.cpp`. Initializing
+  the buffer through its request helper resolves the call scheduling in
+  both regions.
+
+## Linked receiver adjustments
+
+- `func_001BB730` and `func_001BB7B0` are linked in
+  `src/main/001B8000.cpp`. Applying the fixed receiver offset before the
+  signed adjustment resolves the virtual-call scheduling in both regions.
+
+## Linked initialization stores
+
+- `func_0020D348` is linked in `src/main/0020C000.cpp`. Loading the
+  initial quadword into a local and ordering the stores resolves the
+  scheduling differences in both regions.
+
+## Linked float initialization
+
+- `func_00258F38` is linked in `src/main/00258000.cpp`. Declaring the
+  float constants as read-only and loading them in source order matches
+  both regions.
+
+## Linked initialization fields
+
+- `func_00198798` is linked in `src/main/00198000.cpp`. Ordering the
+  independent field stores and treating the float constant as read-only
+  matches both regions.
+
+- `func_002643F8` is linked in `src/main/00264000.cpp`. Ordering the
+  independent field initializers resolves the store scheduling in both
+  regions.
+
+- `func_0018CA08` is linked in `src/main/0018C000.cpp`. Moving the
+  entry pointer store after the scalar fields resolves the scheduling in
+  both regions.
+
+## Linked allocation record
+
+- `func_001757D0` is linked in `src/main/00174000.cpp`. Modeling the
+  record and its allocation request resolves the store scheduling in both
+  regions.
+
+## Linked selector update
+
+- `func_001F9570` is linked in `src/main/001F8000.cpp`. Modeling the
+  selector fields and testing equality for the counter matches both regions.
+
+## List traversal with a registered iterator
+
+[`func_0015AE70`](../nonmatching/func_0015AE70.cpp) models the
+registered iterator and callback traversal. Both regions differ in 43 of
+53 words. The call order and stack frame agree, but iterator stores and
+register scheduling still differ. The draft remains unlinked.
+
+## Linked paired initialization
+
+`func_0014BC70` is linked in `src/main/00148000.cpp`. Modeling the
+two records and their 128-bit values matches both regional builds.
+
+## Paired record restoration
+
+[`func_0014BD58`](../nonmatching/func_0014BD58.cpp) clears the two
+handles and restores the records. The draft matches the call order, frame
+size and instruction shapes. Both regions still differ in 22 of 56 words
+through register allocation in the record copies. It remains unlinked.
+
+## Linked packet state update
+
+`func_00180A88` is linked in `src/main/00180000.cpp`. Calculating the
+change flag before updating the mask matches both regional builds.
+
+## Linked state transition
+
+`func_001F4B38` is linked in `src/main/001F4000.cpp`. Modeling the
+dispatch offset and conditional state update matches both regions.
+
+## Linked state list update
+
+`func_001F49C8` is linked in `src/main/001F4000.cpp`. The indexed
+while loop resolves the remaining saved-register differences.
+
+## Linked slot cleanup
+
+`func_0016A628` is linked in `src/main/00168000.cpp`. Modeling the slot
+addresses and their checks matches both regional builds.
+
+## State selection and dispatch
+
+[`func_001AB958`](../nonmatching/func_001AB958.cpp) models the
+selection and dispatch calls. Both regions differ in 6 of 46 words.
+The remaining differences are in the flag check and branch scheduling.
+The draft remains unlinked.
+
+## State transition and lookup drafts
+
+[`func_00220730`](../nonmatching/func_00220730.cpp) models the state
+change and its two selection directions. Both regions differ in 22 of
+46 words with the source window flags. The draft remains unlinked.
+
+[`func_00202C90`](../nonmatching/func_00202C90.cpp) models the list
+lookup and descriptor dispatch. Both regions differ in 14 of 40 words.
+The list traversal has matching instruction shapes, and the remaining
+differences include the table loop and dispatch. The draft remains
+unlinked.
+
+## Sorted pair compaction
+
+[`func_0028A868`](../nonmatching/func_0028A868.cpp) sorts pairs and
+compacts adjacent entries. Both regions differ in 19 of 46 words with
+the source window flags. The first 38 instruction shapes align, with
+remaining register allocation and return scheduling differences. The
+draft remains unlinked.
+
+## Linked state selection
+
+`func_001E4900` is linked in `src/main/001E4000.cpp`. Reading the
+time through the global address matches the instruction scheduling in
+both regional builds.
+
+## Linked selection entry
+
+`func_001C7130` is linked in `src/main/001C4000.cpp`. Initializing
+the active flag before checking the node matches the prologue and entry
+stores in both regions.
+
+## Linked state stabilization
+
+`func_001317B0` is linked in `src/main/00130000.cpp`. Retaining
+the state read at the beginning of each iteration resolves the final
+register scheduling difference in both regions.
+
+## Linked state initialization
+
+`func_001CF058` is linked in `src/main/001CC000.cpp`. The first
+initialization call uses global state and takes no argument. Correcting
+the call resolves the prologue scheduling in both regions.
+
+## Linked dispatch arguments
+
+`func_00179E58` is linked in `src/main/00178000.cpp`. The argument
+record includes 16 bytes of unused stack space to match the observed
+frame. The meaning of that space remains unknown. The argument order
+follows the existing callers and both regions match.
+
+## Linked predicate
+
+`func_00283340` is linked in `src/main/00280000.cpp`. Combining the
+second sentinel check with the object predicate preserves the retail
+branch sequence and normalizes the result.
+
+## Linked item comparison
+
+`func_001C70D8` is linked in `src/main/001C4000.cpp`. Explicitly
+assigning the comparison result on both paths matches the retail
+prologue and branch delay slot.
+
+## Flagged parameter update
+
+`func_00245DE0` remains unlinked in
+`nonmatching/func_00245DE0.cpp`. The US comparison differs in four
+words. The branch-likely instruction and the registers used for the
+offset calculation still differ. The incoming values are retained when
+their flags are clear, following the observed register behavior.
+
+## Linked decimal parsing
+
+`func_0026FBD0` is linked in `src/main/0026C000.cpp`. Comparing the
+sign with the negative sentinel preserves the retail branch and the
+digit loop uses the same accumulator on every path.
+
+## Linked entry initialization
+
+`func_0025EB00` is linked in `src/main/0025C000.cpp`. Modeling the
+entry list and using a while loop matches the retail register allocation.
+
+## Linked list traversal
+
+`func_001CBAA0` and `func_00281178` are linked in their respective
+source windows. Saving the next pointer before the call preserves the
+observed traversal order. The GNU assembler adapter now retains the
+compiler's delay marker after a load in the call delay slot when the
+following branch consumes that register.
+
+## Linked cleanup and registry traversal
+
+`func_00203030` and `func_00235EC8` are linked in their source windows.
+The GNU adapter preserves compiler delay markers before branches that
+consume a loaded register, including branch-likely forms. The adapter
+keeps the existing behavior for equality branches.
+
+## Linked initialization and traversal
+
+`func_0028A6E0` is linked in `src/main/00288000.cpp`. The source window
+opts into preserving the load delay for the backward pointer traversal.
+
+## Linked table lookup
+
+`func_00202C90` is linked in `src/main/00200000.cpp`. Reading the
+callback offset as a signed halfword and testing the count through the
+owner preserve the observed loop and callback instructions.
+
+## Linked head cleanup
+
+`func_0025BD20` is linked in `src/main/00258000.cpp`. The source window
+opts into preserving the load delay before the loop branch when the
+assembler would otherwise move the stack restore.
+
+## Linked stream initialization
+
+`func_0027FB30` is linked in `src/main/0027C000.cpp`. Computing the
+record offset before advancing the index matches both regional loops.
+
+## Linked table transition
+
+`func_0022B090` is linked in `src/main/00228000.cpp`. Testing the
+low flag bit and the stored transition state matches both regions.

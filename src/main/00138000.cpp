@@ -958,3 +958,103 @@ void func_00139740(u8* self)
     *(float*)(self + 0x64) = 1.0f;
     *(float*)(self + 0x60) = 1.0f;
 }
+
+extern void func_0011E1F0(void*, void*, s32);
+void func_0013BD88(u8* self, s32 key)
+{
+    u8** link = (u8**)(self + 8);
+    u8* node;
+    while ((node = *link) != 0) {
+        if (*(s32*)node == key) {
+            *(s32*)(node + 4) -= 1;
+            if (*(s32*)(node + 4) <= 0) {
+                *link = *(u8**)(node + 8);
+                func_0011E1F0(D_004798D0, node, key);
+            }
+            break;
+        }
+        link = (u8**)(node + 8);
+    }
+}
+
+struct Pattern_138CC8 { s32 first, second; };
+extern void func_00138C70(s32, u8*, u8*, s32);
+void func_00138CC8(s32 context, u8* owner, s32 count, Pattern_138CC8* patterns) {
+    s32 i = 0;
+    if (i < *(s32*)(owner + 0x40)) do {
+        u8* item = *(u8**)(owner + 0x44) + i * 0x100;
+        for (s32 j = 0; j < count; ++j) {
+            Pattern_138CC8* pattern = patterns + j;
+            s32 itemFirst = *(s32*)(item + 0x9C);
+            s32 first = pattern->first;
+            if (itemFirst == first || first == -1) {
+                s32 itemSecond = *(s32*)(item + 0x94);
+                s32 second = pattern->second;
+                if (itemSecond == second || second == -1) {
+                    func_00138C70(context, owner, item, j);
+                    break;
+                }
+            }
+        }
+        ++i;
+    } while (i < *(s32*)(owner + 0x40));
+}
+
+extern s32 func_001C8768(s32, s32);
+extern s32 func_0023E178(void*, s32);
+struct StateChecks_1392A0 {
+    u8 pad[0x130];
+    s32 firstCount, first[4], secondCount, second[4];
+    void* other;
+};
+s32 func_001392A0(StateChecks_1392A0* self, s32 state)
+{
+    s32 found = 0;
+    s32 i = 0;
+    if (i < self->firstCount) do {
+        if (func_001C8768(state, self->first[i]))
+            found = 1;
+        ++i;
+    } while (i < self->firstCount);
+    i = 0;
+    if (i < self->secondCount) do {
+        if (func_0013B500((u8*)state, self->second[i]))
+            found = 1;
+        ++i;
+    } while (i < self->secondCount);
+    s32 result = 1;
+    if (!self->other)
+        goto finish;
+    result = 3;
+    if (found)
+        goto done;
+    result = func_0023E178(self, state);
+    goto done;
+finish:
+    if (found)
+        result = 2;
+done:
+    return result;
+}
+
+extern f32* func_00136880(void*, s32);
+extern void func_00137D08(void*, s32, s32, f32, f32);
+extern void func_0013ABC8(void*, s32);
+
+void func_0013AB30(u8* self)
+{
+    s32 state = *(s32*)(self + 4);
+    if (state >= 2) return;
+    if (state < 0) return;
+    f32* value = func_00136880(*(void**)(*(u8**)(self + 0x18) + 0x14), 0x2A8);
+    if (!value)
+    {
+        func_0013ABC8(self, -1);
+        return;
+    }
+    u8* object = *(u8**)(self + 0x18);
+    f32 current = *value;
+    if (*(f32*)(object + 0x1C) < current)
+        func_00137D08(object, 0, 0, current, *(f32*)(object + 0x40));
+    func_0013ABC8(self, 3);
+}

@@ -476,3 +476,147 @@ void func_0022D370(u8* self, u8* out)
     *(f32*)(out + 0x30) = -0.1f;
     *(f32*)(out + 0x34) = -120.0f;
 }
+
+extern f32 func_0022E058(void*, f32);
+extern f32 func_0022DFB0(void*);
+extern f32 func_0022DFD8(void*);
+f32 func_0022E0B8(u8* self, f32 value)
+{
+    if (*(s32*)(self + 0xD4)) return func_0022E058(self, value);
+    f32 low = func_0022DFB0(self);
+    f32 high = func_0022DFD8(self);
+    if (value < low) return low;
+    return high < value ? high : value;
+}
+
+s32 func_001D27F0(s32);
+s32 func_0022FDE0(s32, u8*);
+void func_0022DB08(u8*);
+void func_001C9118(u8*, s32);
+s32 func_0022F450(s32 address, s32 mode)
+{
+    u8* self = (u8*)address;
+    if (*(s32*)(self + 0x16C) == 0) {
+        *(s32*)(self + 0x16C) = func_0022FDE0(func_001D27F0(0x90), self);
+        func_0022DB08(self);
+        func_001C9118(self, 0);
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) *(s32*)flags &= ~0x40;
+        else *(s32*)(self + 0x3C) = flags & ~0x40;
+        s32* slot = (s32*)(self + 0x3C);
+        s32 second = *slot;
+        if ((second ^ 1) & 1) *(s32*)second |= 0xC;
+        else *slot = second | 0xC;
+    } else if (mode == 1) {
+        func_001C9118(self, 0);
+        s32 flags = *(s32*)(self + 0x3C);
+        if ((flags ^ 1) & 1) *(s32*)flags |= 4;
+        else *(s32*)(self + 0x3C) = flags | 4;
+    }
+    return *(s32*)(self + 0x16C);
+}
+
+extern void func_0022CA70(void*, s32);
+
+void func_0022CF00(void* self, s32 mode)
+{
+    switch (mode) {
+    case -1: goto empty;
+    case 0: goto zero;
+    case 1: goto one;
+    case 2: goto two;
+    case 3: goto three;
+    case 9: goto nine;
+    case 5: goto five;
+    default: return;
+    }
+empty: func_0022CA70(self, -1); return;
+zero: func_0022CA70(self, 0); return;
+one: func_0022CA70(self, 3); return;
+two: func_0022CA70(self, 4); return;
+three: func_0022CA70(self, 5); return;
+nine: func_0022CA70(self, 7); return;
+five: func_0022CA70(self, 8);
+}
+
+typedef u32 Quad_22C570 __attribute__((mode(TI)));
+extern s32 func_001BADC0(u8*);
+extern void func_001C0F18(void*, void*, Quad_22C570);
+extern void func_001B5A90(void*);
+extern s32 func_0013B500(void*, s32);
+
+void func_0022C570(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 7: goto first;
+    case 4: goto second;
+    case 6: goto third;
+    case 3:
+    case 5:
+    case 8:
+    default: goto finish;
+    }
+first: {
+    if (!func_001BADC0(self)) goto finish;
+    u8* item = *(u8**)(self + 0x218);
+    if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) goto finish;
+    if (*(s32*)(self + 0x1164)) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_22C570*)(item + 0x60));
+    goto finish;
+}
+second:
+    func_001B5A90(self + 0x500);
+    goto finish;
+third: {
+    if (!func_0013B500(**(u8***)(*(u8**)(self + 0x15E0) + 0x14), 0x32)) goto finish;
+    u8* owner = **(u8***)(*(u8**)(self + 0x15E0) + 0x14);
+    if (!func_001BADC0(owner)) goto finish;
+    u8* item = *(u8**)(owner + 0x218);
+    if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_22C570*)(item + 0x60));
+}
+finish:
+    return;
+}
+
+s32 func_0022CFA8(u8* self)
+{
+    switch (*(s32*)(self + 0x1470)) {
+    case -1: return -1;
+    case 0: return 0;
+    case 3: return 1;
+    case 4: return 2;
+    case 5: return 3;
+    case 7: return 9;
+    case 8: return 5;
+    default: return 11;
+    }
+}
+
+extern void func_00152218(u8*);
+extern void func_00258930(void*, void*, s32);
+extern s32 D_0046FF30;
+void func_0022C188(u8* self) {
+    func_00152218(self);
+    *(s32*)(self + 0x1470) = -1;
+    *(s32*)(self + 0x1114) = 0x93;
+    func_00258930(self + 0x1480, self, 0x93);
+    func_00258930(self + 0x1530, self, *(s32*)(self + 0x1114));
+    *(f32*)(self + 0x1158) = 90.0f;
+    *(f32*)(self + 0x1170) = -100.0f;
+    *(f32*)(self + 0x1174) = 100.0f;
+    *(f32*)(self + 0x1178) = 50.0f;
+    *(f32*)(self + 0x117C) = -10.0f;
+    *(f32*)(self + 0x1180) = 250.0f;
+    u8* p = self + 0x1180;
+    *(s32*)(p + 0x4) = 0;
+    *(f32*)(p + 0x8) = 1.0f;
+    *(f32*)(p + 0xC) = 4500.0f;
+    *(s32*)(self + 0x164) = 8;
+    *(s32*)(self + 0x1110) = 0x3080;
+    D_0046FF30 = (s32)self;
+}

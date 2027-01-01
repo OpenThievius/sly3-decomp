@@ -667,3 +667,98 @@ void func_00249338(u8* self)
     if (!(f&1)) *(s32*)f &= -0x41;
     else *(s32*)(r2+0x3c)=f & -0x41;
 }
+
+extern u8 D_00475480[];
+extern s32 func_0013B500(void*, s32);
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+void func_0024BCC0(u8* self)
+{
+    if (func_0013B500(**(u8***)(self + 0xA8), 0x34)) {
+        *(void**)(self + 0xAC) = func_0017E1B8(D_00475480, 0x405, 0x40F, 0);
+        *(void**)(self + 0xB0) = func_0017E1B8(D_00475480, 0x405, 0x412, 0);
+    }
+    *(void**)(self + 0xA4) = func_0017E1B8(D_00475480, 0x405, 0x6D3, 0);
+    *(s32*)(self + 0x30) = func_0017E208(D_00475480, 0x405, 0x2B, 0, 0x10, self + 0x34);
+    func_0024BD80((OwnerB_0024BD80*)self);
+}
+
+extern void func_0013BD88(void*, s32);
+extern void func_0013BD00(void*, s32);
+void func_002495E0(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x120);
+    if (state != old && !*(s32*)(self + 0x124)) {
+        *(s32*)(self + 0x124) = 1;
+        typedef void (*Notify)(u8*, s32, u8*);
+        typedef void (*Event)(u8*, s32, s32, s32, s32, s32);
+        if (old) {
+            if (state) {
+                u8* table = *(u8**)(self + 0xC);
+                ((Notify)*(u32*)(table + 0x24))(self + *(s16*)(table + 0x20), 1, self);
+            }
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+            func_0013BD88(self, *(s32*)(self + 0x120));
+        }
+        *(s32*)(self + 0x120) = state;
+        if (state) {
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            func_0013BD00(self, *(s32*)(self + 0x120));
+        }
+        *(s32*)(self + 0x124) = 0;
+    }
+}
+
+extern void func_00248A10(u8*, f32);
+extern void func_00248A78(void*, s32, s32, f32);
+extern f32 D_00326EC8;
+void func_00248DF8(u8* self)
+{
+    func_00248A10(self, 1.0f);
+    for (s32 row = 0; row < 8; ++row) {
+        if (row != 1) {
+            for (s32 col = 0; col < 4; ++col)
+                func_00248A78(self, col, row, 1.0f);
+        }
+    }
+    *(f32*)(self + 0x1D4) = D_00326EC8;
+}
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+typedef unsigned int Quad_24BE88 __attribute__((mode(TI)));
+extern s32 func_0027F258(void*, Quad_24BE88);
+
+void func_0024BE88(u8* self)
+{
+    *(s32*)(self + 0xB8) = 0;
+    s32 entries[16];
+    s32 count = func_0017E208(D_00475480, 0x505, 0x16, 0, 0x10, entries);
+    s32* entry = entries;
+    s32 index = 0;
+    while (index < count) {
+        if (func_0027F258((void*)*entry, *(Quad_24BE88*)(self + 0x20))) break;
+        ++entry;
+        ++index;
+    }
+    if (index < count) *(s32*)(self + 0xB8) = 1;
+}
+
+extern void* func_0024B068(void*, s32, void*, void*, s32*);
+void* func_0024B2B8(void* self, s32 count, void* first, void* second, ...)
+{
+    u64* arguments = (u64*)__builtin_next_arg(second) - 4;
+    s32 values[32];
+    if (count > 0) {
+        s32* output = values;
+        s32 remaining = count;
+        do {
+            ++arguments;
+            --remaining;
+            *output++ = *(s32*)(arguments - 1);
+        } while (remaining);
+    }
+    func_0024B068(self, count, first, second, values);
+    return self;
+}

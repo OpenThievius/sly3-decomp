@@ -111,6 +111,51 @@ void func_001725D8(s32 p0);
 void func_00172850(s32 p0, s32 p1);
 void func_001728A0(s32 p0, s32 p1);
 void func_00170DF0(s32 p0);
+extern void func_001702A0(u8*, s32);
+
+extern s32 func_0013B500(void*, s32);
+extern void func_00291F38(void*, void*, s32);
+extern void func_00170118(void*, void*, void*);
+void func_00170018(u8* self, void* value, void* extra)
+{
+    if (!value || value == *(void**)(self + 0xd0)) return;
+    func_0013B500(value, 8);
+    for (s32 i = 0; i < *(s32*)(self + 0x3a4); ++i) {
+        void** entry = (void**)(self + 0x3a8) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x3a4) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x3a4);
+        }
+    }
+    u32 count = *(u32*)(self + 0x380);
+    if (count < 8) {
+        *(void**)(self + (count << 2) + 0x384) = value;
+        *(u32*)(self + 0x380) = count + 1;
+    }
+    func_00170118(self, value, extra);
+}
+
+void func_001701B0(u8* self, void* value)
+{
+    if (!value || value == *(void**)(self + 0xd0)) return;
+    func_0013B500(value, 8);
+    for (s32 i = 0; i < *(s32*)(self + 0x380); ++i) {
+        void** entry = (void**)(self + 0x384) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x380) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x380);
+        }
+    }
+    u32 count = *(u32*)(self + 0x3a4);
+    if (count < 8) {
+        *(void**)(self + (count << 2) + 0x3a8) = value;
+        *(u32*)(self + 0x3a4) = count + 1;
+    }
+    func_001702A0(self, (s32)value);
+}
+
 void func_00170118(void *self, void *other, void *arg)
 {
     if (other != 0) {
@@ -1057,4 +1102,57 @@ s32 func_001709A8(u8* context, u8* node)
         current = *(u8**)(current + 0x10);
     }
     return 1;
+}
+
+void func_0016FF08(u8* self, s32 value)
+{
+    for (s32 i = *(s32*)(self + 0xD8) - 1; i >= 0; --i) {
+        s32 item = *(s32*)(self + 0xDC + i * 0x14);
+        if (!func_00170C28((State_00170C28*)self, item) && func_0013B500((void*)item, value))
+            func_001702A0(self, item);
+    }
+    for (s32 i = 0; i < *(s32*)(self + 0x35C); ++i) {
+        s32* entry = (s32*)(self + 0x360) + i;
+        if (*entry == value) {
+            func_00291F38(entry, entry + 1, (*(s32*)(self + 0x35C) - i) * 4 - 4);
+            --i;
+            --*(s32*)(self + 0x35C);
+        }
+    }
+}
+
+struct Parameters_00172608
+{
+    s32 size;
+    s32 alignment;
+    Parameters_00172608* init(s32 n)
+    {
+        size = n;
+        alignment = 16;
+        return this;
+    }
+};
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001C7D98(void*, s32);
+extern void func_001D2798(void*, s32);
+
+void func_00172608(u8* self, s32 arg)
+{
+    u32 scope[4];
+    Parameters_00172608 request;
+    func_001D2770(scope);
+    *(void**)(self + 0x60) = func_001D2670(request.init(0x1E00));
+    func_001C7D98(self, arg);
+    *(void**)(self + 0x60) = func_001D24D0(request.init(*(s32*)(self + 0x5C) * 0xF0), *(void**)(self + 0x60));
+    s32 i = 0;
+    if (*(s32*)(self + 0x5C) > 0) do {
+        u8* p = *(u8**)(self + 0x60) + i * 0xF0;
+        ++i;
+        void** slot = (void**)(p + 0xE8);
+        void* old = *slot;
+        *slot = func_001D24D0(request.init(*(s32*)(p + 0xE4) * 12), old);
+    } while (i < *(s32*)(self + 0x5C));
+    func_001D2798(scope, 2);
 }

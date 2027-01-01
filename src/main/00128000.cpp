@@ -980,3 +980,108 @@ u8* func_001299C8(u8* self, u8* source, s32 value, void* other)
     }
     return self;
 }
+
+struct Table_12BB38 {
+    u8 pad[8];
+    s16 offset;
+    s16 unused;
+    void (*update)(void*);
+};
+
+void func_0012BB38(u8* self)
+{
+    s16 type = *(u16*)self - 0x18;
+    switch (type) {
+    case 1: goto first;
+    case 0:
+    case 2: goto second;
+    case 3: goto third;
+    case 4: goto fourth;
+    case 5: goto half;
+    case 7: goto virtual_update;
+    case 6:
+    case 8: goto last;
+    default: goto finish;
+    }
+first:
+    ++*(s32*)(*(u8**)(self + 4) + 0x40);
+    goto finish;
+second:
+    ++*(s32*)(*(u8**)(self + 4) + 0x10);
+    goto finish;
+third:
+    ++*(s32*)(*(u8**)(self + 4) + 8);
+    goto finish;
+fourth:
+    ++*(s32*)(*(u8**)(self + 4) + 0xC);
+    goto finish;
+half:
+    ++*(u16*)(*(u8**)(self + 4) + 2);
+    goto finish;
+virtual_update: {
+    u8* item = *(u8**)(self + 4);
+    if (!item) return;
+    Table_12BB38* table = *(Table_12BB38**)(item + 0xC);
+    table->update(item + table->offset);
+    return;
+}
+last:
+    ++**(s32**)(self + 4);
+finish:
+    return;
+}
+
+void func_0012BDD8(u8* self, s32 value)
+{
+    *(u16*)self = value;
+    switch ((s16)(value - 0x18)) {
+    case 0: goto first;
+    case 1: goto second;
+    case 2: goto third;
+    case 3: goto fourth;
+    case 4: goto fifth;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    default: goto empty;
+    }
+first: {
+    s32* entry = (s32*)func_0011E118(D_004D2F28);
+    entry[4] = 0;
+    *(s32**)(self + 4) = entry;
+    ++entry[4];
+    return;
+}
+second: {
+    s32* entry = (s32*)func_0011E118(D_004D2F40);
+    entry[16] = 0;
+    *(s32**)(self + 4) = entry;
+    ++entry[16];
+    return;
+}
+third: {
+    s32* entry = (s32*)func_0011E118(D_004D2F58);
+    entry[4] = 0;
+    *(s32**)(self + 4) = entry;
+    ++entry[4];
+    return;
+}
+fourth: {
+    s32* entry = (s32*)func_0011E118(D_004D2F70);
+    entry[2] = 0;
+    *(s32**)(self + 4) = entry;
+    ++entry[2];
+    return;
+}
+fifth: {
+    s32* entry = (s32*)func_0011E118(D_004D2F88);
+    entry[3] = 0;
+    *(s32**)(self + 4) = entry;
+    ++entry[3];
+    return;
+}
+empty:
+    *(s32*)(self + 4) = 0;
+}

@@ -8,7 +8,7 @@ s32 func_00222410(s32);
 s32 func_0025E188();
 s32 func_00271730(s32, s32);
 extern s32 D_00475480;
-s32 func_00223308(s32, s32);
+void func_00223308(s32, s32);
 void func_00223590(s32, s32);
 s32 func_0013CD10(s32 *, s32);
 s32 func_002237F8();
@@ -541,4 +541,267 @@ have:
 apply:
     *(s32*)(self + 0x128) = count;
     func_0021EDC0(self);
+}
+
+extern u8* D_0046FBC0;
+extern u8* D_004BC244;
+
+void func_002224E0(s32 output)
+{
+    if (D_0046FBC0) {
+        func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_0046FBC0 + 0x64)));
+        return;
+    }
+    s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+    if (mode != 0) {
+        mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode != 2) return;
+    }
+    func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_004BC244 + 0x44)));
+}
+
+void func_00222588(s32 output)
+{
+    if (D_0046FBC0) {
+        func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_0046FBC0 + 0x60)));
+        return;
+    }
+    s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+    if (mode != 0) {
+        mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode != 2) return;
+    }
+    func_00271730(output, func_00150630(&D_00475480, *(s32*)(D_004BC244 + 0x40)));
+}
+
+struct State_002201D8 {
+    u8 pad[0x50];
+    s32 value, unused;
+    struct Entry { s32 a, b; } entries[72];
+};
+extern s32 func_0021F350(s32);
+extern s32 func_0021F410(s32);
+extern void func_002200B8(void*, s32);
+void func_002201D8(State_002201D8* self) {
+    for (s32 i = 0; i < self->entries[0].a; ++i) self->entries[i].b = -1;
+    self->entries[0].a = 0;
+    if (self->value == 0) {
+        for (s32 i = 6; i < 0x43; ++i) {
+            if (func_0021F350(i) && !func_0021F410(i)) {
+                s32 count = self->entries[0].a;
+                if ((u32)count >= 0x44) break;
+                self->entries[count].b = i;
+                self->entries[0].a = count + 1;
+            }
+        }
+    }
+    func_002200B8(self, *(s32*)((u8*)self + 0x274));
+}
+
+extern void func_0021D770(void*);
+extern u8 D_0046F540[];
+extern void func_002BEEC0(void*);
+extern u8 D_0046F550[];
+extern void func_002B52B8(void*);
+extern u8 D_0046F770[];
+extern void func_0021EDE0(void*);
+extern u8 D_0046F7A0[];
+extern void func_0021FD90(void*);
+extern void func_00220DE0(void*);
+extern void func_00221928(void*);
+extern u8 D_0046FBE0[];
+extern void func_00221A78(void*);
+extern u8 D_0046FC30[];
+extern void func_002227C8(void*);
+extern u8 D_0046FC90[];
+extern void func_002BEFF8(void*);
+extern u8 D_0046FD00[];
+extern void func_002BF030(void*, s32);
+extern void func_002BEFD8(void*, s32);
+extern void func_002BEFB8(void*, s32);
+extern void func_002BEF98(void*, s32);
+extern void func_002BEF78(void*, s32);
+extern void func_002BEF58(void*, s32);
+extern void func_002BEF38(void*, s32);
+extern void func_002BEF18(void*, s32);
+extern void func_002BEEF8(void*, s32);
+void func_00223308(s32 enabled, s32 mode) {
+    if (mode == 0xFFFF) {
+        if (enabled) {
+            func_0021D770(D_0046F540);
+            func_002BEEC0(D_0046F550);
+            func_002B52B8(D_0046F770);
+            func_0021EDE0(D_0046F7A0);
+            func_0021FD90(&D_0046F810);
+            func_00220DE0(&D_0046FAA0);
+            func_00221928(D_0046FBE0);
+            func_00221A78(D_0046FC30);
+            func_002227C8(D_0046FC90);
+            func_002BEFF8(D_0046FD00);
+            s32 count_0036AE78 = D_0036AE78 + 1;
+            D_0036AE78 = count_0036AE78;
+            if (count_0036AE78 == 1) func_0011E100(&D_004D2AD8, 16, 0x800, 0x10);
+            s32 count_0036AE7C = D_0036AE7C + 1;
+            D_0036AE7C = count_0036AE7C;
+            if (count_0036AE7C == 1) func_0011E100(&D_004D2BB0, 24, 0x400, 0x10);
+            s32 count_0036AE80 = D_0036AE80 + 1;
+            D_0036AE80 = count_0036AE80;
+            if (count_0036AE80 == 1) func_0011E100(&D_004D2C88, 24, 0x100, 0x10);
+            s32 count_0036AE84 = D_0036AE84 + 1;
+            D_0036AE84 = count_0036AE84;
+            if (count_0036AE84 == 1) func_0011E100(&D_004D2D60, 28, 0x400, 0x10);
+            s32 count_0036AE88 = D_0036AE88 + 1;
+            D_0036AE88 = count_0036AE88;
+            if (count_0036AE88 == 1) func_0011E100(&D_004D2E38, 12, 0x100, 0x10);
+            s32 count_0036AE8C = D_0036AE8C + 1;
+            D_0036AE8C = count_0036AE8C;
+            if (count_0036AE8C == 1) func_0011E100(&D_004D2F10, 24, 0x100, 0x10);
+        } else {
+            func_002BF030(D_0046FD00, 2);
+            func_002BEFD8(D_0046FC90, 2);
+            func_002BEFB8(D_0046FC30, 2);
+            func_002BEF98(D_0046FBE0, 2);
+            func_002BEF78(&D_0046FAA0, 2);
+            func_002BEF58(&D_0046F810, 2);
+            func_002BEF38(D_0046F7A0, 2);
+            func_002BEF18(D_0046F770, 2);
+            func_002BEEF8(D_0046F550, 2);
+        }
+    }
+}
+
+struct StateRequest_223918 { u8 context[16]; u32 size, align; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_0023C0B8(void*, void*);
+
+void func_00223918(u8* self, void* other)
+{
+    StateRequest_223918 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x5C00;
+    params[1] = alignment;
+    *(void**)(self + 0x17C) = func_001D2670(params);
+    func_0023C0B8(self, other);
+    params[0] = *(u32*)(self + 0x178) * 0x170;
+    params[1] = alignment;
+    *(void**)(self + 0x17C) = func_001D24D0(params, *(void**)(self + 0x17C));
+    func_001D2798(&request, 2);
+}
+
+s64 func_00222410(u32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -3;
+#else
+    const s32 offset = 0;
+#endif
+    s64 result = -1;
+    switch (value) {
+    case 0: result = 0xAA + offset; break;
+    case 1: result = 0xA3 + offset; break;
+    case 2: result = 0xAB + offset; break;
+    case 3: result = 0xA4 + offset; break;
+    case 4: result = 0xA5 + offset; break;
+    case 5: result = 0xA6 + offset; break;
+    case 6: result = 0xA7 + offset; break;
+    case 7: result = 0xA8 + offset; break;
+    case 8: result = 0xA9 + offset; break;
+    }
+    return result;
+}
+
+extern s32 D_0046FD30;
+
+void func_00223078(void* self)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -3;
+#else
+    const s32 offset = 0;
+#endif
+    switch (D_0046FD30) {
+    case 1: goto key1;
+    case 2: goto key2;
+    case 3: goto key3;
+    case 4: goto key4;
+    case 5: goto key5;
+    case 6: goto key6;
+    case 7: goto key7;
+    default: goto finish;
+    }
+key1:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x97 + offset));
+    goto finish;
+key2:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9A + offset));
+    goto finish;
+key3:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9B + offset));
+    goto finish;
+key4:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA0 + offset));
+    goto finish;
+key5:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA1 + offset));
+    goto finish;
+key6:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9F + offset));
+    goto finish;
+key7:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA2 + offset));
+    goto finish;
+finish:
+    return;
+}
+
+extern u8 D_004BC230[];
+extern f32 D_0036BBD8;
+extern s32 func_002852B0(void*);
+extern void func_002214F0(u8*, s32);
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, s32);
+
+void func_00221810(u8* self, u32 value)
+{
+    if (value == *(u32*)(self + 0x38)) return;
+    *(u32*)(self + 0x38) = value;
+    *(f32*)(self + 0x3C) = D_0036BBD8;
+    if (*(s32*)(self + 0x50) == 2) return;
+    switch (value) {
+    case 0: goto first;
+    case 1:
+    case 2:
+    case 3: goto fourth;
+    case 4: goto second;
+    case 5:
+    case 6:
+    case 7: goto fifth;
+    default: goto finish;
+    }
+first:
+    if (*(s32*)(self + 0x58)) func_002214F0(self, 1);
+    goto finish;
+second:
+    if (!func_002852B0(D_004BC230)) func_002214F0(self, 0);
+    goto finish;
+fourth: {
+    s32 count = *(s32*)(self + 0x128);
+    if (count <= 0) goto finish;
+    func_002210C0(self, count - 1);
+    func_00244F08(func_002459F8(0x35), 0);
+    goto finish;
+}
+fifth: {
+    s32 count = *(s32*)(self + 0x128);
+    if (count >= *(s32*)(self + 0x58) - 1) goto finish;
+    func_002210C0(self, count + 1);
+    func_00244F08(func_002459F8(0x35), 0);
+}
+finish:
+    return;
 }

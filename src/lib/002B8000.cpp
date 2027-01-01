@@ -694,3 +694,32 @@ u8* func_002B88B0(u8* self)
     func_002B8948(self + 0x140C);
     return self;
 }
+
+void func_002BA318(u8* self)
+{
+    s32 i = 0;
+    if (*(s32*)self > 0) {
+        do {
+            u8* node = *(u8**)(*(u8**)(self + 4) + i * 4);
+            if (node) {
+                do {
+                    u8* object = *(u8**)(self + 0xC);
+                    u8* next = *(u8**)(node + 0xC);
+                    u8* table = *(u8**)object;
+                    typedef void (*Call)(u8*, u8*);
+                    ((Call)*(u32*)(table + 0x24))(object + *(s16*)(table + 0x20), node);
+                    node = next;
+                } while (node);
+            }
+            ++i;
+        } while (i < *(s32*)self);
+    }
+    func_00292034(*(void**)(self + 4), 0, *(s32*)self * 4);
+    *(s32*)(self + 8) = 0;
+    u8* object = *(u8**)(self + 0xC);
+    u8* table = *(u8**)object;
+    typedef void (*Finish)(u8*, void*);
+    ((Finish)*(u32*)(table + 0x24))(object + *(s16*)(table + 0x20), *(void**)(self + 4));
+    *(s32*)self = 0;
+    *(void**)(self + 4) = 0;
+}

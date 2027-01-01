@@ -594,3 +594,131 @@ void func_00184A08()
         func_0018AC60();
     }
 }
+
+extern void* func_0017E1B8(void*, s32, s32, s32);
+extern void func_0018AAE0(void*, s32);
+extern void func_0018A0D0(void*);
+void func_00184AA0(u8* self)
+{
+    u8* state = (u8*)&D_00475480;
+    void* item = func_0017E1B8(state, 0x105, *(s32*)(self + 0x14A0), 0);
+    if (*(s32*)(state + 0x4348) & 4) {
+        *(s32*)(self + 0x14A0) = -1;
+        if (item) {
+            func_0018A0D0(item);
+            return;
+        }
+        void* other = func_0017E1B8(state, 0x105, *(s32*)(self + 0x1498), 0);
+        if (other) item = *(void**)((u8*)other + 0x54);
+        if (item) {
+            func_0018A0D0(item);
+            return;
+        }
+        func_0018AAE0(state, 0);
+    } else if (!item) {
+        func_0018AAE0(state, 0);
+    }
+}
+
+extern s32 func_001C6F20(void*);
+extern void func_001C6F30(void*);
+extern s32 func_002852B0(void*);
+extern void func_00283F70(void*);
+extern void func_0027FCC8(void*);
+void func_001874E8(void* object)
+{
+    u8* self = (u8*)object;
+    if (func_001C6F20(&D_00370AF0)) {
+        func_001C6F30(&D_00370AF0);
+        return;
+    }
+    if (func_002852B0(D_004BC230)) {
+        func_00283F70(D_004BC230);
+        return;
+    }
+    s32 owner = *(s32*)(self + 0xB4);
+    if (owner) {
+        func_00189078(owner, 4, (s32)self);
+        return;
+    }
+    u8* item = *(u8**)(self + 0xC0);
+    if (item) {
+        s32 flags = *(s32*)(item + 0x3C);
+        if (!(flags & 1)) *(s32*)flags |= 0x200;
+        else *(s32*)(item + 0x3C) = flags | 0x200;
+        func_0027FCC8(*(u8**)(self + 0xC0));
+    }
+}
+
+extern void func_001D2770(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001C7D98(void*, s32);
+extern void func_00119830(s32);
+extern void func_001D2798(void*, s32);
+struct Request_185EB8 { s32 size, alignment; };
+void func_00185EB8(void* self, s32 mode)
+{
+    u8* a = (u8*)self;
+    u32 context[4] __attribute__((aligned(16)));
+    Request_185EB8 request;
+    func_001D2770(context);
+    Request_185EB8* params = &request;
+    params->size = 0x280;
+    params->alignment = 0x10;
+    *(void**)(a + 0x9C) = func_001D25B0(params);
+    params->size = 0x380;
+    params->alignment = 0x10;
+    *(void**)(a + 0xA4) = func_001D25B0(params);
+    params->size = 0x20;
+    params->alignment = 0x10;
+    *(void**)(a + 0x48) = func_001D25B0(params);
+    func_001C7D98(self, mode);
+    params->size = *(s32*)(a + 0x98) * 0x14;
+    params->alignment = 0x10;
+    *(void**)(a + 0x9C) = func_001D24D0(params, *(void**)(a + 0x9C));
+    params->size = *(s32*)(a + 0xA0) * 0x1C;
+    params->alignment = 0x10;
+    *(void**)(a + 0xA4) = func_001D24D0(params, *(void**)(a + 0xA4));
+    params->size = *(s32*)(a + 0x44) * 4;
+    params->alignment = 0x10;
+    *(void**)(a + 0x48) = func_001D24D0(params, *(void**)(a + 0x48));
+    func_00119830(mode);
+    func_001D2798(context, 2);
+}
+
+void func_00187E90(u8* self)
+{
+    func_001C7340(self);
+    *(f32*)(self + 0xB8) = 240.0f;
+    *(f32*)(self + 0xBC) = 360.0f;
+    *(s32*)(self + 0x44) = -1;
+    *(s32*)(self + 0xF8) = -1;
+    *(s32*)(self + 0x4C) = -1;
+    *(s32*)(self + 0xFC) = 0;
+    *(s32*)(self + 0xA8) = -1;
+    *(s32*)(self + 0xAC) = -1;
+    *(s32*)(self + 0xB0) = -1;
+    *(s32*)(self + 0xB4) = -1;
+    *(s32*)(self + 0xC0) = -1;
+    ++((G_00475480*)&D_00475480)->x402C;
+}
+
+typedef long long Quad_184630 __attribute__((vector_size(16)));
+extern void func_0022E330(void*, Quad_184630*, s32, f32);
+extern void func_001DC7E0(void*, void*);
+extern void func_00184580(void*, void*, s32, s32, s32, f32, f32);
+Quad_184630 func_00184630(u8* self)
+{
+    Quad_184630 result;
+    u32 context[1];
+    s32 first, second;
+    func_0022E330(*(void**)(self + 0x40), &result, 0, *(f32*)(self + 0x70));
+    if (*(s32*)(self + 0x44)) {
+        func_001D2770(context);
+        func_001DC7E0(&first, &second);
+        func_00184580(self, &result, 0, first, second, 100.0f, -350.0f);
+        func_001D2798(context, 2);
+    }
+    return result;
+}

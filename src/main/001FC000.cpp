@@ -750,3 +750,137 @@ void func_001FEF60(u8* self, s32 flags)
         (*(void (**)(void*))(table + 0x2C))(self + *(s16*)(table + 0x28));
     }
 }
+
+typedef void (*Call_1FC3A0)(void*, s32, u8**, u8*);
+struct Dispatch_1FC3A0 { u8 pad[0xE0]; s16 adjustment; u16 pad2; Call_1FC3A0 call; };
+struct Request_1FC3A0 { u32 header[4]; u32 size; u32 alignment; u32 pad[2]; };
+extern void* func_001D25B0(void*);
+void func_001FC3A0(void* self, s32 value, u8* object)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x600;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    u8* cursor = start;
+    Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(object + 0xC);
+    table->call(object + table->adjustment, value, &cursor, start + 0x600);
+    func_001FC338(self, value, (cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
+
+void func_001FC458(u8* self)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x10000;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    struct { u32 scratch; u8* cursor; } state;
+    state.cursor = start;
+    u8* node = *(u8**)(self + 0x10);
+    while (node) {
+        Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(node + 0xC);
+        table->call(node + table->adjustment, 0, &state.cursor, start + 0x10000);
+        node = *(u8**)(node + 0x24);
+    }
+    func_002BE8D0(&state.scratch, 2);
+    func_001FC338(self, 0, (state.cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
+
+extern void func_001FC520(void*, s32, s32, u8**);
+void func_001FC6A0(u8* self)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x10000;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    struct { u32 scratch; u8* cursor; } state;
+    state.cursor = start;
+    u8* node = *(u8**)(self + 0x10);
+    while (node) {
+        Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(node + 0xC);
+        table->call(node + table->adjustment, 0, &state.cursor, start + 0x10000);
+        node = *(u8**)(node + 0x24);
+    }
+    func_002BE8D0(&state.scratch, 2);
+    func_001FC520(self, 0, (state.cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}
+
+extern void func_0028FE20(u8*, u8*);
+void func_001FE550(u8* self, u8* other)
+{
+    s32 first = *(s32*)(self + 0xE0);
+    s32 second = *(s32*)(self + 0xE4);
+    func_0028FE20(self, other);
+    *(s32*)(self + 0xE0) = first;
+    *(s32*)(self + 0xE4) = second;
+    for (s32 i = 0; i < *(s32*)(self + 0xD0); i++) {
+        u8* obj = (*(u8***)(self + 0xD4))[i];
+        u8* table = *(u8**)(obj + 0x18);
+        (*(void (**)(u8*))(table + 0xC))(obj + *(s16*)(table + 8));
+    }
+}
+
+struct Color_1FDB80 { u32 words[4]; };
+extern void* func_001FDC18(void*, s32);
+extern Color_1FDB80 D_00347F20;
+extern f32 D_00347F30;
+void func_001FDB80(u8* self, s32 mode)
+{
+    u8* owner = *(u8**)(self + 0x20);
+    u8* current = *(u8**)(owner + 0x1C);
+    if (*(s32*)(current + 0x24) != mode) {
+        u8* state = (u8*)func_001FDC18(self, 1);
+        *(s32*)(state + 0x24) = mode;
+        switch (mode) {
+        case 2:
+            *(Color_1FDB80*)state = D_00347F20;
+            break;
+        case 1:
+            *(f32*)state = D_00347F30;
+            break;
+        }
+    }
+}
+
+struct Pair_001FDFD0 { u32 words[3]; };
+extern u32 D_00347F60, D_00347F78;
+extern Pair_001FDFD0 D_00347F68, D_00347F80;
+extern void* func_001FE0C0(void*, s32);
+void func_001FDFD0(u8* self, s32 mode)
+{
+    u8* owner = *(u8**)(self + 0x20);
+    u8* current = *(u8**)(owner + 0x1C);
+    if (*(s32*)(current + 0x1C) != mode) {
+        u8* state = (u8*)func_001FE0C0(self, 1);
+        *(s32*)(state + 0x1C) = mode;
+        switch (mode) {
+        case 2: *(u32*)state = D_00347F60; break;
+        case 7: *(Pair_001FDFD0*)state = D_00347F68; break;
+        case 1: *(u32*)state = D_00347F78; break;
+        case 10: *(Pair_001FDFD0*)state = D_00347F80; break;
+        }
+    }
+}
+
+void func_001FC5E0(void* self, s32 value, u8* object)
+{
+    Request_1FC3A0 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    params[0] = 0x10000;
+    params[1] = 0x10;
+    u8* start = (u8*)func_001D25B0(params);
+    u8* cursor = start;
+    Dispatch_1FC3A0* table = *(Dispatch_1FC3A0**)(object + 0xC);
+    table->call(object + table->adjustment, value, &cursor, start + 0x10000);
+    func_001FC520(self, value, (cursor - start) >> 2, (u8**)start);
+    func_001D2798(&request, 2);
+}

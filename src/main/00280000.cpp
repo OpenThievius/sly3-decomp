@@ -549,3 +549,56 @@ void func_00281B78(u8* self)
         }
     }
 }
+
+extern void func_0023BBE0(void*);
+extern void func_002811F0(void*, void*);
+extern void func_00281178(void*, void*);
+extern s32 D_00475480;
+
+void func_00280DF8(u8* self)
+{
+    u32 scratch[4];
+    func_0023BBE0(self);
+    u8* node = *(u8**)(self + 0x130);
+    while (node) {
+        scratch[0] = (u32)self;
+        scratch[1] = *(u32*)(node + 4);
+        func_002811F0(*(void**)(node + 4), node);
+        u8* item = (u8*)scratch[1];
+        u8* table = *(u8**)(item + 0xC);
+        void (*call)(void*, s32, void*) = *(void (**)(void*, s32, void*))(table + 0x24);
+        call(item + *(s16*)(table + 0x20), 7, scratch);
+        node = *(u8**)(node + 0xC);
+    }
+    func_00281178(&D_00475480, *(void**)(self + 0x130));
+    *(s32*)(self + 0x130) = 0;
+}
+
+
+extern s32 func_001C8768(void*, s32);
+extern s32 func_0013B500(void*, s32);
+
+s32 func_00283340(u8* self, s32 id, void* object)
+{
+    if (*(s32*)(self + 8) != id)
+        return 0;
+    s32 first = *(s32*)(self + 0xC);
+    if (first != -1) {
+        if (!object || !func_001C8768(object, first))
+            return 0;
+    }
+    s32 second = *(s32*)(self + 0x10);
+    if (second == -1 || (object && func_0013B500(object, second)))
+        return 1;
+    return 0;
+}
+
+extern s32 func_0011E1F0(s32*, s32);
+void func_00281178(u8* self, u8* node)
+{
+    while (node) {
+        u8* next = *(u8**)(node + 0x0C);
+        func_0011E1F0((s32*)(self + 0x48F4), (s32)node);
+        node = next;
+    }
+}

@@ -75,3 +75,55 @@ s32 func_001BADC0(u8* self)
         result = 1;
     return result;
 }
+
+extern s32 func_00156700(void*);
+extern s32 func_00176D40(void*, s32);
+s32 func_001BAD30(u8* self, s32 value)
+{
+    s32 mode;
+    if (func_00156700(*(void**)self)) goto zero;
+    mode = *(s32*)(self + 0x1C);
+    if (mode == 1) goto state;
+    if (mode <= 0) goto zero;
+    if (mode >= 8) goto zero;
+    if (mode < 3) goto zero;
+state: {
+    s32 current = *(s32*)(self + 4);
+    if (current >= 16) goto call;
+    if (current < 14) goto call;
+}
+zero:
+    return 0;
+call:
+    return func_00176D40(*(void**)self, value);
+}
+
+extern Quad_001BB6D0 D_00317560;
+
+f32 func_001BB730(u8* self)
+{
+    u8* owner = *(u8**)(self + 4);
+    u8* table = *(u8**)(owner + 0xF4);
+    typedef void (*Call)(u8*, void*, Quad_001BB6D0*, s32);
+    u8* receiver = owner + 0xD0;
+    receiver += *(s16*)(table + 0x18);
+    Quad_001BB6D0 value;
+    (*(Call*)(table + 0x1C))(receiver, **(void***)(self), &value, 0);
+    f32 result;
+    func_001BB228(*(void**)self, *(Quad_001BB6D0*)(self + 0x10), *(u8**)(self + 4), value, D_00317560, 0, &result, 0, 0);
+    return result;
+}
+
+f32 func_001BB7B0(u8* self)
+{
+    u8* owner = *(u8**)(self + 4);
+    u8* table = *(u8**)(owner + 0x1A4);
+    typedef void (*Call)(u8*, void*, Quad_001BB6D0*, s32);
+    u8* receiver = owner + 0x180;
+    receiver += *(s16*)(table + 0x18);
+    Quad_001BB6D0 value;
+    (*(Call*)(table + 0x1C))(receiver, **(void***)(self), &value, 0);
+    f32 result;
+    func_001BB228(*(void**)self, *(Quad_001BB6D0*)(self + 0x10), *(u8**)(self + 4), value, D_00317560, 0, &result, 0, 0);
+    return result;
+}

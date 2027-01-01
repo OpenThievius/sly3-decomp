@@ -806,3 +806,58 @@ s32 func_00156400(u8* self)
     }
     return 7;
 }
+
+typedef unsigned int Quad_155AF0 __attribute__((mode(TI)));
+extern void func_0023A9F0(void*, void*);
+extern f32 func_0011E560(f32, f32);
+extern void func_0024E878(void*, f32);
+extern f32 D_0036BB9C;
+void func_00155AF0(void* self)
+{
+    u8* a = (u8*)self;
+    u8* table = *(u8**)(a + 0xC);
+    typedef void* (*Get)(void*);
+    void* value = ((Get)*(void**)(table + 0x37C))(a + *(s16*)(table + 0x378));
+    func_0023A9F0(*(void**)(a + 0x1140), value);
+    u8* item = *(u8**)(a + 0x218);
+    if (item) {
+        u8* object = *(u8**)(item + 0x4C);
+        table = *(u8**)(object + 0xC);
+        typedef Quad_155AF0 (*Read)(void*);
+        Quad_155AF0 result = ((Read)*(void**)(table + 0x13C))(object + *(s16*)(table + 0x138));
+        f32* amount = (f32*)((u8*)&result + 8);
+        *amount = func_0011E560(*amount, 10.0f);
+        func_0024E878(self, *(f32*)(a + 0x1BC) + *amount * D_0036BB9C);
+    }
+}
+
+struct Table_156578 { u8 pad[0x318]; s16 offset; u8 pad1[2]; void (*apply)(void*, s32); };
+extern void func_00156690(void*);
+extern u8 D_00475480[];
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern s32 func_0013B500(void*, s32);
+extern void func_0023AC58(void*);
+extern void func_00137588(s32, s32, s32, u8*, f32, f32);
+extern void func_00137628(void**);
+extern void func_0023AAE8(u8*, s32, s32, s32, u8**);
+void func_00156578(u8* self, s32 id, s32 value, s32 mode) {
+    if (id == -1) {
+        func_00156690(self);
+        return;
+    }
+    void* object = func_0017E1B8(D_00475480, 1, id, self);
+    if (!object) return;
+    if (func_0013B500(object, 0x82)) {
+        Table_156578* table = *(Table_156578**)(self + 0xC);
+        table->apply(self + table->offset, mode);
+        func_0023AC58(self + 0x1140);
+        func_00137588((s32)object, (s32)self, value, self + 0x113C, 0.0f, 1.0f);
+        return;
+    }
+    if (func_0013B500(object, 0x84)) {
+        Table_156578* table = *(Table_156578**)(self + 0xC);
+        table->apply(self + table->offset, mode);
+        func_00137628((void**)(self + 0x113C));
+        func_0023AAE8((u8*)object, (s32)self, -1, value, (u8**)(self + 0x1140));
+    }
+}

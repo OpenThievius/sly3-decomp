@@ -231,3 +231,55 @@ void func_00233280(u8* self, Quad_233280* a, Quad_233280* b, f32 value)
                       *(Quad_233280*)(self + 0x190), a, b, 0);
     }
 }
+
+typedef unsigned int Quad_232670 __attribute__((mode(TI)));
+extern s32 func_00232A38(s32, s32);
+extern void func_00232E88(void*);
+s32 func_00232670(u8* self, u8* other)
+{
+    if (!(*(s32*)(other + 0x50) & 2)) return 0;
+    s32 state = *(s32*)(self + 0x16C);
+    if (state == 4) return 0;
+    s32 remaining = *(s32*)(self + 0x174) - *(s32*)(other + 0x24);
+    *(s32*)(self + 0x174) = remaining;
+    if (remaining <= 0) func_00232A38((s32)self, 4);
+    else if (!state) {
+        u8* item = *(u8**)(self + 0x13C);
+        u8* table = *(u8**)(item + 0xC);
+        typedef u8* (*Call)(void*);
+        u8* result = ((Call)*(void**)(table + 0x124))(item + *(s16*)(table + 0x120));
+        *(Quad_232670*)(self + 0x270) = *(Quad_232670*)(result + 0x30);
+        func_00232E88(self);
+    }
+    return 1;
+}
+
+extern void func_0023AE08(void*);
+extern void func_00240E58(void*, s32, s32);
+void func_00232258(u8* self)
+{
+    func_0023AE08(self);
+    func_00240E58(self, 0x03FFFFFF, 2);
+    u32 flags = *(u32*)(self + 0x3C);
+    *(s32*)(self + 0x170) = 0x28;
+    *(s32*)(self + 0x174) = 0x28;
+    *(s32*)(self + 0x16C) = -1;
+    *(f32*)(self + 0x280) = 0.5f;
+    *(s32*)(self + 0x284) = 0;
+    *(f32*)(self + 0x288) = 0.5f;
+    *(f32*)(self + 0x28C) = 1200.0f;
+    *(s32*)(self + 0x290) = 0;
+    *(f32*)(self + 0x294) = 0.5f;
+    *(f32*)(self + 0x298) = 0.75f;
+    *(f32*)(self + 0x29C) = 2000.0f;
+    *(f32*)(self + 0x2A0) = 1.0f;
+    *(f32*)(self + 0x2A4) = 10.0f;
+    *(f32*)(self + 0x2A8) = 3.0f;
+    *(f32*)(self + 0x2AC) = 14.0f;
+    *(f32*)(self + 0x2B0) = 4.0f;
+    *(f32*)(self + 0x2B4) = 1.0f;
+    *(f32*)(self + 0x2B8) = 1.5f;
+    *(f32*)(self + 0x2BC) = 1200.0f;
+    if (!(flags & 1)) *(u32*)flags |= 2;
+    else *(u32*)(self + 0x3C) = flags | 2;
+}

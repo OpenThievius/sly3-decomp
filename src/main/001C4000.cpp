@@ -611,3 +611,69 @@ void func_001C78A0(u8* self)
     typedef void (*Call)(void*, s32, void*);
     (*(Call*)(table + 0x24))(self + *(s16*)(table + 0x20), 0, self);
 }
+
+extern s32 D_00323740[];
+void* func_001C4088(void* self, s32* out)
+{
+    s32 index = *(s32*)((u8*)self + 4);
+    void* value = 0;
+    u8* slots;
+    if (index == -1)
+        goto finish;
+    slots = (u8*)self + 56;
+    goto slot;
+next:
+    index = D_00323740[index];
+    if (index == -1)
+        goto finish;
+slot:
+    value = *(void**)((u32)slots + ((u32)index << 4));
+    if (!value)
+        goto next;
+finish:
+    *out = 0;
+    return value;
+}
+
+extern f32 func_002A3408(f32);
+extern void func_001C5630(f32, f32, f32, f32, s32, s32);
+void func_001C57A8(f32 a, f32 b, f32 c, f32 d, s32 first, s32 second)
+{
+    f32 x = func_002A3408(a * 0.008726647f);
+    f32 y = x + x * x * x;
+    f32 z = func_002A3408(c * 0.008726647f);
+    func_001C5630(y, b * 0.003921569f, z + z * z * z, d * 0.003921569f, first, second);
+}
+
+struct SelectionNode_1C7130 { u8 pad[4]; s32 first; u8 rest[0x34]; s32 last; };
+struct SelectionEntry_1C7130 { u8 pad[8]; SelectionNode_1C7130* node; s32 value; s32 context; };
+extern SelectionEntry_1C7130* func_001C7068(void*, s32);
+void func_001C7130(void* pool, void* pointer, s32 value, s32 context)
+{
+    SelectionNode_1C7130* node = (SelectionNode_1C7130*)pointer;
+    s32 active = 1;
+    if (!node) active = 0;
+    else active = node->first != node->last;
+    if (active) {
+        SelectionEntry_1C7130* entry = func_001C7068(pool, 2);
+        entry->node = node;
+        entry->value = value;
+        entry->context = context;
+    }
+}
+
+
+extern void* func_001C7068(u8*, s32);
+
+void func_001C70D8(u8* self, u8* item)
+{
+    s32 different;
+    if (!item)
+        different = 0;
+    else
+        different = *(void**)(item + 4) != *(void**)(item + 0x3C);
+    if (different != 0) {
+        u8* slot = (u8*)func_001C7068(self, 0);
+        *(u8**)(slot + 4) = item;
+    }
+}

@@ -177,3 +177,51 @@ void func_0022B238(u8* self, s32 value)
     if (value) func_00173448(manager);
     else func_00173498(manager);
 }
+
+extern s32 func_0013B500(void*, s32);
+void func_0022B4A8(u8* self, u8* item, s32 a, s32 b)
+{
+    if (!func_0013B500(item, 0x32)) return;
+    s32 count = *(s32*)(self + 0x98);
+    for (s32 i = 0; i < count; ++i)
+        if (*(u8**)(self + 0x9C + i * 0xC) == item) return;
+    if ((u32)count < 8) {
+        *(s32*)(self + 0x98) = count + 1;
+        u8* entry = self + 0x9C + count * 0xC;
+        *(u8**)entry = item;
+        *(s32*)(entry + 4) = a;
+        *(s32*)(entry + 8) = b;
+        u8* table = *(u8**)(item + 0xC);
+        typedef void (*Call)(u8*, s32, s32);
+        ((Call)*(u32*)(table + 0x2F4))(item + *(s16*)(table + 0x2F0), a, b);
+    }
+}
+
+extern void func_00273ED0(void *, s32, s32, s32);
+extern void func_00273E48(void *, s32, s32, s32);
+struct Table_22B090 {
+    u8 pad[0x40]; s16 startOffset; u16 pad42; void (*start)(void *);
+    s16 endOffset; u16 pad4A; void (*end)(void *);
+};
+void func_0022B090(u8 *self, u8 *next) {
+    if (*(u8 **)(self + 0x74)) {
+        func_00273ED0(*(u8 **)(self + 0x74), 0, 0, 1);
+        if (*(s32 *)(self + 0x78)) {
+            u8 *old = *(u8 **)(self + 0x74);
+            Table_22B090 *table = *(Table_22B090 **)(old + 0xC);
+            table->end(old + table->endOffset);
+        }
+        *(u8 **)(self + 0x74) = 0;
+    }
+    if (next) {
+        *(u8 **)(self + 0x74) = next;
+        s64 flags = (s32)next[0x2F];
+        u32 bit = (u32)flags & 1;
+        *(s32 *)(self + 0x78) = bit < 1;
+        if (*(s32 *)(self + 0x78)) {
+            Table_22B090 *table = *(Table_22B090 **)(next + 0xC);
+            table->start(next + table->startOffset);
+        }
+        func_00273E48(*(u8 **)(self + 0x74), 0, 0, 1);
+    }
+}

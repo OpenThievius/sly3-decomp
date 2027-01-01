@@ -522,3 +522,41 @@ void func_0016D418(ResetSelf_0016D418* self)
     func_00173EE8(D_00475480, -1, *(Quad_173E48*)&D_00317560, 0, (u8**)((u8*)self->owner + 0x37C));
     self->owner->current = self->owner->previous;
 }
+
+extern void func_0023DF78(void*);
+extern void func_00170360(void*);
+void func_0016D670(u8* self)
+{
+    func_00238978();
+    func_0016D840(self, 0);
+    func_001854C8((u8*)&D_0036C700, 0x18, *(void**)(self + 0x10));
+    func_00256DF0(*(void**)(self + 0x10));
+    func_00256828(*(void**)(self + 0x10), 0, 0, D_00317560);
+    func_0023DF78(*(void**)(self + 0x10));
+    func_002389C0(self);
+    func_00170360(*(void**)(*(u8**)(self + 0x10) + 0x10D0));
+    void* value = *(void**)(self + 0x3C);
+    if (value) func_001703C8(*(void**)(*(u8**)(self + 0x10) + 0x10D0), value, 2);
+}
+
+typedef u32 Quad_16D540 __attribute__((mode(TI)));
+extern void func_001317B0(u8*);
+extern void func_0016D480(u8*, s32);
+extern f32 D_0036BB98;
+void func_0016D540(u8* self)
+{
+    func_001317B0(self);
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x50);
+        if (!state && *(f32*)(self + 0x58) < D_0036BB98)
+            func_0016D480(self, 1);
+    } while (*(s32*)(self + 0x50) != state);
+    u8* owner = *(u8**)(self + 0x10);
+    u8* dest = *(u8**)(owner + 0x37C);
+    u8* table = *(u8**)(owner + 0xC);
+    typedef u8* (*GetValue)(void*);
+    GetValue callback = *(GetValue*)(table + 0x124);
+    u8* value = callback(owner + *(s16*)(table + 0x120));
+    *(Quad_16D540*)(dest + 0x20) = *(Quad_16D540*)(value + 0x30);
+}

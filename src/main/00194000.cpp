@@ -482,6 +482,7 @@ void func_00196B88(u8* self)
 extern void func_0018C750(void*);
 extern void func_0018CA08(char*, s32, s32, s32);
 extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
 extern void func_0018C810(u8*, s32);
 void func_00195A98(s32 self, void* a, s32 b)
 {
@@ -524,4 +525,82 @@ s32 func_00196B18(s32 value)
     if (!value)
         return -1;
     return value >= 2;
+}
+
+extern u8 D_0036E2A0[], D_0036E340[], D_0036E3D0[], D_0036E470[];
+extern u8 D_0036E500[], D_0036E5A0[];
+extern void func_00195C50(s32, void*, s32, void*, s32, void*, s32);
+extern void func_00195B18();
+void func_00196050(s32 a, void* b)
+{
+    func_00195C50(a, b, 0xA, D_0036E2A0, 9, D_0036E340, 0);
+    func_00195C50(a, b, 0xA, D_0036E3D0, 9, D_0036E470, 0xFFFF00);
+    func_00195C50(a, b, 0xA, D_0036E500, 9, D_0036E5A0, 0xFF);
+    func_00195B18();
+}
+
+extern u64 D_0036DC10[];
+extern s32 D_0036DC90;
+extern u8 D_0036E630[], D_0036E650[];
+extern void func_0018C750(void*);
+extern void func_00174538(void*, s32, void*);
+extern void func_0018CA08(char*, s32, s32, s32);
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
+extern void func_0018C798(char*);
+void func_00195B18()
+{
+    u64 first = D_0036DC10[D_0036DC90];
+    u64 second = D_0036DC10[1 - D_0036DC90];
+    u8 state[0x30], other[0x30];
+    func_0018C750(state);
+    func_00174538(state, 2, D_0036E630);
+    func_0018CA08((char*)state, 0, 1, 14);
+    s64 base = 0xD500UL << 19;
+    func_0018CCC0(state, 7, ((s64)(s32)(second & 0x1FF) << 5) | (((second >> 16) & 0x3F) << 14) | base);
+    func_0018C798((char*)state);
+    func_0018C750(other);
+    func_00174538(other, 2, D_0036E650);
+    func_0018CA08((char*)other, 0, 1, 14);
+    func_0018CCC0(other, 7, ((s64)(s32)(first & 0x1FF) << 5) | (((first >> 16) & 0x3F) << 14) | base);
+    func_0018C798((char*)other);
+}
+
+extern void func_0018CCC0(u8*, s64, s64);
+extern void func_0018CF78(char*, s32);
+void func_00196D28(s64 a, s64 b, s64 c, s32 d, s64 e, s32 f, u8* target)
+{
+    func_0018CA08((char*)target, 0, 1, 0xE);
+    func_0018CCC0(target, 0x50, (a << 32) | (b << 48) | (c << 56));
+    func_0018CCC0(target, 0x51, 0);
+    func_0018CCC0(target, 0x52, (s64)d | (e << 32));
+    func_0018CCC0(target, 0x53, 0);
+    func_0018CF78((char*)target, f);
+}
+
+extern void func_00292034(void*, s32, s32);
+s32 func_00196F28(s32* a, s32* b, s32* out)
+{
+    s32 x0 = a[0];
+    s32 y0 = b[0];
+    s32 z0 = y0 < x0 ? x0 : y0;
+    out[0] = z0;
+    s32 x1 = a[1];
+    s32 y1 = b[1];
+    s32 z1 = y1 >= x1 ? y1 : x1;
+    out[1] = z1;
+    s32 x2 = a[2];
+    s32 y2 = b[2];
+    s32 z2 = x2 < y2 ? x2 : y2;
+    out[2] = z2;
+    s32 x3 = a[3];
+    s32 y3 = b[3];
+    s32 z3 = x3 >= y3 ? y3 : x3;
+    out[3] = z3;
+    if (z0 >= z2 || z1 >= z3)
+    {
+        func_00292034(out, 0, 16);
+        return 0;
+    }
+    return 1;
 }

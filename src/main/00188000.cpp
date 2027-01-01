@@ -716,3 +716,50 @@ void func_00189710(u8* self)
         *(u32*)(frame.self + 0x100) = frame.self1;
     }
 }
+
+extern u8 D_004BC230[], D_00475480[];
+struct State_189E70 { u8 pad[0x1498]; s32 a, b, key; };
+extern void func_00284568(void*);
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern void func_00189F38(void*, s32);
+extern void func_00187118(void*);
+extern void func_00289070(void*, s32, s32, s32, s32);
+void func_00189E70(void* unused, s32 context, s32 key, s32 flags)
+{
+    func_00284568(D_004BC230);
+    void* item = func_0017E1B8(D_00475480, 0x105, key, 0);
+    if (item) {
+        func_00189F38(item, flags);
+        return;
+    }
+    void* previous = *(void**)(D_00475480 + 0x4044);
+    if (previous) func_00187118(previous);
+    ((State_189E70*)D_0036C700)->a = -1;
+    ((State_189E70*)D_0036C700)->b = -1;
+    ((State_189E70*)D_0036C700)->key = key;
+    func_00289070(D_00475480, context, 0x1A8, flags | 6, -1);
+}
+
+struct Registry189 { u8 pad[0x4044]; s32 current; };
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_00186298(s32);
+extern void func_00186248(s32);
+void func_00189640()
+{
+    u8* result = 0;
+    u8* entries[256];
+    s32 count = func_0017E208(D_00475480, 5, 0xA8, 0, 256, entries);
+    for (s32 i = 0; i < count; ++i) {
+        u8* item = entries[i];
+        if (func_00188A38(*(u8**)(item + 0x54))) {
+            if (!func_00188A38(*(u8**)(item + 0x58)))
+                result = item;
+        }
+    }
+    if ((s32)result != ((Registry189*)D_00475480)->current) {
+        if (((Registry189*)D_00475480)->current)
+            func_00186298(((Registry189*)D_00475480)->current);
+        if (result)
+            func_00186248((s32)result);
+    }
+}

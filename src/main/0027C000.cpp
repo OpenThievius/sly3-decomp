@@ -919,3 +919,49 @@ void func_0027C278(u8* self, s32 arg, s32 context)
         func_0023E940(self, value, *(f32*)(record + 0x14));
     } while (++i < 4);
 }
+
+extern s32 func_001A7A80(void*, s32, f32);
+extern void* func_001FBE30(u8*, s32);
+extern void func_00212770(void*, s32);
+void func_0027D4E0(u8* self)
+{
+    s32 item = *(s32*)(self + 0x134);
+    if (item) {
+        if (func_001A7A80((void*)item, 0xFF, 0.0f)) {
+            s32 source = *(s32*)(self + 0x1D0);
+            typedef void (*Call)(u8*, s32, s32, s32, s32, s32);
+            if (source) {
+                s32 result = (s32)func_001FBE30((u8*)source, 0);
+                if (result) {
+                    s32 callback = *(s32*)(self + 0x1D4);
+                    *(s32*)(self + 0x1D8) = result;
+                    if (callback) func_00212770((void*)callback, result);
+                    u8* table = *(u8**)(self + 0xC);
+            ((Call)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+                }
+            } else {
+                u8* table = *(u8**)(self + 0xC);
+            ((Call)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            }
+        }
+    }
+}
+
+#include "common.h"
+void func_0027F158(void*, s32);
+void func_00119948(s32, s32);
+s32 func_00118FF8(s32);
+void* func_001D2470(void*);
+void func_0027FB30(char* self, s32 stream)
+{
+    s32 i = 0;
+    func_0027F158(self, stream);
+    func_00119948(stream, (s32)(self + 0x130));
+    *(s32*)(self + 0x170) = func_00118FF8(stream);
+    s32 request[2];
+    request[0] = *(s32*)(self + 0x170) * 64;
+    request[1] = 16;
+    *(void**)(self + 0x174) = func_001D2470(request);
+    for (; i < *(s32*)(self + 0x170); ++i)
+        func_00119948(stream, *(s32*)(self + 0x174) + (i << 6));
+}

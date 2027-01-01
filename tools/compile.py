@@ -84,7 +84,7 @@ def assembler_flags(flags):
     return compiler, assembler if gnu else None
 
 
-def gnu_assembly(text, preserve_delays=False):
+def gnu_assembly(text, preserve_delays=False, preserve_load_branch_delays=False):
     """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
     text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
                   r"\1daddu\t\2,\3,$0", text)
@@ -149,7 +149,59 @@ def gnu_assembly(text, preserve_delays=False):
         r"(?m)^([ \t]*mtc1[ \t]+[^,\n]+,(\$f[0-9]+))\n"
         r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
         transfer_follower, text)
+    if preserve_delays and preserve_load_branch_delays:
+        # A reordered branch may carry a stack restore after a load.
+        # Keep the compiler's load delay out of the preceding call slot.
+        text = re.sub(
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\$[a-z0-9]+\)\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*bne[ \t]+\2,\$0,\$L\d+\n"
+            r"[ \t]*lq[ \t]+\$[a-z0-9]+,\d+\(\$sp\))",
+            r"\1\t.set push\n\t.set noreorder\n\tnop\n\t.set pop\n", text)
+        # Preserve a compiler-marked load delay before a backward branch.
+        def loop_load_delay(match):
+            label = match.group(4)
+            if text.rfind("\n" + label + ":", 0, match.start()) < 0:
+                return match.group(0)
+            load = re.search(r",\-?\d+\((\$[a-z0-9]+)\)", match.group(1))
+            if load.group(1) != match.group(2):
+                # The assembler moves a stack restore out of this branch's
+                # delay slot. Keep the compiler's preceding load delay.
+                if not re.match(r"[ \t]*lq[ \t]+\$[a-z0-9]+,\d+\(\$sp\)", match.group(5)):
+                    return match.group(0)
+            # A likely branch can load the next entry's first word in
+            # its delay slot. Other loads retain the assembler's layout.
+            if match.group(3) and not re.match(r"[ \t]*lw[ \t]+\$[a-z0-9]+,0\(", match.group(5)):
+                return match.group(0)
+            return match.group(1) + "\tnop\n"
+
+        text = re.sub(
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\$[a-z0-9]+\)\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*b(?:ne|nez)(l?)[ \t]+[^\n]*\2(?:,|[ \t])[^\n]*?(\$L\d+)\n([^\n]*))",
+            loop_load_delay, text)
     if preserve_delays:
+        # A load in a call's delay slot may have an explicit compiler
+        # delay marker before a branch consuming the loaded register.
+        text = re.sub(
+            r"(?m)(^[ \t]*jal[ \t]+[^\n]+\n[ \t]*lw[ \t]+(\$[a-z0-9]+),[^\n]+\n"
+            r"[ \t]*\.set[ \t]+macro\n[ \t]*\.set[ \t]+reorder\n\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*b(?:ne|nez)[ \t]+[^\n]*\2(?:,|[ \t\n]))",
+            r"\1\tnop\n", text)
+        # A floating comparison can fall through to a label shared with
+        # another branch. GNU as otherwise inserts its coprocessor delay
+        # before the label, so branches skip the padding. Keep the delay
+        # at the label, as in the SN assembler's output.
+        text = re.sub(
+            r"(?m)^([ \t]*c\.(?:lt|le|eq)\.s[^\n]*\n)"
+            r"(\$L\d+:\n)"
+            r"([ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*bc1[tf]l?[^\n]*\n[^\n]*\n"
+            r"[ \t]*\.set[ \t]+macro\n[ \t]*\.set[ \t]+reorder\n)",
+            r"\t.set push\n\t.set noreorder\n\1\2\tnop\n\3\t.set pop\n", text)
         text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
                       r"\1\tnop", text)
         # Preserve a load delay explicitly scheduled before a division.
@@ -194,6 +246,8 @@ def compile_file(src, out, flags=None, keep_asm=None, defines=()):
     run, cpp, cc1plus, ee_as = tools()
     src = Path(src).resolve()
     flags = flags if flags is not None else flags_for(src)
+    preserve_load_branch_delays = "--preserve-load-branch-delays" in flags
+    flags = [f for f in flags if f != "--preserve-load-branch-delays"]
     flags, gnu_flags = assembler_flags(flags)
     with tempfile.TemporaryDirectory(prefix="sly3-cc-") as tmp:
         ii, s = Path(tmp) / "unit.ii", Path(tmp) / "unit.s"
@@ -212,7 +266,8 @@ def compile_file(src, out, flags=None, keep_asm=None, defines=()):
             if assembler is None:
                 raise CompileError("GNU MIPS assembler not found")
             s = Path(tmp) / "gnu.s"
-            s.write_text(gnu_assembly(asm, preserve_delays="-O1" in gnu_flags))
+            s.write_text(gnu_assembly(asm, preserve_delays="-O1" in gnu_flags,
+                                      preserve_load_branch_delays=preserve_load_branch_delays))
             command = [assembler, "-march=r5900", "-mabi=eabi", "-EL"] + [
                 f for f in as_flags if f.startswith("-G")
             ] + gnu_flags

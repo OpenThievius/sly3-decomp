@@ -367,3 +367,53 @@ void func_0018FE80(u8* self, s32 key, void* context, u8* other)
         ++i;
     }
 }
+
+void func_0018C810(u8* self, s32 flag)
+{
+    if (!*(u32**)(self + 0x1C)) return;
+    u32 divisor = *(u32*)(self + 0x20);
+    u32 value = *(u32*)(self + 0x24) / divisor;
+    u8* cursor = *(u8**)(self + 0xC);
+    if ((u32)cursor & 0xF) {
+        *(u8**)(self + 0xC) = cursor + 8;
+        *(u64*)cursor = 0;
+    }
+    if (flag) **(u32**)(self + 0x1C) |= 0x8000 | value;
+    else **(u32**)(self + 0x1C) |= value;
+    *(u32**)(self + 0x1C) = 0;
+}
+
+typedef unsigned int Quad_18C510 __attribute__((mode(TI)));
+extern void func_00238AE0();
+extern void func_0018C428(void*, void*, s32, Quad_18C510);
+extern u8 D_00321A80[], D_00321A90[];
+void func_0018C510(u8* self)
+{
+    func_00238AE0();
+    s32 state = *(s32*)(self + 0x34);
+    if (state != 3) goto other;
+    func_0018C428(*(void**)(self + 0x50), *(u8**)(self + 0x44) + 4,
+                   4, *(Quad_18C510*)D_00321A80);
+    return;
+other:
+    if (state < 3) goto finish;
+    if (state >= 7) goto finish;
+    if (state < 5) goto finish;
+    func_0018C428(*(void**)(self + 0x58), self + 0x5C, 4,
+                   *(Quad_18C510*)D_00321A90);
+finish:
+    return;
+}
+
+void func_0018CA08(char* self, u64 first, s32 second, u64 value) {
+    char* table = *(char**)(self + 0x18);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0xC))(self + *(s16*)(table + 8), 0);
+    char* entry = *(char**)(self + 0xC);
+    *(char**)(self + 0xC) = entry + 0x10;
+    *(u64*)entry = (first << 47) | (((u64)second << 60) | (1ULL << 46));
+    *(u64*)(entry + 8) = value;
+    *(s32*)(self + 0x20) = (s32)second;
+    *(s32*)(self + 0x24) = 0;
+    *(char**)(self + 0x1C) = entry;
+}

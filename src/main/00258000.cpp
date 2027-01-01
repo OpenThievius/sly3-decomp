@@ -473,3 +473,85 @@ void func_002592A8(f32* out, u8* self, s32 first, s32 second)
     out[0] = a;
     out[1] = b - a;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void func_002B5958(void*);
+extern void func_00137588(s32, s32, s32, void*, f32, f32);
+extern void func_0013BD00(void*, void*);
+void func_002594E0(u8* self, s32 a, s32 b, u8* out)
+{
+    func_00292034(out, 0, 0x40);
+    func_00292034(out, 0, 0x40);
+    func_002B5958(out);
+    *(u8**)(out + 0x28) = self;
+    *(s32*)(out + 0x20) = a;
+    *(s32*)(out + 0x30) = b;
+    func_00137588(*(s32*)(self + 0x40), a, b, out + 0x24, 0.0f, 1.0f);
+    func_0013BD00(*(void**)(out + 0x24), out);
+    *(u8**)(out + 0x2C) = self + 0x40;
+}
+
+extern f32 D_0036BB98;
+extern s32 func_00259BD8(void*);
+void func_00259A40(u8* self) {
+    if (*(s32*)(self + 0xC) <= 0) {
+        s32 active = func_00259BD8(self);
+        s32 state;
+        do {
+            state = *(s32*)(self + 4);
+            switch (state) {
+            case 0:
+                if (active) func_00259CA8(self, 1);
+                break;
+            case 1:
+                if (!active) {
+                    func_00259CA8(self, 0);
+                } else if (D_0036BB98 - *(f32*)(self + 8) > 0.1f) {
+                    u8* object = *(u8**)self;
+                    u8* table = *(u8**)(object + 0xC);
+                    s32 (*check)(void*, s32) = *(s32 (**)(void*, s32))(table + 0x284);
+                    if (!check(object + *(s16*)(table + 0x280), 0x4000))
+                        func_00259CA8(self, 2);
+                }
+                break;
+            case 2:
+                if (!active) func_00259CA8(self, 0);
+                break;
+            }
+        } while (*(s32*)(self + 4) != state);
+    }
+}
+
+struct StateCopy_0025AD70 { u32 words[18]; };
+void func_0025AD70(u8* self, StateCopy_0025AD70* source)
+{
+    *(s32*)(self + 0x4344) = 1;
+    *(StateCopy_0025AD70*)(self + 0x4348) = *source;
+}
+
+extern void func_001C7340(u8*);
+extern const f32 D_003274C8, D_003274CC;
+void func_00258F38(u8* self)
+{
+    func_001C7340(self);
+    const f32 second = D_003274C8;
+    const f32 first = D_003274CC;
+    *(f32*)(self + 0x74) = second;
+    *(f32*)(self + 0x78) = first;
+    *(f32*)(self + 0x70) = first;
+    *(f32*)(self + 0x7C) = 500.0f;
+    *(f32*)(self + 0x80) = 800.0f;
+}
+
+#include "common.h"
+void func_001739A8(void*);
+void func_0025BD20(u8* self)
+{
+    void* head = *(void**)(self + 0x4784);
+    if (head) {
+        do {
+            func_001739A8(head);
+            head = *(void**)(self + 0x4784);
+        } while (head);
+    }
+}

@@ -216,10 +216,13 @@ extern u8 D_00350860[];
 void* func_001F4900(void* arg) { void* p=func_001C9A50(0x30); func_002B86C8(p); *(void**)((u8*)p+0x20)=arg; *(void**)((u8*)p+0xC)=D_00350860; return p; }
 
 extern u8 D_0036E740[];
-extern void func_001F4B38(void*, s32);
+struct State_1F4B38;
+struct Object_1F4B38;
+extern void func_001F4B38(State_1F4B38*, Object_1F4B38*);
 void func_001F4B00(s32 unused, s32 index, s32 value)
 {
-    func_001F4B38(D_0036E740 + index * 0x11C0, value);
+    func_001F4B38((State_1F4B38*)(D_0036E740 + index * 0x11C0),
+                   (Object_1F4B38*)value);
 }
 
 
@@ -989,4 +992,223 @@ void func_001F4498(u8* self, f32 value)
         *(f32*)(self + 0x17C) = total - (f32)amount;
         *(s32*)(self + 0x174) = limit;
     }
+}
+
+struct Table_001F48A0 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*, s32, s32, s32, void*, s32); };
+void func_001F48A0(u8* self, s32 first, s32 second)
+{
+    struct Payload { s32* first; s32* second; } payload;
+    payload.first = &first;
+    payload.second = &second;
+    Table_001F48A0* table = *(Table_001F48A0**)(self + 0xC);
+    table->call(self + table->offset, 0xF, 0, 2, &payload, 0);
+}
+
+extern s32 func_0025E150();
+s32 func_001F5550(void*, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x22D + offset;
+    case 1: return 0x22B + offset;
+    case 4: return 0x229 + offset;
+    case 5: return 0x22A + offset;
+    case 7: return 0x22C + offset;
+    case 8: return 0x227 + offset;
+    default: break;
+    }
+    s32 state = func_0025E150();
+    if (state == 0x21) goto first;
+    if (state == 0x24) goto second;
+    return -1;
+first:
+    if (value == 2) goto a;
+    if (value == 3) goto b;
+    return -1;
+a: return 0x225 + offset;
+b: return 0x228 + offset;
+second:
+    if (value == 2) goto c;
+    if (value == 3) goto d;
+    return -1;
+c: return 0x226 + offset;
+d: return 0x22E + offset;
+}
+
+extern const f32 D_003250A4;
+extern f32 D_0036BB98;
+struct State_1F4DD8 { u8 pad[0x184]; s32 a, b; f32 value; };
+void func_001F4DD8(State_1F4DD8* self, s32 a, s32 b, f32 value)
+{
+    self->a = a;
+    self->b = b;
+    if (value == D_003250A4) {
+        self->value = D_0036BB98;
+        return;
+    }
+    self->value = value;
+}
+
+struct Dispatch_1F4B38 {
+    u8 pad[0x298];
+    s16 offset;
+    u8 pad2[2];
+    void (*method)(void*, s32);
+};
+struct Object_1F4B38 {
+    u8 pad[0xC];
+    Dispatch_1F4B38* dispatch;
+    u8 pad10[8];
+    s32 value;
+};
+struct State_1F4B38 {
+    u8 pad[0x1040];
+    s32 key;
+    u8 pad1044[0xC8];
+    Object_1F4B38* current;
+};
+extern void func_00168568(void*);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_0025AE28(void*);
+extern void func_001856E0(void*, s32, s32);
+extern void func_001B67C0(void*, s32, s32, s32);
+struct List_1F49C8;
+extern void func_001F49C8(List_1F49C8*, s32);
+
+void func_001F4B38(State_1F4B38* self, Object_1F4B38* next)
+{
+    Object_1F4B38* old = self->current;
+    if (old == next) return;
+    if (old) {
+        Dispatch_1F4B38* dispatch = old->dispatch;
+        dispatch->method((u8*)old + dispatch->offset, -1);
+    }
+    if (next) {
+        Dispatch_1F4B38* dispatch = next->dispatch;
+        dispatch->method((u8*)next + dispatch->offset, self->key);
+    }
+    func_00168568(&D_00475480);
+    if (next && func_0013B500(next, 0x33) && self->key != -1 &&
+        !func_0025AE28(&D_00475480))
+        func_001856E0(&D_0036C700, self->key, next->value);
+    func_001B67C0(&D_00475480, 0, 0, 0);
+    func_001F49C8((List_1F49C8*)&D_00475480, self->key);
+}
+
+struct Entry_1F49C8 { u8 pad[0xD4]; u8* target; };
+struct List_1F49C8 {
+    u8 pad[0x4F6C];
+    s32 count;
+    Entry_1F49C8* entries[1];
+};
+extern void func_001C7A00(void*, s32, s32);
+
+void func_001F49C8(List_1F49C8* self, s32 index)
+{
+    s32 i = 0;
+    while (i < self->count) {
+        Entry_1F49C8* entry = self->entries[i];
+        ++i;
+        u8* target = entry->target;
+        void* state = D_0036E740 + index * 0x11C0;
+        **(s32**)(target + 8) = func_001F4B30(state);
+        func_001C7A00(entry, func_001F4B30(state), 0);
+    }
+}
+
+#ifdef SLY3_PAL
+enum { region_offset_001F5020 = 5 };
+#else
+enum { region_offset_001F5020 = 0 };
+#endif
+
+extern s32 D_0036DBE0;
+s32 func_001F5020(char* object, s32 type)
+{
+    switch ((u32)type) {
+    case 12: return 516 - region_offset_001F5020;
+    case 0: return 599 - region_offset_001F5020;
+    case 2: return 512 - region_offset_001F5020;
+    case 3: return 594 - region_offset_001F5020;
+    case 4: return 595 - region_offset_001F5020;
+    case 8: return 517 - region_offset_001F5020;
+    default: break;
+    }
+    if (!*(s32*)(object + 5216))
+        goto dispatch;
+    if (type == 6)
+        goto special6;
+    if (type < 7) {
+        if (type == 5)
+            goto invalid;
+    } else {
+        if (type == 9)
+            goto special9;
+        if (type == 11)
+            goto invalid;
+    }
+    goto dispatch;
+special6:
+    return 586 - region_offset_001F5020;
+special9:
+    return 587 - region_offset_001F5020;
+invalid:
+    return -1;
+dispatch:
+    if ((D_0036DBE0 ^ 2) == 0) {
+        switch (type - 1) {
+        case 0: return 601 - region_offset_001F5020;
+        case 4: shared: return 518 - region_offset_001F5020;
+        case 6: return 597 - region_offset_001F5020;
+        case 9: return 515 - region_offset_001F5020;
+        case 5: case 8: goto invalid;
+        case 1: case 2: case 3: case 7:
+        default: goto final_invalid;
+        }
+    }
+    switch (type - 1) {
+    case 0: return 600 - region_offset_001F5020;
+    case 4: case 5: case 8: goto shared;
+    case 6: return 596 - region_offset_001F5020;
+    case 9: return 514 - region_offset_001F5020;
+    case 10: return 513 - region_offset_001F5020;
+    case 1: case 2: case 3:
+    default: goto final_invalid;
+    }
+final_invalid:
+    return -1;
+}
+
+extern s32 D_0036DBE0;
+s32 func_001F52F0(void* self, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x220 + offset;
+    case 1: return 0x21B + offset;
+    case 2: return 0x200 + offset;
+    case 4: return 0x21C + offset;
+    case 3: return 0x21F + offset;
+    case 8: return 0x21A + offset;
+    case 10: return 0x203 + offset;
+    default: break;
+    }
+    if ((D_0036DBE0 ^ 2) == 0) {
+        switch (value) {
+        case 5: return 0x206 + offset;
+        case 7: return 0x21E + offset;
+        default: break;
+        }
+    } else if (value == 7) return 0x21D + offset;
+    return -1;
 }

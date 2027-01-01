@@ -356,3 +356,92 @@ void func_00153498(u8* self)
     if (*(s32*)(self + 0x50C) != -1) func_001B56F0(self + 0x500);
     if (*(s32*)(self + 0x1014) != -1) func_001BF990(self + 0x1010);
 }
+
+extern void func_0024DB18(void*);
+extern void func_001C20A8(void*);
+extern void func_00155ED8(void*, s32);
+extern void func_002093E8(void*);
+extern void func_00153EA0(void*, s32);
+extern void func_00154350(void*, void*, s32);
+void func_00152828(void* self)
+{
+    u8* a = (u8*)self;
+    func_0024DB18(self);
+    u8* table = *(u8**)(a + 0xC);
+    typedef void (*Call)(void*);
+    ((Call)*(void**)(table + 0x334))(a + *(s16*)(table + 0x330));
+    func_001C20A8(a + 0xE40);
+    func_00155ED8(self, 0);
+    func_002093E8(a + 0x940);
+    func_00153EA0(self, 0);
+    for (s32 index = 0; index < 3; ++index)
+        func_00154350(self, a + 0x1250 + index * 0xC, 0);
+    *(s32*)(a + 0x1274) = 0;
+    table = *(u8**)(a + 0xC);
+    typedef void (*FinalCall)(void*, s32);
+    ((FinalCall)*(void**)(table + 0x31C))(a + *(s16*)(table + 0x318), -1);
+}
+
+struct Dispatch_152720 {
+    u8 pad[0x120]; s16 getOffset; void* (*get)(void*);
+    u8 pad128[0x1F0]; s16 updateOffset; void (*update)(void*, s32);
+    u8 pad320[0x90]; s16 finishOffset; void (*finish)(void*);
+};
+struct ChildTable_152720 { u8 pad[0x48]; s16 offset; void (*run)(void*); };
+extern void func_0024DA88(u8*);
+extern void func_00172D10(void*, s32);
+extern void* func_00185720(void*, void*);
+extern void func_001547F8(void*);
+extern void func_00156768(void*, s32);
+extern void func_001561B0(void*);
+extern f32 func_002A3EE8(f32, f32);
+extern s32 D_004797C8;
+void func_00152720(u8* self) {
+    func_0024DA88(self);
+    if (*(void**)(self + 0x1108)) {
+        u8* item = (u8*)func_00185720(&D_0036C700, self);
+        func_00172D10(*(void**)(self + 0x1108), *(s32*)(item + 0xC));
+    }
+    Dispatch_152720* table = *(Dispatch_152720**)(self + 0xC);
+    f32* pair = (f32*)table->get(self + table->getOffset);
+    *(f32*)(self + 0x110C) = func_002A3EE8(pair[1], pair[0]);
+    table = *(Dispatch_152720**)(self + 0xC);
+    table->update(self + table->updateOffset, 0);
+    table = *(Dispatch_152720**)(self + 0xC);
+    table->finish(self + table->finishOffset);
+    func_001547F8(self);
+    func_00156768(self, (D_004797C8 >> 2) & 1);
+    func_001561B0(self);
+    void* child = *(void**)(self + 0x1448);
+    if (child) {
+        ChildTable_152720* t = *(ChildTable_152720**)((u8*)child + 0xC);
+        t->run((u8*)child + t->offset);
+    }
+    void* second = *(void**)(self + 0x144C);
+    if (!second) return;
+    ChildTable_152720* t = *(ChildTable_152720**)((u8*)second + 0xC);
+    t->run((u8*)second + t->offset);
+}
+
+struct Table_152DC0 { u8 pad[0x3B8]; s16 offset; u8 pad1[2]; void (*finish)(void*); };
+extern void func_001BDBB0(void*, s32);
+extern void func_001F4548(u8*, s32);
+extern s32 func_001F4350(void*, s32);
+extern void func_00241B18(void*, s32, void*);
+extern void func_00238568(u8*);
+extern void func_00137628(void**);
+extern void func_00156B00(u8*);
+void func_00152DC0(u8* self, s32 mode) {
+    if (mode == -1) func_001BDBB0(self + 0xF60, -1);
+    func_001F4548(self, mode);
+    s32 active = func_001F4350(self, -1);
+    func_00241B18(self, active ? 0 : -1, 0);
+    if (active) func_00238568(self + 0x29C);
+    Table_152DC0* table = *(Table_152DC0**)(self + 0xC);
+    table->finish(self + table->offset);
+    if (!active) {
+        func_00137628((void**)(self + 0x13F8));
+        *(s32*)(self + 0x13FC) = -1;
+    }
+    if (mode != -1) func_00156B00(self);
+}

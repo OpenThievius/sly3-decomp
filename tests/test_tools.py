@@ -147,6 +147,16 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tli.s\t$f0,1.000000e-9\n\tnop\n\tmul.s\t$f0,$f1,$f0\n")
         self.assertEqual(compiler.gnu_assembly(source), source)
 
+    def test_gnu_float_branch_label_keeps_delay(self):
+        source = ("\tc.lt.s\t$f0,$f1\n$L25:\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbc1tl\t$L9\n\tsw\t$3,236($16)\n"
+                  "\t.set\tmacro\n\t.set\treorder\n")
+        expected = ("\t.set push\n\t.set noreorder\n" +
+                    source.replace("$L25:\n", "$L25:\n\tnop\n") +
+                    "\t.set pop\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True), expected)
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
     def test_gnu_transfer_before_scheduled_branch(self):
         source = ("\tmfc1\t$2,$f1\n\t#nop\n\t.set\tnoreorder\n"
                   "\t.set\tnomacro\n\tbeql\t$2,$5,$L5\n")
@@ -159,6 +169,42 @@ class AssemblerOptionsTest(unittest.TestCase):
         self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
                          source.replace("#nop", "nop"))
         self.assertEqual(compiler.gnu_assembly(source), source)
+
+    def test_gnu_call_load_delay_before_branch(self):
+        source = ("\tjal\tfunc\n\tlw\t$16,12($16)\n\t.set\tmacro\n"
+                  "\t.set\treorder\n\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbne\t$16,$0,$L8\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source.replace("#nop", "nop"))
+        self.assertEqual(compiler.gnu_assembly(source), source)
+        independent = source.replace("bne\t$16", "bne\t$17")
+        self.assertEqual(compiler.gnu_assembly(independent, preserve_delays=True),
+                         independent)
+
+    def test_gnu_load_branch_delay_is_opt_in(self):
+        source = ("\n$L8:\n\tlw\t$16,36($16)\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbnel\t$16,$0,$L8\n"
+                  "\tlw\t$2,0($16)\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source)
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         source.replace("#nop", "nop"))
+        other = source.replace("lw\t$2,0($16)", "lw\t$4,8($16)")
+        self.assertEqual(compiler.gnu_assembly(other, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         other)
+
+    def test_gnu_reordered_branch_restore_delay(self):
+        source = ("\tjal\tfunc\n\tlw\t$4,48($16)\n\t#nop\n"
+                  "\tbne\t$4,$0,$L8\n\tlq $16,16($sp)\n")
+        expected = source.replace("\t#nop\n",
+                                  "\t.set push\n\t.set noreorder\n\tnop\n\t.set pop\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source)
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         expected)
 
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),

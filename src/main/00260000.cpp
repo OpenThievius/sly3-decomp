@@ -34,6 +34,20 @@ s32 func_00260558(char* self, s32 kind)
     return func_002643C8();
 }
 
+extern u8 D_00327ED0[];
+extern void func_00261250();
+extern s32 func_00260758(u8*, s32);
+extern s32 func_00271530(u8*, u32, void*, ...);
+void func_002605B8(u8* self)
+{
+    func_00261250();
+    if (func_00260758(self, 0x37B)) {
+        func_00271530(self + 0x128, 4, D_00327ED0, *(s32*)(self + 0x120));
+        func_00271530(self + 0x12C, 4, D_00327ED0, *(s32*)(self + 0x124));
+        func_00271530(self + 0x130, 4, D_00327ED0, *(s32*)(self + 0x124) - *(s32*)(self + 0x120));
+    }
+}
+
 s32 func_00260640(char* self, s32 kind)
 {
     switch (kind) {
@@ -408,4 +422,148 @@ void func_00260930(u8* self)
     u32 flags = *(u32*)(self + 0x3C);
     if (!(flags & 1)) *(u32*)flags |= 0x202;
     else *(u32*)(self + 0x3C) = flags | 0x202;
+}
+
+extern void func_00261050(void*, s32);
+extern void func_00261070(void*, s32);
+void func_00260F18(u8* self, s32 mode, s32 value, s32 extra)
+{
+    if (*(s32*)(self + 0x48) == 0) func_00261070(self, 1);
+    func_00261050(self, 2);
+    *(s32*)(self + 0x68) = extra;
+    *(s32*)(self + 0x64) = mode;
+    *(s32*)(self + 0x60) = value;
+    if (mode == -1) {
+        if (*(s32*)(self + 0x48) != 2 || *(s32*)(self + 0x6C) != value) {
+            func_00261070(self, 1);
+            func_00261070(self, 2);
+        }
+    } else if (*(s32*)(self + 0x48) == 1) {
+        u8* table = *(u8**)(self + 0xC);
+        typedef void (*Call)(void*);
+        Call callback = *(Call*)(table + 0x94);
+        callback(self + *(s16*)(table + 0x90));
+    }
+}
+
+extern void func_00267348(void*);
+extern void func_00267370(void*, s32, f32, s32);
+void func_00261580(u8* self, s32 key, f32 value)
+{
+    if (key == 0x37B) {
+        func_00267348(*(void**)(self + 0x74));
+        return;
+    }
+    for (s32 i = 0; i < *(u16*)(self + 0x70); ++i) {
+        u8* group = *(u8**)(self + 0x74) + i * 0x30;
+        for (s32 j = 0; j < *(u16*)group; ++j) {
+            u8* entry = *(u8**)(group + 4) + j * 0x14;
+            s32 selected = -1;
+            if (key != *(s32*)(entry + 0x10)) continue;
+            {
+                u16 size = *(u16*)(group + 2);
+                s32 k = 0;
+                if (size) {
+                    do {
+                        selected = *(s16*)(*(u8**)(group + 8) + k * 0x18 + 8) != -1 ? k : selected;
+                        ++k;
+                    } while (k < size);
+                }
+                if (selected >= 0) func_00267370(group, selected, value, 0);
+            }
+        }
+    }
+}
+
+typedef u32 Quad_002628B8 __attribute__((mode(TI)));
+struct AllocDispatch_002628B8 {
+    u32 unused[2];
+    s16 offset;
+    u16 padding;
+    void* (*allocate)(void*, s32, s32, s32, s32, s32);
+};
+
+void func_002628B8(u8* self, s32 key, u8* value)
+{
+    u16 count = *(u16*)(self + 0x70);
+    for (s32 i = 0; i < count; ++i) {
+        u8* group = *(u8**)(self + 0x74) + i * 0x30;
+        u16 entries = *(u16*)group;
+        for (s32 j = 0; j < entries; ++j) {
+            u8* entry = j * 0x14 + *(u8**)(group + 4);
+            if (*(s32*)(entry + 0x10) != key) continue;
+            if (!*(u8**)(group + 0x2C)) {
+                u8* allocator = *(u8**)(self + 0xB4);
+                AllocDispatch_002628B8* dispatch = *(AllocDispatch_002628B8**)allocator;
+                u8* data = (u8*)dispatch->allocate(allocator + dispatch->offset, 0x20, 0x29, i, entries, count);
+                *(u8**)(group + 0x2C) = data;
+            }
+            u8* data = *(u8**)(group + 0x2C);
+            *(Quad_002628B8*)data = *(Quad_002628B8*)value;
+            *(Quad_002628B8*)(data + 0x10) = *(Quad_002628B8*)(value + 0x10);
+            return;
+        }
+    }
+}
+
+extern void func_002673D0(void*);
+extern void func_002673F8(void*, s32, f32, s32);
+void func_002616B8(u8* self, s32 key, f32 value)
+{
+    if (key == 0x37B) {
+        func_002673D0(*(void**)(self + 0x74));
+        return;
+    }
+    for (s32 i = 0; i < *(u16*)(self + 0x70); ++i) {
+        u8* group = *(u8**)(self + 0x74) + i * 0x30;
+        for (s32 j = 0; j < *(u16*)group; ++j) {
+            u8* entry = *(u8**)(group + 4) + j * 0x14;
+            s32 selected = -1;
+            if (key != *(s32*)(entry + 0x10)) continue;
+            {
+                u16 size = *(u16*)(group + 2);
+                s32 k = 0;
+                if (size) {
+                    do {
+                        selected = *(s16*)(*(u8**)(group + 8) + k * 0x18 + 8) != -1 ? k : selected;
+                        ++k;
+                    } while (k < size);
+                }
+                if (selected >= 0) func_002673F8(group, selected, value, 0);
+            }
+        }
+    }
+}
+
+
+extern void func_00262E98(void*, s32, s32, s32, s32, s32);
+void func_00262370(void* self, s32 id, s32 value)
+{
+    u8* a = (u8*)self;
+    for (s32 i = 0; i < *(u16*)(a + 0x70); ++i) {
+        u8* entry = *(u8**)(a + 0x74) + i * 0x30;
+        for (s32 j = 0; j < *(u16*)entry; ++j) {
+            u8* item = *(u8**)(entry + 4) + j * 0x14;
+            if (id == *(s32*)(item + 0x10)) func_00262E98(self, i, 0, value, 0, 0);
+        }
+    }
+}
+
+extern s32 func_00119048(void*);
+extern s32 func_00117B40(u8*, s32, s32);
+extern void func_00263748(void*, void*, s32*, s32);
+
+void func_00263118(u8* self, void* stream)
+{
+    s32 count = func_00119048(stream);
+    *(s32*)(self + 0x40) = count;
+    *(s32*)(self + 0x44) = func_00117B40(*(u8**)(self + 0xB4), (count + 1) * 0x30, 0x1B);
+    s32 index = 1;
+    while (index <= *(s32*)(self + 0x40)) {
+        ++index;
+        s32 value = func_00119048(stream);
+        s32* item = (s32*)(*(u8**)(self + 0x44) + value * 0x30);
+        *item = value;
+        func_00263748(self, stream, item, 0);
+    }
 }

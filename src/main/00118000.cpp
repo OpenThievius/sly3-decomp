@@ -1224,3 +1224,23 @@ u32 func_0011BDA8(u16 value)
     default: return 0;
     }
 }
+
+extern void func_0011AF40(void*);
+extern void func_0011AF50(void*);
+void func_0011B3F8(u8* self)
+{
+    *(s32*)(self + 0x3C) = 0;
+    func_0011AF40(self + 0xC);
+    func_0011AF40(self + 0x18);
+    func_0011AF40(self + 0x24);
+    u8* owner = self + 0x30;
+    func_0011AF40(owner);
+    for (s32 i = 0; i < *(s32*)(self + 4); ++i) {
+        u8* entry = *(u8**)(self + 8) + i * 0x28;
+        f32 zero = 0.0f;
+        *(f32*)(entry + 0x10) = zero;
+        *(f32*)(entry + 0xC) = zero;
+        func_0011AF50(entry + 0x20);
+        func_0011AF60(owner, entry);
+    }
+}

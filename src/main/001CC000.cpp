@@ -285,3 +285,76 @@ void* func_001CDD78(u8* self, u8* source)
     }
     return head;
 }
+
+extern void func_00292034(void*, s32, s32);
+extern void func_00271628(void*, void*);
+void func_001CE8F0(void* input, void* output)
+{
+    u8* a = (u8*)input;
+    u8* b = (u8*)output;
+    func_00292034(b, 0, 0x5C);
+    func_00271628(b, a + 0x20);
+    *(s32*)(b + 0x44) = *(s32*)(a + 0x10);
+    if (*(u16*)(a + 0x14) & 1) *(u32*)(b + 0x48) |= 1;
+    if (*(u16*)(a + 0x14) & 2) *(u32*)(b + 0x48) |= 2;
+    if (*(u16*)(a + 0x14) & 4) *(u32*)(b + 0x48) |= 4;
+    if (*(u16*)(a + 0x14) & 8) *(u32*)(b + 0x48) |= 8;
+    if (*(u16*)(a + 0x14) & 0x20) *(u32*)(b + 0x48) |= 0x10;
+    if (*(u16*)(a + 0x14) & 0x80) *(u32*)(b + 0x48) |= 0x20;
+    if (*(u16*)(a + 0x14) & 0x800) *(u32*)(b + 0x48) |= 0x40;
+    if (*(u16*)(a + 0x14) & 0x1000) *(u32*)(b + 0x48) |= 0x80;
+    b[0x4A] = a[5]; b[0x4B] = a[4]; *(u16*)(b + 0x4C) = *(u16*)(a + 6);
+    b[0x4E] = a[3]; b[0x4F] = a[2]; b[0x50] = a[1];
+    b[0x52] = a[0xD]; b[0x53] = a[0xC]; *(u16*)(b + 0x54) = *(u16*)(a + 0xE);
+    b[0x56] = a[0xB]; b[0x57] = a[0xA]; b[0x58] = a[9];
+}
+
+extern void func_001CEF70(s32*);
+extern void func_001D0630(void*, void*);
+extern void func_001CF430(void*, s32);
+extern void func_0021D290(void*);
+extern void func_0021D360(void*);
+void func_001CF640(u8* self, s32 flags) {
+    if (*(s32*)(self + 8) == 5 && D_004793C8 != 0) {
+        func_001CEF70((s32*)(self + 0x13960));
+        for (s32 i = 0; i < 3; ++i)
+            func_001D0630(self, self + 0x24 + i * 0x6864);
+        *(s32*)(self + 0xC) = 6;
+        func_001CF430(self, 6);
+        if (flags & 0x20) {
+            void* object = *(void**)(self + 0x13954);
+            if (object) {
+                func_0021D290(object);
+                func_0021D360(*(void**)(self + 0x13954));
+            }
+        }
+    }
+}
+
+
+extern s32 func_002A22A8();
+extern void func_001CEE08(s32*);
+struct State_001CF058
+{
+    s32 a, b, status, d;
+    f32 x, y;
+    s32 e, f, g;
+};
+s32 func_001CF058(s32* pointer, s32 a, s32 b)
+{
+    State_001CF058* self = (State_001CF058*)pointer;
+    func_002A22A8();
+    func_001CEE08((s32*)((char*)self + 0x13960));
+    f32 zero = 0.0f;
+    s32 result = -1;
+    self->status = result;
+    self->a = a;
+    self->b = b;
+    self->d = 0;
+    self->y = zero;
+    self->x = zero;
+    self->e = 0;
+    self->f = 0;
+    self->g = 0;
+    return result;
+}

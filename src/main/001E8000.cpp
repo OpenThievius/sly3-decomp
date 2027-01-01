@@ -541,3 +541,110 @@ void func_001E8C70(u8* self)
     if (!(flags & 1)) *(s32*)flags |= 2;
     else *(s32*)(self + 0x3C) = flags | 2;
 }
+
+extern void* func_001FBE30(void*, s32);
+extern void func_001C7A00(void*, s32, s32);
+typedef unsigned int Quad_1EB058 __attribute__((mode(TI)));
+extern u8 D_00317490[];
+extern Quad_1EB058 D_00317560;
+void* func_001EB058(s32 enabled)
+{
+    if (!enabled) return 0;
+    u8* object = (u8*)func_001FBE30((void*)enabled, 0);
+    if (object) {
+        func_001C7A00(object, 0, 0);
+        u8* table = *(u8**)(object + 0xC);
+        typedef void (*Call)(void*);
+        ((Call)*(void**)(table + 0x44))(object + *(s16*)(table + 0x40));
+        table = *(u8**)(object + 0xC);
+        typedef void (*Set)(void*, void*);
+        ((Set)*(void**)(table + 0x11C))(object + *(s16*)(table + 0x118), D_00317490);
+        table = *(u8**)(object + 0xC);
+        typedef void (*SetQuad)(void*, Quad_1EB058);
+        ((SetQuad)*(void**)(table + 0x144))(object + *(s16*)(table + 0x140), D_00317560);
+        table = *(u8**)(object + 0xC);
+        ((SetQuad)*(void**)(table + 0x14C))(object + *(s16*)(table + 0x148), D_00317560);
+    }
+    return object;
+}
+
+extern void func_001E9BC8(void*, s32);
+
+void func_001E9F48(void* self, s32 mode)
+{
+    switch (mode) {
+    case -1: goto empty;
+    case 0: goto zero;
+    case 1: goto one;
+    case 2: goto two;
+    case 3: goto three;
+    case 9: goto nine;
+    case 5: goto five;
+    default: return;
+    }
+empty: func_001E9BC8(self, -1); return;
+zero: func_001E9BC8(self, 0); return;
+one: func_001E9BC8(self, 4); return;
+two: func_001E9BC8(self, 5); return;
+three: func_001E9BC8(self, 6); return;
+nine: func_001E9BC8(self, 7); return;
+five: func_001E9BC8(self, 8);
+}
+
+typedef u32 Quad_1E96E8 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_1E96E8);
+void func_001B5A90(void*);
+
+void func_001E96E8(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+    {
+        if (!func_001BADC0(self)) return;
+        u8* item = *(u8**)(self + 0x218);
+        if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) return;
+        if (*(s32*)(self + 0x1164)) return;
+        func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_1E96E8*)(item + 0x60));
+        return;
+    }
+    case 5:
+        func_001B5A90(self + 0x500);
+        return;
+    case 4:
+    case 6:
+    case 8:
+        break;
+    default:
+        return;
+    }
+}
+
+s32 func_001E9FF0(u8* self)
+{
+    switch (*(s32*)(self + 0x1470)) {
+    case -1: return -1;
+    case 0: return 0;
+    case 4: return 1;
+    case 5: return 2;
+    case 6: return 3;
+    case 7: return 9;
+    case 8: return 5;
+    default: return 11;
+    }
+}
+
+extern s32 func_00153D40(void*, void*);
+void func_001EA298(u8* self, u8* other)
+{
+    if (*(s32*)(self + 0x1470) && *(s32*)(self + 0x50C))
+        *(f32*)(self + 0x1154) = D_0036BB98;
+    func_00153D40(self, other);
+    *(f32*)(other + 0x30) = 0.22f;
+    *(f32*)(other + 0x34) = 100.0f;
+}

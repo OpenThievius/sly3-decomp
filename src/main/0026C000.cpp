@@ -394,3 +394,52 @@ void func_0026D1E8(u8* p, Quad_0026D1E8 value)
     *(Quad_0026D1E8*)(p+0x1a0)=value;
     if (v<0.5f) *(f32*)(p+0x19c)=v+1.0f;
 }
+
+extern f32 func_0011E598(f32, f32, f32, f32*, f32*);
+extern f32 D_00328B70[], D_0036BB9C;
+extern void func_0026D7B0(u8*, s32);
+extern void func_00240DB0(u8*);
+void func_0026D9F0(u8* self)
+{
+    s32 current = func_001F43C8(self);
+    if (*(s32*)(self + 0x1B0) != current)
+    {
+        f32 previous = (f32)*(s32*)(self + 0x1B0);
+        f32 next = (f32)func_001F43C8(self);
+        f32 value = func_0011E598(previous, next, D_0036BB9C, D_00328B70, 0);
+        *(s32*)(self + 0x1B0) = (s32)value;
+        func_0026D7B0(self, 0);
+    }
+    f32 value = *(f32*)(self + 0x1B8);
+    if (value > 0.0f)
+    {
+        f32 next = value - D_0036BB9C;
+        *(f32*)(self + 0x1B8) = next;
+        if (next <= 0.0f)
+        {
+            *(f32*)(self + 0x1B8) = 0.0f;
+            func_00240DB0(self);
+        }
+    }
+}
+
+
+s32 func_0026FBD0(u8* text, s32* output)
+{
+    s32 digits = 0;
+    s32 length = 0;
+    s32 sign = (*text == '-') ? -1 : 1;
+    if (sign == -1) {
+        ++text;
+        ++length;
+    }
+    if ((u32)(*text - '0') < 10) {
+        do {
+            digits = digits * 10 + (*text - '0');
+            ++text;
+            ++length;
+        } while ((u32)(*text - '0') < 10);
+    }
+    *output = digits * sign;
+    return length;
+}

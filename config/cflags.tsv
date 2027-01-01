@@ -8,7 +8,7 @@ src/main/00100000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/001A4000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001FC000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0020C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
-src/main/00258000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/00258000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 --preserve-load-branch-delays
 src/main/0015C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00264000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00274000.cpp	-Os -G0 -fno-exceptions -fno-rtti -malign-functions=2
@@ -26,8 +26,8 @@ src/main/001A0000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001A8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001F4000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00210000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/0021C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
-src/main/00234000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/0021C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/00234000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 --preserve-load-branch-delays
 src/main/00238000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0023C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O0
 src/main/00248000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 -fno-strength-reduce
@@ -35,7 +35,7 @@ src/main/0024C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0025C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00278000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0027C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
-src/main/00280000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00280000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00290000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00124000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00128000.cpp	-Os -G0 -fno-exceptions -fno-rtti
@@ -83,7 +83,7 @@ src/main/001F0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0026C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/0018C000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00284000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
-src/main/00288000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
+src/main/00288000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 --preserve-load-branch-delays
 src/main/00208000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/0019C000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001B0000.cpp	-Os -G0 -fno-exceptions -fno-rtti
@@ -91,7 +91,7 @@ src/main/00260000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/00270000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00120000.cpp	-Os -G0 -fno-exceptions -fno-rtti
 src/main/00254000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
-src/main/00200000.cpp	-Os -G0 -fno-exceptions -fno-rtti
+src/main/00200000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1 --preserve-load-branch-delays
 src/main/00204000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001E8000.cpp	-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1
 src/main/001EC000.cpp	-Os -G0 -fno-exceptions -fno-rtti

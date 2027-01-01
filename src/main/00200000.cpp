@@ -300,3 +300,78 @@ void func_002036F0(u8* self, s32 value)
     *(Pair_2036F0*)(frame.dest + 4) = frame.first;
     *(Pair_2036F0*)(frame.dest + 0xC) = frame.second;
 }
+
+extern void func_0023C660();
+extern void func_00204048(u8*);
+extern void func_00205750(u8*);
+extern void func_00205238(u8*);
+extern void func_00207928(u8*);
+extern void func_00204E00(u8*);
+extern void func_002045B0(u8*);
+extern s32 func_002058D8(u8*);
+extern void func_0023E228(u8*);
+void func_00203FB0(u8* self)
+{
+    func_0023C660();
+    func_00204048(self);
+    func_00205750(self);
+    func_00205238(self);
+    func_00207928(self);
+    func_00204E00(self);
+    func_002045B0(self);
+    if (*(f32*)(self + 0x33C) != 0.0f || (*(s32*)(self + 0x428) && func_002058D8(self))) func_0023E228(self);
+}
+
+extern void func_001FF4C0(u8*);
+extern void func_002BE948(s32, s32);
+struct Guard_00203030 {
+    ~Guard_00203030() { func_002BE948((s32)this, 2); }
+};
+void func_00203030(u8* self)
+{
+    Guard_00203030 guard;
+    u8* node = *(u8**)(self + 0x6C);
+    while (node) {
+        func_001FF4C0(node);
+        node = *(u8**)(node + 0x24);
+    }
+}
+
+struct Node_00202C90 {
+    u8 pad[4];
+    u8* item;
+    u8 rest[28];
+    Node_00202C90* next;
+};
+struct Table_00202C90 {
+    u8 pad[0xD0];
+    s32 count;
+    u8** items;
+};
+struct State_00202C90 {
+    u8 pad[16];
+    Table_00202C90* table;
+    u8 rest[0x58];
+    Node_00202C90* head;
+};
+typedef void* (*Callback_00202C90)(u8*, State_00202C90*, s32, Table_00202C90*);
+
+void* func_00202C90(State_00202C90* self, s32 id)
+{
+    Node_00202C90* node = self->head;
+    while (node) {
+        if (*(s32*)(node->item + 4) == id)
+            return node;
+        node = node->next;
+    }
+    Table_00202C90* table = self->table;
+    for (s32 i = 0; i < self->table->count; ++i) {
+        u8* item = table->items[i];
+        if (*(s32*)(item + 4) == id) {
+            u8* desc = *(u8**)(item + 24);
+            Callback_00202C90 call = *(Callback_00202C90*)(desc + 28);
+            return call(item + *(s16*)(desc + 24), self, i, table);
+        }
+    }
+    return 0;
+}

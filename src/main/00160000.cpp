@@ -501,3 +501,70 @@ void* func_00162A88(u8* self)
     }
     return result;
 }
+
+extern u8 D_003175E0[], D_003175E8[];
+extern s32 D_0036BB40, D_0036BB44;
+extern s32 func_002A0E38(s32, s32, s32, void*);
+extern s32 func_002A10D8();
+void func_001630B0(s32 a, s32 b, s32 c, s32 mode)
+{
+    void* table = mode == 1 ? D_003175E0 : D_003175E8;
+    for (;;) {
+        s32 result = func_002A0E38(a, b, c, table);
+        D_0036BB40 = result;
+        if (result == 1) return;
+        func_002A0480(0);
+        D_0036BB44 = func_002A10D8();
+    }
+}
+
+#include "common.h"
+struct Entry_163408 { s32 value, key; };
+extern void func_0023C660(void);
+extern s32 func_001A7A80(void*, s32, f32);
+void func_00163408(u8* self) {
+    func_0023C660();
+    s32 state;
+    do {
+        state = *(s32*)(self + 0x190);
+        if (state == 1) {
+            s32 count = *(s32*)(self + 0x19C);
+            if (!count) {
+                if (func_001A7A80(*(void**)(self + 0x134), 0xF0, 0.15f)) func_001633E0(self, 0);
+            } else {
+                for (s32 i = 0; i < *(s32*)(self + 0x19C); ++i) {
+                    Entry_163408* entry = (Entry_163408*)(self + 0x1A0 + i * 8);
+                    if (func_001A7A80(*(void**)(self + 0x134), entry->key, 0.15f)) {
+                        *(s32*)(self + 0x198) = entry->value;
+                        func_001633E0(self, 0);
+                        break;
+                    }
+                }
+            }
+        }
+    } while (*(s32*)(self + 0x190) != state);
+}
+
+extern void* func_002387A8(u8*, s32);
+extern void func_00292034(void*, s32, s32);
+extern void func_0019A2D0(u8*, s32*);
+extern void func_001F4548(u8*, s32);
+
+void func_00162810(u8* self, s32 value)
+{
+    if (value != *(s32*)(self + 0x130)) {
+        u8* item = (u8*)func_002387A8(self + 0x29C, 0xC8);
+        s32 data[4];
+        if (value == -1) {
+            func_00292034(data, 0, 0x10);
+            data[0] = 0;
+            if (item) func_0019A2D0(item, data);
+        }
+        func_001F4548(self, value);
+        if (value != -1) {
+            func_00292034(data, 0, 0x10);
+            data[0] = 0x14;
+            if (item) func_0019A2D0(item, data);
+        }
+    }
+}

@@ -711,3 +711,210 @@ void func_00237298(u8* self, f32 a, f32 b)
         func_00237168(self);
     }
 }
+
+struct Alloc_234900 { u8 pad[8]; s16 offset, pad2; void* (*allocate)(void*, s32, s32); };
+extern void func_00118DA0(void*, s32, void*);
+extern u32 func_00119048(void*);
+void func_00234900(void* stream, void** allocator, u8* output) {
+    func_00118DA0(stream, 8, output);
+    if (output[6]) {
+        Alloc_234900* table = (Alloc_234900*)*allocator;
+        void* data = table->allocate((u8*)allocator + table->offset, output[6] * 4, 0x2F);
+        *(void**)(output + 0xC) = data;
+        for (s32 i = 0; i < output[6]; i++) {
+            u32 index = func_00119048(stream);
+            (*(u8***)(output + 0xC))[i] = (u8*)D_00474F9C + index * 0x28;
+        }
+    }
+    if (output[7]) {
+        Alloc_234900* table = (Alloc_234900*)*allocator;
+        void* data = table->allocate((u8*)allocator + table->offset, output[7] * 4, 0x2F);
+        *(void**)(output + 0x10) = data;
+        for (s32 i = 0; i < output[7]; i++) {
+            u32 index = func_00119048(stream);
+            if (index == 0xFFFF) (*(u8***)(output + 0x10))[i] = 0;
+            else (*(u8***)(output + 0x10))[i] = (u8*)D_00474FA4 + (index << 5);
+        }
+    }
+}
+
+extern s32 func_001191E0(void*);
+extern u32 func_00234500();
+extern void func_00118DF0(void*, s32);
+extern u32 func_00119048(void*);
+extern void* func_001D2670(void*);
+extern void func_00233EA8(void*, s32, void*);
+extern s32 D_00474FA0, D_00474FA4, D_00474F4C;
+struct Request_234518 { s32 size; s32 alignment; };
+void func_00234518(void* stream, s32 context, u32 mode)
+{
+    s32 position = func_001191E0(stream);
+    if (func_00234500() != mode) {
+        func_00118DF0(stream, position);
+        return;
+    }
+    u32 count = func_00119048(stream);
+    D_00474FA0 = count;
+    Request_234518 request;
+    request.size = count << 5;
+    request.alignment = 0x10;
+    D_00474FA4 = (s32)func_001D2670(&request);
+    D_00474F4C = 0;
+    for (s32 i = 0; i < D_00474FA0; ++i) {
+        s32 offset = i * 0x20;
+        u8* entry = (u8*)D_00474FA4 + offset;
+        func_00233EA8(stream, context, entry);
+        if (((u8*)D_00474FA4)[offset + 4] == 1) ++D_00474F4C;
+    }
+    s32 remaining = D_00474FA0 - D_00474F4C;
+    if (D_00474F4C < remaining) D_00474F4C = remaining;
+}
+
+extern s32 func_001191E0(void*);
+extern u32 func_00234500();
+extern void func_00118DF0(void*, s32);
+extern u32 func_00119048(void*);
+extern void* func_001D2670(void*);
+extern void func_00234648(void*, s32, void*);
+extern s32 D_00474F98, D_00474F9C, D_00474F48;
+struct Request_2347C8 { s32 size; s32 alignment; };
+void func_002347C8(void* stream, s32 context, u32 mode)
+{
+    s32 position = func_001191E0(stream);
+    if (func_00234500() != mode) {
+        func_00118DF0(stream, position);
+        return;
+    }
+    u32 count = func_00119048(stream);
+    D_00474F98 = count;
+    Request_2347C8 request;
+    request.size = count * 0x28;
+    request.alignment = 0x10;
+    D_00474F9C = (s32)func_001D2670(&request);
+    D_00474F48 = 0;
+    for (s32 i = 0; i < D_00474F98; ++i) {
+        s32 offset = i * 0x28;
+        u8* entry = (u8*)D_00474F9C + offset;
+        func_00234648(stream, context, entry);
+        if (((u8*)D_00474F9C)[offset + 4] == 1) ++D_00474F48;
+    }
+    s32 remaining = D_00474F98 - D_00474F48;
+    if (D_00474F48 < remaining) D_00474F48 = remaining;
+}
+
+extern void func_00118DA0(void*, s32, void*);
+extern void func_00118DF0(void*, s32);
+extern s32 func_00151C98(s32, void*);
+extern s32 func_00151D10(s32, void*);
+struct Alloc_234648 { u8 pad[8]; s16 offset; u8 rest[2]; void* (*allocate)(void*, s32, s32); };
+void func_00234648(void* stream, void** allocator, u8* output)
+{
+    u32 first[64] __attribute__((aligned(16)));
+    u32 second[128] __attribute__((aligned(16)));
+    func_00118DA0(stream, 0x18, output);
+    func_00118DA0(stream, ((s8*)output)[6] * 2, first);
+    func_00118DA0(stream, ((s8*)output)[7] * 4, second);
+    if (!func_00151C98(((s8*)output)[6], first) || !func_00151D10(((s8*)output)[7], second)) {
+        if (output[4] != 1) {
+            func_00118DF0(stream, *(s32*)(output + 0x10));
+            *(void**)(output + 0x14) = 0;
+        }
+        output[4] = 0;
+        return;
+    }
+    if (output[4] != 1) {
+        u8* found = (u8*)func_00236C18(*(s32*)output);
+        if (found) {
+            *(void**)(output + 0x14) = *(void**)(found + 0x14);
+            func_00118DF0(stream, *(s32*)(output + 0x10));
+        } else {
+            Alloc_234648* table = (Alloc_234648*)*allocator;
+            void* data = table->allocate((u8*)allocator + table->offset, *(s32*)(output + 0x10), 0x2F);
+            *(void**)(output + 0x14) = data;
+            func_00118DA0(stream, *(s32*)(output + 0x10), data);
+        }
+    }
+    *(u32*)(output + 0x18) = (*(u32*)(output + 0x10) + 15) >> 4;
+}
+
+extern void* func_001D25B0(void*);
+void func_00236AE0()
+{
+    s32 request[2];
+    request[0] = 0xfff4;
+    request[1] = 0x10;
+    D_00474FB8 = (s32**)func_001D25B0(request);
+    func_00292034(D_00474FB8, 0, 0xfff4);
+    request[0] = 0xfff4;
+    request[1] = 0x10;
+    D_00474FC0 = (s32**)func_001D25B0(request);
+    func_00292034(D_00474FC0, 0, 0xfff4);
+    D_00474FB4 = D_00474FBC = 0;
+}
+
+struct __attribute__((packed)) ColorPacket_00234430 {
+    u64 first;
+    u64 second;
+};
+
+u8* func_00234430(u8* self, u8* source)
+{
+    *(ColorPacket_00234430*)self = *(ColorPacket_00234430*)source;
+    u8* cursor = *(u8**)(self + 12);
+    while (cursor < *(u8**)(self + 12) + (((u16)(*(u64*)(self + 8) >> 7) & 0x1FF) * 4)) {
+        func_00236908(cursor);
+        cursor += 4;
+    }
+    u32 count = (u16)(*(u64*)(self + 8) >> 7) & 0x1FF;
+    *(u32*)(self + 16) = (count * 4 + 15) >> 4;
+    return self;
+}
+
+extern void func_00196D28(s32, u32, u32, u32, u32, s32, s32);
+void func_00236150(u8* self, s32 arg, s32 extra)
+{
+    u32 count = (u16)(*(u64*)(self + 8) >> 7);
+    count &= 0x1FF;
+    u32 block = 8;
+    if (count > 16)
+        block = 16;
+    count -= 1;
+    count += block;
+    s32 rounded = count & -(s32)block;
+    func_00196D28(arg, 1, 0, block, rounded / (s32)block, *(s32*)(self + 16), extra);
+}
+
+f32 func_00237D48(u8* self)
+{
+    f32 result = 0.0f;
+    f32 flag = *(f32*)(self + 0x50);
+    if (flag != result)
+        result = (*(f32*)(self + 0x2C) / *(f32*)(self + 0x58)) * 0.5f;
+    else
+        result = 0.5f;
+
+    if (*(f32*)(self + 0x54))
+        result += (*(f32*)(self + 0x30) / *(f32*)(self + 0x5C)) * 0.5f;
+    else
+        result += 0.5f;
+    return result;
+}
+
+extern s32 D_00479D98;
+extern void func_002BF1A0(s32, s32);
+u8* func_00235EC8(s32 key)
+{
+    if (key == -1)
+        return 0;
+    u8* node = (u8*)D_00479D98;
+    u32 temporary;
+    while (node) {
+        if (*(s32*)node == key) {
+            func_002BF1A0((s32)&temporary, 2);
+            return node;
+        }
+        node = *(u8**)(node + 0x18);
+    }
+    func_002BF1A0((s32)&temporary, 2);
+    return 0;
+}

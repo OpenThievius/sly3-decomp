@@ -292,3 +292,49 @@ u8* func_001400C0(u8* self, u32 value)
     default: return 0;
     }
 }
+
+extern f32 D_0036BB98, D_00320070;
+void func_00142750(void* self)
+{
+    u8* object = (u8*)self;
+    u8* target = *(u8**)(object + 0x4BC);
+    if (target && (!( *(u64*)(target + 0x28) & ((u64)1 << 56)) ||
+        !*(s32*)(target + 0x134) || *(s32*)(target + 0x2B0) != 1 ||
+        D_0036BB98 - *(f32*)(object + 0x4C0) > 6.0f)) {
+        u8* previous = *(u8**)(object + 0x4C4);
+        *(void**)(object + 0x4BC) = 0;
+        if (previous) {
+            u8* table = *(u8**)(previous + 0xC);
+            ((void (*)(u8*))(*(void**)(table + 0x4C)))(previous + *(s16*)(table + 0x48));
+        }
+    }
+    u8* other = *(u8**)(object + 0x4E0);
+    if (other && D_0036BB98 - *(f32*)(object + 0x4E4) > 1.5f) {
+        u8* table = *(u8**)(other + 0xC);
+        ((void (*)(u8*))(*(void**)(table + 0x4C)))(other + *(s16*)(table + 0x48));
+        *(f32*)(object + 0x4E4) = D_00320070;
+    }
+}
+
+extern void func_00154750(void*);
+extern s32 func_00154798(void*, s32);
+extern void func_0013E510(void*, s32);
+void func_00140438(u8* self)
+{
+    func_00154750(self);
+    if (*(s32*)(self + 0x1520) != 0xE) return;
+    s32 state = *(s32*)(self + 0x1294);
+    if (state < 4) return;
+    if (state >= 7) return;
+    s32 mode = *(s32*)(*(u8**)(self + 0x12A0) + 0x13C);
+    switch (mode) {
+    case 6:
+    case 8:
+    case 10:
+    case 0xD:
+    case 0xF:
+    case 0x10:
+        if (func_00154798(self, mode)) return;
+        func_0013E510(self, 0);
+    }
+}

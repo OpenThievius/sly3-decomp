@@ -722,3 +722,56 @@ s32 func_00174238(u8* self, void* arg)
     }
     return 0;
 }
+
+extern s32 D_00474F50;
+extern s32 D_00474F58[];
+extern s32 func_00175070(s32);
+extern void* func_001750B0(s32);
+extern void func_001747A0(void*, s32);
+extern s32 func_00168AB0(void*, s32, s32, void*);
+void func_00175110(s32 id, s32 group, void* value)
+{
+    if (func_00175070(group) <= 0) {
+        for (s32 i = 0; i < D_00474F50; ++i)
+            func_001747A0(value, D_00474F58[i]);
+    }
+    u8* object = (u8*)func_001750B0(id);
+    func_00168AB0(object, 0, 0, value);
+    *(s32*)(object + 0x448) = 1;
+}
+
+struct Table_1772D8 { u8 pad[0x18]; s16 offset; u8 pad2[2]; void (*call)(u8*, s32, s32, s32, void*, s32); };
+void func_001772D8(u8* self, s32 first, s32 second)
+{
+    struct Payload { s32* first; s32* second; } payload;
+    payload.first = &first;
+    payload.second = &second;
+    Table_1772D8* table = *(Table_1772D8**)(self + 0xC);
+    table->call(self + table->offset, 0x14, 0, 2, &payload, 0);
+}
+
+struct State_1757D0 {
+    s32 count;
+    u8 pad[0x4C];
+    s32 a, b, c, d;
+    void* allocation;
+    State_1757D0* previous;
+};
+extern void func_0011B290(void*, s32);
+extern void* func_001D2670(void*);
+State_1757D0* func_001757D0(State_1757D0* self, s32 a, s32 b, s32 c, s32 d)
+{
+    func_0011B290(self, a * 2);
+    self->a = a;
+    self->b = b;
+    self->c = c;
+    self->d = d;
+    struct Request { s32 size, align; } req;
+    req.size = self->count * 0x60;
+    req.align = 16;
+    void* allocation = func_001D2670(&req);
+    self->allocation = allocation;
+    self->previous = (State_1757D0*)D_0036AEAC;
+    D_0036AEAC = (u32)self;
+    return self;
+}

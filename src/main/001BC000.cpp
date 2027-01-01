@@ -4,7 +4,7 @@
 
 s32 func_001BE568(s32);
 void func_001BECD0(s32,s32);
-s32 func_001BE4F8(void *, void *);
+void func_001BE4F8(void *, void *);
 s32 func_0011E100(s32 *, s32, s32, s32);
 extern s32 D_0036AE78;
 extern s32 D_0036AE7C;
@@ -65,12 +65,12 @@ void func_001BDA10(void) {
     func_001BD8D8(1, 0xFFFF);
 }
 
-s32 func_001BDA30(void *self, s32 value)
+void func_001BDA30(void *self, s32 value)
 {
     *(s32 *)((char *)self + 0x00) = value;
     *(s32 *)((char *)self + 0x04) = -1;
     *(s32 *)((char *)self + 0x18) = -1;
-    return func_001BE4F8((char *)self + 0x1C, self);
+    func_001BE4F8((char *)self + 0x1C, self);
 }
 
 void func_001BDA68(s32 arg0) {
@@ -278,5 +278,23 @@ void func_001BE4A8(u8* self)
         CallbackTable_1BE4A8* table = *(CallbackTable_1BE4A8**)(child + 0xC);
         table->call(child + table->offset, 0x3F, 1);
         func_0023EBF8(child, 0);
+    }
+}
+
+extern s32 func_0013B500(u8*, s32);
+extern void func_0024BC70(u8*, s32);
+void func_001BE4F8(void* address, void* parent)
+{
+    u8* self = (u8*)address;
+    u8* owner = (u8*)parent;
+    *(u8**)self = owner;
+    *(s32*)(self + 4) = -1;
+    s32 result = func_0013B500(*(u8**)owner, 0x34);
+    if (result) {
+        u8* object = *(u8**)(*(u8**)self) + 0x1D50;
+        *(u8**)(self + 0x14) = object;
+        func_0024BC70(object, (s32)owner);
+    } else {
+        *(u8**)(self + 0x14) = 0;
     }
 }

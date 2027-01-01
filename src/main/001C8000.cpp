@@ -619,3 +619,105 @@ void* func_001C8F58(void*, u8* output)
     }
     return D_0034A160;
 }
+
+extern s32 D_00323840[], D_00323850[];
+extern void func_00239DB8(void*, s32);
+void func_001CAB30(u8* self)
+{
+    void* item = *(void**)(self + 0x1C0);
+    if (!item) return;
+    s32 mode = *(s32*)(self + 0x1B4);
+    if (mode == 3) {
+        if (*(s32*)(self + 0x1C8))
+            func_00239DB8(item, 0xA3);
+        else
+            func_00239DB8(item, D_00323840[*(s32*)(self + 0x1C4)]);
+        return;
+    }
+    func_00239DB8(item, D_00323850[mode]);
+}
+
+extern void func_001CAD10(void*, s32);
+extern f32 D_0036BB98;
+void func_001C9F00(void* self)
+{
+    u8* a = (u8*)self;
+    s32 old;
+    do {
+        old = *(s32*)(a + 0x1C4);
+        if (func_001CAFC8((Values_1CAFC8*)self)) func_001CA030((char*)self, 1);
+        switch (*(s32*)(a + 0x1C4)) {
+        case 0:
+            if (*(f32*)(*(u8**)(a + 0x134) + 8) >= 1.0f) func_001CAD10(self, 1);
+            break;
+        case 1:
+            if (*(f32*)(*(u8**)(a + 0x134) + 8) < 1.0f) func_001CAD10(self, 0);
+            break;
+        case 2:
+            if (D_0036BB98 - *(f32*)(a + 0x1CC) > 0.25f && *(f32*)(a + 0x200) == 0.0f)
+                func_001CAD10(self, 0);
+            break;
+        }
+    } while (*(s32*)(a + 0x1C4) != old);
+}
+
+typedef unsigned int Quad_1CAC30 __attribute__((mode(TI)));
+extern void func_00226050(void*);
+extern void func_001CAD10(void*, s32);
+extern void func_001CB008(void*);
+extern void func_0012F4F8(void*, Quad_1CAC30);
+extern void func_00225EE8(void*, s32);
+extern void func_001CAB30(void*);
+extern f32 D_0036BB98;
+struct Slots_1CAC30 { u8 pad[0x19C]; void* entries[8]; };
+void func_001CAC30(u8* self, s32 state)
+{
+    s32* current = (s32*)(self + 0x1B4);
+    if (state == *current) return;
+    void* active = *(void**)(self + 0x1BC);
+    if (active) {
+        func_00226050(active);
+        *(void**)(self + 0x1BC) = 0;
+    }
+    if (*current == 3) func_001CAD10(self, -1);
+    *current = state;
+    *(f32*)(self + 0x1B8) = D_0036BB98;
+    if (state == 3) {
+        func_001CAD10(self, 0);
+        func_001CB008(self);
+        func_0012F4F8(*(void**)(self + 0x250), *(Quad_1CAC30*)&D_00317560);
+    }
+    s32 next = *current;
+    if (next != -1) {
+        active = ((struct Slots_1CAC30*)self)->entries[next];
+        *(void**)(self + 0x1BC) = active;
+        if (active) func_00225EE8(active, *(s32*)(self + 0x1F0));
+        func_001CAB30(self);
+    }
+}
+
+void func_001C8B88(u8* self, s32 mask)
+{
+    if (mask & 4)
+    {
+        s32 raw = *(s32*)(self + 0x3C);
+        s32 flags = ((raw ^ 1) & 1) ? *(s32*)raw : raw;
+        if (flags & 0x20)
+            mask &= ~4;
+    }
+    s32 raw = *(s32*)(self + 0x3C);
+    if (!(raw & 1))
+        *(s32*)raw &= ~mask;
+    else
+        *(s32*)(self + 0x3C) = raw & ~mask;
+}
+
+extern s32 func_0011E1F0(s32*, s32);
+void func_001CBAA0(u8* self, u8* node)
+{
+    while (node) {
+        u8* next = *(u8**)(node + 0xAC);
+        func_0011E1F0((s32*)(self + 0x44DC), (s32)node);
+        node = next;
+    }
+}

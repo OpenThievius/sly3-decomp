@@ -527,3 +527,53 @@ f32 func_0011E840(f32 first, f32 second, f32 rate, f32* settings, f32* output)
     f32 step = func_0011E598(0.0f, difference, rate, settings, output);
     return func_0011E3B8(first + step);
 }
+
+f32 func_0011E3B8(f32 value)
+{
+    if (value < -3.1415927f || value > 3.1415927f)
+        value = func_0011EDB8(value + 3.1415927f, 6.2831855f) - 3.1415927f;
+    return value;
+}
+
+extern f32 func_0011F970(f32, f32, f32);
+void func_0011FA88(f32* input, f32* output)
+{
+    f32 saturation = input[2];
+    f32 light = input[1];
+    if (saturation == 0.0f) {
+        output[0] = light;
+        output[1] = light;
+        output[2] = light;
+        return;
+    }
+    f32 hue = input[0];
+    f32 high;
+    if (light <= 0.5f) high = light + light * saturation;
+    else high = light + saturation - light * saturation;
+    f32 low = 2.0f * light - high;
+    output[0] = func_0011F970(low, high, hue + 120.0f);
+    output[1] = func_0011F970(low, high, hue);
+    output[2] = func_0011F970(low, high, hue - 120.0f);
+}
+
+u32 func_0011C358(u32 index)
+{
+    switch (index) {
+    case 0: return 0x65244B46;
+    case 1: return 0x62244B46;
+    case 2: return 0x66244B46;
+    case 3: return 0x69244B46;
+    case 4: return 0x67244B46;
+    case 5: return 0x73244B46;
+    case 6: return 0x70244B46;
+    case 7: return 0x64244B46;
+    case 8: return 0x61244B46;
+    case 9: return 0x6E244B46;
+    case 10: return 0x77244B46;
+    case 11: return 0x68244B46;
+    case 12: return 0x6A244B46;
+    case 13: return 0x6B244B46;
+    case 14: return 0x63244B46;
+    default: return 0;
+    }
+}

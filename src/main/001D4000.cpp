@@ -21,7 +21,7 @@ s32 func_001D3960(s32 *, s32, s32, s32, s32);
 s32 func_001D3818(s32 *, s32, s32);
 s32 func_00283F70(s32 *);
 extern s32 D_004BC230;
-s32 func_001D6820(void *, s32, void *);
+void func_001D6820(void *, u8 *, f32 *);
 s32 func_001D69D8(void *);
 s32 func_0023C580();
 s32 func_0013BD00(s32, void *);
@@ -156,8 +156,8 @@ void func_001D5B18(char *self)
 {
     func_0023C580();
     func_001D69D8(self);
-    func_001D6820(self, *(s32 *)(self + 0x16C), self + 0x1AC);
-    func_001D6820(self, *(s32 *)(self + 0x190), self + 0x1B0);
+    func_001D6820(self, *(u8 **)(self + 0x16C), (f32*)(self + 0x1AC));
+    func_001D6820(self, *(u8 **)(self + 0x190), (f32*)(self + 0x1B0));
 }
 
 void func_001D5B68(s32 arg0) {
@@ -595,4 +595,164 @@ void func_001D5AB8(u8* self)
     *(s32*)(object + 0) = 0;
     *(s32*)(self + 0x1B4) = *(s16*)(*(u8**)(self + 0x4C) + 0x98);
     func_001D69D8(self);
+}
+
+extern void func_0013BEC0(u8*, s32, u8*);
+extern void func_001D6110(void*, s32);
+void func_001D5EA8(u8* self, s32 event, u8* item)
+{
+    func_0013BEC0(self, event, item);
+    if (event == 4 && item == *(u8**)(self + 0x1A4) &&
+        *(s32*)(item + 0x14) == *(s32*)(self + 0x184))
+        func_001D6110(self, 4);
+}
+
+extern s32 D_0036DBA4, D_004794CC;
+extern s32 func_002852B0(void*);
+extern s32 func_0018ADB0();
+extern s32 func_00189F38(s32, s32);
+void func_001D54A0(u8* self)
+{
+    s32 state = *(s32*)(self + 8);
+    if (!func_002852B0(&D_004BC230) || !*(s32*)(*(u8**)((u8*)&D_004BC230 + 0x14) + 0x54)) {
+        if ((state == 1 && func_0018ADB0()) || (state == 0 && !func_0018ADB0()))
+            state = -1;
+    }
+    D_0036DBA4 = state;
+    func_00189F38(D_004794CC, 0x102);
+}
+
+extern s32 D_0046F568;
+extern u8* D_004BC244;
+extern void func_0021DDC0(void*, s32);
+extern void func_002214F0(void*, s32);
+void func_001D5228()
+{
+    func_001854C8(D_0036C700, 0x3D, 0);
+    func_0021DDC0(&D_0046FAA0, D_0046F568);
+    if (*(s32*)D_004794C4) {
+        s32 mode = D_004BC244 ? *(s32*)(D_004BC244 + 0x50) : -1;
+        if (mode == 0 || mode == 2) {
+            func_002214F0(&D_0046FAA0, 2);
+            return;
+        }
+        func_002214F0(&D_0046FAA0, 1);
+        return;
+    }
+    func_002214F0(&D_0046FAA0, 0);
+}
+
+extern void func_0023AE08(void*);
+extern s32 D_003242E8[];
+void func_001D5978(void* self)
+{
+    u8* a = (u8*)self;
+    func_0023AE08(self);
+    *(f32*)(a + 0x130) = 400.0f;
+    *(f32*)(a + 0x134) = 800.0f;
+    *(f32*)(a + 0x138) = 2.0f;
+    *(f32*)(a + 0x13C) = 6.0f;
+    *(f32*)(a + 0x140) = 6.0f;
+    *(f32*)(a + 0x144) = 10.0f;
+    *(f32*)(a + 0x148) = 1.0f;
+    for (s32 i = 0; i < 6; ++i) {
+        u8* entry = a + 0x15C + i * 0xC;
+        *(s32*)(entry + 8) = D_003242E8[i];
+        *(s32*)entry = -1;
+    }
+    u32 encoded = *(u32*)(a + 0x3C);
+    *(f32*)(a + 0x1AC) = 300.0f;
+    *(f32*)(a + 0x1B0) = 1000.0f;
+    *(s32*)(a + 0x200) = -1;
+    *(s32*)(a + 0x210) = -1;
+    if (!(encoded & 1)) *(u32*)encoded |= 2;
+    else *(u32*)(a + 0x3C) = encoded | 2;
+}
+
+typedef unsigned int Quad_1D5B98 __attribute__((mode(TI)));
+extern void func_001D65A8(f32);
+extern void func_001D6110(void*, s32);
+extern f32 func_0022DFA0(void*);
+extern f32 func_0022F3F8(u8*);
+extern s32 func_0022E148(s32, s32, s32, f32);
+void func_001D5B98(void* self)
+{
+    u8* a = (u8*)self;
+    func_001D65A8(1.0f);
+    if (*(u8**)(a + 0x14C)) {
+        func_001D6110(self, 1);
+        *(f32*)(a + 0x154) = func_0022DFA0(*(u8**)(a + 0x14C));
+        *(f32*)(a + 0x158) = func_0022F3F8(*(u8**)(a + 0x14C));
+        Quad_1D5B98 result;
+        func_0022E148((s32)*(u8**)(a + 0x14C), (s32)&result, 0, *(f32*)(a + 0x154));
+        u8* table = *(u8**)(a + 0xC);
+        typedef void (*Call)(void*, Quad_1D5B98);
+        ((Call)*(void**)(table + 0x114))(a + *(s16*)(table + 0x110), result);
+    } else {
+        func_001D6110(self, 0);
+    }
+}
+
+struct SampleValue_1D6820 { f32 x[4]; } __attribute__((aligned(16)));
+struct SampleTable_1D6820 { u8 pad[0x18]; s16 offset; void (*sample)(void*, f32*, s32, f32, f32); };
+struct SampleObject_1D6820 { s32 pad; void* object; };
+extern SampleObject_1D6820* func_00136EE0(void*, void*, s32, s32);
+void func_001D6820(void* self, u8* arg, f32* out) {
+    if (arg) {
+        SampleObject_1D6820* item = func_00136EE0(arg, self, 1, 1);
+        if (item) {
+            void* obj = item->object;
+            SampleTable_1D6820* table = *(SampleTable_1D6820**)obj;
+            SampleValue_1D6820 first, second;
+            table->sample((u8*)obj + table->offset, first.x, 0, 0.0f, 1.0f);
+            obj = item->object;
+            table = *(SampleTable_1D6820**)obj;
+            table->sample((u8*)obj + table->offset, second.x, 0, *(f32*)(arg + 0x64), 1.0f);
+            f32 diff = __builtin_fabsf(second.x[0] - first.x[0]);
+            *out = (diff / *(f32*)(arg + 0x64)) * *(f32*)(arg + 0x68);
+        }
+    }
+}
+
+extern void func_0021D4C8(void*);
+extern void func_0021D360(void*);
+extern void func_001D2ED0(void*, s32);
+extern u8 D_00468D30[];
+
+void func_001D4498(void* self, s32* value)
+{
+    switch (*value) {
+#ifdef SLY3_PAL
+    case 0x4C: goto special;
+#else
+    case 0x4E: goto special;
+#endif
+#ifdef SLY3_PAL
+    case 0x5A: case 0x5B: case 0x5C: case 0x5D:
+    case 0x5E: case 0x75: case 0x76: goto group;
+#else
+    case 0x5C: case 0x5D: case 0x5E: case 0x5F:
+    case 0x60: case 0x77: case 0x78: goto group;
+#endif
+    default: goto finish;
+    }
+group:
+    func_0021D360(D_00468D30);
+    goto finish;
+special:
+    func_0021D4C8(D_00468D30);
+finish:
+    func_001D2ED0(self, 9);
+}
+
+struct __attribute__((aligned(16))) RecordQuad_D7FD0 { u32 words[4]; };
+extern const f32 D_0032432C;
+void func_001D7FD0(void* dest, const void* src)
+{
+    u8* out = (u8*)dest;
+    const RecordQuad_D7FD0* in = (const RecordQuad_D7FD0*)src;
+    *(RecordQuad_D7FD0*)(out + 0x40) = in[0];
+    *(RecordQuad_D7FD0*)(out + 0x50) = in[1];
+    *(f32*)(out + 0x80) = D_0032432C;
+    func_001D7D10(dest);
 }

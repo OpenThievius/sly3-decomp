@@ -315,3 +315,123 @@ void func_0019CD48(u8* self, s32 id) {
     else
         *(f32*)(self + 0x1F0) = D_00321FD4;
 }
+
+typedef long long Vector_19F4B0 __attribute__((vector_size(16)));
+extern Vector_19F4B0 D_00317560;
+extern Vector_19F4B0* func_0019F2D0(void*, Vector_19F4B0);
+extern void func_00240CB0(void*, s32, void*, s32, s32, s32, Vector_19F4B0, Vector_19F4B0, s32);
+extern void func_00179E58(void*, s32, s32, Vector_19F4B0, Vector_19F4B0, f32, f32);
+extern void func_0019E8F0(void*, Vector_19F4B0*, s32);
+void func_0019F4B0(u8* self, u8* object)
+{
+    if (!object || !*(s32*)(self + 0x190)) return;
+    u8* table = *(u8**)(object + 0xC);
+    typedef u8* (*Get)(void*);
+    u8* result = ((Get)*(void**)(table + 0x124))(object + *(s16*)(table + 0x120));
+    Vector_19F4B0* value = func_0019F2D0(self, *(Vector_19F4B0*)(result + 0x30));
+    func_00240CB0(self, 0, object, 0x100, *(s32*)(self + 0x190), 0, *value, D_00317560, 0);
+    void* other = *(void**)(self + 0x198);
+    if (other) func_00179E58(other, 4, 0, D_00317560, *value, 0.0f, 0.0f);
+    func_0019E8F0(self, value, 2);
+    *(s32*)(self + 0x194) = 0;
+}
+
+extern void func_0019E1A0(void*);
+extern void func_0019C570(void*, s32);
+extern void func_001854C8(void*, s32, void*);
+extern void func_0019BA10(void*, void*);
+extern f32 D_0036BB98;
+extern u8 D_0036C700[];
+void func_0019E060(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x1F0);
+    if (old == state) return;
+    if (old == 1 && *(void**)(self + 0x1F8)) func_0019E1A0(self);
+    *(s32*)(self + 0x1F0) = state;
+    *(f32*)(self + 0x1F4) = D_0036BB98;
+    switch (state) {
+    case 1:
+        *(s32*)(*(u8**)(self + 0x1F8) + 0x2F0) = *(s32*)(self + 0x1FC);
+        func_0019C570(*(void**)(self + 0x1F8), 3);
+        break;
+    case 2:
+        func_001854C8(D_0036C700, 0x4A, self);
+        break;
+    }
+    void* entry = state == -1 ? 0 : self + 0x200 + state * 0x10;
+    func_0019BA10(self, entry);
+}
+
+extern void func_0019E5B8(s32, void*);
+extern f32 func_0022DFD8(void*);
+extern void func_0019E8F0(s32, void*, s32);
+void func_0019E4F8(s32 context, void* arg)
+{
+    u8* settings = (u8*)arg;
+    func_0019E5B8(context, settings);
+    s32 index = 0;
+    f32 scale = func_0022DFD8(*(void**)(settings + 0x24));
+    u8* item = *(u8**)(settings + 0x10);
+    while (item) {
+        *(s32*)(item + 0x24) = -1;
+        func_0019E8F0(context, item, 0);
+        f32 divisor = (f32)*(s32*)(settings + 0xC);
+        *(s32*)(item + 0x40) = 0;
+        *(f32*)(item + 0x3C) = scale * ((f32)index + 0.5f) / divisor;
+        *(s32*)(item + 0x4C) = *(s32*)(settings + 0x1C);
+        item = *(u8**)(item + 0x60);
+        index++;
+    }
+}
+
+extern s32 func_001F43F0(void*);
+extern void func_001F43D0(void*, s32);
+extern void func_00240DB0(s32);
+extern void func_001854C8(u8*, s32, void*);
+extern void func_0019BA10(void*, void*);
+extern u8 D_0036C700[];
+extern f32 D_0036BB98;
+
+void func_0019DC10(u8* self, s32 value)
+{
+    s32 old = *(s32*)(self + 0x1F0);
+    if (old == value) return;
+    if (old != -1) goto other;
+    func_001F43D0(self, func_001F43F0(self));
+    goto store;
+other:
+    if (old < -1) goto store;
+    if (old >= 6) goto store;
+    if (old < 4) goto store;
+    func_00240DB0((s32)self);
+store:
+    *(s32*)(self + 0x1F0) = value;
+    *(f32*)(self + 0x1F4) = D_0036BB98;
+    switch (value) {
+    case 5: goto special;
+    case 0:
+    case 1:
+    case 2:
+    case 4: goto clear;
+    case 3: goto dispatch;
+    default: goto dispatch;
+    }
+special:
+    func_001854C8(D_0036C700, 0x10, self);
+clear: {
+    s32* flags = (s32*)(self + 0x240);
+    flags[2] = 0;
+    flags[1] = 0;
+    flags[0] = 0;
+}
+dispatch: {
+    u8* item;
+    if (value == -1) goto empty;
+    item = self + (value * 0x10 + 0x250);
+    goto call;
+empty:
+    item = 0;
+call:
+    func_0019BA10(self, item);
+}
+}

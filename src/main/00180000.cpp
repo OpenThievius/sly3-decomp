@@ -458,11 +458,13 @@ void func_00182E68(u8* self,u32* first,u32* second)
     func_00174550(self,first,second);
 }
 
-extern s32 func_00180A88(void*, void*);
+struct Entry_180A88;
+struct Packet_180A88;
+extern s32 func_00180A88(Entry_180A88*, Packet_180A88*);
 extern void func_0018CD20(char*, s32, u64);
 void func_00180D80(u8* self, u8* state)
 {
-    s32 result = func_00180A88(self, state);
+    s32 result = func_00180A88((Entry_180A88*)self, (Packet_180A88*)state);
     func_0018CA08((char*)state, 6, 1, 14);
     if (result) func_0018CCC0(state, 0x3f, 0);
     func_0018CCC0(state, 6, *(s64*)(self + 0x50));
@@ -540,4 +542,113 @@ s32 func_00182FB8()
     if (D_0036DBEC & 3) return 0;
     if (D_0036C690) return 0;
     return ((*(u32*)0x12001000 >> 13) & 1) ^ 1;
+}
+
+extern u8 D_0036BF10[], D_0036C2D0[];
+extern void* D_00344FA0[];
+extern s32 D_0036DBFC;
+extern void func_00292034(void*, s32, s32);
+extern void func_00196AA8(void*, s32, s32);
+extern void func_00181118(void*, void*, void*);
+void func_001807A0() {
+    u32 scratch[0x630 / 4] __attribute__((aligned(16)));
+    func_00292034(D_0036BF10, 0, 0x3C0);
+    func_00292034(D_0036C2D0, 0, 0xC);
+    func_00196AA8(scratch, D_0036DBFC * 2, D_0036DBFC * 3);
+    for (s32 i = 0; i < 3; ++i) {
+        void* item = D_00344FA0[i];
+        if (item) func_00181118(D_0036BF10 + i * 0x140, item, scratch);
+    }
+}
+
+extern void func_00238AE8(void*);
+extern u8* func_00238690(void*, s32);
+extern void func_001D8B40(void*, s32);
+void func_001825C0(u8* self, s32 state, s32 value)
+{
+    if (state == *(s32*)(self + 0x30))
+        return;
+    func_00238AE8(self + 0x18);
+    *(s32*)(self + 0x30) = state;
+    if (state != 0) {
+        if (state == 1)
+            goto active;
+        return;
+    }
+    {
+        u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29c, 0xca);
+        *(void**)(entry + 0x38) = *(void**)(*(u8**)(*(u8**)(self + 0x10) + 0x3d8) + 0xc);
+        u8* table = *(u8**)(entry + 0xc);
+        (*(void (**)(void*))(table + 0x44))(entry + *(s16*)(table + 0x40));
+        return;
+    }
+active:
+    {
+        u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29c, 0xf0);
+        func_001D8B40(entry, value);
+        *(s32*)(entry + 0xb0) = 13;
+        *(void**)(entry + 0xb8) = *(void**)(*(u8**)(*(u8**)(self + 0x10) + 0x3d8) + 0xc);
+        u8* table = *(u8**)(entry + 0xc);
+        (*(void (**)(void*))(table + 0x44))(entry + *(s16*)(table + 0x40));
+    }
+}
+
+extern void func_00174538(void*, s32, void*);
+extern void func_001746C0(void*);
+extern void func_0027E290(void*);
+extern void func_0027E760(void*, void*);
+extern void func_001748F8(void*);
+extern void func_00182D60(void*, void*, void*);
+extern u8 D_002C4BF0[], D_002C8C08[];
+void func_00182D88(void* self, u32* first, u32* second)
+{
+    struct __attribute__((aligned(16))) Frame { u8 scratch[128], context[48]; } frame;
+    func_0018C750((s32*)frame.context);
+    func_00174538(frame.context, 8, frame.scratch);
+    func_0018CA08((char*)frame.context, 0, 1, 14);
+    func_0018CCC0(frame.context, 97, 0);
+    func_0018C798((char*)frame.context);
+    func_001746C0(self);
+    func_0027E290(self);
+    func_0027E760(self, frame.context);
+    func_001748F8(self);
+    func_00182D60(self, D_002C4BF0, D_002C8C08);
+    func_001748B8(self);
+    func_00174550(self, first, second);
+}
+
+struct Entry_180A88 {
+    s32 index;
+    u8 pad4[0x54];
+    s32 a, b;
+    u8 pad60[0x60];
+    s32 c, d, e, f;
+    u8 padD0[0x60];
+    s32 g, h;
+};
+struct Packet_180A88 { u8 pad[0x2C]; u32 mask; };
+extern Packet_180A88* D_0036C328;
+
+s32 func_00180A88(Entry_180A88* self, Packet_180A88* state)
+{
+    s32 changed;
+    if ((void*)state == &D_0036C2E0) {
+        u32 bit = 1u << self->index;
+        u32 old = D_0036C328->mask;
+        changed = (old & bit) ? 0 : 1;
+        D_0036C328->mask = old | bit;
+    } else {
+        changed = 1;
+    }
+    if (changed) {
+        func_001748F8(state);
+        func_00174708((s32)state, self->a, self->b);
+        func_00174708((s32)state, self->c, self->d);
+        if (self->e) {
+            func_00174708((s32)state, self->e, self->f);
+            func_00174708((s32)state, self->g, self->h);
+        }
+        func_001746C0(state);
+    }
+    return changed;
 }

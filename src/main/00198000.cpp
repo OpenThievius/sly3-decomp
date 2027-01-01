@@ -664,3 +664,73 @@ void func_0019BDA0(u8* self)
     *(f32*)(self + 0x310) = 1250.0f;
     *(f32*)(self + 0x314) = 2500.0f;
 }
+
+typedef unsigned int Quad_00198A20 __attribute__((mode(TI)));
+extern void func_00198A20(s32, Quad_00198A20);
+struct StateRequest_198810 { u8 context[16]; u32 size, align, pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001C7D98(void*, void*);
+extern Quad_00198A20 D_00317560;
+
+void func_00198810(u8* self, void* other)
+{
+    StateRequest_198810 request;
+    func_001D2770(&request);
+    u32* params = &request.size;
+    u32 alignment = 0x10;
+    params[0] = 0x1200;
+    params[1] = alignment;
+    *(void**)(self + 0x44) = func_001D2670(params);
+    params[0] = 0x100;
+    params[1] = alignment;
+    void* second = func_001D25B0(params);
+    params[0] = 0x20;
+    *(void**)(self + 0x8C) = second;
+    params[1] = alignment;
+    *(void**)(self + 0x84) = func_001D25B0(params);
+    func_00198A20((s32)self, D_00317560);
+    func_001C7D98(self, other);
+    params[0] = *(u32*)(self + 0x40) * 0x24;
+    params[1] = alignment;
+    void* first = func_001D24D0(params, *(void**)(self + 0x44));
+    params[0] = *(u32*)(self + 0x88) * 0x10;
+    *(void**)(self + 0x44) = first;
+    params[1] = alignment;
+    void* resized = func_001D24D0(params, *(void**)(self + 0x8C));
+    void* previous = *(void**)(self + 0x84);
+    params[0] = 0x20;
+    *(void**)(self + 0x8C) = resized;
+    params[1] = alignment;
+    *(void**)(self + 0x84) = func_001D24D0(params, previous);
+    func_001D2798(&request, 2);
+}
+
+extern void func_001C7340(u8*);
+extern const f32 D_00321D60;
+struct InitFields_198798 {
+    u8 pad[0x70];
+    f32 x70;
+    s32 x74, x78, x7C;
+    u8 pad80[0x10];
+    f32 x90, x94, x98;
+    u8 pad9C[8];
+    s32 xA4;
+    f32 xA8;
+};
+void func_00198798(InitFields_198798* self)
+{
+    func_001C7340((u8*)self);
+    self->x70 = 5500.0f;
+    self->x78 = 1;
+    self->x7C = 1;
+    self->x90 = 30.0f;
+    self->x94 = 50.0f;
+    self->x74 = 1;
+    self->x98 = 2.5f;
+    self->xA4 = 1;
+    self->xA8 = D_00321D60;
+}

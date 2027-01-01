@@ -686,3 +686,157 @@ void func_00131050(u8* self, void* other)
     *(void**)(self + 0xe0) = func_001D24D0(params, *(void**)(self + 0xe0));
     func_001D2798(&request, 2);
 }
+
+typedef long long Quad_131BB0 __attribute__((vector_size(16)));
+extern Quad_131BB0 D_00317560;
+extern void func_00256828(void*, s32, s32, Quad_131BB0);
+extern void func_00170360(void*);
+extern s32 func_002533C0(void*, s32);
+void func_00131BB0(u8* self)
+{
+    func_00131598(self);
+    if (func_002533C0(*(void**)(self + 0x10), 1)) {
+        func_00256828(*(void**)(self + 0x10), 0, 0, D_00317560);
+        func_00170360(*(void**)(*(u8**)(self + 0x10) + 0x10D0));
+        void* value = *(void**)(*(u8**)(self + 0x10) + 0x1138);
+        if (value) *(void**)(self + 0x38) = value;
+    }
+    u8* owner = *(u8**)(self + 0x10);
+    func_0028F068((s32)owner, *(s32*)(owner + 0x48), 1);
+    if (!*(s32*)(self + 0x38)) {
+        owner = *(u8**)(self + 0x10);
+        func_0028F068((s32)owner, *(s32*)(owner + 0x4C), 1);
+    }
+}
+
+extern void func_001C85E8(u8*);
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, void*);
+extern void func_00245100(void*, f32, f32);
+extern void func_00244E08(void*, f32);
+extern void func_00244ED0(void*, f32);
+extern void func_00245130(void*, f32);
+void func_001311F0(u8* self)
+{
+    func_001C85E8(self);
+    s32 i = 0;
+    if (*(s32*)(self + 0xD0) > 0) {
+        do {
+            u8* entry = *(u8**)(self + 0xD4) + i * 0x18;
+            void* item = func_002459F8(*(s32*)entry);
+            func_00244F08(item, self);
+            func_00245100(item, *(f32*)(entry + 4), *(f32*)(entry + 8));
+            func_00244E08(item, *(f32*)(entry + 0xC));
+            func_00244ED0(item, *(f32*)(entry + 0x10));
+            func_00245130(item, *(f32*)(entry + 0x14));
+            s32 offset = i * 4;
+            ++i;
+            func_002BBCD8((void*)(offset + *(s32*)(self + 0xD8)), (s32)item);
+        } while (i < *(s32*)(self + 0xD0));
+    }
+}
+
+extern s32 func_00259D50(void*);
+void func_00132A50(void* pointer)
+{
+    u8* self = (u8*)pointer;
+    if (*(s32*)(self + 0x30) == 1) func_00132C58(self, 4);
+    s32 old;
+    do {
+        old = *(s32*)(self + 0xD0);
+        switch (old) {
+        case 1: {
+            if (*(s32*)(*(u8**)(self + 0x10) + 0x218) &&
+                (*(s32*)(self + 0xCC) == 6 || *(s32*)(self + 0xCC) == 8 ||
+                 *(f32*)(self + 0xD4) + 0.15f < D_0036BB98)) {
+                func_00132BC0(self);
+            } else if (*(f32*)(self + 0xE4) <= D_0036BB98) {
+                func_00132C58(self, 2);
+            }
+            break;
+        }
+        case 2: {
+            u8* child = *(u8**)(self + 0x10);
+            if (*(s32*)(child + 0x218) || (D_0036BB98 - *(f32*)(self + 0xE0)) > 5.0f) {
+                func_00132BC0(self);
+            } else if (*(f32*)(self + 0xE0) <= D_0036BB98) {
+                if (*(s32*)(self + 0xCC) == 1)
+                    func_00132C58(self, 3);
+                else if (*(s32*)(self + 0x100)) {
+                    *(s32*)(self + 0x100) = 0;
+                    func_00259D50(child + 0x4B0);
+                }
+            }
+            break;
+        }
+        }
+    } while (old != *(s32*)(self + 0xD0));
+}
+
+extern void func_00133510(void*, s32);
+extern f32 D_0036BB98;
+void func_00133388(u8* self)
+{
+    s32 status = *(s32*)(self + 0xCC);
+    if (status < 3) return;
+    if (status >= 7) {
+        if (status >= 10) return;
+        if (status < 8) return;
+    }
+    {
+        u8* child = *(u8**)(*(u8**)(self + 0x10) + 0x134);
+        s32 old;
+        do {
+            old = *(s32*)(self + 0xD8);
+            switch (old) {
+            case 0:
+                if (*(f32*)(child + 8) > 0.9f)
+                    func_00133510(self, 1);
+                else if (D_0036BB98 - *(f32*)(self + 0xDC) > 0.07f)
+                    *(s32*)(self + 0xEC) = 1;
+                break;
+            case 1:
+                if (*(f32*)(child + 8) < 0.9f) {
+                    if (D_0036BB98 - *(f32*)(self + 0xDC) < 0.3f)
+                        *(s32*)(self + 0xEC) = *(s32*)(self + 0xD8);
+                    func_00133510(self, 2);
+                }
+                break;
+            case 3:
+                if (*(f32*)(child + 8) > 0.2f) *(s32*)(self + 0xEC) = 1;
+                break;
+            }
+        } while (old != *(s32*)(self + 0xD8));
+    }
+}
+
+
+typedef u32 Quad_1317B0 __attribute__((mode(TI)));
+extern void func_002389A0();
+extern s32 func_00254EB8(s32);
+extern void func_00131610(void*, s32);
+extern void func_00255038(s32, void*);
+extern void func_0024E920(u8*, s32);
+
+void func_001317B0(u8* self)
+{
+    func_002389A0();
+    s32 state;
+    do
+    {
+        state = *(s32*)(self + 0x30);
+        if (!state && func_00254EB8(*(s32*)(self + 0x40)))
+            func_00131610(self, 1);
+    } while (state != *(s32*)(self + 0x30));
+
+    if (!state)
+        func_00255038(*(s32*)(self + 0x40), *(void**)(self + 0x10));
+    else
+    {
+        u8* owner = *(u8**)(self + 0x10);
+        *(Quad_1317B0*)(owner + 0x1A0) = *(Quad_1317B0*)&D_00317560;
+    }
+    s32 value = *(s32*)(self + 0x38);
+    if (value)
+        func_0024E920(*(u8**)(self + 0x10), value);
+}

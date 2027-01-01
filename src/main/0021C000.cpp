@@ -467,3 +467,219 @@ void func_0021FE08(s32 self)
         state->pairs[i].second = -1;
     }
 }
+
+extern s32 func_0021F350(s32);
+extern s32 func_0021F410(s32);
+void func_0021F5F8(u8* self)
+{
+    for (s32 i = 0; i < *(s32*)(self + 0x5C); ++i) {
+        u8* item = *(u8**)(self + 0x60) + i * 0x20;
+        s32 first = func_0021F350(*(s32*)item);
+        *(s32*)(item + 0x1C) = (*(s32*)(item + 0x1C) & ~2) | ((first & 1) << 1);
+        s32 second = func_0021F410(*(s32*)item);
+        *(s32*)(item + 0x1C) = (*(s32*)(item + 0x1C) & ~4) | ((second & 1) << 2);
+    }
+}
+
+extern s32 D_00475480;
+extern void* D_00370AC0;
+extern void* D_0036B250;
+extern void* D_0038AE90;
+extern void* func_001F4AD0(void*, s32);
+extern void func_0021FAE0(void*, s32);
+void func_0021FA38(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(u8*);
+    ((Call)*(u32*)(table + 0x54))(self + *(s16*)(table + 0x50));
+    void* item = func_001F4AD0(&D_00475480, 0);
+    if (item) {
+        if (item == D_00370AC0) { func_0021FAE0(self, 0); return; }
+        if (item == D_0036B250) { func_0021FAE0(self, 1); return; }
+        if (item == D_0038AE90) func_0021FAE0(self, 2);
+    }
+}
+
+extern void func_00262280(void*, s32);
+extern void func_00262450(void*, s32);
+void func_0021F948(u8* self, s32 selected)
+{
+    *(s32*)(self + 0x58) = selected;
+    for (s32 i = 0; i < *(s32*)(self + 0x5C); ++i) {
+        u8* entry = *(u8**)(self + 0x60) + i * 0x20;
+        s32 value;
+        if (*(s32*)entry == selected) value = *(s32*)(entry + 0xC);
+        else {
+            s32 flags = *(s32*)(entry + 0x1C);
+            if (flags & 4) value = *(s32*)(entry + 8);
+            else if (flags & 2) value = *(s32*)(entry + 4);
+            else value = -1;
+        }
+        s32 previous = *(s32*)(entry + 0x10);
+        if (value != previous) {
+            void* owner = *(void**)(self + 0x34);
+            if (owner && previous != -1) func_00262280(owner, previous);
+            *(s32*)(entry + 0x10) = value;
+            owner = *(void**)(self + 0x34);
+            if (owner && value != -1) func_00262450(owner, value);
+        }
+    }
+}
+
+extern s32 D_00326000[];
+extern f32 D_00325FE0[];
+extern void func_00292034(void*, s32, s32);
+extern void func_00262848(void*, void*);
+void func_0021E588(u8* self)
+{
+    if ((u32)(*(s32*)(self + 0x94) - 8) < 2) {
+        u32 value[8] __attribute__((aligned(16)));
+        if (*(s32*)(self + 0x130) == 0 || *(s32*)(self + 0x134) == -1) {
+            func_00292034(value, 0, 0x20);
+            ((f32*)value)[3] = 1.0f;
+            ((f32*)value)[0] = 1.0f;
+        } else {
+            func_00292034(value, 0, 0x20);
+            f32* source = D_00325FE0 + 4 * *(s32*)(self + 0x134);
+            ((f32*)value)[0] = 0.75f;
+            ((f32*)value)[4] = source[0];
+            ((f32*)value)[5] = source[1];
+            ((f32*)value)[3] = 0.75f;
+        }
+        s32 index = *(s32*)(self + 0x134);
+        if (index == -1)
+            *(s32*)(self + 0x94) = 8;
+        else
+            *(s32*)(self + 0x94) = D_00326000[index];
+        func_00262848(self, value);
+    }
+}
+
+extern void* func_001D25B0(void*);
+extern void func_0021CBC0(s32, void*, void*);
+void* func_0021CDA8(s32 context, ...)
+{
+    char* arguments = (char*)__builtin_next_arg(context) - 7 * sizeof(u64);
+    u32 request[2];
+    request[0] = 8;
+    request[1] = 0x10;
+    void* result = func_001D25B0(request);
+    func_0021CBC0(context, arguments, result);
+    return result;
+}
+
+extern s32 func_001F43F0(void*);
+extern s32 func_001F43C8(void*);
+extern s32 func_001F4458(void*);
+extern s32 func_001F4430(void*);
+
+void func_0021E028(u8* self)
+{
+    s32 count = func_001F43F0(*(void**)(self + 0x13C));
+    if (count > 0) {
+        s32 value = func_001F43C8(*(void**)(self + 0x13C));
+        *(f32*)(self + 0x124) = (f32)value / (f32)count;
+    } else *(f32*)(self + 0x124) = 0.0f;
+    count = func_001F4458(*(void**)(self + 0x13C));
+    if (count > 0) {
+        s32 value = func_001F4430(*(void**)(self + 0x13C));
+        *(f32*)(self + 0x12C) = (f32)value / (f32)count;
+    } else *(f32*)(self + 0x12C) = 0.0f;
+}
+
+extern void func_0021E028(void*);
+extern void func_00262450(void*, s32);
+extern void func_00261580(void*, s32, f32);
+extern void func_00262B60(void*, s32, void*);
+struct Table_21DF20 { s16 offset; u8 pad[0x1AE]; s16 adjust; u16 pad2; void (*call)(void*); };
+
+void func_0021DF20(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x138);
+    if (old == state) return;
+    if (old == -1) *(s32*)(self + 0x144) = old;
+    *(s32*)(self + 0x138) = state;
+    s32 event = -1;
+    switch (state) {
+    case -1: goto reset;
+    case 1: goto start;
+    case 2: goto two;
+    case 5: goto five;
+    case 6: goto six;
+    default: goto dispatch;
+    }
+reset: {
+    u8* table = *(u8**)(self + 0xC);
+    s16 offset = *(s16*)(table + 0x1B0);
+    void (*call)(void*) = *(void (**)(void*))(table + 0x1B4);
+    call(self + offset);
+    goto dispatch;
+}
+start:
+    func_0021E028(self);
+    *(f32*)(self + 0x120) = *(f32*)(self + 0x124);
+    *(f32*)(self + 0x128) = *(f32*)(self + 0x12C);
+    func_00262450(self, 0x3CA);
+    func_00261580(self, 0x3CA, *(f32*)(self + 0x120));
+    func_00262450(self, 0x3CB);
+    func_00261580(self, 0x3CB, *(f32*)(self + 0x128));
+    goto dispatch;
+two: event = 0x3C4; goto dispatch;
+five: event = 0x3C5; goto dispatch;
+six: event = 0x3C6;
+dispatch:
+    func_00262B60(self, event, self + 0x140);
+}
+
+extern u8 D_00343098[];
+extern s32 D_00475480;
+extern u8 D_00468D30[];
+extern s32 func_0021F410(s32);
+extern s32 func_0025E198(void*);
+extern s32 func_0025EBC0(void*, s32, s32, s32);
+
+s32 func_0021F350(s32 index)
+{
+    u8* entry = D_00343098 + index * 0x3C;
+    if (*(s32*)(entry + 0x14) == -1) return 0;
+    s32 selected = index;
+    switch (index) {
+    case 0x2A:
+    case 0x2B:
+    case 0x2D:
+    case 0x2E:
+    case 0x30:
+    case 0x31: selected = index - 1; goto check;
+    case 0x22: selected = 0x20; goto check;
+    default: goto lookup;
+    }
+check:
+    if (!func_0021F410(selected)) return 0;
+lookup:
+    return func_0025EBC0(&D_00475480, *(s32*)(entry + 0x14), *(s32*)(entry + 0x18), func_0025E198(D_00468D30));
+}
+
+extern f32 D_00326044;
+extern f32 D_0036BBD8;
+extern f32 D_0034903C;
+extern void* func_002459F8(s32);
+extern void func_00244F08(void*, s32);
+
+void func_0021ED28(s32 address, s32 mode, s32 value)
+{
+    u8* self = (u8*)address;
+    *(s32*)(self + 0x48) = value;
+    *(s32*)(self + 0x40) = mode;
+    if (mode == 0) goto zero;
+    if (mode > 0) goto other;
+    if (mode != -1) goto other;
+    *(f32*)(self + 0x44) = -10.0f;
+    return;
+zero:
+    *(f32*)(self + 0x44) = D_00326044;
+    func_00244F08(func_002459F8(0x29), 0);
+    return;
+other:
+    *(f32*)(self + 0x44) = D_0036BBD8 + D_0034903C;
+    func_00244F08(func_002459F8(0x36), 0);
+}

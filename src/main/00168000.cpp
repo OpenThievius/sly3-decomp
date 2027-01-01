@@ -686,3 +686,112 @@ s32 func_00168098(u8* self, f32 value, f32 end, f32* out)
     }
     return result;
 }
+
+struct Node_169CE0 { void* owner; s32 priority, pad; Node_169CE0* next; };
+struct Table_169CE0 {
+    u8 pad[8]; s16 startOffset; void (*start)(void*);
+    s16 stopOffset; void (*stop)(void*);
+};
+extern void func_0011AFC0(void*, void*, void*);
+void func_00169CE0(Node_169CE0* self) {
+    u8* owner = (u8*)self->owner;
+    Node_169CE0* old = *(Node_169CE0**)(owner + 0x300);
+    Node_169CE0* node = old;
+    while (node && node->priority >= self->priority) node = node->next;
+    func_0011AFC0(owner + 0x300, node, self);
+    if (*(Node_169CE0**)((u8*)self->owner + 0x300) != old) {
+        if (old) {
+            Table_169CE0* t = *(Table_169CE0**)((u8*)old + 0x1C);
+            t->stop((u8*)old + t->stopOffset);
+        }
+        Table_169CE0* t = *(Table_169CE0**)((u8*)self + 0x1C);
+        t->start((u8*)self + t->startOffset);
+    }
+}
+
+extern s32 func_00166540(void*);
+Quad_16AE90 func_0016A750(u8* self)
+{
+    union Value { Quad_16AE90 quad; f32 components[4]; } result;
+    u8* object = *(u8**)(self + 0x20);
+    if (!object) {
+        object = (u8*)func_00166540(*(void**)self);
+        if (object) {
+            u8* table = *(u8**)(object + 0xC);
+            u8* (*call)(void*) = *(u8* (**)(void*))(table + 0x124);
+            result.quad = *(Quad_16AE90*)(call(object + *(s16*)(table + 0x120)) + 0x30);
+            result.components[2] += 150.0f;
+            goto finish;
+        }
+        object = *(u8**)self;
+    }
+    {
+        u8* table = *(u8**)(object + 0xC);
+        u8* (*call)(void*) = *(u8* (**)(void*))(table + 0x124);
+        result.quad = *(Quad_16AE90*)(call(object + *(s16*)(table + 0x120)) + 0x30);
+    }
+finish:
+    return result.quad;
+}
+
+extern u32 func_00165DC8(s32);
+extern void func_001A9240(void*, void*);
+extern void func_001A91E0(void*, void*);
+extern void func_001685C8(u8*);
+extern u8 D_0036E740[];
+void func_00168478(u8* self, s32 state)
+{
+    if (state == *(s32*)(self + 0xd0))
+        return;
+    if (func_00165DC8((s32)self)) {
+        *(s32*)(self + 0xd0) = state;
+        return;
+    }
+    u8* owner = *(u8**)(self + 0x300);
+    if (owner) {
+        u8* table = *(u8**)(owner + 0x1c);
+        (*(void (**)(void*))(table + 0x14))(owner + *(s16*)(table + 0x10));
+    }
+    s32 previous = *(s32*)(self + 0xd0);
+    if (previous != -1)
+        func_001A9240(D_0036E740 + previous * 0x11c0, self);
+    *(s32*)(self + 0xd0) = state;
+    if (state != -1)
+        func_001A91E0(D_0036E740 + state * 0x11c0, self);
+    if (owner) {
+        u8* table = *(u8**)(owner + 0x1c);
+        (*(void (**)(void*))(table + 0xc))(owner + *(s16*)(table + 8));
+    }
+    func_001685C8(self);
+}
+
+struct State_16A628 {
+    void* owner;
+    u8 pad4[0x1C];
+    void* object;
+    f32 angle, rate;
+    u8 pad2C[0x1C];
+    void* a;
+    void* b;
+};
+extern void func_00244CA8(void*, f32);
+extern void func_002BBCD8(void*, s32);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_00166560(void*, f32, f32);
+
+void func_0016A628(State_16A628* self)
+{
+    s32 first = (s32)self + 0x48;
+    if (first && *(s32*)first) {
+        func_00244CA8(*(void**)first, 0.0f);
+        func_002BBCD8((void*)first, 0);
+    }
+    s32 second = (s32)self + 0x4C;
+    if (second && *(s32*)second) {
+        func_00244CA8(*(void**)second, 0.5f);
+        func_002BBCD8((void*)second, 0);
+    }
+    if (func_0013B500(self->object, 0x33))
+        func_00166560(self->owner, self->angle + 3.1415927f, -self->rate);
+    func_00169E40((u8*)self);
+}

@@ -1034,3 +1034,33 @@ u32 func_001D0D78(u8* self)
     default: return 0;
     }
 }
+
+extern void func_001CEEC0(void*, u64);
+struct __attribute__((packed)) DispatchText_001D1370 { u64 value; };
+extern DispatchText_001D1370 D_00323D18;
+extern DispatchText_001D1370 D_00323BE8;
+extern DispatchText_001D1370 D_00323D20;
+
+void func_001D1370(u8* self)
+{
+#ifdef SLY3_PAL
+    const s32 shift = -2;
+#else
+    const s32 shift = 0;
+#endif
+    switch (*(s32*)(self + 0x50)) {
+    case 0x28 + shift: goto reset;
+    case 0x1D + shift: goto second;
+    case 0x20 + shift: goto third;
+    case 0x2D + shift: goto last;
+    case 0x1B + shift: goto first;
+    case 0x24 + shift: goto fourth;
+    default: return;
+    }
+reset: func_001D1648(); return;
+second: func_001CEEC0(&D_00388BF0, D_00323D18.value); func_001D0C08(self, 0x1E + shift); return;
+third: func_001CEEC0(&D_00388BF0, D_00323BE8.value); func_001D0C08(self, 0x21 + shift); return;
+last: func_001CEEC0(&D_00388BF0, D_00323D20.value); func_001D0C08(self, 0x2E + shift); return;
+first: func_001D0C08(self, 0x3F + shift); return;
+fourth: func_001D0C08(self, 0x3E + shift);
+}

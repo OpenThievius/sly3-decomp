@@ -377,3 +377,98 @@ void func_00287620(u8* self)
         }
     }
 }
+
+
+extern f32 D_0034A138;
+extern s32 func_001A9478(void*, s32);
+extern s32 func_0025AE28(void*);
+extern void func_00284C28(void*, f32);
+extern s32 func_00261BD0(void*);
+extern void func_00261580(void*, s32, f32);
+void func_002848D0(u8* self) {
+    if (func_002852B0(self) && !func_001A9478(&D_00475480, -1) && !func_0025AE28(&D_00475480)) {
+        if (*(s32*)(self + 0x7CD4) == 1) {
+            func_00284C28(self, *(f32*)(self + 0x1C) + *(f32*)(self + 0x24) * D_0036BB9C);
+        }
+        void* item = *(void**)(self + 0x18);
+        if (item && func_00261BD0(item)) {
+            f32 value = func_0011E598(*(f32*)(self + 0x20), *(f32*)(self + 0x1C), D_0036BB9C, &D_0034A138, 0);
+            *(f32*)(self + 0x20) = value;
+            func_00261580(*(void**)(self + 0x18), 1000, value);
+        }
+    }
+}
+
+typedef unsigned int Quad_00287000 __attribute__((mode(TI)));
+extern void* func_0023DDA0(void*, s32, s32);
+extern Quad_00287000 func_0028E910(s32, s32, Quad_00287000);
+extern void* func_002BA818(void*, Quad_00287000);
+void func_00287000(u8* self)
+{
+    u8* entry = (u8*)func_0023DDA0(self, 638, 13);
+    if (!entry) return;
+    Quad_00287000 value = func_0028E910(*(s32*)(self + 440),
+        *(s32*)(entry + 160), *(Quad_00287000*)(self + 448));
+    func_002BA818(entry + 48, value);
+    *(f32*)(entry + 60) = 1.0f;
+    u8* table = *(u8**)(self + 12);
+    typedef void (*Call)(void*);
+    (*(Call*)(table + 164))(self + *(s16*)(table + 160));
+}
+
+struct State_00284F38 {
+    u8 pad0[0x30];
+    s32 key;
+    u8 pad34[0x7CA0];
+    s32 mode;
+};
+
+
+void func_00284F38(void* self)
+{
+    s32 key = -1;
+    switch (((State_00284F38*)&D_004BC230)->mode) {
+#ifdef SLY3_PAL
+    case 2: case 3: key = 0x1E7; break;
+    case 4: case 6: key = 0x1E6; break;
+#else
+    case 2: case 3: key = 0x1EC; break;
+    case 4: case 6: key = 0x1EB; break;
+#endif
+    case 5: key = ((State_00284F38*)&D_004BC230)->key; break;
+    }
+    if (key != -1) {
+        func_00271730(self, (u16*)func_00150630(&D_00475480, key));
+    }
+}
+
+struct ResizeRequest_283150 { u32 header[4]; u32 size; union { u32 alignment; float value; }; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001C7D98(void*, void*);
+extern void func_00119830(void*);
+extern void func_002BC010(void*, void*, void*);
+extern void func_0012BC20(void*);
+extern u8 D_00468D30;
+void func_00283150(u8* self, void* other)
+{
+    ResizeRequest_283150 request;
+    u32 alignment = 0x10;
+    func_001D2770(&request);
+    request.size = 0x600;
+    u32* params = &request.size;
+    params[1] = alignment;
+    *(void**)(self + 0xbc) = func_001D25B0(params);
+    func_001C7D98(self, other);
+    params[0] = *(s32*)(self + 0xb8) * 0x18;
+    params[1] = alignment;
+    *(void**)(self + 0xbc) = func_001D24D0(params, *(void**)(self + 0xbc));
+    func_00119830(other);
+    func_002BC010(params, self + 0xa8, &D_00468D30);
+    float value = request.value;
+    func_0012BC20(params);
+    *(float*)(self + 0xa4) = value;
+    func_001D2798(&request, 2);
+}

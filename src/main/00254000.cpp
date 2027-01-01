@@ -639,3 +639,164 @@ void func_00256BB0(f32 value, void* object)
 {
     *(f32*)((u8*)object + 0x58) = value * 0.017453294f;
 }
+
+extern s32 func_002BF698(void*);
+void* func_002579A0(void* self, void* query)
+{
+    u8* a = (u8*)self;
+    u8* b = (u8*)query;
+    s32 best = 0x7FFFFFFF;
+    u8* result = 0;
+    for (s32 i = 0; i < *(s32*)(a + 0x11E8); ++i) {
+        u8* entry = a + 0x11EC + i * 0xA0;
+        if (*(s32*)entry == *(s32*)(b + 0x250) && (*(u32*)(entry + 4) & *(u32*)(b + 0x254))) {
+            s32 value = func_002BF698(entry + 4);
+            if (value < best) {
+                result = entry;
+                best = value;
+            }
+        }
+    }
+    return result;
+}
+
+extern void func_00292034(void*, s32, s32);
+extern void func_0019A2D0(u8*, s32*);
+extern void* func_002387A8(u8*, s32);
+
+void func_002561C0(u8* self, s32 value)
+{
+    if (*(s32*)(self + 0x324) != value) {
+        *(s32*)(self + 0x324) = value;
+        func_00292034(self + 0x318, 0, 0xC);
+        u8* item = (u8*)func_002387A8(self + 0x29C, 0xC8);
+        if (item && *(s32*)(item + 0x30) == 1) {
+            s32 data[4];
+            func_00292034(data, 0, 0x10);
+            data[0] = -1;
+            func_0019A2D0(item, data);
+            func_00292034(self + 0x318, 0, 0xC);
+            data[0] = 1;
+            func_0019A2D0(item, data);
+        }
+    }
+}
+
+extern void* func_002577A0(void*, void*);
+extern void func_00257B80(void*);
+
+void func_002578D8(u8* self, s32 value, void* first, void* second, s32 kind)
+{
+    u32 count = *(u32*)(self + 0x11E8);
+    if (count < 8) {
+        u8* item = self + 0x11EC + count * 0xA0;
+        func_00292034(item, 0, 0xA0);
+        *(s32*)item = value;
+        *(s32*)(item + 4) = kind;
+        if (func_002577A0(first, item + 8) && func_002577A0(second, item + 0x10)) {
+            func_00257B80(item);
+            ++*(u32*)(self + 0x11E8);
+        }
+    }
+}
+
+extern u8 D_00475460[];
+extern u8 D_00475440[];
+
+struct Mask_00254818 {
+    u8 bytes[16];
+    Mask_00254818 operator&(const Mask_00254818& other) const {
+        Mask_00254818 result;
+        for (s32 i = 0; i < 16; ++i) result.bytes[i] = bytes[i] & other.bytes[i];
+        return result;
+    }
+    bool operator!=(const Mask_00254818& other) const {
+        for (s32 i = 0; i < 16; ++i)
+            if (bytes[i] != other.bytes[i]) return true;
+        return false;
+    }
+};
+
+s32 func_00254818(u8* self)
+{
+    Mask_00254818 masked = *(Mask_00254818*)D_00475460 & *(Mask_00254818*)(self + 0x2F4);
+    if (masked != *(Mask_00254818*)D_00475440) return 0;
+    return *(s32*)(self + 0x1004);
+}
+
+struct ReleaseTable_254E18 {
+    u8 pad[0x10];
+    s16 offset;
+    s16 unused;
+    void (*release)(u8*);
+};
+void func_00137628(void**);
+void func_0023AC58(void*);
+void func_002595D8(u8*);
+
+void func_00254E18(u32* self)
+{
+    switch ((s32)*self) {
+    case 0:
+    case 2: goto first;
+    case 1: goto second;
+    case 3: goto special;
+    case -1: goto finish;
+    default: goto finish;
+    }
+first:
+    func_00137628((void**)(self + 2));
+    goto finish;
+second:
+    func_0023AC58(self + 2);
+    goto finish;
+special: {
+    if (!*(u8**)(self + 2)) goto finish;
+    func_002595D8(*(u8**)(self + 2));
+    u8* object = *(u8**)(self + 2);
+    ReleaseTable_254E18* table = *(ReleaseTable_254E18**)(object + 0xC);
+    table->release(object + table->offset);
+    self[2] = 0;
+}
+finish:
+    return;
+}
+
+s32 func_00138AC8(s32);
+s32 func_00239CC0(s32);
+s32 func_00259628(void*);
+
+s32 func_00254EB8(s32* self)
+{
+    s32 result;
+    s32 value;
+    switch (self[0]) {
+    case 0:
+    case 2: goto first;
+    case 1: goto second;
+    case 3: goto third;
+    case -1: goto yes;
+    default: goto yes;
+    }
+first:
+    result = 0;
+    if (!self[2]) goto yes;
+    value = func_00138AC8(self[2]);
+    goto checked;
+second:
+    result = 0;
+    if (!self[2]) goto yes;
+    if (func_00239CC0(self[2])) goto yes;
+    if (*(s32*)(self[2] + 0x30)) goto finish;
+    goto yes;
+third:
+    result = 0;
+    if (!self[2]) goto yes;
+    value = func_00259628((void*)self[2]);
+checked:
+    if (!value) goto finish;
+yes:
+    result = 1;
+finish:
+    return result;
+}

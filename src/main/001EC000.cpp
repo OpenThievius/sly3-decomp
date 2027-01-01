@@ -467,3 +467,27 @@ s32 func_001ECBB8(s32 self, Quad_1ECBB8 value, Quad_1ECBB8* out)
     *out = func_001EC188(item, value);
     return 1;
 }
+
+extern void func_00152218(u8*);
+extern void func_00258930(void*, void*, s32);
+extern s32 D_0038AE98;
+void func_001EFE58(u8* self) {
+    func_00152218(self);
+    *(s32*)(self + 0x1470) = -1;
+    *(s32*)(self + 0x1114) = 0x95;
+    func_00258930(self + 0x1480, self, 0x95);
+    func_00258930(self + 0x1530, self, *(s32*)(self + 0x1114));
+    *(f32*)(self + 0x1158) = 125.0f;
+    *(f32*)(self + 0x1170) = -100.0f;
+    *(f32*)(self + 0x1174) = 100.0f;
+    *(f32*)(self + 0x1178) = 50.0f;
+    *(f32*)(self + 0x117C) = -10.0f;
+    *(f32*)(self + 0x1180) = 250.0f;
+    u8* p = self + 0x1180;
+    *(s32*)(p + 0x4) = 0;
+    *(f32*)(p + 0x8) = 1.0f;
+    *(f32*)(p + 0xC) = 4500.0f;
+    *(s32*)(self + 0x164) = 0x20;
+    *(s32*)(self + 0x1110) = 0x2080;
+    D_0038AE98 = (s32)self;
+}

@@ -534,3 +534,159 @@ u32 func_0013F408(u8* self)
     default: return 0;
     }
 }
+
+typedef u32 Quad_13F300 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_13F300);
+void func_001B5A90(void*);
+
+void func_0013F300(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1520)) {
+    case 0:
+    case 1:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18: {
+        if (!func_001BADC0(self)) return;
+        u8* item = *(u8**)(self + 0x218);
+        if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) return;
+        if (*(s32*)(self + 0x1164)) return;
+        func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_13F300*)(item + 0x60));
+        return;
+    }
+    case 3:
+        func_001B5A90(self + 0x500);
+        return;
+    case 2:
+    case 4:
+    case 10:
+    case 11:
+    case 12:
+        break;
+    default: return;
+    }
+}
+
+void func_0013E510(u8*, s32);
+
+void func_0013F040(u8* self, s32 value)
+{
+    switch (value) {
+    case -1: goto blockMinus;
+    case 0: goto block0;
+    case 1: goto block2;
+    case 2: goto block3;
+    case 3: goto block4;
+    case 4: goto block11;
+    case 5: goto block12;
+    case 6: goto block13;
+    case 7: goto block14;
+    case 9: goto block17;
+    case 10: goto block5;
+    default: goto finish;
+    }
+blockMinus:
+    func_0013E510(self, -1);
+    goto finish;
+block0:
+    func_0013E510(self, 0);
+    goto finish;
+block2:
+    func_0013E510(self, 2);
+    goto finish;
+block3:
+    func_0013E510(self, 3);
+    goto finish;
+block4:
+    func_0013E510(self, 4);
+    goto finish;
+block11:
+    func_0013E510(self, 11);
+    goto finish;
+block12:
+    func_0013E510(self, 12);
+    goto finish;
+block13:
+    func_0013E510(self, 13);
+    goto finish;
+block14:
+    func_0013E510(self, 14);
+    goto finish;
+block17:
+    func_0013E510(self, 17);
+    goto finish;
+block5:
+    func_0013E510(self, 5);
+    goto finish;
+finish:
+    return;
+}
+
+extern void func_001CBAA0(void*, s32);
+extern void func_0011B028(void*, void*);
+
+void func_0013CBD8(u8* self)
+{
+    u8* node = *(u8**)(self + 0x44D0);
+    while (node) {
+        *(u64*)(node + 0x70) &= ~0x10ULL;
+        u8* owner = *(u8**)(node + 0x60);
+        u8* table = *(u8**)(owner + 0xC);
+        void (*first)(void*, s32) = *(void (**)(void*, s32))(table + 0x1D4);
+        first(owner + *(s16*)(table + 0x1D0), 0);
+        func_001CBAA0(self, *(s32*)(node + 0x68));
+        *(s32*)(node + 0x68) = 0;
+        u8* secondOwner = *(u8**)(node + 0x60);
+        u8* secondTable = *(u8**)(secondOwner + 0xC);
+        void (*second)(void*) = *(void (**)(void*))(secondTable + 0x1F4);
+        second(secondOwner + *(s16*)(secondTable + 0x1F0));
+        *(u64*)(node + 0x70) &= ~2ULL;
+        func_0011B028(self + 0x44D0, node);
+        node = *(u8**)(self + 0x44D0);
+    }
+}
+
+extern void func_00152218(u8*);
+extern void func_00258930(void*, void*, s32);
+extern s32 D_0036B250;
+void func_0013D2D0(u8* self)
+{
+    func_00152218(self);
+    *(s32*)(self + 0x114C) = 0;
+    *(s32*)(self + 0x1924) = *(s32*)(self + 0x18F0) = *(s32*)(self + 0x1820) = *(s32*)(self + 0x1520) = -1;
+    *(f32*)(self + 0x1148) = 45.0f;
+    *(f32*)(self + 0x1158) = 125.0f;
+    *(s32*)(self + 0x1114) = 0x73;
+    func_00258930(self + 0x1470, self, 0x73);
+    func_00258930(self + 0x1770, self, *(s32*)(self + 0x1114));
+    *(f32*)(self + 0x1170) = -100.0f;
+    *(f32*)(self + 0x1174) = 100.0f;
+    *(f32*)(self + 0x1178) = 50.0f;
+    *(f32*)(self + 0x117C) = -10.0f;
+    *(f32*)(self + 0x1180) = 250.0f;
+    u8* p = self + 0x1180;
+    *(s32*)(p + 0x4) = 0;
+    *(f32*)(p + 0x8) = 1.0f;
+    *(f32*)(p + 0xC) = 4500.0f;
+    *(s32*)(self + 0x164) = 2;
+    *(s32*)(self + 0x1110) = 0x2880;
+    *(s32*)(self + 0x1950) = 4;
+    *(s32*)(self + 0x195C) = 6;
+    *(s32*)(self + 0x1968) = 0xA;
+    *(s32*)(self + 0x1974) = 0x10;
+    *(s32*)(self + 0x1980) = 0xD;
+    *(s32*)(self + 0x198C) = 0xF;
+    *(s32*)(self + 0x1998) = 8;
+    *(s32*)(self + 0x19A8) = 4;
+    D_0036B250 = (s32)self;
+}

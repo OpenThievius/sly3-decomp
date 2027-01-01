@@ -528,3 +528,90 @@ void func_001DBD08(u8* self, Record_001DBD08* record)
         }
     }
 }
+
+extern void func_0014F0A0(void*, s32, void*);
+extern void func_001DB098(void*);
+extern void func_00291BE8(s32, s32, s32, s32, s32);
+void func_001DB490(u8* self)
+{
+    switch (*(s32*)self) {
+    case 2:
+        func_0014F0A0(self + 0x50, *(s32*)(self + 0x94), self + 0x70);
+        if (!*(s32*)(self + 0x94)) {
+            if (*(s32*)(self + 0x74) == 0x10)
+                func_00291BE8(*(s32*)(self + 0x84), 0x1000, 0, *(s32*)(self + 0x78), *(s32*)(self + 0x7C));
+            else
+                func_00291BE8(*(s32*)(self + 0x84), *(s32*)(self + 0x88), *(s32*)(self + 0x84), 0, 0);
+            *(s32*)self = 3;
+        }
+        break;
+    case 3:
+        func_001DB098(self + 0x70);
+        func_0014F0A0(self + 0x50, *(s32*)(self + 0x94), self + 0x70);
+        break;
+    }
+}
+
+void func_00243738();
+void func_0024E2B8(u8*);
+void func_001B88E0(u8*);
+void func_001DF518(u8*);
+void func_001B5910(u8*);
+void func_001C2870(u8*);
+void func_001BEF88(u8*);
+void func_001E4250(u8*);
+
+void func_001DEF10(u8* self)
+{
+    s32 state = *(s32*)(self + 0x1520);
+    if (state >= 23) goto normal;
+    if (state < 21) goto normal;
+    func_00243738();
+    goto dispatch;
+normal:
+    func_0024E2B8(self);
+dispatch:
+    switch (*(s32*)(self + 0x1520)) {
+    case 2: goto first;
+    case 3: goto fourth;
+    case 14: goto second;
+    case 15: goto third;
+    case 21: goto fifth;
+    case 22: goto sixth;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    default: goto finish;
+    }
+first:
+    func_001B88E0(self + 0x320);
+    goto finish;
+second:
+    func_001B5910(self + 0x500);
+    goto finish;
+third:
+    func_001C2870(self + 0xE40);
+    goto finish;
+fourth:
+    func_001DF518(self);
+    goto finish;
+fifth:
+    func_001BEF88(self + 0x1010);
+    goto finish;
+sixth:
+    func_001E4250(self);
+finish:
+    return;
+}

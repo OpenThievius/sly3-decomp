@@ -1408,3 +1408,107 @@ f32 func_002BE298(u8* self, f32 value)
     s32 q = func_002BC648((S_002BE360*)self, *(s32*)(self + 8));
     return value + (f32)(0x800 - q / 2);
 }
+
+struct AllocationRequest_002BCE58 { s32 size; s32 align; };
+extern void* func_001D2538(AllocationRequest_002BCE58*);
+void func_002BCE58(void* pointer, s32 mode)
+{
+    u8* self = (u8*)pointer;
+    u8* current = *(u8**)(self + 0xD4);
+    s32 old = *(s32*)(current + 0x10);
+    if (old == mode || old != 0)
+        return;
+    u8* object = (u8*)func_002BCAD8(self, 1);
+    *(s32*)(object + 0x10) = mode;
+    AllocationRequest_002BCE58 request;
+    switch (mode) {
+    case 1: request.size = 0x20; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    case 2: *(s32*)(object + 0x30) = -1; return;
+    case 3: request.size = 0x30; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    default: return;
+    }
+}
+
+void func_002BD8C8(void* pointer, s32 mode)
+{
+    u8* self = (u8*)pointer;
+    u8* current = *(u8**)(self + 0xD4);
+    s32 old = *(s32*)(current + 0x10);
+    if (old == mode || old != 0)
+        return;
+    u8* object = (u8*)func_002BD548(self, 1);
+    *(s32*)(object + 0x10) = mode;
+    AllocationRequest_002BCE58 request;
+    switch (mode) {
+    case 1: request.size = 0x20; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    case 2: *(s32*)(object + 0x30) = -1; return;
+    case 3: request.size = 0x30; request.align = 0x10;
+        *(void**)(object + 0x30) = func_001D2538(&request); return;
+    default: return;
+    }
+}
+
+struct Color_002BD1F0 { u32 words[4]; };
+extern Color_002BD1F0 D_00321300;
+extern f32 D_00321310;
+extern void* func_002BCCF0(void*, s32);
+void func_002BD1F0(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BCCF0(self, 1);
+    if (*(s32*)current == mode || *(s32*)(*(u8**)(self + 0xD4) + 0xC0))
+        return;
+    *(s32*)current = mode;
+    switch (mode) {
+    case 2: *(Color_002BD1F0*)(current + 0x30) = D_00321300; break;
+    case 1: *(f32*)(current + 0x30) = D_00321310; break;
+    }
+}
+
+extern void* func_002BD760(void*, s32);
+void func_002BDC60(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BD760(self, 1);
+    if (*(s32*)current == mode || *(s32*)(*(u8**)(self + 0xD4) + 0xC0))
+        return;
+    *(s32*)current = mode;
+    switch (mode) {
+    case 2: *(Color_002BD1F0*)(current + 0x30) = D_00321300; break;
+    case 1: *(f32*)(current + 0x30) = D_00321310; break;
+    }
+}
+
+
+struct ShortMode_002BDA38 { u32 words[2]; };
+struct LongMode_002BDA38 { u32 words[3]; };
+extern ShortMode_002BDA38 D_00321360;
+extern u32 D_00321368;
+extern LongMode_002BDA38 D_00321370;
+
+void func_002BDA38(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BD7E8(self, 1);
+    if (*(s32*)(current + 0x1C) == mode || *(s32*)(current + 0x1C) != -1)
+        return;
+    *(s32*)(current + 0x1C) = mode;
+    switch (mode) {
+    case 1: *(ShortMode_002BDA38*)current = D_00321360; break;
+    case 2: *(u32*)current = D_00321368; break;
+    case 7: *(LongMode_002BDA38*)current = D_00321370; break;
+    }
+}
+
+void func_002BCFC8(u8* self, s32 mode)
+{
+    u8* current = (u8*)func_002BCD78(self, 1);
+    if (*(s32*)(current + 0x1C) == mode || *(s32*)(current + 0x1C) != -1)
+        return;
+    *(s32*)(current + 0x1C) = mode;
+    switch (mode) {
+    case 1: *(ShortMode_002BDA38*)current = D_00321360; break;
+    case 2: *(u32*)current = D_00321368; break;
+    case 7: *(LongMode_002BDA38*)current = D_00321370; break;
+    }
+}

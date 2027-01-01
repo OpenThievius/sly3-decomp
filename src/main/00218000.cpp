@@ -385,3 +385,57 @@ void func_00219F70(u8* self, void* enabled, void* entry, s32 value)
         }
     }
 }
+
+struct Entry_21AA68 { s32 id; void* object; s32 extra; };
+extern void* func_001D2538(s32*);
+void func_0021AA68(u8* self) {
+    func_001C7DC8(self);
+    s32 i = 0;
+    if (*(s32*)(self + 0x40) > 0) {
+        do {
+            Entry_21AA68* entry = *(Entry_21AA68**)(self + 0x44) + i;
+            ++i;
+            entry->object = func_0017E1B8(D_00475480, 5, entry->id, 0);
+        } while (i < *(s32*)(self + 0x40));
+    }
+    s32 request[2];
+    request[1] = 16;
+    request[0] = *(s32*)(self + 0x4C) * 12;
+    *(void**)(self + 0x50) = func_001D2538(request);
+    func_001C9118(self, 1);
+    u32 value = *(u32*)(self + 0x3C);
+    if ((value ^ 1) & 1) {
+        *(u32*)value |= 2;
+    } else {
+        *(u32*)(self + 0x3C) = value | 2;
+    }
+}
+
+extern s32 D_00325EA0[];
+extern f32 D_00325E80[];
+extern void func_00292034(void*, s32, s32);
+extern void func_00262848(void*, void*);
+void func_0021BC58(u8* self)
+{
+    if ((u32)(*(s32*)(self + 0x94) - 8) < 2) {
+        u32 value[8] __attribute__((aligned(16)));
+        if (*(s32*)(self + 0x130) == 0 || *(s32*)(self + 0x134) == -1) {
+            func_00292034(value, 0, 0x20);
+            ((f32*)value)[3] = 1.0f;
+            ((f32*)value)[0] = 1.0f;
+        } else {
+            func_00292034(value, 0, 0x20);
+            f32* source = D_00325E80 + 4 * *(s32*)(self + 0x134);
+            ((f32*)value)[0] = 1.0f;
+            ((f32*)value)[4] = source[0];
+            ((f32*)value)[5] = source[1];
+            ((f32*)value)[3] = 1.0f;
+        }
+        s32 index = *(s32*)(self + 0x134);
+        if (index == -1)
+            *(s32*)(self + 0x94) = 8;
+        else
+            *(s32*)(self + 0x94) = D_00325EA0[index];
+        func_00262848(self, value);
+    }
+}

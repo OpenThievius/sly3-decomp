@@ -34,7 +34,8 @@ void func_00244A10(s32, s32);
 s32 func_00245A30(s32, s32);
 s32 func_00245FA0(s32);
 s32 *func_00246E98(s32 *, s32);
-extern s32 D_00474FF0;
+struct Time_00246708 { u8 pad[0x200]; s64 first, second; };
+extern Time_00246708 D_00474FF0;
 s32 func_00291058(s32);
 s32 func_00291088(s32);
 s32 func_0011E1F0(s32 *, s32);
@@ -65,7 +66,7 @@ s32 func_00245A88(char *arg0)
 {
     s32 *temp_v0;
 
-    temp_v0 = func_00246E98(&D_00474FF0, *(s32 *)(arg0 + 0x60));
+    temp_v0 = func_00246E98((s32*)&D_00474FF0, *(s32 *)(arg0 + 0x60));
     s32 v1;
     if (temp_v0 != 0) {
         v1 = *temp_v0;
@@ -527,4 +528,70 @@ void func_00246230(State_246230* self, u32 index, s32 value)
     self->mask |= 1U << index;
     self->slots[index] = slot;
     func_00245320(self, 0x100, 0x100);
+}
+
+struct State_246190 { u8 pad[0x70]; f32 slots[6]; u8 rest[0x3BC-0x88]; u32 mask; };
+void func_00246190(State_246190* self, u32 index, f32 input)
+{
+    if (index < 6) {
+        f32 value = func_0011EE68(D_00341FF0, input);
+        if ((s32)(value * 1024.0f) != (s32)(self->slots[index] * 1024.0f)) {
+            self->mask |= 1U << index;
+            self->slots[index] = value;
+            func_00245320(self, 0x80, 0x80);
+        }
+    }
+}
+
+static inline void update_00246708(u8* self)
+{
+    u8* table = *(u8**)(self + 0xC);
+    void (*fn)(void*) = *(void (**)(void*))(table + 0xC);
+    fn(self + *(s16*)(table + 8));
+}
+void func_00246708(u8* self)
+{
+    if (*(u16*)(self + 0x5C) & 0x1000) {
+        update_00246708(self);
+        func_00291D30(0x524B5553, 7, *(s32*)(self + 0x44), 0, 0, 0, 0, (s32)func_00246AC8, (s64)(s32)self);
+        func_00245320((void*)self, 0x1000, 0);
+    }
+    if (!*(u16*)(self + 0x5E)) {
+        if (*(u16*)(self + 0x5C) & 0x400) {
+            update_00246708(self);
+            func_00291D30(0x524B5553, 8, *(s32*)(self + 0x44), 0, 0, 0, 0, (s32)func_00245998, (s64)(s32)self);
+            func_00245320((void*)self, 0x400, 0);
+        }
+        if ((*(u16*)(self + 0x5C) & 0x800) && *(s16*)(self + 0x5A) <= 0)
+            *(s64*)(self + 0x68) += D_00474FF0.first - D_00474FF0.second;
+    }
+}
+
+typedef unsigned int Quad_247588 __attribute__((mode(TI)));
+extern void func_00248DF8(u8*);
+extern void func_00248740(void*);
+extern void func_0027ED18(u8*);
+extern void func_00173E48(u8*, Quad_247588, u8*, u8**);
+extern void func_00244CA8(void*, f32);
+extern u8 D_004BC220[];
+extern Quad_247588 D_00317560;
+void func_00247588(u8* self)
+{
+    func_00248DF8(self);
+    func_00248740(self);
+    func_0027ED18(D_004BC220);
+    func_00173E48(0, D_00317560, 0, (u8**)(self + 0x74));
+    u8* node = *(u8**)(self + 0x4C);
+    while (node) {
+        if (node != *(u8**)(self + 0x238)) {
+            s32 index = *(s32*)(self + 0x214);
+            u8* current = index > 0 ? *(u8**)(self + 0x214 + index * 4) : 0;
+            if (node != current) func_00244CA8(node, 0.0f);
+        }
+        node = *(u8**)(node + 0x3C);
+    }
+    *(s32*)(self + 0x68) = 3;
+    *(s32*)(self + 0x60) = 0;
+    *(s32*)(self + 0x13C) = 0;
+    *(s32*)(self + 0x5C) = 0;
 }

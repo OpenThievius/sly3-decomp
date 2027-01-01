@@ -771,3 +771,93 @@ void* func_00124140(void* self, void*, u8* input)
     func_0012BC20(result);
     return self;
 }
+
+struct Value_125928 { s16 type; u16 pad; f32 value; u32 rest[2]; };
+extern void func_0012BC20(void*);
+Value_125928* func_00125928(Value_125928* self, void* unused, u8* input)
+{
+    Value_125928 first, second, third;
+    func_0012BAE8(&first, input);
+    f32 t = first.value;
+    func_0012BAE8(&second, input + 8);
+    f32 u = second.value;
+    func_0012BAE8(&third, input + 0x10);
+    self->type = 0x14;
+    self->value = (1.0f - t) * u + t * third.value;
+    func_0012BC20(&third);
+    func_0012BC20(&second);
+    func_0012BC20(&first);
+    return self;
+}
+
+void* func_00125110(u8* self, void* unused, u8* input)
+{
+    f32 local[3];
+    u8* curve = *(u8**)(input + 4);
+    u8* bounds = *(u8**)(input + 0xC);
+    func_0012BAE8(local, input + 0x10);
+    f32 t = local[1];
+    f32 value = *(f32*)curve + t * (*(f32*)(curve + 4) + t * *(f32*)(curve + 8));
+    f32 low = *(f32*)bounds;
+    f32 high = *(f32*)(bounds + 4);
+    if (value < low) value = low;
+    else if (high < value) value = high;
+    *(f32*)(self + 4) = value;
+    *(s16*)self = 0x14;
+    func_0012BC20(local);
+    return self;
+}
+
+extern s32 func_0017E1D8(s32, s32, s32, s32, s32);
+
+void* func_00126138(void* output, void*, u8* input)
+{
+    s16 value[8];
+    value[0] = -1;
+    u8* object = *(u8**)(input + 0xC);
+    u8* selected = *(s16*)(input + 0x10) ? *(u8**)(*(u8**)(input + 0x14) + 4) : object;
+    s32 key = *(s32*)(input + 4);
+    func_0012B768(value, (void*)func_0017E1D8((s32)D_00475480, object ? 1 : 5,
+        key, (s32)object, selected ? *(s32*)(selected + 0x38) : *(s32*)(D_00475480 + 0x4634)));
+    func_0012AF00(output, value);
+    func_0012BC20(value);
+    return output;
+}
+
+void* func_00126470(void* output, void*, u8* input)
+{
+    s16 value[8];
+    value[0] = -1;
+    u8* object = *(u8**)(input + 0xC);
+    u8* selected = *(s16*)(input + 0x10) ? *(u8**)(*(u8**)(input + 0x14) + 4) : object;
+    s32 key = *(s32*)(input + 4);
+    func_0012B768(value, (void*)func_0017E1D8((s32)D_00475480, 4,
+        key, (s32)object, selected ? *(s32*)(selected + 0x38) : *(s32*)(D_00475480 + 0x4634)));
+    func_0012AF00(output, value);
+    func_0012BC20(value);
+    return output;
+}
+
+extern void func_001A9058(void*, s32, f32);
+extern u8 D_0036E740[];
+void* func_00127158(void* self, s32 mode, u8* input)
+{
+    // Only modes 2 and 3 supply an index.
+    s32 index;
+    switch (mode) {
+    case 2: index = 0; break;
+    case 3: index = *(s32*)(*(u8**)(input + 0x14) + 4); break;
+    }
+    u8 local[16] __attribute__((aligned(16)));
+    if (index != -1) {
+        s32 value = *(s32*)(input + 4);
+        u8* target = D_0036E740 + index * 0x11C0;
+        func_0012BAE8(local, input + 8);
+        func_001A9058(target, value, *(f32*)(local + 4));
+        func_0012BC20(local);
+    }
+    func_0012BDD8(local, 0x22);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}

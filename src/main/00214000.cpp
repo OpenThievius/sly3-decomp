@@ -262,3 +262,37 @@ void func_002147B0(s32 self, s32 value)
     else
         func_002159D8((void*)self, 2);
 }
+
+extern f32 D_0036BB98;
+extern u8 D_00475480[];
+extern void func_001F4B00(void*, s32, void*);
+void func_00215F10(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x1B8);
+    if (old == state) return;
+    if (old == 1) {
+        u8* object = *(u8**)(self + 0x1D0);
+        if (object) *(void**)(object + 0x1460) = 0;
+    }
+    *(s32*)(self + 0x1B8) = state;
+    *(f32*)(self + 0x1BC) = D_0036BB98;
+    switch (state) {
+    case 0: {
+        u8* object = *(u8**)(self + 0x1D0);
+        if (object) {
+            s32 index = *(s32*)(object + 0x130);
+            if (index != -1) func_001F4B00(D_00475480, index, self);
+        }
+        break;
+    }
+    case 1:
+        if (*(s32*)(self + 0x130) != -1) {
+            u8* object = *(u8**)(self + 0x1D0);
+            if (object) {
+                *(void**)(object + 0x1460) = self;
+                func_001F4B00(D_00475480, *(s32*)(self + 0x130), *(void**)(self + 0x1D0));
+            }
+        }
+        break;
+    }
+}

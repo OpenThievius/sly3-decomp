@@ -223,3 +223,138 @@ void func_00267818(u8* self, s32 index)
     if (slot >= 0)
         func_00269F88(*(u8**)(self + 4) + slot * 0x14, index);
 }
+
+extern u8* func_001E8A38(s32);
+extern void func_00267888(void*, s32);
+extern void func_002643F8(void*);
+void func_002646F8(u8* self, u8* other)
+{
+    s32 state = *(s32*)(self + 4);
+    switch (state) {
+    case 4: {
+        u8* items = *(u8**)(*(u8**)(self + 8) + 0x74);
+        func_00267888(items + *(s32*)(self + 0x10) * 0x30, *(s32*)(other + 0x58));
+        break;
+    }
+    case 6: {
+        s32 key = *(s32*)(self + 0xC);
+        if (key != -1) {
+            u8* item = func_001E8A38(key);
+            if (item) {
+                u8* table = *(u8**)(item + 0xC);
+                typedef void (*Call)(void*);
+                ((Call)*(void**)(table + 0x1CC))(item + *(s16*)(table + 0x1C8));
+            }
+        }
+        break;
+    }
+    }
+    func_002643F8(other);
+}
+
+extern void func_00292034(void*, s32, s32);
+extern f32 func_002BE228(void*, f32);
+extern f32 func_002BE230(void*, f32);
+extern s32 D_0036DBE0[];
+void func_00265308(void* self, void* output, void* input)
+{
+    u8* a = (u8*)self;
+    u8* b = (u8*)output;
+    u8* c = (u8*)input;
+    func_00292034(b, 0, 0x40);
+    *(f32*)b = func_002BE228(D_0036DBE0, *(f32*)c * (f32)D_0036DBE0[1] * 0.0015625f);
+    *(f32*)(b + 4) = func_002BE230(D_0036DBE0, *(f32*)(c + 4) * (f32)D_0036DBE0[2] * 0.0020833334f);
+    *(f32*)(b + 0x10) = func_002BE228(D_0036DBE0, *(f32*)(c + 8) * (f32)D_0036DBE0[1] * 0.0015625f);
+    *(f32*)(b + 0x14) = func_002BE230(D_0036DBE0, *(f32*)(c + 0xC) * (f32)D_0036DBE0[2] * 0.0020833334f);
+    *(f32*)(b + 0x20) = func_002BE228(D_0036DBE0, *(f32*)(c + 0x10) * (f32)D_0036DBE0[1] * 0.0015625f) + *(f32*)(a + 0x64) + 786432.0f;
+    f32 value = func_002BE230(D_0036DBE0, *(f32*)(c + 0x14) * (f32)D_0036DBE0[2] * 0.0020833334f) + *(f32*)(a + 0x68);
+    *(f32*)(b + 0x28) = 1.0f;
+    *(f32*)(b + 0x3C) = 1.0f;
+    *(f32*)(b + 0x24) = value + 786432.0f;
+}
+
+struct __attribute__((aligned(16))) Quad_2655C0 { f32 words[4]; };
+extern void func_00265308(void*, void*, void*);
+extern void func_00265660(void*, void*, s32);
+void func_002655C0(void* self, void* input, s32 mode)
+{
+    u8* a = (u8*)self;
+    Quad_2655C0 values[2];
+    Quad_2655C0 output[4];
+    values[0] = ((Quad_2655C0*)input)[0];
+    values[1] = ((Quad_2655C0*)input)[1];
+    f32 x = values[0].words[0];
+    f32 y = values[0].words[3];
+    *(f32*)(a + 0x7C) = x;
+    *(f32*)(a + 0x80) = y;
+    f32 scale = *(f32*)(a + 0x88);
+    values[0].words[0] = x * scale;
+    values[0].words[3] = y * scale;
+    values[1].words[1] += *(f32*)(a + 0x84) * y;
+    func_00265308(self, output, values);
+    func_00265660(self, output, mode);
+}
+
+extern void func_002666A0(u8*);
+extern void func_00265E38(u8*);
+extern void func_00266A00(u8*);
+
+void func_00264818(u8* self)
+{
+    switch (*(s32*)(self + 4)) {
+    case 3: goto third;
+    case 1: goto first;
+    case 6: case 7: goto last;
+    case 8: goto done;
+    default: goto done;
+    }
+third:
+    func_00265E38(self); return;
+first:
+    func_002666A0(self); return;
+last:
+    func_00266A00(self);
+done:
+    return;
+}
+
+extern void func_0011ADA8(void*, s32);
+
+void func_002647A0(u8* self, u8* other)
+{
+    switch (*(s32*)(self + 4)) {
+    case 1: case 3: case 6: case 7: goto update;
+    case 4: goto select;
+    default: goto done;
+    }
+select:
+    func_00267818(*(u8**)(*(u8**)(self + 8) + 0x74)
+        + *(s32*)(self + 0x10) * 0x30, *(s32*)(other + 0x58));
+    return;
+update:
+    func_0011ADA8(*(u8**)(self + 8) + 0xF4, (s32)other);
+done:
+    return;
+}
+
+extern void func_0011AD68(void*);
+void func_002643F8(unsigned char* self)
+{
+    *(void**)(self + 0x44) = D_00317FC0;
+    *(int*)(self + 0x30) = 0;
+    *(int*)(self + 0x54) = 0;
+    *(unsigned int*)(self + 0x00) = 0x7F7F7F7F;
+    *(unsigned int*)(self + 0x04) = 0xFFFFFFFFU;
+    *(unsigned int*)(self + 0x3C) = 0x7F7F7F7F;
+    *(unsigned int*)(self + 0x4C) = 0x7F7F7F7F;
+    *(unsigned int*)(self + 0x40) = 0xFFFFFFFFU;
+    *(int*)(self + 0x58) = 0;
+    *(unsigned int*)(self + 0x50) = 0xFFFFFFFFU;
+    *(int*)(self + 0x64) = -1;
+    *(int*)(self + 0x34) = 0;
+    self[0x61] = 0;
+    *(int*)(self + 0x5C) = 0;
+    *(int*)(self + 0x38) = 0;
+    *(int*)(self + 0x48) = 0;
+    func_0011AD68(self + 0x68);
+}

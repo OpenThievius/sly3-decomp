@@ -1022,3 +1022,89 @@ s32 func_001A1500(u8* self)
     if (result) *(f32*)(self + 0xF8) = 1250.0f;
     return result;
 }
+
+extern void* func_00118BE8(void*);
+void* func_001A2C88(u8* self, s32 start, s32 size, s32 value)
+{
+    func_00118BE8(self);
+    s32 aligned = (size + 0x3F) & ~0x3F;
+    *(u8**)(self + 0x30) = D_0035B528;
+    *(s32*)self = value;
+    *(s32*)(self + 0x34) = (size + start - aligned) & ~0x3F;
+    *(s32*)(self + 0x50) = -1;
+    *(s32*)(self + 0x3C) = -1;
+    *(s32*)(self + 0x38) = aligned;
+    *(s32*)(self + 0x60) = 0;
+    *(s32*)(self + 0x5C) = 0;
+    *(s32*)(self + 0x58) = 0;
+    *(s32*)(self + 0x54) = 0;
+    *(s32*)(self + 0x4C) = 0;
+    *(s32*)(self + 0x48) = 0;
+    *(s32*)(self + 0x44) = 0;
+    *(s32*)(self + 0x40) = 0;
+    return self;
+}
+
+void* func_001A2A40(u8* self)
+{
+    if (!self) return 0;
+    if (func_0013B500(self, 0x64)) return self + 0x130;
+    if (func_0013B500(self, 0x19)) return self + 0x120;
+    if (func_0013B500(self, 0x20)) return self + 0xD0;
+    if (func_0013B500(self, 0xB)) return self + 0x180;
+    if (func_0013B500(self, 0x21)) return self + 0xD0;
+    if (func_0013B500(self, 0x26)) return self + 0xEC;
+    if (func_0013B500(self, 0xA)) return self + 0x180;
+    if (func_0013B500(self, 0xC)) return self + 0x180;
+    if (func_0013B500(self, 0x25)) return self + 0xD0;
+    if (func_0013B500(self, 0x7A)) return self + 0x130;
+    return 0;
+}
+
+extern void func_0013BD88(void*, s32);
+extern void func_0013BD00(void*, s32);
+void func_001A28C8(u8* self, s32 state)
+{
+    s32 old = *(s32*)(self + 0x178);
+    if (state != old && !*(s32*)(self + 0x17C)) {
+        *(s32*)(self + 0x17C) = 1;
+        typedef void (*Notify)(u8*, s32, u8*);
+        typedef void (*Event)(u8*, s32, s32, s32, s32, s32);
+        if (old) {
+            if (state) {
+                u8* table = *(u8**)(self + 0xC);
+                ((Notify)*(u32*)(table + 0x24))(self + *(s16*)(table + 0x20), 1, self);
+            }
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 6, 0, 0, 0, 0);
+            func_0013BD88(self, *(s32*)(self + 0x178));
+        }
+        *(s32*)(self + 0x178) = state;
+        if (state) {
+            u8* table = *(u8**)(self + 0xC);
+            ((Event)*(u32*)(table + 0x1C))(self + *(s16*)(table + 0x18), 5, 0, 0, 0, 0);
+            func_0013BD00(self, *(s32*)(self + 0x178));
+        }
+        *(s32*)(self + 0x17C) = 0;
+    }
+}
+
+typedef unsigned int Quad_1A19A0 __attribute__((mode(TI)));
+extern void func_00243738();
+extern void func_0011CCF8(void*, s32, void*);
+extern void func_0023EFA0(void*, void*, void*, Quad_1A19A0, void*);
+extern u8 D_003221A0, D_003221B0;
+extern Quad_1A19A0 D_00317560;
+
+void func_001A19A0(u8* self)
+{
+    func_00243738();
+    if (*(s32*)(self + 0x188) && !*(s32*)(self + 0x178)) {
+        u32 work[12];
+        u8* table = *(u8**)(self + 0xC);
+        typedef void* (*GetValue)(void*);
+        void* value = ((GetValue)*(void**)(table + 0x124))(self + *(s16*)(table + 0x120));
+        func_0011CCF8(value, 0, work);
+        func_0023EFA0(self, work, &D_003221A0, D_00317560, &D_003221B0);
+    }
+}

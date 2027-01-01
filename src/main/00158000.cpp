@@ -524,3 +524,71 @@ s32 func_00158648(u8* self)
         *(u8**)(self + 0x30) + *(s16*)(table + 0x120));
     return func_001ED678(*(Quad_00158648*)(result + 0x30), 1);
 }
+
+extern void* func_0017E1B8(void*, s32, s32, void*);
+extern void func_00137588(void*, void*, s32, void*, f32, f32);
+extern void func_0015A038(void*, s32);
+void func_0015AB18(u8* self, s32 id, s32 value)
+{
+    *(s32*)(self + 0x150) = value;
+    *(s32*)(self + 0x14C) = 1;
+    *(s32*)(self + 0x148) = 1;
+    *(s32*)(self + 0x144) = 1;
+    u8* item = (u8*)func_0017E1B8(&D_00475480, 1, id, self);
+    if (item) {
+        s32 flags = *(s32*)(item + 0x3C);
+        if ((flags ^ 1) & 1)
+            *(s32*)flags |= 0x200;
+        else
+            *(s32*)(item + 0x3C) = flags | 0x200;
+        func_00137588(item, self, 4, self + 0x140, 0.0f, 1.0f);
+        func_0015A038(self, 0);
+    }
+}
+
+extern void func_0015A038(void*, s32);
+extern s32 func_00248858(void*, s32);
+extern s32 func_00138AC8(void*);
+extern void func_00137688(void*);
+extern u8 D_00474FF0[];
+void func_00159EA0(u8* self)
+{
+    switch (*(s32*)(self + 0x130)) {
+    case 0:
+        func_0015A038(self, 1);
+        break;
+    case 3:
+        if (!func_00248858(D_00474FF0, *(s32*)(self + 0x150)))
+            func_0015A038(self, 2);
+        break;
+    case 2: {
+        void* object = *(void**)(self + 0x140);
+        if (!object || func_00138AC8(object)) {
+            func_00137688(self + 0x140);
+            func_0015A038(self, -1);
+        }
+        break;
+    }
+    }
+}
+
+void func_0013BEC0();
+void func_0015A038(void*, s32);
+
+void func_00159F60(u8* self, s32 mode, s32* event)
+{
+    func_0013BEC0();
+    if (mode != 10 || *event != *(s32*)(self + 0x140)) return;
+    switch (event[2]) {
+    case 0x6CC: *(s32*)(self + 0x144) = 1; break;
+    case 0x6CD: *(s32*)(self + 0x144) = 0; break;
+    case 0x6CE: *(s32*)(self + 0x148) = 1; break;
+    case 0x6CF: *(s32*)(self + 0x148) = 0; break;
+    case 0x6D0: *(s32*)(self + 0x14C) = 0; break;
+    case 0x6D1: *(s32*)(self + 0x14C) = 1; break;
+    case 0x6D2:
+        if (*(s32*)(self + 0x150) != -1) func_0015A038(self, 3);
+        break;
+    default: break;
+    }
+}
