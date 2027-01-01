@@ -851,3 +851,21 @@ void func_00236AE0()
     func_00292034(D_00474FC0, 0, 0xfff4);
     D_00474FB4 = D_00474FBC = 0;
 }
+
+struct __attribute__((packed)) ColorPacket_00234430 {
+    u64 first;
+    u64 second;
+};
+
+u8* func_00234430(u8* self, u8* source)
+{
+    *(ColorPacket_00234430*)self = *(ColorPacket_00234430*)source;
+    u8* cursor = *(u8**)(self + 12);
+    while (cursor < *(u8**)(self + 12) + (((u16)(*(u64*)(self + 8) >> 7) & 0x1FF) * 4)) {
+        func_00236908(cursor);
+        cursor += 4;
+    }
+    u32 count = (u16)(*(u64*)(self + 8) >> 7) & 0x1FF;
+    *(u32*)(self + 16) = (count * 4 + 15) >> 4;
+    return self;
+}
