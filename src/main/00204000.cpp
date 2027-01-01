@@ -199,3 +199,42 @@ void func_00206F58(u8* self, s32 arg, s32 context)
         func_0023E940(self, value, *(f32*)(record + 0x14));
     } while (++i < 4);
 }
+
+extern void func_001F4548(u8*, s32);
+extern s32 func_001F4350(void*, s32);
+extern s32 func_002075E8(void*, s32);
+extern void func_00262450(void*, s32);
+extern void func_00207880(void*);
+
+void func_00207E18(u8* self, s32 state)
+{
+    typedef void (*Call)(void*);
+    func_001F4548(self, state);
+    if (func_001F4350(self, -1)) {
+        func_002075E8(self, 1);
+        u8* obj = *(u8**)(self + 0x400);
+        if (obj) {
+            u8* table = *(u8**)(obj + 0xC);
+            (*(Call*)(table + 0x1C4))(obj + *(s16*)(table + 0x1C0));
+            func_00262450(*(void**)(self + 0x400), 0x37C);
+            func_00207880(self);
+        }
+        obj = *(u8**)(self + 0x3A0);
+        if (obj) {
+            u8* table = *(u8**)(obj + 0xC);
+            (*(Call*)(table + 0x44))(obj + *(s16*)(table + 0x40));
+        }
+    } else {
+        func_002075E8(self, 0);
+        u8* obj = *(u8**)(self + 0x400);
+        if (obj) {
+            u8* table = *(u8**)(obj + 0xC);
+            (*(Call*)(table + 0x1B4))(obj + *(s16*)(table + 0x1B0));
+        }
+        obj = *(u8**)(self + 0x3A0);
+        if (obj) {
+            u8* table = *(u8**)(obj + 0xC);
+            (*(Call*)(table + 0x4C))(obj + *(s16*)(table + 0x48));
+        }
+    }
+}
