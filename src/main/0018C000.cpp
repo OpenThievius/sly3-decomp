@@ -382,3 +382,25 @@ void func_0018C810(u8* self, s32 flag)
     else **(u32**)(self + 0x1C) |= value;
     *(u32**)(self + 0x1C) = 0;
 }
+
+typedef unsigned int Quad_18C510 __attribute__((mode(TI)));
+extern void func_00238AE0();
+extern void func_0018C428(void*, void*, s32, Quad_18C510);
+extern u8 D_00321A80[], D_00321A90[];
+void func_0018C510(u8* self)
+{
+    func_00238AE0();
+    s32 state = *(s32*)(self + 0x34);
+    if (state != 3) goto other;
+    func_0018C428(*(void**)(self + 0x50), *(u8**)(self + 0x44) + 4,
+                   4, *(Quad_18C510*)D_00321A80);
+    return;
+other:
+    if (state < 3) goto finish;
+    if (state >= 7) goto finish;
+    if (state < 5) goto finish;
+    func_0018C428(*(void**)(self + 0x58), self + 0x5C, 4,
+                   *(Quad_18C510*)D_00321A90);
+finish:
+    return;
+}
