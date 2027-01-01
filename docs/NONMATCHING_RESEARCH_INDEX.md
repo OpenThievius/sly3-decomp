@@ -460,7 +460,6 @@ into `src/`.
 - func_0022F450 — Linked in `src/main/0022C000.cpp` for both regions after naming the flag slot.
 
 
-- `func_001757D0` — Initializes a record and links it into a list. Both
   regions differ in four of 40 words with the `00174000` window flags.
   Using the request initializer and reading the global link before storing
   the allocation reduced the earlier seven-word difference. The saved
@@ -2360,3 +2359,9 @@ function is unlinked.
 - `func_0018CA08` is linked in `src/main/0018C000.cpp`. Moving the
   entry pointer store after the scalar fields resolves the scheduling in
   both regions.
+
+## Linked allocation record
+
+- `func_001757D0` is linked in `src/main/00174000.cpp`. Modeling the
+  record and its allocation request resolves the store scheduling in both
+  regions.

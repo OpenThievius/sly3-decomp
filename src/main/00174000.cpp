@@ -749,3 +749,29 @@ void func_001772D8(u8* self, s32 first, s32 second)
     Table_1772D8* table = *(Table_1772D8**)(self + 0xC);
     table->call(self + table->offset, 0x14, 0, 2, &payload, 0);
 }
+
+struct State_1757D0 {
+    s32 count;
+    u8 pad[0x4C];
+    s32 a, b, c, d;
+    void* allocation;
+    State_1757D0* previous;
+};
+extern void func_0011B290(void*, s32);
+extern void* func_001D2670(void*);
+State_1757D0* func_001757D0(State_1757D0* self, s32 a, s32 b, s32 c, s32 d)
+{
+    func_0011B290(self, a * 2);
+    self->a = a;
+    self->b = b;
+    self->c = c;
+    self->d = d;
+    struct Request { s32 size, align; } req;
+    req.size = self->count * 0x60;
+    req.align = 16;
+    void* allocation = func_001D2670(&req);
+    self->allocation = allocation;
+    self->previous = (State_1757D0*)D_0036AEAC;
+    D_0036AEAC = (u32)self;
+    return self;
+}
