@@ -708,3 +708,28 @@ void func_00169CE0(Node_169CE0* self) {
         t->start((u8*)self + t->startOffset);
     }
 }
+
+extern s32 func_00166540(void*);
+Quad_16AE90 func_0016A750(u8* self)
+{
+    union Value { Quad_16AE90 quad; f32 components[4]; } result;
+    u8* object = *(u8**)(self + 0x20);
+    if (!object) {
+        object = (u8*)func_00166540(*(void**)self);
+        if (object) {
+            u8* table = *(u8**)(object + 0xC);
+            u8* (*call)(void*) = *(u8* (**)(void*))(table + 0x124);
+            result.quad = *(Quad_16AE90*)(call(object + *(s16*)(table + 0x120)) + 0x30);
+            result.components[2] += 150.0f;
+            goto finish;
+        }
+        object = *(u8**)self;
+    }
+    {
+        u8* table = *(u8**)(object + 0xC);
+        u8* (*call)(void*) = *(u8* (**)(void*))(table + 0x124);
+        result.quad = *(Quad_16AE90*)(call(object + *(s16*)(table + 0x120)) + 0x30);
+    }
+finish:
+    return result.quad;
+}
