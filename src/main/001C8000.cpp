@@ -695,3 +695,19 @@ void func_001CAC30(u8* self, s32 state)
         func_001CAB30(self);
     }
 }
+
+void func_001C8B88(u8* self, s32 mask)
+{
+    if (mask & 4)
+    {
+        s32 raw = *(s32*)(self + 0x3C);
+        s32 flags = ((raw ^ 1) & 1) ? *(s32*)raw : raw;
+        if (flags & 0x20)
+            mask &= ~4;
+    }
+    s32 raw = *(s32*)(self + 0x3C);
+    if (!(raw & 1))
+        *(s32*)raw &= ~mask;
+    else
+        *(s32*)(self + 0x3C) = raw & ~mask;
+}
