@@ -808,7 +808,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001EA298`](../nonmatching/func_001EA298.cpp) | Conditional setup and constants agree; the compiler saves the input pointer and schedules the store differently. |
 | [`func_001C9290`](../nonmatching/func_001C9290.cpp) | Resolved in `src/main/001C8000.cpp`: the old draft tested bit 39, while retail tests bit 54. The corrected mask matches in US and PAL. |
 
 ## State query follow-up
@@ -2296,3 +2295,6 @@ the scheduling. The draft remains unlinked.
 
 - `func_0013D2D0` is linked in `src/main/0013C000.cpp`. Ordering the
   shared integer initialization resolves the regional builds.
+
+- `func_001EA298` is linked in `src/main/001E8000.cpp`. The callback
+  always runs, with the preceding state update guarded by two checks.
