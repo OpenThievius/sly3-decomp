@@ -634,3 +634,13 @@ finish:
     *out = 0;
     return value;
 }
+
+extern f32 func_002A3408(f32);
+extern void func_001C5630(f32, f32, f32, f32, s32, s32);
+void func_001C57A8(f32 a, f32 b, f32 c, f32 d, s32 first, s32 second)
+{
+    f32 x = func_002A3408(a * 0.008726647f);
+    f32 y = x + x * x * x;
+    f32 z = func_002A3408(c * 0.008726647f);
+    func_001C5630(y, b * 0.003921569f, z + z * z * z, d * 0.003921569f, first, second);
+}

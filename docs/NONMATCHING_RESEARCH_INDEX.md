@@ -1675,12 +1675,6 @@ The alternate candidate checks use
 | --- | --- |
 | [`func_001376D0`](../nonmatching/func_001376D0.cpp) | Intended for `src/main/00134000.cpp` with its existing flags. US and PAL differ in 4 of 26 words. Explicit loop structure reduced the initial scheduling difference. The remaining difference is in loop control. Saving the next link before the callback did not improve it. Remains unlinked. |
 
-## Angular conversion
-
-| Candidate | Recorded difference or next step |
-| --- | --- |
-| [`func_001C57A8`](../nonmatching/func_001C57A8.cpp) | Intended for `src/main/001C4000.cpp` with its existing flags. US and PAL differ in 5 of 47 words. The two angular conversions and scaling agree in structure. Reordering the cubic terms and scaling did not resolve the floating-point scheduling. Remains unlinked. |
-
 ## Display setup and matrix initialization
 
 | Candidate | Recorded difference or next step |
@@ -1793,12 +1787,6 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0011B290`](../nonmatching/func_0011B290.cpp) | Intended for `src/main/00118000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`. US and PAL differ in 2 of 90 words. Restoring the request size and alignment before each allocation reduced the distance to two adjacent scheduling differences. Typed fields, a shared size local and an explicit result local did not improve it. Investigate the natural request and result types around the first allocation store. Remains unlinked. |
-
-## Paired state updates
-
-| Candidate | Recorded difference or next step |
-| --- | --- |
-| [`func_00205750`](../nonmatching/func_00205750.cpp) | Intended for `src/main/00200000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 4 of 59 words. The draft clears the two handles and conditionally updates each state. Changing pointer lifetimes and floating point literal forms did not resolve two pairs of call scheduling differences. Investigate the argument types and scheduling around the update calls. Remains unlinked. |
 
 ## Control setting restoration
 
