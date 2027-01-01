@@ -2489,3 +2489,11 @@ digit loop uses the same accumulator on every path.
 
 `func_0025EB00` is linked in `src/main/0025C000.cpp`. Modeling the
 entry list and using a while loop matches the retail register allocation.
+
+## Linked list traversal
+
+`func_001CBAA0` and `func_00281178` are linked in their respective
+source windows. Saving the next pointer before the call preserves the
+observed traversal order. The GNU assembler adapter now retains the
+compiler's delay marker after a load in the call delay slot when the
+following branch consumes that register.

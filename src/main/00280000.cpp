@@ -592,3 +592,13 @@ s32 func_00283340(u8* self, s32 id, void* object)
         return 1;
     return 0;
 }
+
+extern s32 func_0011E1F0(s32*, s32);
+void func_00281178(u8* self, u8* node)
+{
+    while (node) {
+        u8* next = *(u8**)(node + 0x0C);
+        func_0011E1F0((s32*)(self + 0x48F4), (s32)node);
+        node = next;
+    }
+}

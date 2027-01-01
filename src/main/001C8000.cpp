@@ -711,3 +711,13 @@ void func_001C8B88(u8* self, s32 mask)
     else
         *(s32*)(self + 0x3C) = raw & ~mask;
 }
+
+extern s32 func_0011E1F0(s32*, s32);
+void func_001CBAA0(u8* self, u8* node)
+{
+    while (node) {
+        u8* next = *(u8**)(node + 0xAC);
+        func_0011E1F0((s32*)(self + 0x44DC), (s32)node);
+        node = next;
+    }
+}
