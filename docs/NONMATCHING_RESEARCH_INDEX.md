@@ -2504,3 +2504,8 @@ following branch consumes that register.
 The GNU adapter preserves compiler delay markers before branches that
 consume a loaded register, including branch-likely forms. The adapter
 keeps the existing behavior for equality branches.
+
+## Linked initialization and traversal
+
+`func_0028A6E0` is linked in `src/main/00288000.cpp`. The source window
+opts into preserving the load delay for the backward pointer traversal.
