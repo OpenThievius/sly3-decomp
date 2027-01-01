@@ -2126,12 +2126,10 @@ remains unlinked.
 
 ## State identifier conversion
 
-[`func_0014ECD0`](../nonmatching/func_0014ECD0.cpp) targets
-`src/main/0014C000.cpp` with its configured flags. US and PAL differ in
-15 of 47 words. The lookup and dispatch agree. The final identifier
-comparisons use different branches and result registers. Explicit
-branches increased the difference to 22 words. The draft remains
-unlinked.
+[`func_0014ECD0`](../src/main/0014C000.cpp) is linked. Assigning the
+converted identifier to the lookup result reproduces the final branches
+and register allocation in US and PAL. The
+[earlier draft](../nonmatching/func_0014ECD0.cpp) remains for reference.
 
 ## State availability predicate
 
