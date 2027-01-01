@@ -422,3 +422,24 @@ void func_0026D9F0(u8* self)
         }
     }
 }
+
+
+s32 func_0026FBD0(u8* text, s32* output)
+{
+    s32 digits = 0;
+    s32 length = 0;
+    s32 sign = (*text == '-') ? -1 : 1;
+    if (sign == -1) {
+        ++text;
+        ++length;
+    }
+    if ((u32)(*text - '0') < 10) {
+        do {
+            digits = digits * 10 + (*text - '0');
+            ++text;
+            ++length;
+        } while ((u32)(*text - '0') < 10);
+    }
+    *output = digits * sign;
+    return length;
+}

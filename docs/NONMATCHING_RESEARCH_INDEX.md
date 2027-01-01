@@ -2478,3 +2478,9 @@ prologue and branch delay slot.
 words. The branch-likely instruction and the registers used for the
 offset calculation still differ. The incoming values are retained when
 their flags are clear, following the observed register behavior.
+
+## Linked decimal parsing
+
+`func_0026FBD0` is linked in `src/main/0026C000.cpp`. Comparing the
+sign with the negative sentinel preserves the retail branch and the
+digit loop uses the same accumulator on every path.
