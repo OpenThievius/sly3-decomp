@@ -2293,3 +2293,6 @@ the scheduling. The draft remains unlinked.
 
 - `func_001EFE58` is linked in `src/main/001EC000.cpp`. The
   initialization follows the independently matched state initializer.
+
+- `func_0013D2D0` is linked in `src/main/0013C000.cpp`. Ordering the
+  shared integer initialization resolves the regional builds.

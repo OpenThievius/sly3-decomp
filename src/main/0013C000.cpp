@@ -655,3 +655,38 @@ void func_0013CBD8(u8* self)
         node = *(u8**)(self + 0x44D0);
     }
 }
+
+extern void func_00152218(u8*);
+extern void func_00258930(void*, void*, s32);
+extern s32 D_0036B250;
+void func_0013D2D0(u8* self)
+{
+    func_00152218(self);
+    *(s32*)(self + 0x114C) = 0;
+    *(s32*)(self + 0x1924) = *(s32*)(self + 0x18F0) = *(s32*)(self + 0x1820) = *(s32*)(self + 0x1520) = -1;
+    *(f32*)(self + 0x1148) = 45.0f;
+    *(f32*)(self + 0x1158) = 125.0f;
+    *(s32*)(self + 0x1114) = 0x73;
+    func_00258930(self + 0x1470, self, 0x73);
+    func_00258930(self + 0x1770, self, *(s32*)(self + 0x1114));
+    *(f32*)(self + 0x1170) = -100.0f;
+    *(f32*)(self + 0x1174) = 100.0f;
+    *(f32*)(self + 0x1178) = 50.0f;
+    *(f32*)(self + 0x117C) = -10.0f;
+    *(f32*)(self + 0x1180) = 250.0f;
+    u8* p = self + 0x1180;
+    *(s32*)(p + 0x4) = 0;
+    *(f32*)(p + 0x8) = 1.0f;
+    *(f32*)(p + 0xC) = 4500.0f;
+    *(s32*)(self + 0x164) = 2;
+    *(s32*)(self + 0x1110) = 0x2880;
+    *(s32*)(self + 0x1950) = 4;
+    *(s32*)(self + 0x195C) = 6;
+    *(s32*)(self + 0x1968) = 0xA;
+    *(s32*)(self + 0x1974) = 0x10;
+    *(s32*)(self + 0x1980) = 0xD;
+    *(s32*)(self + 0x198C) = 0xF;
+    *(s32*)(self + 0x1998) = 8;
+    *(s32*)(self + 0x19A8) = 4;
+    D_0036B250 = (s32)self;
+}
