@@ -3968,6 +3968,7 @@ func_0022C168	func_0022C7D0	match
 func_0022C260	func_0022C8C8	match
 func_0022C2B0	func_0022C918	match
 func_0022C500	func_0022CB68	match
+func_0022C570	func_0022CBD8	match	rodata
 func_0022CF00	func_0022D568	match	rodata
 func_0022D018	func_0022D680	match
 func_0022D028	func_0022D690	match
