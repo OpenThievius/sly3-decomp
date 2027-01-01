@@ -2484,3 +2484,8 @@ their flags are clear, following the observed register behavior.
 `func_0026FBD0` is linked in `src/main/0026C000.cpp`. Comparing the
 sign with the negative sentinel preserves the retail branch and the
 digit loop uses the same accumulator on every path.
+
+## Linked entry initialization
+
+`func_0025EB00` is linked in `src/main/0025C000.cpp`. Modeling the
+entry list and using a while loop matches the retail register allocation.

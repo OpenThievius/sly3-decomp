@@ -657,3 +657,30 @@ void func_0025CD00(u8* self)
         }
     }
 }
+
+
+struct Entry_25EB00 { s32 a, b, c; };
+struct State_25EB00 { u8 pad[0x4FA8]; s32 count; Entry_25EB00* entries; };
+struct Params_25EB00 { s32 size, align; };
+extern Entry_25EB00* func_001D2470(void*);
+extern s32 func_0021CCD0(s32, void*, s32);
+extern u8 D_00327EC0[];
+extern Entry_25EB00 D_00349BD8[];
+
+void func_0025EB00(State_25EB00* self)
+{
+    self->count = 11;
+    Params_25EB00 params;
+    params.size = 0x84;
+    params.align = 0x10;
+    self->entries = func_001D2470(&params);
+    s32 i = 0;
+    while (i < self->count) {
+        Entry_25EB00* dest = self->entries + i;
+        Entry_25EB00* src = D_00349BD8 + i;
+        dest->a = src->a;
+        dest->b = src->b;
+        dest->c = func_0021CCD0(src->c, D_00327EC0, 0);
+        ++i;
+    }
+}
