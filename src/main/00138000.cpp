@@ -1036,3 +1036,25 @@ finish:
 done:
     return result;
 }
+
+extern f32* func_00136880(void*, s32);
+extern void func_00137D08(void*, s32, s32, f32, f32);
+extern void func_0013ABC8(void*, s32);
+
+void func_0013AB30(u8* self)
+{
+    s32 state = *(s32*)(self + 4);
+    if (state >= 2) return;
+    if (state < 0) return;
+    f32* value = func_00136880(*(void**)(*(u8**)(self + 0x18) + 0x14), 0x2A8);
+    if (!value)
+    {
+        func_0013ABC8(self, -1);
+        return;
+    }
+    u8* object = *(u8**)(self + 0x18);
+    f32 current = *value;
+    if (*(f32*)(object + 0x1C) < current)
+        func_00137D08(object, 0, 0, current, *(f32*)(object + 0x40));
+    func_0013ABC8(self, 3);
+}
