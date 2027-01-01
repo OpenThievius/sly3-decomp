@@ -1066,6 +1066,7 @@ func_0011C268	func_0011C268	match
 func_0011C2B8	func_0011C2B8	match
 func_0011C2E0	func_0011C2E0	match
 func_0011C330	func_0011C330	match
+func_0011C358	func_0011C358	match	rodata
 func_0011C560	func_0011C560	match
 func_0011C698	func_0011C698	match
 func_0011C6D0	func_0011C6D0	match
