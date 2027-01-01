@@ -1032,12 +1032,6 @@ into their delay slots. All remain unlinked.
 | --- | --- |
 | [`func_001EBCD0`](../nonmatching/func_001EBCD0.cpp) | US and PAL differ in 11 of 27 words by position. The status uses a different register and the initial branch delay slot differs. Remains unlinked. |
 
-## Transform setup
-
-| Candidate | Recorded difference |
-| --- | --- |
-| [`func_001DC770`](../nonmatching/func_001DC770.cpp) | US and PAL differ in 2 of 27 words by position: the floating point move and zero argument are scheduled in the opposite order. Remains unlinked. |
-
 ## Candidate 001D5D90
 
 | Candidate | Recorded difference |

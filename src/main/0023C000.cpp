@@ -293,7 +293,7 @@ void func_0023C750(char* self, char* owner)
 
 typedef long long Vector_23CC40 __attribute__((vector_size(16)));
 extern void func_0023CBE0(char*);
-extern void func_0018E800(f32, f32, void*, Vector_23CC40, s32, void*);
+extern void func_0018E800(f32, void*, Vector_23CC40, s32, f32, void*);
 
 void func_0023CC40(char* self)
 {
@@ -301,8 +301,8 @@ void func_0023CC40(char* self)
     if (*(u8*)(self + 0x2C) & *(u32*)(pool + 0x3E04)) {
         func_0023CBE0(self);
         f32 value = *(f32*)(self + 0x104);
-        func_0018E800(value, value, self + 0x70,
-                      *(Vector_23CC40*)(pool + 0x3ED0), 0,
+        func_0018E800(value, self + 0x70, *(Vector_23CC40*)(pool + 0x3ED0),
+                      0, value,
                       *(void**)(self + 0x10C));
     }
 }
