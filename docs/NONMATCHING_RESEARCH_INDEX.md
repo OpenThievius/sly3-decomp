@@ -2427,3 +2427,11 @@ lookup and descriptor dispatch. Both regions differ in 14 of 40 words.
 The list traversal has matching instruction shapes, and the remaining
 differences include the table loop and dispatch. The draft remains
 unlinked.
+
+## Sorted pair compaction
+
+[`func_0028A868`](../nonmatching/func_0028A868.cpp) sorts pairs and
+compacts adjacent entries. Both regions differ in 19 of 46 words with
+the source window flags. The first 38 instruction shapes align, with
+remaining register allocation and return scheduling differences. The
+draft remains unlinked.
