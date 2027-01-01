@@ -2251,3 +2251,13 @@ The two loops and their calls agree apart from branch destinations.
 The draft emits 216 bytes against the expected 208, with extra
 branches around the result blocks. Explicit result labels improved
 the initial 44-word difference. The draft remains unlinked.
+
+## Tagged value comparison
+
+[`func_0012B818`](../nonmatching/func_0012B818.cpp) targets
+`src/main/00128000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 16 of 68 words in the source window. The draft
+compares scalar, floating-point and 64-byte values by tag. The jump
+table and return-block scheduling still differ. Reordering the
+floating-point cases increased the difference. The draft remains
+unlinked.
