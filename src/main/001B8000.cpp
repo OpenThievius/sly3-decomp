@@ -75,3 +75,25 @@ s32 func_001BADC0(u8* self)
         result = 1;
     return result;
 }
+
+extern s32 func_00156700(void*);
+extern s32 func_00176D40(void*, s32);
+s32 func_001BAD30(u8* self, s32 value)
+{
+    s32 mode;
+    if (func_00156700(*(void**)self)) goto zero;
+    mode = *(s32*)(self + 0x1C);
+    if (mode == 1) goto state;
+    if (mode <= 0) goto zero;
+    if (mode >= 8) goto zero;
+    if (mode < 3) goto zero;
+state: {
+    s32 current = *(s32*)(self + 4);
+    if (current >= 16) goto call;
+    if (current < 14) goto call;
+}
+zero:
+    return 0;
+call:
+    return func_00176D40(*(void**)self, value);
+}
