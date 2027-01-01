@@ -2180,3 +2180,11 @@ unlinked.
 2 of 57 words. Both dispatch tables and the virtual call agree.
 The final comparison uses a different register for the constant.
 The draft remains unlinked.
+
+## Traversal context
+
+[`func_002028B8`](../nonmatching/func_002028B8.cpp) targets
+`src/main/00200000.cpp` with its configured flags. US and PAL differ in
+16 of 40 words. The stack frame and callback agree, but initialization
+and loop scheduling differ. Explicit loop forms did not resolve the
+difference. The draft remains unlinked.
