@@ -739,3 +739,27 @@ void func_00189E70(void* unused, s32 context, s32 key, s32 flags)
     ((State_189E70*)D_0036C700)->key = key;
     func_00289070(D_00475480, context, 0x1A8, flags | 6, -1);
 }
+
+struct Registry189 { u8 pad[0x4044]; s32 current; };
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+extern void func_00186298(s32);
+extern void func_00186248(s32);
+void func_00189640()
+{
+    u8* result = 0;
+    u8* entries[256];
+    s32 count = func_0017E208(D_00475480, 5, 0xA8, 0, 256, entries);
+    for (s32 i = 0; i < count; ++i) {
+        u8* item = entries[i];
+        if (func_00188A38(*(u8**)(item + 0x54))) {
+            if (!func_00188A38(*(u8**)(item + 0x58)))
+                result = item;
+        }
+    }
+    if ((s32)result != ((Registry189*)D_00475480)->current) {
+        if (((Registry189*)D_00475480)->current)
+            func_00186298(((Registry189*)D_00475480)->current);
+        if (result)
+            func_00186248((s32)result);
+    }
+}
