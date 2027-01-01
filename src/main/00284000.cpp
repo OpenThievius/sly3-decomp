@@ -441,3 +441,34 @@ void func_00284F38(void* self)
         func_00271730(self, (u16*)func_00150630(&D_00475480, key));
     }
 }
+
+struct ResizeRequest_283150 { u32 header[4]; u32 size; union { u32 alignment; float value; }; u32 pad[2]; };
+extern void func_001D2770(void*);
+extern void* func_001D25B0(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001D2798(void*, s32);
+extern void func_001C7D98(void*, void*);
+extern void func_00119830(void*);
+extern void func_002BC010(void*, void*, void*);
+extern void func_0012BC20(void*);
+extern u8 D_00468D30;
+void func_00283150(u8* self, void* other)
+{
+    ResizeRequest_283150 request;
+    u32 alignment = 0x10;
+    func_001D2770(&request);
+    request.size = 0x600;
+    u32* params = &request.size;
+    params[1] = alignment;
+    *(void**)(self + 0xbc) = func_001D25B0(params);
+    func_001C7D98(self, other);
+    params[0] = *(s32*)(self + 0xb8) * 0x18;
+    params[1] = alignment;
+    *(void**)(self + 0xbc) = func_001D24D0(params, *(void**)(self + 0xbc));
+    func_00119830(other);
+    func_002BC010(params, self + 0xa8, &D_00468D30);
+    float value = request.value;
+    func_0012BC20(params);
+    *(float*)(self + 0xa4) = value;
+    func_001D2798(&request, 2);
+}
