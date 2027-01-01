@@ -1549,6 +1549,7 @@ func_0013F128	func_0013F128	match	rodata
 func_0013F1B8	func_0013F1B8	match
 func_0013F1C8	func_0013F1C8	match
 func_0013F290	func_0013F290	match
+func_0013F300	func_0013F300	match	rodata
 func_0013F3B0	func_0013F3B0	match
 func_0013F408	func_0013F408	match	rodata
 func_0013F840	func_0013F840	match
@@ -1800,6 +1801,7 @@ func_00159DD0	func_00159DC8	match
 func_00159DF0	func_00159DE8	match
 func_00159E50	func_00159E48	match
 func_00159EA0	func_00159E98	match
+func_00159F60	func_00159F58	match	rodata
 func_0015A5D8	func_0015A5D0	match
 func_0015AB18	func_0015AB10	match
 func_0015ABC0	func_0015ABB8	match
@@ -3363,6 +3365,7 @@ func_001EFF30	func_001F03A8	match
 func_001EFF70	func_001F03E8	match
 func_001F0268	func_001F06E0	match
 func_001F02D8	func_001F0750	match	rodata
+func_001F0CE0	func_001F1158	match	rodata
 func_001F0DA8	func_001F1220	match	rodata
 func_001F0E28	func_001F12A0	match
 func_001F0E38	func_001F12B0	match
@@ -3444,6 +3447,7 @@ func_001F4E48	func_001F52C0	match
 func_001F4E70	func_001F52E8	match
 func_001F4E98	func_001F5310	match
 func_001F4EC0	func_001F5338	match
+func_001F4F40	func_001F53B8	match	rodata
 func_001F5268	func_001F56E0	match	rodata
 func_001F5470	func_001F58E8	match	rodata
 func_001F54E0	func_001F5958	match	rodata
@@ -3894,6 +3898,7 @@ func_00222CD8	func_00223198	match
 func_00222D38	func_002231F8	match
 func_00222DC8	func_00223288	match
 func_00222FF0	func_002234B0	match
+func_00223078	func_00223538	match	rodata
 func_00223308	func_002237C8	match
 func_00223550	func_00223A10	match
 func_00223570	func_00223A30	match
@@ -4467,6 +4472,7 @@ func_00254818	func_00254E80	match
 func_00254B80	func_002551E8	match
 func_00254BB8	func_00255220	match
 func_00254E18	func_00255480	match	rodata
+func_00254EB8	func_00255520	match	rodata
 func_00254F80	func_002555E8	match
 func_00254FE0	func_00255648	match
 func_002553D8	func_00255A40	match
@@ -5004,6 +5010,7 @@ func_0028EFD8	func_0028F678	match	rodata
 func_0028F010	func_0028F6B0	match	rodata
 func_0028F048	func_0028F6E8	match
 func_0028F260	func_0028F900	match	rodata
+func_0028F2E0	func_0028F980	match	rodata
 func_0028F958	func_0028FFF8	match
 func_0028FC18	func_002902B8	match
 func_0028FD50	func_002903F0	match
