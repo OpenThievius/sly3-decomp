@@ -1683,6 +1683,7 @@ func_0014E938	func_0014E938	match
 func_0014E9B0	func_0014E9B0	match
 func_0014EAB0	func_0014EAB0	match
 func_0014EAF8	func_0014EAF8	match
+func_0014ECD0	func_0014ECD0	match	rodata
 func_0014ED90	func_0014ED90	match
 func_0014EDF8	func_0014EDF8	match
 func_0014EF30	func_0014EF30	match
