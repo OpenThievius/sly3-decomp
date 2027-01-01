@@ -2202,3 +2202,10 @@ register differ. The draft remains unlinked.
 `src/lib/00298000.cpp` with its configured flags. US and PAL differ in
 9 of 24 words. The frame and calls agree, while the initial stack stores
 and register scheduling still differ. The draft remains unlinked.
+
+## Direction sign selection
+
+[`func_001CABB8`](../nonmatching/func_001CABB8.cpp) targets
+`src/main/001C8000.cpp` with its configured flags. US and PAL differ in
+13 of 29 words. The switch table and branch layout still differ.
+The draft remains unlinked.
