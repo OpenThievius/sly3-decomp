@@ -2403,3 +2403,8 @@ dispatch offset and conditional state update matches both regions.
 
 `func_001F49C8` is linked in `src/main/001F4000.cpp`. The indexed
 while loop resolves the remaining saved-register differences.
+
+## Linked slot cleanup
+
+`func_0016A628` is linked in `src/main/00168000.cpp`. Modeling the slot
+addresses and their checks matches both regional builds.

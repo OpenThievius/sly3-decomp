@@ -764,3 +764,34 @@ void func_00168478(u8* self, s32 state)
     }
     func_001685C8(self);
 }
+
+struct State_16A628 {
+    void* owner;
+    u8 pad4[0x1C];
+    void* object;
+    f32 angle, rate;
+    u8 pad2C[0x1C];
+    void* a;
+    void* b;
+};
+extern void func_00244CA8(void*, f32);
+extern void func_002BBCD8(void*, s32);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_00166560(void*, f32, f32);
+
+void func_0016A628(State_16A628* self)
+{
+    s32 first = (s32)self + 0x48;
+    if (first && *(s32*)first) {
+        func_00244CA8(*(void**)first, 0.0f);
+        func_002BBCD8((void*)first, 0);
+    }
+    s32 second = (s32)self + 0x4C;
+    if (second && *(s32*)second) {
+        func_00244CA8(*(void**)second, 0.5f);
+        func_002BBCD8((void*)second, 0);
+    }
+    if (func_0013B500(self->object, 0x33))
+        func_00166560(self->owner, self->angle + 3.1415927f, -self->rate);
+    func_00169E40((u8*)self);
+}
