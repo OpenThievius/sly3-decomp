@@ -592,3 +592,18 @@ void func_001354A8(u8* self) {
     }
     func_0024E920(*(u8**)(self + 0x10), *(s32*)(self + 0x30));
 }
+
+f32 func_00134BE8(u8* self, f32 value)
+{
+    switch (*(u32*)(self + 0x30)) {
+    case 0:
+    case 4: goto zero;
+    case 1: return value;
+    case 2: return 1.0f;
+    case 3:
+    case 5: return 1.0f - value;
+    default: goto zero;
+    }
+zero:
+    return 0.0f;
+}
