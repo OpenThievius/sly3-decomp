@@ -2297,3 +2297,20 @@ and child notification loop are modeled. Reordering the flag load and
 update, and moving the early return into the condition, did not improve
 the comparison. Compare the remaining register allocation with the
 linked `func_0023BF10`. The draft remains unlinked.
+
+## Indexed item removal
+
+[`func_0022B580`](../nonmatching/func_0022B580.cpp) targets
+`src/main/00228000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+US and PAL both differ in 9 of 60 words. The search, removal and
+notification paths match in structure. The byte count calculation and
+argument scheduling around the move still differ. The draft remains unlinked.
+
+## Matrix initialization
+
+[`func_0028F680`](../nonmatching/func_0028F680.cpp) targets
+`src/main/0028C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 22 of 43 words. Most instruction words agree
+when reordered, with a branch and an additional no-op still differing.
+Changing the assignment order and conditional layout did not resolve
+the scheduling. The draft remains unlinked.
