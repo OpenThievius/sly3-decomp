@@ -2188,3 +2188,10 @@ The draft remains unlinked.
 16 of 40 words. The stack frame and callback agree, but initialization
 and loop scheduling differ. Explicit loop forms did not resolve the
 difference. The draft remains unlinked.
+
+## Identifier selection
+
+[`func_001F52F0`](../nonmatching/func_001F52F0.cpp) targets
+`src/main/001F0000.cpp` with its configured flags. US and PAL differ in
+9 of 46 words. The dispatch agrees, while the final branches and result
+register differ. The draft remains unlinked.
