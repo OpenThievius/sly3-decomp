@@ -397,7 +397,8 @@ into `src/`.
 - `func_0011EE68` — Already linked in `src/main/0011C000.cpp`; the historical nonmatching candidate uses a different argument order. The linked implementation passes both regional checks.
 - `func_0015CCE8` — Resolved and linked in `src/main/00154000.cpp`; US and PAL match. Earlier attempts differed in the flag load register.
 - `func_0015FCF8` — Near miss after one fast pass. The calls and state test are correct, but GCC selects a branch-likely early exit; retail uses an ordinary branch and keeps the constant-one setup in its delay slot. The C object is 100 bytes versus retail's 96. See the handoff in the local recovery archive.
-- `func_001A9998` — Initializes zeroed float fields and copies D_0036BB98 into two fields. GCC emits the stores at +0x10 and +0x14 before +0x08 and +0x04; retail uses the order +0x0C, +0x08, +0x04, +0x00, +0x14, +0x10. Reordering the source did not alter GCC's chosen order after three attempts.
+- `func_001A9998` is linked in `src/main/001A8000.cpp`. Ordering the
+  zero stores and the final two constant stores resolves both regions.
 - `func_001D0D30` — Global address construction and branch layout differ. Replace the absolute address in this draft with the named global before any future attempt.
 
 ## Useful nonmatching — priority (40)
@@ -1617,7 +1618,6 @@ The alternate candidate checks use
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_001A9998`](../nonmatching/func_001A9998.cpp) | US and PAL differ in 6 of 14 words. The zero stores at offsets 0 through 0x14 are scheduled in a different order, and the final two constant stores exchange positions. Ten source variants were tested with a shared floating-point zero. With `-fno-schedule-insns`, the retained source differs in five words in both regions, but 11 of the 42 linked functions in its source window differ in each region. The window flags remain unchanged. Remains unlinked. |
 
 ## State comparison wrapper
 

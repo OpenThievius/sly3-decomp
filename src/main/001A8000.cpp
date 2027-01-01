@@ -566,3 +566,20 @@ void func_001ADCA0(u8* self, s32 mask)
         else func_0012F410(*(s32*)(self + 0x1B00));
     }
 }
+
+#include "common.h"
+void func_001A9998(u8* self)
+{
+    f32 zero = 0.0f;
+    *(s32*)(self + 0x30) = 0;
+    *(f32*)(self + 0x8) = zero;
+    *(f32*)(self + 0x4) = zero;
+    *(f32*)(self + 0x0) = zero;
+    *(f32*)(self + 0x14) = zero;
+    *(f32*)(self + 0x10) = zero;
+    *(f32*)(self + 0xC) = zero;
+    *(s32*)(self + 0x18) = 0;
+    f32 value = D_0036BB98;
+    *(f32*)(self + 0x24) = value;
+    *(f32*)(self + 0x1C) = value;
+}
