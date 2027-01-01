@@ -791,3 +791,29 @@ no:
 finish:
     return result;
 }
+
+extern s32 D_0036DBE0;
+s32 func_0025E150();
+
+s32 func_001F53A8(void* self, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x20E + offset;
+    case 1: return 0x20B + offset;
+    case 2: return 0x20D + offset;
+    case 3: return 0x20A + offset;
+    case 4: return 0x207 + offset;
+    case 7: return 0x20C + offset;
+    case 8: return 0x208 + offset;
+    default: break;
+    }
+    if ((D_0036DBE0 ^ 2) == 0 && value == 5) return 0x206 + offset;
+    if (func_0025E150() == 0x23 && value == 5) return 0x209 + offset;
+    return -1;
+}

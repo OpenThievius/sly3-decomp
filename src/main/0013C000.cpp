@@ -576,3 +576,58 @@ void func_0013F300(u8* self)
     default: return;
     }
 }
+
+void func_0013E510(u8*, s32);
+
+void func_0013F040(u8* self, s32 value)
+{
+    switch (value) {
+    case -1: goto blockMinus;
+    case 0: goto block0;
+    case 1: goto block2;
+    case 2: goto block3;
+    case 3: goto block4;
+    case 4: goto block11;
+    case 5: goto block12;
+    case 6: goto block13;
+    case 7: goto block14;
+    case 9: goto block17;
+    case 10: goto block5;
+    default: goto finish;
+    }
+blockMinus:
+    func_0013E510(self, -1);
+    goto finish;
+block0:
+    func_0013E510(self, 0);
+    goto finish;
+block2:
+    func_0013E510(self, 2);
+    goto finish;
+block3:
+    func_0013E510(self, 3);
+    goto finish;
+block4:
+    func_0013E510(self, 4);
+    goto finish;
+block11:
+    func_0013E510(self, 11);
+    goto finish;
+block12:
+    func_0013E510(self, 12);
+    goto finish;
+block13:
+    func_0013E510(self, 13);
+    goto finish;
+block14:
+    func_0013E510(self, 14);
+    goto finish;
+block17:
+    func_0013E510(self, 17);
+    goto finish;
+block5:
+    func_0013E510(self, 5);
+    goto finish;
+finish:
+    return;
+}
