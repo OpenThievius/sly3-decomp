@@ -733,3 +733,34 @@ Quad_16AE90 func_0016A750(u8* self)
 finish:
     return result.quad;
 }
+
+extern u32 func_00165DC8(s32);
+extern void func_001A9240(void*, void*);
+extern void func_001A91E0(void*, void*);
+extern void func_001685C8(u8*);
+extern u8 D_0036E740[];
+void func_00168478(u8* self, s32 state)
+{
+    if (state == *(s32*)(self + 0xd0))
+        return;
+    if (func_00165DC8((s32)self)) {
+        *(s32*)(self + 0xd0) = state;
+        return;
+    }
+    u8* owner = *(u8**)(self + 0x300);
+    if (owner) {
+        u8* table = *(u8**)(owner + 0x1c);
+        (*(void (**)(void*))(table + 0x14))(owner + *(s16*)(table + 0x10));
+    }
+    s32 previous = *(s32*)(self + 0xd0);
+    if (previous != -1)
+        func_001A9240(D_0036E740 + previous * 0x11c0, self);
+    *(s32*)(self + 0xd0) = state;
+    if (state != -1)
+        func_001A91E0(D_0036E740 + state * 0x11c0, self);
+    if (owner) {
+        u8* table = *(u8**)(owner + 0x1c);
+        (*(void (**)(void*))(table + 0xc))(owner + *(s16*)(table + 8));
+    }
+    func_001685C8(self);
+}
