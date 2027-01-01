@@ -744,3 +744,21 @@ void func_0024BE88(u8* self)
     }
     if (index < count) *(s32*)(self + 0xB8) = 1;
 }
+
+extern void* func_0024B068(void*, s32, void*, void*, s32*);
+void* func_0024B2B8(void* self, s32 count, void* first, void* second, ...)
+{
+    u64* arguments = (u64*)__builtin_next_arg(second) - 4;
+    s32 values[32];
+    if (count > 0) {
+        s32* output = values;
+        s32 remaining = count;
+        do {
+            ++arguments;
+            --remaining;
+            *output++ = *(s32*)(arguments - 1);
+        } while (remaining);
+    }
+    func_0024B068(self, count, first, second, values);
+    return self;
+}
