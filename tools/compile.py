@@ -162,7 +162,7 @@ def gnu_assembly(text, preserve_delays=False, preserve_load_branch_delays=False)
             return match.group(1) + "\tnop\n"
 
         text = re.sub(
-            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),[^\n]+\n)"
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\2\)\n)"
             r"[ \t]*#nop[ \t]*\n"
             r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
             r"[ \t]*b(?:ne|nez)(l?)[ \t]+[^\n]*\2(?:,|[ \t])[^\n]*?(\$L\d+)\n([^\n]*))",
