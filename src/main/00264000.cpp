@@ -317,3 +317,22 @@ last:
 done:
     return;
 }
+
+extern void func_0011ADA8(void*, s32);
+
+void func_002647A0(u8* self, u8* other)
+{
+    switch (*(s32*)(self + 4)) {
+    case 1: case 3: case 6: case 7: goto update;
+    case 4: goto select;
+    default: goto done;
+    }
+select:
+    func_00267818(*(u8**)(*(u8**)(self + 8) + 0x74)
+        + *(s32*)(self + 0x10) * 0x30, *(s32*)(other + 0x58));
+    return;
+update:
+    func_0011ADA8(*(u8**)(self + 8) + 0xF4, (s32)other);
+done:
+    return;
+}

@@ -458,3 +458,29 @@ void func_002883C0(u8* self)
     func_001679E0(*(void**)self, 49.0f);
     func_00166A40(*(void**)self);
 }
+
+extern f32 D_00329830;
+extern u8 D_0034A150[];
+
+void func_0028B1B0(u8* self, u8* item)
+{
+    switch (*(s16*)(item + 0x98)) {
+    case 0: case 1: case 2: case 3:
+    case 0xE: case 0xF: case 0x10: case 0x11:
+    case 0x15: case 0x16:
+        break;
+    default: {
+        f32 value = D_00329830;
+        u8* text = D_0034A150;
+        *(f32*)(item + 0x84) = value;
+        *(u8**)(item + 0x8C) = text;
+        *(f32*)(item + 0x80) = value;
+        *(u8**)(item + 0x88) = text;
+        break;
+    }
+    }
+    *(u16*)(item + 0x9A) = 0;
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*, s32);
+    (*(Call*)(table + 0x19C))(self + *(s16*)(table + 0x198), 4);
+}
