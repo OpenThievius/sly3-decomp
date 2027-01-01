@@ -2445,3 +2445,9 @@ stores in both regions.
 `func_001317B0` is linked in `src/main/00130000.cpp`. Retaining
 the state read at the beginning of each iteration resolves the final
 register scheduling difference in both regions.
+
+## Linked state initialization
+
+`func_001CF058` is linked in `src/main/001CC000.cpp`. The first
+initialization call uses global state and takes no argument. Correcting
+the call resolves the prologue scheduling in both regions.
