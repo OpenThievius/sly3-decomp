@@ -644,3 +644,20 @@ void func_001C57A8(f32 a, f32 b, f32 c, f32 d, s32 first, s32 second)
     f32 z = func_002A3408(c * 0.008726647f);
     func_001C5630(y, b * 0.003921569f, z + z * z * z, d * 0.003921569f, first, second);
 }
+
+struct SelectionNode_1C7130 { u8 pad[4]; s32 first; u8 rest[0x34]; s32 last; };
+struct SelectionEntry_1C7130 { u8 pad[8]; SelectionNode_1C7130* node; s32 value; s32 context; };
+extern SelectionEntry_1C7130* func_001C7068(void*, s32);
+void func_001C7130(void* pool, void* pointer, s32 value, s32 context)
+{
+    SelectionNode_1C7130* node = (SelectionNode_1C7130*)pointer;
+    s32 active = 1;
+    if (!node) active = 0;
+    else active = node->first != node->last;
+    if (active) {
+        SelectionEntry_1C7130* entry = func_001C7068(pool, 2);
+        entry->node = node;
+        entry->value = value;
+        entry->context = context;
+    }
+}

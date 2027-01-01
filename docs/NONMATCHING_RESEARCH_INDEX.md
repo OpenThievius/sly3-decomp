@@ -2433,3 +2433,9 @@ draft remains unlinked.
 `func_001E4900` is linked in `src/main/001E4000.cpp`. Reading the
 time through the global address matches the instruction scheduling in
 both regional builds.
+
+## Linked selection entry
+
+`func_001C7130` is linked in `src/main/001C4000.cpp`. Initializing
+the active flag before checking the node matches the prologue and entry
+stores in both regions.
