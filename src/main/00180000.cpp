@@ -590,3 +590,27 @@ active:
         (*(void (**)(void*))(table + 0x44))(entry + *(s16*)(table + 0x40));
     }
 }
+
+extern void func_00174538(void*, s32, void*);
+extern void func_001746C0(void*);
+extern void func_0027E290(void*);
+extern void func_0027E760(void*, void*);
+extern void func_001748F8(void*);
+extern void func_00182D60(void*, void*, void*);
+extern u8 D_002C4BF0[], D_002C8C08[];
+void func_00182D88(void* self, u32* first, u32* second)
+{
+    struct __attribute__((aligned(16))) Frame { u8 scratch[128], context[48]; } frame;
+    func_0018C750((s32*)frame.context);
+    func_00174538(frame.context, 8, frame.scratch);
+    func_0018CA08((char*)frame.context, 0, 1, 14);
+    func_0018CCC0(frame.context, 97, 0);
+    func_0018C798((char*)frame.context);
+    func_001746C0(self);
+    func_0027E290(self);
+    func_0027E760(self, frame.context);
+    func_001748F8(self);
+    func_00182D60(self, D_002C4BF0, D_002C8C08);
+    func_001748B8(self);
+    func_00174550(self, first, second);
+}
