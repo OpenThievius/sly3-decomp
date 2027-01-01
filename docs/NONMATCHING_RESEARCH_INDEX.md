@@ -732,7 +732,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Reordering the last three stores reduced the US and PAL difference to 16 of 54 words. The calls and initialized values agree. The integer constants and global address still move among the float loads. Remains unlinked. |
 
 ## State copy follow-up
 
@@ -2285,3 +2284,6 @@ the scheduling. The draft remains unlinked.
 
 - `func_00288BA8` is linked in `src/main/00288000.cpp`. Ordering the
   independent initialization stores resolves both regional builds.
+
+- `func_0022C188` is linked in `src/main/0022C000.cpp`. Moving the
+  independent integer stores after the float stores resolves both regions.

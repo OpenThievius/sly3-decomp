@@ -596,3 +596,27 @@ s32 func_0022CFA8(u8* self)
     default: return 11;
     }
 }
+
+extern void func_00152218(u8*);
+extern void func_00258930(void*, void*, s32);
+extern s32 D_0046FF30;
+void func_0022C188(u8* self) {
+    func_00152218(self);
+    *(s32*)(self + 0x1470) = -1;
+    *(s32*)(self + 0x1114) = 0x93;
+    func_00258930(self + 0x1480, self, 0x93);
+    func_00258930(self + 0x1530, self, *(s32*)(self + 0x1114));
+    *(f32*)(self + 0x1158) = 90.0f;
+    *(f32*)(self + 0x1170) = -100.0f;
+    *(f32*)(self + 0x1174) = 100.0f;
+    *(f32*)(self + 0x1178) = 50.0f;
+    *(f32*)(self + 0x117C) = -10.0f;
+    *(f32*)(self + 0x1180) = 250.0f;
+    u8* p = self + 0x1180;
+    *(s32*)(p + 0x4) = 0;
+    *(f32*)(p + 0x8) = 1.0f;
+    *(f32*)(p + 0xC) = 4500.0f;
+    *(s32*)(self + 0x164) = 8;
+    *(s32*)(self + 0x1110) = 0x3080;
+    D_0046FF30 = (s32)self;
+}
