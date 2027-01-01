@@ -699,3 +699,27 @@ void func_002578D8(u8* self, s32 value, void* first, void* second, s32 kind)
         }
     }
 }
+
+extern u8 D_00475460[];
+extern u8 D_00475440[];
+
+struct Mask_00254818 {
+    u8 bytes[16];
+    Mask_00254818 operator&(const Mask_00254818& other) const {
+        Mask_00254818 result;
+        for (s32 i = 0; i < 16; ++i) result.bytes[i] = bytes[i] & other.bytes[i];
+        return result;
+    }
+    bool operator!=(const Mask_00254818& other) const {
+        for (s32 i = 0; i < 16; ++i)
+            if (bytes[i] != other.bytes[i]) return true;
+        return false;
+    }
+};
+
+s32 func_00254818(u8* self)
+{
+    Mask_00254818 masked = *(Mask_00254818*)D_00475460 & *(Mask_00254818*)(self + 0x2F4);
+    if (masked != *(Mask_00254818*)D_00475440) return 0;
+    return *(s32*)(self + 0x1004);
+}
