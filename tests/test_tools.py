@@ -195,6 +195,17 @@ class AssemblerOptionsTest(unittest.TestCase):
                                                preserve_load_branch_delays=True),
                          other)
 
+    def test_gnu_reordered_branch_restore_delay(self):
+        source = ("\tjal\tfunc\n\tlw\t$4,48($16)\n\t#nop\n"
+                  "\tbne\t$4,$0,$L8\n\tlq $16,16($sp)\n")
+        expected = source.replace("\t#nop\n",
+                                  "\t.set push\n\t.set noreorder\n\tnop\n\t.set pop\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source)
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         expected)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")

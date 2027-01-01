@@ -150,11 +150,25 @@ def gnu_assembly(text, preserve_delays=False, preserve_load_branch_delays=False)
         r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
         transfer_follower, text)
     if preserve_delays and preserve_load_branch_delays:
+        # A reordered branch may carry a stack restore after a load.
+        # Keep the compiler's load delay out of the preceding call slot.
+        text = re.sub(
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\$[a-z0-9]+\)\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*bne[ \t]+\2,\$0,\$L\d+\n"
+            r"[ \t]*lq[ \t]+\$[a-z0-9]+,\d+\(\$sp\))",
+            r"\1\t.set push\n\t.set noreorder\n\tnop\n\t.set pop\n", text)
         # Preserve a compiler-marked load delay before a backward branch.
         def loop_load_delay(match):
             label = match.group(4)
             if text.rfind("\n" + label + ":", 0, match.start()) < 0:
                 return match.group(0)
+            load = re.search(r",\-?\d+\((\$[a-z0-9]+)\)", match.group(1))
+            if load.group(1) != match.group(2):
+                # The assembler moves a stack restore out of this branch's
+                # delay slot. Keep the compiler's preceding load delay.
+                if not re.match(r"[ \t]*lq[ \t]+\$[a-z0-9]+,\d+\(\$sp\)", match.group(5)):
+                    return match.group(0)
             # A likely branch can load the next entry's first word in
             # its delay slot. Other loads retain the assembler's layout.
             if match.group(3) and not re.match(r"[ \t]*lw[ \t]+\$[a-z0-9]+,0\(", match.group(5)):
@@ -162,7 +176,7 @@ def gnu_assembly(text, preserve_delays=False, preserve_load_branch_delays=False)
             return match.group(1) + "\tnop\n"
 
         text = re.sub(
-            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\2\)\n)"
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),-?\d+\(\$[a-z0-9]+\)\n)"
             r"[ \t]*#nop[ \t]*\n"
             r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
             r"[ \t]*b(?:ne|nez)(l?)[ \t]+[^\n]*\2(?:,|[ \t])[^\n]*?(\$L\d+)\n([^\n]*))",
