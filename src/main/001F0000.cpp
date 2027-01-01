@@ -817,3 +817,33 @@ s32 func_001F53A8(void* self, s32 value)
     if (func_0025E150() == 0x23 && value == 5) return 0x209 + offset;
     return -1;
 }
+
+extern s32 D_0036B250;
+extern s32 D_00346F80[];
+extern s32 func_00140738(s32);
+extern s32 func_00154798(s32, s32);
+s32 func_001F5720(void*, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x25A + offset;
+    case 2: return 0x25B + offset;
+    case 4: return 0x25C + offset;
+    case 1: return 0x25D + offset;
+    case 10: return 0x203 + offset;
+    case 8:
+        if (!func_00140738(D_0036B250)) goto missing;
+        return 0x25E + offset;
+    case 5: case 6: case 9:
+        if (!(func_00154798(D_0036B250, 13) & D_00346F80[value])) goto missing;
+        return 0x25F + offset;
+    default: goto missing;
+    }
+missing:
+    return -1;
+}
