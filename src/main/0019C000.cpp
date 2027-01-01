@@ -383,3 +383,55 @@ void func_0019E4F8(s32 context, void* arg)
         index++;
     }
 }
+
+extern s32 func_001F43F0(void*);
+extern void func_001F43D0(void*, s32);
+extern void func_00240DB0(s32);
+extern void func_001854C8(u8*, s32, void*);
+extern void func_0019BA10(void*, void*);
+extern u8 D_0036C700[];
+extern f32 D_0036BB98;
+
+void func_0019DC10(u8* self, s32 value)
+{
+    s32 old = *(s32*)(self + 0x1F0);
+    if (old == value) return;
+    if (old != -1) goto other;
+    func_001F43D0(self, func_001F43F0(self));
+    goto store;
+other:
+    if (old < -1) goto store;
+    if (old >= 6) goto store;
+    if (old < 4) goto store;
+    func_00240DB0((s32)self);
+store:
+    *(s32*)(self + 0x1F0) = value;
+    *(f32*)(self + 0x1F4) = D_0036BB98;
+    switch (value) {
+    case 5: goto special;
+    case 0:
+    case 1:
+    case 2:
+    case 4: goto clear;
+    case 3: goto dispatch;
+    default: goto dispatch;
+    }
+special:
+    func_001854C8(D_0036C700, 0x10, self);
+clear: {
+    s32* flags = (s32*)(self + 0x240);
+    flags[2] = 0;
+    flags[1] = 0;
+    flags[0] = 0;
+}
+dispatch: {
+    u8* item;
+    if (value == -1) goto empty;
+    item = self + (value * 0x10 + 0x250);
+    goto call;
+empty:
+    item = 0;
+call:
+    func_0019BA10(self, item);
+}
+}

@@ -538,3 +538,47 @@ three: func_0022CA70(self, 5); return;
 nine: func_0022CA70(self, 7); return;
 five: func_0022CA70(self, 8);
 }
+
+typedef u32 Quad_22C570 __attribute__((mode(TI)));
+extern s32 func_001BADC0(u8*);
+extern void func_001C0F18(void*, void*, Quad_22C570);
+extern void func_001B5A90(void*);
+extern s32 func_0013B500(void*, s32);
+
+void func_0022C570(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 7: goto first;
+    case 4: goto second;
+    case 6: goto third;
+    case 3:
+    case 5:
+    case 8:
+    default: goto finish;
+    }
+first: {
+    if (!func_001BADC0(self)) goto finish;
+    u8* item = *(u8**)(self + 0x218);
+    if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) goto finish;
+    if (*(s32*)(self + 0x1164)) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_22C570*)(item + 0x60));
+    goto finish;
+}
+second:
+    func_001B5A90(self + 0x500);
+    goto finish;
+third: {
+    if (!func_0013B500(**(u8***)(*(u8**)(self + 0x15E0) + 0x14), 0x32)) goto finish;
+    u8* owner = **(u8***)(*(u8**)(self + 0x15E0) + 0x14);
+    if (!func_001BADC0(owner)) goto finish;
+    u8* item = *(u8**)(owner + 0x218);
+    if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_22C570*)(item + 0x60));
+}
+finish:
+    return;
+}
