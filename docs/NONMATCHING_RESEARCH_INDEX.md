@@ -2131,3 +2131,11 @@ reproduces the frame and loop instructions. The compiler still places
 the temporary masks in different stack slots. Changing operand order
 and local declarations did not resolve the difference. The draft
 remains unlinked.
+
+## Comparison dispatch
+
+[`func_001221B8`](../nonmatching/func_001221B8.cpp) targets
+`src/main/00120000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 3 of 26 words. Explicit branch labels reproduce
+the comparison and result paths. The table address setup and shift
+remain scheduled differently. The draft remains unlinked.
