@@ -2302,3 +2302,10 @@ the scheduling. The draft remains unlinked.
 - `func_001AA118` is linked in `src/main/001A8000.cpp`. The final
   state flags use a conditional store, and the initial fields follow
   the verified store order.
+
+## Shared list counter
+
+`func_0011AF08` and `func_0011B108` have identical retail bytes in
+both regional builds. Both current drafts are four bytes longer than retail.
+The same loop implementation can be checked at both addresses once
+the branch scheduling is resolved. Neither function is linked.
