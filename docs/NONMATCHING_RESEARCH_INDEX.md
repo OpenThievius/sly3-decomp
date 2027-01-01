@@ -2464,3 +2464,9 @@ follows the existing callers and both regions match.
 `func_00283340` is linked in `src/main/00280000.cpp`. Combining the
 second sentinel check with the object predicate preserves the retail
 branch sequence and normalizes the result.
+
+## Linked item comparison
+
+`func_001C70D8` is linked in `src/main/001C4000.cpp`. Explicitly
+assigning the comparison result on both paths matches the retail
+prologue and branch delay slot.

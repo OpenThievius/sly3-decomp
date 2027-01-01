@@ -661,3 +661,19 @@ void func_001C7130(void* pool, void* pointer, s32 value, s32 context)
         entry->context = context;
     }
 }
+
+
+extern void* func_001C7068(u8*, s32);
+
+void func_001C70D8(u8* self, u8* item)
+{
+    s32 different;
+    if (!item)
+        different = 0;
+    else
+        different = *(void**)(item + 4) != *(void**)(item + 0x3C);
+    if (different != 0) {
+        u8* slot = (u8*)func_001C7068(self, 0);
+        *(u8**)(slot + 4) = item;
+    }
+}
