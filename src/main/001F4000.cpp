@@ -1000,3 +1000,39 @@ void func_001F48A0(u8* self, s32 first, s32 second)
     Table_001F48A0* table = *(Table_001F48A0**)(self + 0xC);
     table->call(self + table->offset, 0xF, 0, 2, &payload, 0);
 }
+
+extern s32 func_0025E150();
+s32 func_001F5550(void*, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x22D + offset;
+    case 1: return 0x22B + offset;
+    case 4: return 0x229 + offset;
+    case 5: return 0x22A + offset;
+    case 7: return 0x22C + offset;
+    case 8: return 0x227 + offset;
+    default: break;
+    }
+    s32 state = func_0025E150();
+    if (state == 0x21) goto first;
+    if (state == 0x24) goto second;
+    return -1;
+first:
+    if (value == 2) goto a;
+    if (value == 3) goto b;
+    return -1;
+a: return 0x225 + offset;
+b: return 0x228 + offset;
+second:
+    if (value == 2) goto c;
+    if (value == 3) goto d;
+    return -1;
+c: return 0x226 + offset;
+d: return 0x22E + offset;
+}
