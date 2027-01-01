@@ -1,13 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+// Near miss: the loop contains one extra delay instruction.
 #include "common.h"
 
-s32 func_0011AF08(s32* list)
+struct List_0011AF08
 {
-    s32 node = list[0];
+    void* head;
+    void* tail;
+    s32 offset;
+};
+
+s32 func_0011AF08(List_0011AF08* list)
+{
     s32 count = 0;
+    void* node = list->head;
     while (node) {
+        node = *(void**)((u8*)node + list->offset);
         ++count;
-        node = *(s32*)(node + list[2]);
     }
     return count;
 }

@@ -2209,10 +2209,3 @@ and register scheduling still differ. The draft remains unlinked.
 `src/main/001C8000.cpp` with its configured flags. US and PAL differ in
 13 of 29 words. The switch table and branch layout still differ.
 The draft remains unlinked.
-
-## List length
-
-[`func_0011AF08`](../nonmatching/func_0011AF08.cpp) targets
-`src/main/00118000.cpp` with its configured flags. US and PAL differ in
-6 of 13 words. The loop still has an extra instruction and differs in
-branch scheduling. The draft remains unlinked.
