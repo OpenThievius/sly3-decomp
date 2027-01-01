@@ -266,3 +266,65 @@ finish:
     if (!result) result = *(s32*)(self + 0x298);
     func_0024DF48(self, result, value);
 }
+
+typedef u32 Quad_1E0B48 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_1E0B48);
+void func_001B5A90(void*);
+void func_001BFA80(void*);
+
+void func_001E0B48(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1520)) {
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 19: goto first;
+    case 22: goto special;
+    case 14: goto second;
+    case 21: goto third;
+    case 2:
+    case 3:
+    case 6:
+    case 12:
+    case 13:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 20:
+    case 23:
+    default: goto finish;
+    }
+first: {
+    if (!func_001BADC0(self)) goto finish;
+    u8* item = *(u8**)(self + 0x218);
+    if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) goto finish;
+    if (*(s32*)(self + 0x1164)) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_1E0B48*)(item + 0x60));
+    goto finish;
+}
+special: {
+    u8* base = *(u8**)(self + 0x1B00);
+    if (!base) goto finish;
+    u8* item = base + (1 - *(s32*)(self + 0x1B04)) * 0x40;
+    if (*(u64*)(*(u8**)(item + 0xC) + 0x120) & 0x2000000000000000ULL) goto finish;
+    if (*(s32*)(self + 0x1164)) goto finish;
+    func_001C0F18(self + 0xA20, *(void**)item, *(Quad_1E0B48*)(item + 0x20));
+    goto finish;
+}
+second:
+    func_001B5A90(self + 0x500);
+    goto finish;
+third:
+    func_001BFA80(self + 0x1010);
+finish:
+    return;
+}
