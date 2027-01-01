@@ -11,6 +11,65 @@ void func_001AF120(s32 arg0) {
     func_00208B20(arg0 + 0x18F0, -1);
 }
 
+void func_001ADDD0(u8*, s32, s32);
+
+void func_001AF150(u8* self, s32 mode)
+{
+    s32 value;
+    switch (mode) {
+    case -1: goto minus;
+    case 0: goto zero;
+    case 1: goto one;
+    case 2: goto two;
+    case 3: goto three;
+    case 4: goto four;
+    case 5: goto five;
+    case 6: goto six;
+    case 7: goto seven;
+    case 8: goto eight;
+    case 9: goto nine;
+    case 10: goto ten;
+    default: return;
+    }
+minus:
+    value = -1;
+    goto call;
+zero:
+    value = 0;
+    goto call;
+one:
+    value = 3;
+    goto call;
+two:
+    value = 8;
+    goto call;
+three:
+    value = 5;
+    goto call;
+four:
+    value = 14;
+    goto call;
+five:
+    value = 15;
+    goto call;
+six:
+    value = 16;
+    goto call;
+seven:
+    value = 18;
+    goto call;
+eight:
+    value = 9;
+    goto call;
+nine:
+    value = 23;
+call:
+    func_001ADDD0(self, value, -1);
+    return;
+ten:
+    func_001ADDD0(self, 6, -1);
+}
+
 s32 func_001AF298(void* p)
 {
     s32 v = *(s32*)((char*)p + 0x19e0);

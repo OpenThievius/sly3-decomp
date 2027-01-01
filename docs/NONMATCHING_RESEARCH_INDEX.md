@@ -2146,3 +2146,11 @@ remain scheduled differently. The draft remains unlinked.
 | --- | --- |
 | [`func_0029D628`](../nonmatching/func_0029D628.cpp) | Targets `src/lib/00298000.cpp` with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 28 of 34 words. Using 64-bit node loads improved on the initial 32-bit loads. State byte addressing and branch scheduling still differ. The draft remains unlinked. |
 | [`func_0029CB50`](../nonmatching/func_0029CB50.cpp) | Targets `src/lib/0029C000.cpp` with the default flags. US and PAL differ in 18 of 40 words. Separating the type tests increased the code size. The classification call and shift operations agree in the shorter draft. The draft remains unlinked. |
+
+## State availability
+
+[`func_001BD830`](../nonmatching/func_001BD830.cpp) targets
+`src/main/001BC000.cpp` with the default flags. US and PAL differ in
+11 of 41 words. Explicit dispatch labels reproduce the jump table and
+most of the function. The final state comparisons still use different
+instructions and registers. The draft remains unlinked.

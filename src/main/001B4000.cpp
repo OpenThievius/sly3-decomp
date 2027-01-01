@@ -217,3 +217,39 @@ void* func_001B6F10(s32, s32 enabled, u8* options)
     }
     return object;
 }
+
+s32 func_001F4618(s32);
+
+bool func_001B5D08(s32* self, s32 value)
+{
+    if (value == 3) {
+        switch (self[2]) {
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+        case 13: {
+            bool result = false;
+            if (*(s32*)(self[0] + 0x13E0) != 0)
+                result = func_001F4618(self[0]) != 0;
+            return result;
+        }
+        default:
+            return false;
+        }
+    }
+    switch (self[2]) {
+    case 1:
+    case 8:
+    case 11:
+    case 12:
+        return false;
+    case 2:
+        return value != 2;
+    case 3:
+    case 4:
+        return (u32)(value - 1) < 2 || value == 30;
+    default:
+        return true;
+    }
+}
