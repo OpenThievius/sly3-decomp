@@ -461,7 +461,12 @@ into `src/`.
 - func_0022F450 — Linked in `src/main/0022C000.cpp` for both regions after naming the flag slot.
 
 
-- `func_001757D0` — Initializes a record and links it into a list. Both regional checks differ in seven epilogue words: the compiler schedules the global address and saved link with different registers. The initialization and allocation match.
+- `func_001757D0` — Initializes a record and links it into a list. Both
+  regions differ in four of 40 words with the `00174000` window flags.
+  Using the request initializer and reading the global link before storing
+  the allocation reduced the earlier seven-word difference. The saved
+  register restore and allocation store still differ in order. Remains
+  unlinked.
 
 - `func_001C81B8` — Clears a flag through a tagged pointer unless the owner blocks it. Both regional checks differ in 25 of 31 word positions; pointer selection and conditional mask scheduling still need work.
 - `func_00277128` — Dispatches a state callback for modes 1 and 2. Both regions differ in nine of 23 word positions: the compiler uses a different receiver register and combines the mode bounds. The third callback argument is the receiver in the retail call; its use by the callee is unconfirmed.
