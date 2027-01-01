@@ -2398,3 +2398,8 @@ change flag before updating the mask matches both regional builds.
 
 `func_001F4B38` is linked in `src/main/001F4000.cpp`. Modeling the
 dispatch offset and conditional state update matches both regions.
+
+## Linked state list update
+
+`func_001F49C8` is linked in `src/main/001F4000.cpp`. The indexed
+while loop resolves the remaining saved-register differences.

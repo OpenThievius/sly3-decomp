@@ -1077,7 +1077,8 @@ extern s32 func_0013B500(void*, s32);
 extern s32 func_0025AE28(void*);
 extern void func_001856E0(void*, s32, s32);
 extern void func_001B67C0(void*, s32, s32, s32);
-extern void func_001F49C8(void*, s32);
+struct List_1F49C8;
+extern void func_001F49C8(List_1F49C8*, s32);
 
 void func_001F4B38(State_1F4B38* self, Object_1F4B38* next)
 {
@@ -1096,5 +1097,26 @@ void func_001F4B38(State_1F4B38* self, Object_1F4B38* next)
         !func_0025AE28(&D_00475480))
         func_001856E0(&D_0036C700, self->key, next->value);
     func_001B67C0(&D_00475480, 0, 0, 0);
-    func_001F49C8(&D_00475480, self->key);
+    func_001F49C8((List_1F49C8*)&D_00475480, self->key);
+}
+
+struct Entry_1F49C8 { u8 pad[0xD4]; u8* target; };
+struct List_1F49C8 {
+    u8 pad[0x4F6C];
+    s32 count;
+    Entry_1F49C8* entries[1];
+};
+extern void func_001C7A00(void*, s32, s32);
+
+void func_001F49C8(List_1F49C8* self, s32 index)
+{
+    s32 i = 0;
+    while (i < self->count) {
+        Entry_1F49C8* entry = self->entries[i];
+        ++i;
+        u8* target = entry->target;
+        void* state = D_0036E740 + index * 0x11C0;
+        **(s32**)(target + 8) = func_001F4B30(state);
+        func_001C7A00(entry, func_001F4B30(state), 0);
+    }
 }
