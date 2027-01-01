@@ -700,3 +700,28 @@ u8* func_0012C650(u8* self, u8* source, s32 value, void* other)
     }
     return self;
 }
+
+void func_0012D330(u8* self, void* stream)
+{
+    f32* out = (f32*)(self + 0xC);
+    func_0012D1C0(self, stream);
+    u32 mask = func_00118FF8(stream);
+    *(s32*)(self + 8) = mask;
+    s32 missing = ~*(s32*)(self + 8) & 7;
+    while (missing) {
+        if (missing & 1) *out++ = func_00119260((s32)stream);
+        missing >>= 1;
+    }
+    for (s32 i = 0; i < *(*(u8**)(self + 4) + 1); ++i) {
+        s32 bits = *(s32*)(self + 8);
+        while (bits) {
+            if (bits & 1) {
+                out[0] = func_00119260((s32)stream);
+                out[1] = func_00119260((s32)stream);
+                out[2] = func_00119260((s32)stream);
+                out += 3;
+            }
+            bits >>= 1;
+        }
+    }
+}
