@@ -170,6 +170,17 @@ class AssemblerOptionsTest(unittest.TestCase):
                          source.replace("#nop", "nop"))
         self.assertEqual(compiler.gnu_assembly(source), source)
 
+    def test_gnu_call_load_delay_before_branch(self):
+        source = ("\tjal\tfunc\n\tlw\t$16,12($16)\n\t.set\tmacro\n"
+                  "\t.set\treorder\n\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbne\t$16,$0,$L8\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source.replace("#nop", "nop"))
+        self.assertEqual(compiler.gnu_assembly(source), source)
+        independent = source.replace("bne\t$16", "bne\t$17")
+        self.assertEqual(compiler.gnu_assembly(independent, preserve_delays=True),
+                         independent)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")

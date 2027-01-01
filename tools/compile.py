@@ -150,6 +150,16 @@ def gnu_assembly(text, preserve_delays=False):
         r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
         transfer_follower, text)
     if preserve_delays:
+        # A load in a call's delay slot may have an explicit compiler
+        # delay marker before a branch consuming the loaded register.
+        # GNU as treats the marker as a comment.
+        text = re.sub(
+            r"(?m)(^[ \t]*jal[ \t]+[^\n]+\n[ \t]*lw[ \t]+(\$[a-z0-9]+),[^\n]+\n"
+            r"[ \t]*\.set[ \t]+macro\n[ \t]*\.set[ \t]+reorder\n\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*b(?:ne|nez)[ \t]+[^\n]*\2(?:,|[ \t\n]))",
+            r"\1\tnop\n", text)
         # A floating comparison can fall through to a label shared with
         # another branch. GNU as otherwise inserts its coprocessor delay
         # before the label, so branches skip the padding. Keep the delay
