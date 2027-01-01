@@ -2298,3 +2298,7 @@ the scheduling. The draft remains unlinked.
 
 - `func_001EA298` is linked in `src/main/001E8000.cpp`. The callback
   always runs, with the preceding state update guarded by two checks.
+
+- `func_001AA118` is linked in `src/main/001A8000.cpp`. The final
+  state flags use a conditional store, and the initial fields follow
+  the verified store order.
