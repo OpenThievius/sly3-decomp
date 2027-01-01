@@ -2521,3 +2521,8 @@ owner preserve the observed loop and callback instructions.
 `func_0025BD20` is linked in `src/main/00258000.cpp`. The source window
 opts into preserving the load delay before the loop branch when the
 assembler would otherwise move the stack restore.
+
+## Linked stream initialization
+
+`func_0027FB30` is linked in `src/main/0027C000.cpp`. Computing the
+record offset before advancing the index matches both regional loops.
