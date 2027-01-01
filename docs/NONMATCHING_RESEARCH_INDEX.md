@@ -2415,3 +2415,15 @@ addresses and their checks matches both regional builds.
 selection and dispatch calls. Both regions differ in 6 of 46 words.
 The remaining differences are in the flag check and branch scheduling.
 The draft remains unlinked.
+
+## State transition and lookup drafts
+
+[`func_00220730`](../nonmatching/func_00220730.cpp) models the state
+change and its two selection directions. Both regions differ in 22 of
+46 words with the source window flags. The draft remains unlinked.
+
+[`func_00202C90`](../nonmatching/func_00202C90.cpp) models the list
+lookup and descriptor dispatch. Both regions differ in 14 of 40 words.
+The list traversal has matching instruction shapes, and the remaining
+differences include the table loop and dispatch. The draft remains
+unlinked.
