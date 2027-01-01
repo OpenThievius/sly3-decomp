@@ -2280,3 +2280,20 @@ Both regional comparisons differ in 10 of 65 words with those flags.
 Separating the allocation scope from its request and using an indexed
 loop improved the initial 17-word difference. Pointer iteration increased
 the difference. The draft remains unlinked.
+
+## State update and flag propagation
+
+[`func_0013A5B8`](../nonmatching/func_0013A5B8.cpp) targets
+`src/main/00138000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 13 of 51 words. The draft is 16 bytes
+longer than the retail function in each region. Early returns improved
+the comparison over a single shared state update. The virtual call
+paths and epilogue still need investigation. The draft remains unlinked.
+
+[`func_0023BE50`](../nonmatching/func_0023BE50.cpp) targets
+`src/main/00238000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL both differ in 17 of 48 words. The tagged flag handling
+and child notification loop are modeled. Reordering the flag load and
+update, and moving the early return into the condition, did not improve
+the comparison. Compare the remaining register allocation with the
+linked `func_0023BF10`. The draft remains unlinked.
