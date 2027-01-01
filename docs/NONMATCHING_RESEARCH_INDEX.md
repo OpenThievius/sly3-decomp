@@ -2101,3 +2101,14 @@ different frame and substantially more instructions. With
 words and the frame matches. The initial allocation agrees. The nested
 resize loops still differ in scheduling and control flow. Pointer and
 index loop variants were compared. The draft remains unlinked.
+
+## State aggregation
+
+[`func_00260398`](../nonmatching/func_00260398.cpp) targets
+`src/main/00260000.cpp` with
+`-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+US and PAL differ in 34 of 111 words. The frame and most of the two
+collection loops agree. Explicit dispatch branches improved the result
+from 37 words. The final callback selection and register scheduling
+remain different. Pointer loops and separate counters did not improve
+the result. The draft remains unlinked.
