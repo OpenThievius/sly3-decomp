@@ -150,6 +150,17 @@ def gnu_assembly(text, preserve_delays=False):
         r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
         transfer_follower, text)
     if preserve_delays:
+        # A floating comparison can fall through to a label shared with
+        # another branch. GNU as otherwise inserts its coprocessor delay
+        # before the label, so branches skip the padding. Keep the delay
+        # at the label, as in the SN assembler's output.
+        text = re.sub(
+            r"(?m)^([ \t]*c\.(?:lt|le|eq)\.s[^\n]*\n)"
+            r"(\$L\d+:\n)"
+            r"([ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*bc1[tf]l?[^\n]*\n[^\n]*\n"
+            r"[ \t]*\.set[ \t]+macro\n[ \t]*\.set[ \t]+reorder\n)",
+            r"\t.set push\n\t.set noreorder\n\1\2\tnop\n\3\t.set pop\n", text)
         text = re.sub(r"(?m)^([ \t]*li\.s[ \t]+[^\n]+\n)[ \t]*#nop[ \t]*$",
                       r"\1\tnop", text)
         # Preserve a load delay explicitly scheduled before a division.

@@ -1974,7 +1974,7 @@ All six remain unlinked.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_00133388`](../nonmatching/func_00133388.cpp) | Window `00130000`, flags `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`. US and PAL differ in 1 of 98 words. Explicit range guards and switch case order resolved the control flow. One branch targets the instruction after the expected delay padding. Guard clauses, reordered comparisons and alternate assembler optimization levels did not resolve it. Investigate the shared floating-point condition block. Remains unlinked. |
+| [`func_00133388`](../src/main/00130000.cpp) | Linked in both regions. Preserving floating-point branch padding at its label resolved the last differing word. The historical draft remains in nonmatching for reference. |
 
 ## Conditional item update
 

@@ -147,6 +147,16 @@ class AssemblerOptionsTest(unittest.TestCase):
                          "\tli.s\t$f0,1.000000e-9\n\tnop\n\tmul.s\t$f0,$f1,$f0\n")
         self.assertEqual(compiler.gnu_assembly(source), source)
 
+    def test_gnu_float_branch_label_keeps_delay(self):
+        source = ("\tc.lt.s\t$f0,$f1\n$L25:\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbc1tl\t$L9\n\tsw\t$3,236($16)\n"
+                  "\t.set\tmacro\n\t.set\treorder\n")
+        expected = ("\t.set push\n\t.set noreorder\n" +
+                    source.replace("$L25:\n", "$L25:\n\tnop\n") +
+                    "\t.set pop\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True), expected)
+        self.assertEqual(compiler.gnu_assembly(source), source)
+
     def test_gnu_transfer_before_scheduled_branch(self):
         source = ("\tmfc1\t$2,$f1\n\t#nop\n\t.set\tnoreorder\n"
                   "\t.set\tnomacro\n\tbeql\t$2,$5,$L5\n")
