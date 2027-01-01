@@ -2231,3 +2231,13 @@ words. The standalone draft differs in 20 of 46 words because register
 allocation changes. The switch layout and initial ownership checks
 agree in the source window. Explicit state checks improved on the
 conditional expression. The draft remains unlinked.
+
+## Context value selection
+
+[`func_0028C250`](../nonmatching/func_0028C250.cpp) targets
+`src/main/0028C000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL standalone drafts differ in 32 of 37 words. The draft
+models the category selection, context offset and global stack lookup.
+Several explicit branch layouts improved the initial 36-word
+difference, but the compiler still orders the branches differently
+and folds the global array offset. The draft remains unlinked.
