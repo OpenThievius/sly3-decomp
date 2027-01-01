@@ -534,3 +534,45 @@ u32 func_0013F408(u8* self)
     default: return 0;
     }
 }
+
+typedef u32 Quad_13F300 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_13F300);
+void func_001B5A90(void*);
+
+void func_0013F300(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1520)) {
+    case 0:
+    case 1:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18: {
+        if (!func_001BADC0(self)) return;
+        u8* item = *(u8**)(self + 0x218);
+        if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) return;
+        if (*(s32*)(self + 0x1164)) return;
+        func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_13F300*)(item + 0x60));
+        return;
+    }
+    case 3:
+        func_001B5A90(self + 0x500);
+        return;
+    case 2:
+    case 4:
+    case 10:
+    case 11:
+    case 12:
+        break;
+    default: return;
+    }
+}

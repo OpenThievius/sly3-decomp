@@ -678,3 +678,116 @@ void func_001F02D8(u8* self)
         return;
     }
 }
+
+void func_001F08B8(u8*, s32);
+
+void func_001F0CE0(u8* self, s32 value)
+{
+    switch (value) {
+    case -1: goto blockMinus;
+    case 0: goto block0;
+    case 1: goto block5;
+    case 2: goto block6;
+    case 3: goto block7;
+    case 9: goto block8;
+    case 10: goto block3;
+    case 5: goto block9;
+    case 6: goto block10;
+    case 4:
+    case 7:
+    case 8:
+    default: goto finish;
+    }
+blockMinus:
+    func_001F08B8(self, -1);
+    goto finish;
+block0:
+    func_001F08B8(self, 0);
+    goto finish;
+block5:
+    func_001F08B8(self, 5);
+    goto finish;
+block6:
+    func_001F08B8(self, 6);
+    goto finish;
+block7:
+    func_001F08B8(self, 7);
+    goto finish;
+block8:
+    func_001F08B8(self, 8);
+    goto finish;
+block3:
+    func_001F08B8(self, 3);
+    goto finish;
+block9:
+    func_001F08B8(self, 9);
+    goto finish;
+block10:
+    func_001F08B8(self, 10);
+    goto finish;
+finish:
+    return;
+}
+
+s32 func_001C8768(void*, s32);
+
+s32 func_001F4F40(void* self, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    s32 result;
+    if (!func_001C8768(self, 0x7D3)) goto other;
+    switch (value) {
+    case 0: goto first;
+    case 2: goto second;
+    case 7: goto third;
+    case 4:
+    case 8: goto fourth;
+    case 12: goto shared;
+    default: goto other;
+    }
+first:
+    result = 0x219 + offset;
+    goto finish;
+second:
+    result = 0x217 + offset;
+    goto finish;
+third:
+    result = 0x218 + offset;
+    goto finish;
+fourth:
+    result = 0x216 + offset;
+    goto finish;
+other:
+    if (!func_001C8768(self, 0x7D4)) goto no;
+    switch (value) {
+    case 0: goto fifth;
+    case 2: goto sixth;
+    case 1: goto seventh;
+    case 7: goto eighth;
+    case 12: goto shared;
+    default: goto no;
+    }
+fifth:
+    result = 0x221 + offset;
+    goto finish;
+sixth:
+    result = 0x222 + offset;
+    goto finish;
+seventh:
+    result = 0x223 + offset;
+    goto finish;
+eighth:
+    result = 0x224 + offset;
+    goto finish;
+shared:
+    result = 0x204 + offset;
+    goto finish;
+no:
+    result = -1;
+finish:
+    return result;
+}

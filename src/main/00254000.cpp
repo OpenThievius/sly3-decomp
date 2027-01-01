@@ -761,3 +761,42 @@ special: {
 finish:
     return;
 }
+
+s32 func_00138AC8(s32);
+s32 func_00239CC0(s32);
+s32 func_00259628(void*);
+
+s32 func_00254EB8(s32* self)
+{
+    s32 result;
+    s32 value;
+    switch (self[0]) {
+    case 0:
+    case 2: goto first;
+    case 1: goto second;
+    case 3: goto third;
+    case -1: goto yes;
+    default: goto yes;
+    }
+first:
+    result = 0;
+    if (!self[2]) goto yes;
+    value = func_00138AC8(self[2]);
+    goto checked;
+second:
+    result = 0;
+    if (!self[2]) goto yes;
+    if (func_00239CC0(self[2])) goto yes;
+    if (*(s32*)(self[2] + 0x30)) goto finish;
+    goto yes;
+third:
+    result = 0;
+    if (!self[2]) goto yes;
+    value = func_00259628((void*)self[2]);
+checked:
+    if (!value) goto finish;
+yes:
+    result = 1;
+finish:
+    return result;
+}

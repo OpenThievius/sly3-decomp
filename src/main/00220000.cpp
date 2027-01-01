@@ -714,3 +714,47 @@ s64 func_00222410(u32 value)
     }
     return result;
 }
+
+extern s32 D_0046FD30;
+
+void func_00223078(void* self)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -3;
+#else
+    const s32 offset = 0;
+#endif
+    switch (D_0046FD30) {
+    case 1: goto key1;
+    case 2: goto key2;
+    case 3: goto key3;
+    case 4: goto key4;
+    case 5: goto key5;
+    case 6: goto key6;
+    case 7: goto key7;
+    default: goto finish;
+    }
+key1:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x97 + offset));
+    goto finish;
+key2:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9A + offset));
+    goto finish;
+key3:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9B + offset));
+    goto finish;
+key4:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA0 + offset));
+    goto finish;
+key5:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA1 + offset));
+    goto finish;
+key6:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0x9F + offset));
+    goto finish;
+key7:
+    func_00271730((s32)self, func_00150630(&D_00475480, 0xA2 + offset));
+    goto finish;
+finish:
+    return;
+}

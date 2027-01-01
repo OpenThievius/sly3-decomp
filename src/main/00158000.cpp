@@ -571,3 +571,24 @@ void func_00159EA0(u8* self)
     }
     }
 }
+
+void func_0013BEC0();
+void func_0015A038(void*, s32);
+
+void func_00159F60(u8* self, s32 mode, s32* event)
+{
+    func_0013BEC0();
+    if (mode != 10 || *event != *(s32*)(self + 0x140)) return;
+    switch (event[2]) {
+    case 0x6CC: *(s32*)(self + 0x144) = 1; break;
+    case 0x6CD: *(s32*)(self + 0x144) = 0; break;
+    case 0x6CE: *(s32*)(self + 0x148) = 1; break;
+    case 0x6CF: *(s32*)(self + 0x148) = 0; break;
+    case 0x6D0: *(s32*)(self + 0x14C) = 0; break;
+    case 0x6D1: *(s32*)(self + 0x14C) = 1; break;
+    case 0x6D2:
+        if (*(s32*)(self + 0x150) != -1) func_0015A038(self, 3);
+        break;
+    default: break;
+    }
+}
