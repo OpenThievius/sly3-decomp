@@ -2381,3 +2381,15 @@ register scheduling still differ. The draft remains unlinked.
 
 `func_0014BC70` is linked in `src/main/00148000.cpp`. Modeling the
 two records and their 128-bit values matches both regional builds.
+
+## Paired record restoration
+
+[`func_0014BD58`](../nonmatching/func_0014BD58.cpp) clears the two
+handles and restores the records. The draft matches the call order, frame
+size and instruction shapes. Both regions still differ in 22 of 56 words
+through register allocation in the record copies. It remains unlinked.
+
+## Linked packet state update
+
+`func_00180A88` is linked in `src/main/00180000.cpp`. Calculating the
+change flag before updating the mask matches both regional builds.

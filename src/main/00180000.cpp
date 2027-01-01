@@ -458,11 +458,13 @@ void func_00182E68(u8* self,u32* first,u32* second)
     func_00174550(self,first,second);
 }
 
-extern s32 func_00180A88(void*, void*);
+struct Entry_180A88;
+struct Packet_180A88;
+extern s32 func_00180A88(Entry_180A88*, Packet_180A88*);
 extern void func_0018CD20(char*, s32, u64);
 void func_00180D80(u8* self, u8* state)
 {
-    s32 result = func_00180A88(self, state);
+    s32 result = func_00180A88((Entry_180A88*)self, (Packet_180A88*)state);
     func_0018CA08((char*)state, 6, 1, 14);
     if (result) func_0018CCC0(state, 0x3f, 0);
     func_0018CCC0(state, 6, *(s64*)(self + 0x50));
@@ -613,4 +615,40 @@ void func_00182D88(void* self, u32* first, u32* second)
     func_00182D60(self, D_002C4BF0, D_002C8C08);
     func_001748B8(self);
     func_00174550(self, first, second);
+}
+
+struct Entry_180A88 {
+    s32 index;
+    u8 pad4[0x54];
+    s32 a, b;
+    u8 pad60[0x60];
+    s32 c, d, e, f;
+    u8 padD0[0x60];
+    s32 g, h;
+};
+struct Packet_180A88 { u8 pad[0x2C]; u32 mask; };
+extern Packet_180A88* D_0036C328;
+
+s32 func_00180A88(Entry_180A88* self, Packet_180A88* state)
+{
+    s32 changed;
+    if ((void*)state == &D_0036C2E0) {
+        u32 bit = 1u << self->index;
+        u32 old = D_0036C328->mask;
+        changed = (old & bit) ? 0 : 1;
+        D_0036C328->mask = old | bit;
+    } else {
+        changed = 1;
+    }
+    if (changed) {
+        func_001748F8(state);
+        func_00174708((s32)state, self->a, self->b);
+        func_00174708((s32)state, self->c, self->d);
+        if (self->e) {
+            func_00174708((s32)state, self->e, self->f);
+            func_00174708((s32)state, self->g, self->h);
+        }
+        func_001746C0(state);
+    }
+    return changed;
 }
