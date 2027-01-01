@@ -2135,11 +2135,9 @@ unlinked.
 
 ## State availability predicate
 
-[`func_001C3EC8`](../nonmatching/func_001C3EC8.cpp) targets
-`src/main/001C0000.cpp` with the configured flags. US and PAL differ in
-2 of 57 words. Both dispatch tables and the virtual call agree.
-The final comparison uses a different register for the constant.
-The draft remains unlinked.
+`func_001C3EC8` is linked in `src/main/001C0000.cpp`. Returning the
+final comparison directly matches both regional builds. The earlier
+draft remains available in the research directory.
 
 ## Traversal context
 
