@@ -350,3 +350,15 @@ void func_0020F508(u8* self) {
         *(s32*)(object + 0xE0) = saved;
     }
 }
+
+typedef unsigned int Quad_20D348 __attribute__((mode(TI)));
+extern Quad_20D348 D_00341FE0;
+extern void func_0020BC20(u8*, Quad_20D348, f32);
+void func_0020D348(u8* self, Quad_20D348 vector, f32 value) {
+    func_0020BC20(self, vector, value);
+    Quad_20D348 initial = D_00341FE0;
+    *(f32*)(self + 0x20) = value;
+    *(Quad_20D348*)(self + 0x30) = initial;
+    *(f32*)(self + 0x24) = 1.0f - value;
+    *(s32*)(self + 0x28) = 0;
+}

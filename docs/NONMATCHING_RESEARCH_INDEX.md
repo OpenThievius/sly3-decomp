@@ -475,7 +475,6 @@ into `src/`.
 
 - `func_00170EE0` — Polls a state and compares its result with a table entry. Resolved and linked in `src/main/00170000.cpp`: comparing the table entry directly restores the address register in both regions. The earlier attempt remains for reference.
 
-- `func_0020D348` — The corrected initializer forwards the quadword and scalar to `func_0020BC20`. Both regions now differ in 3 of 22 words, the order of the final three stores. Remains unlinked. Disabling instruction scheduling makes the candidate exact, but changes 6 of 22 linked functions in the source window. Loading the current value into a local in `func_0020C170` and reversing the comparison in `func_0020D6B8` recovers two under the experimental flags.
 
 - `func_00180A30` — Scales a value using a lookup entry or a fallback
   integer. Linked in `src/main/00180000.cpp` with GNU as O1 for the
@@ -2339,3 +2338,9 @@ function is unlinked.
 - `func_001BB730` and `func_001BB7B0` are linked in
   `src/main/001B8000.cpp`. Applying the fixed receiver offset before the
   signed adjustment resolves the virtual-call scheduling in both regions.
+
+## Linked initialization stores
+
+- `func_0020D348` is linked in `src/main/0020C000.cpp`. Loading the
+  initial quadword into a local and ordering the stores resolves the
+  scheduling differences in both regions.
