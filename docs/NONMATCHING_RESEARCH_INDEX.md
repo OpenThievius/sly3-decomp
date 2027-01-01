@@ -2241,3 +2241,13 @@ models the category selection, context offset and global stack lookup.
 Several explicit branch layouts improved the initial 36-word
 difference, but the compiler still orders the branches differently
 and folds the global array offset. The draft remains unlinked.
+
+## Paired state checks
+
+[`func_002149A0`](../nonmatching/func_002149A0.cpp) targets
+`src/main/00214000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti
+--assembler=gnu -Wa,-O1`. US and PAL differ in 18 of 54 words.
+The two loops and their calls agree apart from branch destinations.
+The draft emits 216 bytes against the expected 208, with extra
+branches around the result blocks. Explicit result labels improved
+the initial 44-word difference. The draft remains unlinked.
