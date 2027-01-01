@@ -2271,3 +2271,12 @@ The child traversal and notification calls match. Using a 64-bit flag
 value and narrowing the extracted bit improved the initial 41-word
 difference. The remaining differences are in the flag test and update.
 The draft remains unlinked.
+
+## Nested allocation copy
+
+[`func_00172608`](../nonmatching/func_00172608.cpp) targets
+`src/main/00170000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+Both regional comparisons differ in 10 of 65 words with those flags.
+Separating the allocation scope from its request and using an indexed
+loop improved the initial 17-word difference. Pointer iteration increased
+the difference. The draft remains unlinked.
