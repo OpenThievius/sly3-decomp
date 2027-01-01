@@ -1120,3 +1120,39 @@ void func_0016FF08(u8* self, s32 value)
         }
     }
 }
+
+struct Parameters_00172608
+{
+    s32 size;
+    s32 alignment;
+    Parameters_00172608* init(s32 n)
+    {
+        size = n;
+        alignment = 16;
+        return this;
+    }
+};
+extern void func_001D2770(void*);
+extern void* func_001D2670(void*);
+extern void* func_001D24D0(void*, void*);
+extern void func_001C7D98(void*, s32);
+extern void func_001D2798(void*, s32);
+
+void func_00172608(u8* self, s32 arg)
+{
+    u32 scope[4];
+    Parameters_00172608 request;
+    func_001D2770(scope);
+    *(void**)(self + 0x60) = func_001D2670(request.init(0x1E00));
+    func_001C7D98(self, arg);
+    *(void**)(self + 0x60) = func_001D24D0(request.init(*(s32*)(self + 0x5C) * 0xF0), *(void**)(self + 0x60));
+    s32 i = 0;
+    if (*(s32*)(self + 0x5C) > 0) do {
+        u8* p = *(u8**)(self + 0x60) + i * 0xF0;
+        ++i;
+        void** slot = (void**)(p + 0xE8);
+        void* old = *slot;
+        *slot = func_001D24D0(request.init(*(s32*)(p + 0xE4) * 12), old);
+    } while (i < *(s32*)(self + 0x5C));
+    func_001D2798(scope, 2);
+}

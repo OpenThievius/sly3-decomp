@@ -580,3 +580,27 @@ void func_002126C8(u8* self)
     *(f32*)(self + 0x94) = value;
     *(f32*)(self + 0xA0) = 0.5f;
 }
+
+struct __attribute__((packed)) Packed_00213E90 { u64 value; };
+struct Buffer_00213E90
+{
+    s32 bytes;
+    s32 size;
+    Buffer_00213E90* init(s32 n)
+    {
+        bytes = n;
+        size = 0x10;
+        return this;
+    }
+};
+extern void func_0023F400(void*);
+extern void* func_001D24D0(void*, void*);
+void func_00213E90(u8* self)
+{
+    Packed_00213E90 saved = *(Packed_00213E90*)(self + 0x554);
+    func_0023F400(self);
+    *(Packed_00213E90*)(self + 0x554) = saved;
+    Buffer_00213E90 buffer;
+    void* old = *(void**)(self + 0x1D4);
+    *(void**)(self + 0x1D4) = func_001D24D0(buffer.init(*(s32*)(self + 0x1D8) * 0x2C), old);
+}

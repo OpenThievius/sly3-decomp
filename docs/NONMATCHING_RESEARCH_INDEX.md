@@ -2318,3 +2318,13 @@ are present. With the window's existing flags, the 228-byte C body
 matches all 57 words after the two leading zero words in both regions.
 Retail spans 236 bytes. The leading words remain unresolved, so the
 function is unlinked.
+
+## Linked allocation copy
+
+- `func_00172608` is linked in `src/main/00170000.cpp`. Reading the old
+  allocation pointer before initializing the request resolves the remaining
+  scheduling differences in both regions.
+
+- `func_00213E90` is linked in `src/main/00210000.cpp`. Initializing
+  the buffer through its request helper resolves the call scheduling in
+  both regions.
