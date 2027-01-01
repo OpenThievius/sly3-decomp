@@ -2912,6 +2912,7 @@ func_001C3D78	func_001C4018	match
 func_001C3FB0	func_001C4250	match
 func_001C3FE0	func_001C4280	match
 func_001C4018	func_001C42B8	match
+func_001C4088	func_001C4328	match
 func_001C4718	func_001C49B8	match
 func_001C4850	func_001C4AF0	match
 func_001C4870	func_001C4B10	match
