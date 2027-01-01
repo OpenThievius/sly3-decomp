@@ -1036,3 +1036,17 @@ second:
 c: return 0x226 + offset;
 d: return 0x22E + offset;
 }
+
+extern const f32 D_003250A4;
+extern f32 D_0036BB98;
+struct State_1F4DD8 { u8 pad[0x184]; s32 a, b; f32 value; };
+void func_001F4DD8(State_1F4DD8* self, s32 a, s32 b, f32 value)
+{
+    self->a = a;
+    self->b = b;
+    if (value == D_003250A4) {
+        self->value = D_0036BB98;
+        return;
+    }
+    self->value = value;
+}
