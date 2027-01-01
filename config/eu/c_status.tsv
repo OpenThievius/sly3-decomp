@@ -4823,6 +4823,7 @@ func_0026FA08	func_00270090	match
 func_0026FA40	func_002700C8	match
 func_0026FA78	func_00270100	match
 func_0026FBB0	func_00270238	match
+func_0026FBD0	func_00270258	match
 func_002701B0	func_00270838	match	rodata
 func_00271328	func_002719B0	match
 func_00271388	func_00271A10	match
