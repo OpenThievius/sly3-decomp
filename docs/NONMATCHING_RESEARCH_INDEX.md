@@ -2435,3 +2435,9 @@ compacts adjacent entries. Both regions differ in 19 of 46 words with
 the source window flags. The first 38 instruction shapes align, with
 remaining register allocation and return scheduling differences. The
 draft remains unlinked.
+
+## Linked state selection
+
+`func_001E4900` is linked in `src/main/001E4000.cpp`. Reading the
+time through the global address matches the instruction scheduling in
+both regional builds.

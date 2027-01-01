@@ -415,3 +415,40 @@ void func_001E5070(State_1E5070* self, u32 a, u32 b)
     u64 value = D_00324B20.value;
     func_0015DCD0(table, self, value, 0);
 }
+
+extern void func_0023AC58(void*);
+extern void func_00137588(s32, s32, s32, u8*, f32, f32);
+extern u8 D_0036BB98[];
+
+struct Current_1E4900 { u8 pad[0x1F0]; s32 flag; };
+struct State_1E4900 {
+    u8 pad[0x113C];
+    u8 owner[4];
+    u8 rest[0xB24];
+    s32 value;
+    f32 time;
+    s32 entries[9];
+    Current_1E4900* current;
+};
+
+void func_001E4900(u8* pointer, s32 value)
+{
+    State_1E4900* self = (State_1E4900*)pointer;
+    if (value == self->value)
+        return;
+    self->value = value;
+    self->time = *(f32*)D_0036BB98;
+    s32 entry = 0;
+    if ((u32)value < 9)
+        entry = self->entries[value];
+    func_0023AC58(self->owner + 4);
+    s32 mode = 1;
+    if (!value)
+        mode = 9;
+    func_00137588(entry, (s32)self, mode, self->owner, 0.0f, 1.0f);
+    if (self->value == 0) {
+        self->current->flag = 1;
+        return;
+    }
+    self->current->flag = 0;
+}
