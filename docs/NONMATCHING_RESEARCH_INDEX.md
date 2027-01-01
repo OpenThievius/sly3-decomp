@@ -2090,3 +2090,14 @@ An explicit stack record reduced the US and PAL differences from 15 to
 the order of the saved argument move and constant setup. Reordering
 initialization and varying pointer expressions did not resolve it.
 The draft remains unlinked.
+
+## Nested allocation resize
+
+[`func_001E4CB8`](../nonmatching/func_001E4CB8.cpp) uses the flags of
+`src/main/001E0000.cpp`, where the related `func_001E4F40` already
+resides. The default `-O2` flags for the nominal window produced a
+different frame and substantially more instructions. With
+`-Os -G0 -fno-exceptions -fno-rtti`, US and PAL differ in 71 of 111
+words and the frame matches. The initial allocation agrees. The nested
+resize loops still differ in scheduling and control flow. Pointer and
+index loop variants were compared. The draft remains unlinked.
