@@ -4282,6 +4282,7 @@ func_00241A98	func_00242100	match
 func_00241AA0	func_00242108	match
 func_00241AD8	func_00242140	match
 func_00241B18	func_00242180	match
+func_00241B60	func_002421C8	match
 func_00241C10	func_00242278	match
 func_00241C40	func_002422A8	match
 func_00241C70	func_002422D8	match
