@@ -837,3 +837,27 @@ void* func_00126470(void* output, void*, u8* input)
     func_0012BC20(value);
     return output;
 }
+
+extern void func_001A9058(void*, s32, f32);
+extern u8 D_0036E740[];
+void* func_00127158(void* self, s32 mode, u8* input)
+{
+    // Only modes 2 and 3 supply an index.
+    s32 index;
+    switch (mode) {
+    case 2: index = 0; break;
+    case 3: index = *(s32*)(*(u8**)(input + 0x14) + 4); break;
+    }
+    u8 local[16] __attribute__((aligned(16)));
+    if (index != -1) {
+        s32 value = *(s32*)(input + 4);
+        u8* target = D_0036E740 + index * 0x11C0;
+        func_0012BAE8(local, input + 8);
+        func_001A9058(target, value, *(f32*)(local + 4));
+        func_0012BC20(local);
+    }
+    func_0012BDD8(local, 0x22);
+    func_0012AF00(self, local);
+    func_0012BC20(local);
+    return self;
+}
