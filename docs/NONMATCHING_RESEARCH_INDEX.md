@@ -2139,3 +2139,10 @@ remains unlinked.
 US and PAL differ in 3 of 26 words. Explicit branch labels reproduce
 the comparison and result paths. The table address setup and shift
 remain scheduled differently. The draft remains unlinked.
+
+## Library table traversal and conversion
+
+| Candidate | Recorded difference or next step |
+| --- | --- |
+| [`func_0029D628`](../nonmatching/func_0029D628.cpp) | Targets `src/lib/00298000.cpp` with the default `-O2 -G0 -fno-exceptions -fno-rtti` flags. US and PAL differ in 28 of 34 words. Using 64-bit node loads improved on the initial 32-bit loads. State byte addressing and branch scheduling still differ. The draft remains unlinked. |
+| [`func_0029CB50`](../nonmatching/func_0029CB50.cpp) | Targets `src/lib/0029C000.cpp` with the default flags. US and PAL differ in 18 of 40 words. Separating the type tests increased the code size. The classification call and shift operations agree in the shorter draft. The draft remains unlinked. |
