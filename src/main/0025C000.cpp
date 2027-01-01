@@ -638,3 +638,22 @@ void func_0025C9A0(void* self, void* stream)
         func_00196F00(self);
     }
 }
+
+extern s32 func_0017E208(void*, s32, s32, s32, s32, void*);
+void func_0025CD00(u8* self)
+{
+    *(void**)(self + 0x4334) = func_0017E1B8(self, 0x405, 0x425, 0);
+    *(void**)(self + 0x433C) = func_0017E1B8(self, 0x405, 0x42A, 0);
+    *(void**)(self + 0x4340) = func_0017E1B8(self, 0x405, 0x42B, 0);
+    u8* entries[256];
+    s32 count = func_0017E208(self, 0x405, 0x9E, 0, 256, entries);
+    *(s32*)(self + 0x4308) = 0;
+    for (s32 i = 0; i < count; ++i) {
+        u8* entry = entries[i];
+        if (!(*(f32*)(entry + 0xF0) <= 0.0f)) {
+            s32 index = *(s32*)(self + 0x4308);
+            *(u8**)((u32)self + (index << 2) + 0x430C) = entry;
+            *(s32*)(self + 0x4308) = index + 1;
+        }
+    }
+}
