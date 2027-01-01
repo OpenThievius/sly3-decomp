@@ -2934,6 +2934,7 @@ func_001C3C20	func_001C3EC0	match
 func_001C3CD0	func_001C3F70	match
 func_001C3D18	func_001C3FB8	match	rodata
 func_001C3D78	func_001C4018	match
+func_001C3EC8	func_001C4168	match	rodata
 func_001C3FB0	func_001C4250	match
 func_001C3FE0	func_001C4280	match
 func_001C4018	func_001C42B8	match
