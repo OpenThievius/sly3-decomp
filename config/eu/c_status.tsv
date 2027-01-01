@@ -3303,6 +3303,7 @@ func_001E9438	func_001E98B0	match
 func_001E9478	func_001E98F0	match
 func_001E94D8	func_001E9950	match
 func_001E9678	func_001E9AF0	match
+func_001E9F48	func_001EA3C0	match	rodata
 func_001EA060	func_001EA4D8	match
 func_001EA070	func_001EA4E8	match
 func_001EA0B8	func_001EA530	match
