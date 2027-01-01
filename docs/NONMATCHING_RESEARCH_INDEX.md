@@ -2333,3 +2333,9 @@ function is unlinked.
 - `func_00213E90` is linked in `src/main/00210000.cpp`. Initializing
   the buffer through its request helper resolves the call scheduling in
   both regions.
+
+## Linked receiver adjustments
+
+- `func_001BB730` and `func_001BB7B0` are linked in
+  `src/main/001B8000.cpp`. Applying the fixed receiver offset before the
+  signed adjustment resolves the virtual-call scheduling in both regions.

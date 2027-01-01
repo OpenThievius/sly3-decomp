@@ -97,3 +97,33 @@ zero:
 call:
     return func_00176D40(*(void**)self, value);
 }
+
+extern Quad_001BB6D0 D_00317560;
+
+f32 func_001BB730(u8* self)
+{
+    u8* owner = *(u8**)(self + 4);
+    u8* table = *(u8**)(owner + 0xF4);
+    typedef void (*Call)(u8*, void*, Quad_001BB6D0*, s32);
+    u8* receiver = owner + 0xD0;
+    receiver += *(s16*)(table + 0x18);
+    Quad_001BB6D0 value;
+    (*(Call*)(table + 0x1C))(receiver, **(void***)(self), &value, 0);
+    f32 result;
+    func_001BB228(*(void**)self, *(Quad_001BB6D0*)(self + 0x10), *(u8**)(self + 4), value, D_00317560, 0, &result, 0, 0);
+    return result;
+}
+
+f32 func_001BB7B0(u8* self)
+{
+    u8* owner = *(u8**)(self + 4);
+    u8* table = *(u8**)(owner + 0x1A4);
+    typedef void (*Call)(u8*, void*, Quad_001BB6D0*, s32);
+    u8* receiver = owner + 0x180;
+    receiver += *(s16*)(table + 0x18);
+    Quad_001BB6D0 value;
+    (*(Call*)(table + 0x1C))(receiver, **(void***)(self), &value, 0);
+    f32 result;
+    func_001BB228(*(void**)self, *(Quad_001BB6D0*)(self + 0x10), *(u8**)(self + 4), value, D_00317560, 0, &result, 0, 0);
+    return result;
+}
