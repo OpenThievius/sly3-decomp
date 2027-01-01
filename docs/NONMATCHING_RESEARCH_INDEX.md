@@ -2121,3 +2121,13 @@ US and PAL differ in 32 of 81 words. The 16-byte mask operators and
 stack frame agree. Reversing the intersection operands slightly
 improved register allocation. The bit-count loop still differs in
 registers and scheduling. The draft remains unlinked.
+
+## Mask membership
+
+[`func_00253190`](../nonmatching/func_00253190.cpp) targets
+`src/main/00250000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 6 of 57 words. Passing the mask by value
+reproduces the frame and loop instructions. The compiler still places
+the temporary masks in different stack slots. Changing operand order
+and local declarations did not resolve the difference. The draft
+remains unlinked.
