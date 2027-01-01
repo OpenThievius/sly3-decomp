@@ -577,3 +577,30 @@ void func_00196D28(s64 a, s64 b, s64 c, s32 d, s64 e, s32 f, u8* target)
     func_0018CCC0(target, 0x53, 0);
     func_0018CF78((char*)target, f);
 }
+
+extern void func_00292034(void*, s32, s32);
+s32 func_00196F28(s32* a, s32* b, s32* out)
+{
+    s32 x0 = a[0];
+    s32 y0 = b[0];
+    s32 z0 = y0 < x0 ? x0 : y0;
+    out[0] = z0;
+    s32 x1 = a[1];
+    s32 y1 = b[1];
+    s32 z1 = y1 >= x1 ? y1 : x1;
+    out[1] = z1;
+    s32 x2 = a[2];
+    s32 y2 = b[2];
+    s32 z2 = x2 < y2 ? x2 : y2;
+    out[2] = z2;
+    s32 x3 = a[3];
+    s32 y3 = b[3];
+    s32 z3 = x3 >= y3 ? y3 : x3;
+    out[3] = z3;
+    if (z0 >= z2 || z1 >= z3)
+    {
+        func_00292034(out, 0, 16);
+        return 0;
+    }
+    return 1;
+}
