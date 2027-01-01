@@ -2439,3 +2439,9 @@ both regional builds.
 `func_001C7130` is linked in `src/main/001C4000.cpp`. Initializing
 the active flag before checking the node matches the prologue and entry
 stores in both regions.
+
+## Linked state stabilization
+
+`func_001317B0` is linked in `src/main/00130000.cpp`. Retaining
+the state read at the beginning of each iteration resolves the final
+register scheduling difference in both regions.
