@@ -549,3 +549,27 @@ void func_00281B78(u8* self)
         }
     }
 }
+
+extern void func_0023BBE0(void*);
+extern void func_002811F0(void*, void*);
+extern void func_00281178(void*, void*);
+extern s32 D_00475480;
+
+void func_00280DF8(u8* self)
+{
+    u32 scratch[4];
+    func_0023BBE0(self);
+    u8* node = *(u8**)(self + 0x130);
+    while (node) {
+        scratch[0] = (u32)self;
+        scratch[1] = *(u32*)(node + 4);
+        func_002811F0(*(void**)(node + 4), node);
+        u8* item = (u8*)scratch[1];
+        u8* table = *(u8**)(item + 0xC);
+        void (*call)(void*, s32, void*) = *(void (**)(void*, s32, void*))(table + 0x24);
+        call(item + *(s16*)(table + 0x20), 7, scratch);
+        node = *(u8**)(node + 0xC);
+    }
+    func_00281178(&D_00475480, *(void**)(self + 0x130));
+    *(s32*)(self + 0x130) = 0;
+}
