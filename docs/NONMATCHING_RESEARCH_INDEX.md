@@ -2309,3 +2309,12 @@ the scheduling. The draft remains unlinked.
 both regional builds. Both current drafts are four bytes longer than retail.
 The same loop implementation can be checked at both addresses once
 the branch scheduling is resolved. Neither function is linked.
+
+## Interpolation with derivative
+
+[`func_00118468`](../nonmatching/func_00118468.cpp) computes cubic
+interpolation and its derivative when the respective output pointers
+are present. With the window's existing flags, the 228-byte C body
+matches all 57 words after the two leading zero words in both regions.
+Retail spans 236 bytes. The leading words remain unresolved, so the
+function is unlinked.
