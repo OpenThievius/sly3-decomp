@@ -2261,3 +2261,13 @@ compares scalar, floating-point and 64-byte values by tag. The jump
 table and return-block scheduling still differ. Reordering the
 floating-point cases increased the difference. The draft remains
 unlinked.
+
+## Object flag propagation
+
+[`func_00241F00`](../nonmatching/func_00241F00.cpp) targets
+`src/main/00240000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti --assembler=gnu -Wa,-O1`.
+The US and PAL standalone comparisons both differ in 8 of 48 words.
+The child traversal and notification calls match. Using a 64-bit flag
+value and narrowing the extracted bit improved the initial 41-word
+difference. The remaining differences are in the flag test and update.
+The draft remains unlinked.
