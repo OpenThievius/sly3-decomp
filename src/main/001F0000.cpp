@@ -610,3 +610,39 @@ void func_001F3218(u8* self, s32 value)
     *(Pair_1F3218*)(frame.dest + 4) = frame.first;
     *(Pair_1F3218*)(frame.dest + 0xC) = frame.second;
 }
+
+s32 func_00154518(u8*);
+bool func_001BD830(s32*, s32);
+bool func_001B5D08(s32*, s32);
+
+bool func_001F0F70(u8* self, s32 value)
+{
+    s32 result;
+    bool answer;
+    if (!func_00154518(self)) goto no;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 8: goto compare;
+    case 5: goto first;
+    case 6: goto second;
+    default: goto no;
+    }
+first:
+    result = func_001BD830((s32*)(self + 0x320), value);
+    goto checked;
+second:
+    result = func_001B5D08((s32*)(self + 0x500), value);
+checked:
+    if (result) goto compare;
+no:
+    answer = false;
+    goto finish;
+compare:
+    answer = value == 2;
+finish:
+    return answer;
+}

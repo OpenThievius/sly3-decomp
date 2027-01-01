@@ -2154,3 +2154,12 @@ remain scheduled differently. The draft remains unlinked.
 11 of 41 words. Explicit dispatch labels reproduce the jump table and
 most of the function. The final state comparisons still use different
 instructions and registers. The draft remains unlinked.
+
+## Object state availability
+
+[`func_002029E8`](../nonmatching/func_002029E8.cpp) targets
+`src/main/00200000.cpp` with the default flags. US and PAL differ in
+25 of 39 words. The frame agrees, but the jump table and the saved
+state around the predicate call remain different. Explicit labels
+and a shared result variable did not improve the match. The draft
+remains unlinked.

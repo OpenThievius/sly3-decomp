@@ -723,3 +723,41 @@ s32 func_00254818(u8* self)
     if (masked != *(Mask_00254818*)D_00475440) return 0;
     return *(s32*)(self + 0x1004);
 }
+
+struct ReleaseTable_254E18 {
+    u8 pad[0x10];
+    s16 offset;
+    s16 unused;
+    void (*release)(u8*);
+};
+void func_00137628(void**);
+void func_0023AC58(void*);
+void func_002595D8(u8*);
+
+void func_00254E18(u32* self)
+{
+    switch ((s32)*self) {
+    case 0:
+    case 2: goto first;
+    case 1: goto second;
+    case 3: goto special;
+    case -1: goto finish;
+    default: goto finish;
+    }
+first:
+    func_00137628((void**)(self + 2));
+    goto finish;
+second:
+    func_0023AC58(self + 2);
+    goto finish;
+special: {
+    if (!*(u8**)(self + 2)) goto finish;
+    func_002595D8(*(u8**)(self + 2));
+    u8* object = *(u8**)(self + 2);
+    ReleaseTable_254E18* table = *(ReleaseTable_254E18**)(object + 0xC);
+    table->release(object + table->offset);
+    self[2] = 0;
+}
+finish:
+    return;
+}

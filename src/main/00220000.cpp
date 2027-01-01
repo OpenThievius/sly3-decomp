@@ -692,3 +692,25 @@ void func_00223918(u8* self, void* other)
     *(void**)(self + 0x17C) = func_001D24D0(params, *(void**)(self + 0x17C));
     func_001D2798(&request, 2);
 }
+
+s64 func_00222410(u32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -3;
+#else
+    const s32 offset = 0;
+#endif
+    s64 result = -1;
+    switch (value) {
+    case 0: result = 0xAA + offset; break;
+    case 1: result = 0xA3 + offset; break;
+    case 2: result = 0xAB + offset; break;
+    case 3: result = 0xA4 + offset; break;
+    case 4: result = 0xA5 + offset; break;
+    case 5: result = 0xA6 + offset; break;
+    case 6: result = 0xA7 + offset; break;
+    case 7: result = 0xA8 + offset; break;
+    case 8: result = 0xA9 + offset; break;
+    }
+    return result;
+}
