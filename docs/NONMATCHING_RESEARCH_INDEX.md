@@ -2149,10 +2149,10 @@ difference. The draft remains unlinked.
 
 ## Identifier selection
 
-[`func_001F52F0`](../nonmatching/func_001F52F0.cpp) targets
-`src/main/001F0000.cpp` with its configured flags. US and PAL differ in
-9 of 46 words. The dispatch agrees, while the final branches and result
-register differ. The draft remains unlinked.
+[`func_001F52F0`](../src/main/001F4000.cpp) is linked. A nested switch
+for the shared state and a direct alternate return reproduce the dispatch
+and final branches in US and PAL. PAL retains its five-position offset.
+The [earlier draft](../nonmatching/func_001F52F0.cpp) remains for reference.
 
 ## Paired buffer registration
 

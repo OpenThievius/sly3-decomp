@@ -1183,3 +1183,32 @@ dispatch:
 final_invalid:
     return -1;
 }
+
+extern s32 D_0036DBE0;
+s32 func_001F52F0(void* self, s32 value)
+{
+#ifdef SLY3_PAL
+    const s32 offset = -5;
+#else
+    const s32 offset = 0;
+#endif
+    switch (value) {
+    case 12: return 0x204 + offset;
+    case 0: return 0x220 + offset;
+    case 1: return 0x21B + offset;
+    case 2: return 0x200 + offset;
+    case 4: return 0x21C + offset;
+    case 3: return 0x21F + offset;
+    case 8: return 0x21A + offset;
+    case 10: return 0x203 + offset;
+    default: break;
+    }
+    if ((D_0036DBE0 ^ 2) == 0) {
+        switch (value) {
+        case 5: return 0x206 + offset;
+        case 7: return 0x21E + offset;
+        default: break;
+        }
+    } else if (value == 7) return 0x21D + offset;
+    return -1;
+}
