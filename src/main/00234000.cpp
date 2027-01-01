@@ -883,3 +883,19 @@ void func_00236150(u8* self, s32 arg, s32 extra)
     s32 rounded = count & -(s32)block;
     func_00196D28(arg, 1, 0, block, rounded / (s32)block, *(s32*)(self + 16), extra);
 }
+
+f32 func_00237D48(u8* self)
+{
+    f32 result = 0.0f;
+    f32 flag = *(f32*)(self + 0x50);
+    if (flag != result)
+        result = (*(f32*)(self + 0x2C) / *(f32*)(self + 0x58)) * 0.5f;
+    else
+        result = 0.5f;
+
+    if (*(f32*)(self + 0x54))
+        result += (*(f32*)(self + 0x30) / *(f32*)(self + 0x5C)) * 0.5f;
+    else
+        result += 0.5f;
+    return result;
+}
