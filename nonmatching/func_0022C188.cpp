@@ -18,8 +18,8 @@ void func_0022C188(unsigned char* self) {
     *(float*)(self + 0x117C) = -10.0f;
     *(float*)(self + 0x1180) = 250.0f;
     unsigned char* p = self + 0x1180;
-    *(float*)(p + 0xC) = 4500.0f;
-    *(float*)(p + 0x8) = 1.0f;
     *(int*)(p + 0x4) = 0;
+    *(float*)(p + 0x8) = 1.0f;
+    *(float*)(p + 0xC) = 4500.0f;
     D_0046FF30 = (int)self;
 }

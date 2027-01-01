@@ -627,7 +627,7 @@ into `src/`.
 
 | Candidate | Recorded difference or next step |
 | --- | --- |
-| [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The compiler uses different temporary registers and store scheduling; C is eight bytes longer. Remains unlinked. |
+| [`func_002A9F68`](../nonmatching/func_002A9F68.cpp) | The C is 76 bytes against 72 retail bytes. Reordering the record stores reduced the US and PAL difference to 10 of 19 words. The temporary registers still differ. Remains unlinked. |
 | [`func_001D4658`](../nonmatching/func_001D4658.cpp) | The comparisons and return branches are scheduled differently. Remains unlinked. |
 | [`func_001E0C68`](../nonmatching/func_001E0C68.cpp) | Resolved and linked in `src/main/001E0000.cpp`. Shared return and fallback labels reproduce both regions. |
 | [`func_00210F60`](../nonmatching/func_00210F60.cpp) | Resolved and linked in `src/main/00210000.cpp`. Separate call labels reproduce the retail branch layout in both regions. |
@@ -732,7 +732,7 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Calls and initialized values are understood. Integer constant loads and the global address load are scheduled differently among the float loads. Two source arrangements did not yield exact bytes. |
+| [`func_0022C188`](../nonmatching/func_0022C188.cpp) | Reordering the last three stores reduced the US and PAL difference to 16 of 54 words. The calls and initialized values agree. The integer constants and global address still move among the float loads. Remains unlinked. |
 
 ## State copy follow-up
 

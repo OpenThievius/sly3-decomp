@@ -20,10 +20,10 @@ void func_002A9F68(Context_2A9F68* self, u32 kind, u32 value)
 {
     Record_2A9F68* record = self->record;
     kind = (kind & 0x0FFFFFFF) | 0x20000000;
-    record->active = 1;
-    record->kind = kind;
-    record->value = value;
     record->xF0 = 0;
     record->xF4 = 0;
+    record->value = value;
+    record->active = 1;
+    record->kind = kind;
     func_002A9700(self, kind, value);
 }
