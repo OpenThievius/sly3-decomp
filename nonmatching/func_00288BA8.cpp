@@ -5,7 +5,7 @@ struct State_288BA8 { s32 first; u8 padding[0x4C]; s32 value, second, third, fou
 extern void func_002BFE30(void*);
 extern void func_002BFED8(void*, s32, void*, void*);
 extern s32 func_00288C58(void*, s32);
-extern Entry_288BA8 D_003297A0;
+extern const Entry_288BA8 D_003297A0;
 extern u8 D_004C4080[];
 State_288BA8* func_00288BA8(State_288BA8* self)
 {
