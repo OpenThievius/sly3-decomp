@@ -557,3 +557,26 @@ void func_00210C08(u8* self, u8* other, f32 value)
     *(s32*)(self + 8) = -1;
     func_00210C90(self, 2);
 }
+
+extern void func_001C7340(u8*);
+extern const f32 D_00325B84;
+struct Triple_002126C8 { s32 a, b, c; };
+struct Mixed_002126C8 { s32 a; f32 b; s32 c; };
+void func_002126C8(u8* self)
+{
+    func_001C7340(self);
+    f32 value = D_00325B84;
+    Triple_002126C8* first = (Triple_002126C8*)(self + 0x60);
+    first->a = 0;
+    first->b = 0;
+    first->c = 0;
+    *(s32*)(self + 0x70) = 0;
+    *(f32*)(self + 0x74) = value;
+    Mixed_002126C8* second = (Mixed_002126C8*)(self + 0x80);
+    second->a = 0;
+    second->b = 1.0f;
+    second->c = 0;
+    *(s32*)(self + 0x90) = 0;
+    *(f32*)(self + 0x94) = value;
+    *(f32*)(self + 0xA0) = 0.5f;
+}

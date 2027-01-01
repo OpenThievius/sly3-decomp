@@ -233,7 +233,6 @@ into `src/`.
 - `func_001CDD30` — List append loop differs in branch and head-load scheduling after three forms.
 - `func_001D8FD8` — No additional research note recorded.
 - `func_001E0B10` — No additional research note recorded.
-- `func_001E5070` — Unlinked attempt. Global load alignment and store order differ.
 - `func_001E5FC8` — No additional research note recorded.
 - `func_001EA478` — Near miss: retail shares the epilogue and has a second branch around the helper call; GCC duplicates the epilogue after the call.
 - [`func_00203030`](../nonmatching/func_00203030.cpp) — Scoped cleanup and list traversal agree in intent. Both regions differ in 10 of 18 words after a missing load-delay nop shifts the branch and epilogue.
@@ -977,12 +976,6 @@ into their delay slots. All remain unlinked.
 - [`func_002BBAE8`](../nonmatching/func_002BBAE8.cpp)
 - [`func_002BBB58`](../nonmatching/func_002BBB58.cpp)
 
-## State record initialization
-
-| Candidate | Recorded difference |
-| --- | --- |
-| [`func_002126C8`](../nonmatching/func_002126C8.cpp) | US and PAL differ in 9 of 28 words: the two record pointers and several stores are scheduled differently. Remains unlinked. |
-
 ## Record field initialization
 
 | Candidate | Recorded difference |
@@ -1289,12 +1282,6 @@ confirm the pairing despite the different function sizes.
 | --- | --- |
 | [`func_00138EC8`](../nonmatching/func_00138EC8.cpp) | The callback receiver and method loads now match in US and PAL with the 00138000 source flags. The historical attempt remains for reference. |
 
-## Record initialization
-
-| Candidate | Remaining difference |
-| --- | --- |
-| [`func_001D7FD0`](../nonmatching/func_001D7FD0.cpp) | Both regions copy the two aligned records and call the initializer. The global float address and load are scheduled before the copies in C. Remains unlinked. |
-
 ## Linked copy and list removal
 
 | Candidate | Remaining difference |
@@ -1327,7 +1314,6 @@ confirm the pairing despite the different function sizes.
 
 | Candidate | Remaining difference |
 | --- | --- |
-| [`func_001E5070`](../nonmatching/func_001E5070.cpp) | US and PAL differ in two words: the stores at offsets 0x14C and 0x150 exchange order. The packed argument and call match. Remains unlinked. |
 
 ## Paired record restoration
 

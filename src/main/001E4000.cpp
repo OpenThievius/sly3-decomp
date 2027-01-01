@@ -401,3 +401,17 @@ void func_001E6280(u8* self, s32 a)
     void* result = func_001D2538(args);
     *(void**)(self + 0x1DC) = result;
 }
+
+struct __attribute__((packed)) Value_1E5070 { u64 value; };
+struct State_1E5070 { u8 pad[0x14C]; u32 a; u32 b; };
+extern const Value_1E5070 D_00324B20;
+extern u8 D_00475480[];
+extern void func_0015DCD0(void*, void*, u64, s32);
+void func_001E5070(State_1E5070* self, u32 a, u32 b)
+{
+    self->b = b;
+    u8* table = D_00475480;
+    self->a = a;
+    u64 value = D_00324B20.value;
+    func_0015DCD0(table, self, value, 0);
+}
