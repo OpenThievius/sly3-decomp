@@ -554,3 +554,27 @@ other:
 finish:
     return;
 }
+
+struct State_1F9570 {
+    s32 active, doubled, selected, current;
+    u8 pad[0x40];
+    s32 count;
+};
+extern void func_001A77A0(void*, s32);
+extern void func_00196A10();
+extern void func_001F9610(void*);
+void func_001F9570(State_1F9570* self, s32 value)
+{
+    func_001A77A0(self, value);
+    if (!self->active) return;
+    if (!self->selected) {
+        self->selected = value;
+        self->doubled = value * 2;
+        func_00196A10();
+    } else {
+        if (self->current == value) ++self->count;
+        else self->count = 0;
+    }
+    self->current = value;
+    func_001F9610(self);
+}

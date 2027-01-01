@@ -1029,7 +1029,6 @@ into their delay slots. All remain unlinked.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001F9570`](../nonmatching/func_001F9570.cpp) | Selector update: calls and field updates are reconstructed. The conditional counter update and branch layout differ; retail uses a branch likely and clears the counter in its delay slot. Remains unlinked. |
 
 ## Candidate 0023DEF8
 
@@ -2365,3 +2364,8 @@ function is unlinked.
 - `func_001757D0` is linked in `src/main/00174000.cpp`. Modeling the
   record and its allocation request resolves the store scheduling in both
   regions.
+
+## Linked selector update
+
+- `func_001F9570` is linked in `src/main/001F8000.cpp`. Modeling the
+  selector fields and testing equality for the counter matches both regions.
