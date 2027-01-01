@@ -367,3 +367,18 @@ void func_0018FE80(u8* self, s32 key, void* context, u8* other)
         ++i;
     }
 }
+
+void func_0018C810(u8* self, s32 flag)
+{
+    if (!*(u32**)(self + 0x1C)) return;
+    u32 divisor = *(u32*)(self + 0x20);
+    u32 value = *(u32*)(self + 0x24) / divisor;
+    u8* cursor = *(u8**)(self + 0xC);
+    if ((u32)cursor & 0xF) {
+        *(u8**)(self + 0xC) = cursor + 8;
+        *(u64*)cursor = 0;
+    }
+    if (flag) **(u32**)(self + 0x1C) |= 0x8000 | value;
+    else **(u32**)(self + 0x1C) |= value;
+    *(u32**)(self + 0x1C) = 0;
+}
