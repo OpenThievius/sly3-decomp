@@ -567,3 +567,26 @@ void* func_001EB058(s32 enabled)
     }
     return object;
 }
+
+extern void func_001E9BC8(void*, s32);
+
+void func_001E9F48(void* self, s32 mode)
+{
+    switch (mode) {
+    case -1: goto empty;
+    case 0: goto zero;
+    case 1: goto one;
+    case 2: goto two;
+    case 3: goto three;
+    case 9: goto nine;
+    case 5: goto five;
+    default: return;
+    }
+empty: func_001E9BC8(self, -1); return;
+zero: func_001E9BC8(self, 0); return;
+one: func_001E9BC8(self, 4); return;
+two: func_001E9BC8(self, 5); return;
+three: func_001E9BC8(self, 6); return;
+nine: func_001E9BC8(self, 7); return;
+five: func_001E9BC8(self, 8);
+}
