@@ -3477,6 +3477,7 @@ func_001F5268	func_001F56E0	match	rodata
 func_001F53A8	func_001F5820	match	rodata
 func_001F5470	func_001F58E8	match	rodata
 func_001F54E0	func_001F5958	match	rodata
+func_001F5550	func_001F59C8	match	rodata
 func_001F5648	func_001F5AC0	match	rodata
 func_001F56B0	func_001F5B28	match	rodata
 func_001F5720	func_001F5B98	match	rodata
