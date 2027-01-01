@@ -2195,3 +2195,10 @@ difference. The draft remains unlinked.
 `src/main/001F0000.cpp` with its configured flags. US and PAL differ in
 9 of 46 words. The dispatch agrees, while the final branches and result
 register differ. The draft remains unlinked.
+
+## Paired buffer registration
+
+[`func_00298138`](../nonmatching/func_00298138.cpp) targets
+`src/lib/00298000.cpp` with its configured flags. US and PAL differ in
+9 of 24 words. The frame and calls agree, while the initial stack stores
+and register scheduling still differ. The draft remains unlinked.
