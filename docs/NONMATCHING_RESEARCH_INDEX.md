@@ -782,7 +782,6 @@ into `src/`.
 
 | Candidate | Recorded difference |
 | --- | --- |
-| [`func_001EFE58`](../nonmatching/func_001EFE58.cpp) | The final field at 0x1110 holds the integer offset 0x2080. Store order was refined; US and PAL still differ in float register allocation (10 of 54 words). Remains unlinked. |
 | [`func_002535F0`](../nonmatching/func_002535F0.cpp) | The call sequence agrees; register saves and prologue scheduling differ. |
 
 ## Conversion loop follow-up
@@ -2289,3 +2288,8 @@ the scheduling. The draft remains unlinked.
 
 - `func_0014BFB0` is linked in `src/main/00148000.cpp`. Grouping the
   floating-point stores resolves the initialization in both regions.
+
+## Linked initializer variants
+
+- `func_001EFE58` is linked in `src/main/001EC000.cpp`. The
+  initialization follows the independently matched state initializer.
