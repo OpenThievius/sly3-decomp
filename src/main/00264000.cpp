@@ -294,3 +294,26 @@ void func_002655C0(void* self, void* input, s32 mode)
     func_00265308(self, output, values);
     func_00265660(self, output, mode);
 }
+
+extern void func_002666A0(u8*);
+extern void func_00265E38(u8*);
+extern void func_00266A00(u8*);
+
+void func_00264818(u8* self)
+{
+    switch (*(s32*)(self + 4)) {
+    case 3: goto third;
+    case 1: goto first;
+    case 6: case 7: goto last;
+    case 8: goto done;
+    default: goto done;
+    }
+third:
+    func_00265E38(self); return;
+first:
+    func_002666A0(self); return;
+last:
+    func_00266A00(self);
+done:
+    return;
+}

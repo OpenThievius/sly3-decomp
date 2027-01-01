@@ -534,3 +534,15 @@ void func_0020BDC0(u8* self)
         ((Finish)*(u32*)(table + 0x4C))(self + *(s16*)(table + 0x48));
     }
 }
+
+extern s32 func_0025E150();
+
+s32 func_0020B970()
+{
+    switch (func_0025E150()) {
+    case 6: case 0x14: case 0x21: case 0x24:
+    case 0x25: case 0x26: case 0x27:
+        return 1;
+    default: return 0;
+    }
+}
