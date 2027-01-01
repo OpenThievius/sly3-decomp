@@ -590,3 +590,37 @@ three: func_001E9BC8(self, 6); return;
 nine: func_001E9BC8(self, 7); return;
 five: func_001E9BC8(self, 8);
 }
+
+typedef u32 Quad_1E96E8 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_1E96E8);
+void func_001B5A90(void*);
+
+void func_001E96E8(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+    {
+        if (!func_001BADC0(self)) return;
+        u8* item = *(u8**)(self + 0x218);
+        if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) return;
+        if (*(s32*)(self + 0x1164)) return;
+        func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_1E96E8*)(item + 0x60));
+        return;
+    }
+    case 5:
+        func_001B5A90(self + 0x500);
+        return;
+    case 4:
+    case 6:
+    case 8:
+        break;
+    default:
+        return;
+    }
+}

@@ -646,3 +646,35 @@ compare:
 finish:
     return answer;
 }
+
+typedef u32 Quad_1E96E8 __attribute__((mode(TI)));
+s32 func_001BADC0(u8*);
+void func_001C0F18(void*, void*, Quad_1E96E8);
+void func_001B5A90(void*);
+
+void func_001F02D8(u8* self)
+{
+    if (*(s32*)(self + 0x13E4)) return;
+    switch (*(s32*)(self + 0x1470)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 8:
+    case 10:
+    {
+        if (!func_001BADC0(self)) return;
+        u8* item = *(u8**)(self + 0x218);
+        if (*(u64*)(*(u8**)(item + 0x4C) + 0x120) & 0x2000000000000000ULL) return;
+        if (*(s32*)(self + 0x1164)) return;
+        func_001C0F18(self + 0xA20, *(void**)(item + 0x40), *(Quad_1E96E8*)(item + 0x60));
+        return;
+    }
+    case 6:
+        func_001B5A90(self + 0x500);
+        return;
+    default:
+        return;
+    }
+}
