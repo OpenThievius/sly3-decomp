@@ -13,7 +13,8 @@ extern s32 D_00479CE4;
 s32 func_001C8168();
 void func_0014AE58(s32,s32);
 s32 func_0014BB50(s32);
-s32 func_0014BC70(s32);
+struct State_14BC70;
+void func_0014BC70(State_14BC70*);
 s32 func_0014BD58(s32);
 s32 func_0011E118(s32 *);
 extern s32 D_004799B8;
@@ -194,7 +195,7 @@ void func_0014B7A8(s32 arg0) {
 
     temp_v0 = func_0014BB50(arg0);
     if (temp_v0 != 0) {
-        func_0014BC70(temp_v0);
+        func_0014BC70((State_14BC70*)temp_v0);
     }
 }
 
@@ -379,4 +380,48 @@ void func_0014BFB0(State_0014BFB0* self)
     else
         *(s32*)((u8*)self + 0x3C) = flag | 2;
     self->owner = self;
+}
+
+typedef unsigned int Quad_14BC70 __attribute__((mode(TI)));
+struct Item_14BC70 {
+    u8 pad[0x1C];
+    void* owner;
+    Quad_14BC70 value;
+};
+struct State_14BC70 {
+    u8 pad[4];
+    s32 context, pad8, first, second, pad14, count;
+    u8 rest[0x130 - 0x1C];
+    Item_14BC70* a;
+    Item_14BC70* b;
+    s32 option;
+    u8 pad13C[4];
+    Quad_14BC70 firstValue, secondValue;
+};
+extern Item_14BC70* func_0012FFB0(s32, s32, s32, s32, s32);
+extern Quad_14BC70 func_0028B388(s32, s32);
+extern void func_0028ECE0(s32, s32, void*);
+
+void func_0014BC70(State_14BC70* self)
+{
+    if (self->first && !self->a) {
+        Item_14BC70* item = func_0012FFB0(10, self->context, self->first,
+                                         0, self->option);
+        self->a = item;
+        item->owner = self;
+        Quad_14BC70 data = func_0028B388(self->first, self->first);
+        self->firstValue = data;
+        self->a->value = data;
+        func_0028ECE0(self->context, self->first, self->a);
+    }
+    if (self->second && !self->b && self->count >= 2) {
+        Item_14BC70* item = func_0012FFB0(10, self->context, self->second,
+                                         0, self->option);
+        self->b = item;
+        item->owner = self;
+        Quad_14BC70 data = func_0028B388(self->second, self->second);
+        self->secondValue = data;
+        self->b->value = data;
+        func_0028ECE0(self->context, self->second, self->b);
+    }
 }

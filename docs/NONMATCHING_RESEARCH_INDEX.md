@@ -2376,3 +2376,8 @@ function is unlinked.
 registered iterator and callback traversal. Both regions differ in 43 of
 53 words. The call order and stack frame agree, but iterator stores and
 register scheduling still differ. The draft remains unlinked.
+
+## Linked paired initialization
+
+`func_0014BC70` is linked in `src/main/00148000.cpp`. Modeling the
+two records and their 128-bit values matches both regional builds.
