@@ -3299,6 +3299,7 @@ func_001E2768	func_001E2BE0	match
 func_001E2778	func_001E2BF0	match
 func_001E27B8	func_001E2C30	match	rodata
 func_001E28E8	func_001E2D60	match
+func_001E4900	func_001E4D78	match
 func_001E49B8	func_001E4E30	match
 func_001E4B10	func_001E4F88	match
 func_001E4C48	func_001E50C0	match
