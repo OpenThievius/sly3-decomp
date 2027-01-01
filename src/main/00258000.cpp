@@ -528,3 +528,17 @@ void func_0025AD70(u8* self, StateCopy_0025AD70* source)
     *(s32*)(self + 0x4344) = 1;
     *(StateCopy_0025AD70*)(self + 0x4348) = *source;
 }
+
+extern void func_001C7340(u8*);
+extern const f32 D_003274C8, D_003274CC;
+void func_00258F38(u8* self)
+{
+    func_001C7340(self);
+    const f32 second = D_003274C8;
+    const f32 first = D_003274CC;
+    *(f32*)(self + 0x74) = second;
+    *(f32*)(self + 0x78) = first;
+    *(f32*)(self + 0x70) = first;
+    *(f32*)(self + 0x7C) = 500.0f;
+    *(f32*)(self + 0x80) = 800.0f;
+}

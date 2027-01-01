@@ -471,7 +471,6 @@ into `src/`.
 - `func_001C81B8` — Clears a flag through a tagged pointer unless the owner blocks it. Both regional checks differ in 25 of 31 word positions; pointer selection and conditional mask scheduling still need work.
 - `func_00277128` — Dispatches a state callback for modes 1 and 2. Both regions differ in nine of 23 word positions: the compiler uses a different receiver register and combines the mode bounds. The third callback argument is the receiver in the retail call; its use by the callee is unconfirmed.
 
-- `func_00258F38` — Initializes five float fields. Reordering the independent stores reduces the difference to 2 of 22 words in US and PAL. The two constant loads still use different registers. The window flags remain unchanged.
 
 - `func_00170EE0` — Polls a state and compares its result with a table entry. Resolved and linked in `src/main/00170000.cpp`: comparing the table entry directly restores the address register in both regions. The earlier attempt remains for reference.
 
@@ -2344,3 +2343,9 @@ function is unlinked.
 - `func_0020D348` is linked in `src/main/0020C000.cpp`. Loading the
   initial quadword into a local and ordering the stores resolves the
   scheduling differences in both regions.
+
+## Linked float initialization
+
+- `func_00258F38` is linked in `src/main/00258000.cpp`. Declaring the
+  float constants as read-only and loading them in source order matches
+  both regions.
