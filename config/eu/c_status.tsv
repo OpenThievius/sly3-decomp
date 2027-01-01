@@ -3490,6 +3490,7 @@ func_001F48A0	func_001F4D18	match
 func_001F48F8	func_001F4D70	match
 func_001F4900	func_001F4D78	match
 func_001F4950	func_001F4DC8	match
+func_001F49C8	func_001F4E40	match
 func_001F4A80	func_001F4EF8	match
 func_001F4AD0	func_001F4F48	match
 func_001F4B00	func_001F4F78	match
