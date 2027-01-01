@@ -2112,3 +2112,12 @@ collection loops agree. Explicit dispatch branches improved the result
 from 37 words. The final callback selection and register scheduling
 remain different. Pointer loops and separate counters did not improve
 the result. The draft remains unlinked.
+
+## Mask intersection count
+
+[`func_00253278`](../nonmatching/func_00253278.cpp) targets
+`src/main/00250000.cpp` with `-Os -G0 -fno-exceptions -fno-rtti`.
+US and PAL differ in 32 of 81 words. The 16-byte mask operators and
+stack frame agree. Reversing the intersection operands slightly
+improved register allocation. The bit-count loop still differs in
+registers and scheduling. The draft remains unlinked.
