@@ -2526,3 +2526,8 @@ assembler would otherwise move the stack restore.
 
 `func_0027FB30` is linked in `src/main/0027C000.cpp`. Computing the
 record offset before advancing the index matches both regional loops.
+
+## Linked table transition
+
+`func_0022B090` is linked in `src/main/00228000.cpp`. Testing the
+low flag bit and the stored transition state matches both regions.
