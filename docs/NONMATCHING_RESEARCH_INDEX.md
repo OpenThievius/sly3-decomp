@@ -2408,3 +2408,10 @@ while loop resolves the remaining saved-register differences.
 
 `func_0016A628` is linked in `src/main/00168000.cpp`. Modeling the slot
 addresses and their checks matches both regional builds.
+
+## State selection and dispatch
+
+[`func_001AB958`](../nonmatching/func_001AB958.cpp) models the
+selection and dispatch calls. Both regions differ in 6 of 46 words.
+The remaining differences are in the flag check and branch scheduling.
+The draft remains unlinked.
