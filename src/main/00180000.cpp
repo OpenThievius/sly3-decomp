@@ -558,3 +558,35 @@ void func_001807A0() {
         if (item) func_00181118(D_0036BF10 + i * 0x140, item, scratch);
     }
 }
+
+extern void func_00238AE8(void*);
+extern u8* func_00238690(void*, s32);
+extern void func_001D8B40(void*, s32);
+void func_001825C0(u8* self, s32 state, s32 value)
+{
+    if (state == *(s32*)(self + 0x30))
+        return;
+    func_00238AE8(self + 0x18);
+    *(s32*)(self + 0x30) = state;
+    if (state != 0) {
+        if (state == 1)
+            goto active;
+        return;
+    }
+    {
+        u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29c, 0xca);
+        *(void**)(entry + 0x38) = *(void**)(*(u8**)(*(u8**)(self + 0x10) + 0x3d8) + 0xc);
+        u8* table = *(u8**)(entry + 0xc);
+        (*(void (**)(void*))(table + 0x44))(entry + *(s16*)(table + 0x40));
+        return;
+    }
+active:
+    {
+        u8* entry = func_00238690(*(u8**)(self + 0x10) + 0x29c, 0xf0);
+        func_001D8B40(entry, value);
+        *(s32*)(entry + 0xb0) = 13;
+        *(void**)(entry + 0xb8) = *(void**)(*(u8**)(*(u8**)(self + 0x10) + 0x3d8) + 0xc);
+        u8* table = *(u8**)(entry + 0xc);
+        (*(void (**)(void*))(table + 0x44))(entry + *(s16*)(table + 0x40));
+    }
+}
