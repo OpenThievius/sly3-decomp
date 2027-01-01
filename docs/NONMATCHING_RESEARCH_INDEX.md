@@ -2024,7 +2024,7 @@ All six remain unlinked.
 | Candidate | Recorded difference or next step |
 | --- | --- |
 | [`func_0012D908`](../nonmatching/func_0012D908.cpp) | Resolved in [src/main/0012C000.cpp](../src/main/0012C000.cpp). The indexed frame loop and full-word mask access match in both regions. The earlier draft is retained for reference. |
-| [`func_0012E7E0`](../nonmatching/func_0012E7E0.cpp) | Same window and flags. US and PAL differ in 11 of 67 words. The signed mask and halfword reads align. The owner and stream occupy different saved registers. Moving the pointer initialization and changing mask types did not help. Remains unlinked. |
+| [`func_0012E7E0`](../nonmatching/func_0012E7E0.cpp) | Resolved in [src/main/0012C000.cpp](../src/main/0012C000.cpp). An indexed frame loop matches both regions. The earlier draft is retained for reference. |
 
 - [`func_001FD540`](../nonmatching/func_001FD540.cpp) and
   [`func_001FD6A0`](../nonmatching/func_001FD6A0.cpp) target

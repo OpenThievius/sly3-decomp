@@ -749,3 +749,43 @@ void func_0012D908(u8* self, void* stream)
         }
     }
 }
+
+void func_0012E7E0(u8* self, void* stream)
+{
+    s16* out = (s16*)(self + 0xA);
+    func_0012D1C0(self, stream);
+    self[8] = func_00118FF8(stream);
+    self[9] = func_00119128(stream);
+    s32 missing = ~*(s8*)(self + 8) & 7;
+    while (missing) {
+        if (missing & 1) *out++ = func_00119178(stream);
+        missing >>= 1;
+    }
+    for (s32 i = 0; i < *(*(u8**)(self + 4) + 1); ++i) {
+        *out++ = func_00119048(stream);
+        s8 bits = *(s8*)(self + 8);
+        while (bits) {
+            if (bits & 1) *out++ = func_00119178(stream);
+            bits = (s8)(bits >> 1);
+        }
+    }
+}
+
+extern s32 func_00117B40(s32, s32, s32);
+
+void func_0012F030(u8* self, void* stream, s32 context)
+{
+    s32 index = func_00119048(stream);
+    *(u8**)(self + 4) = (u8*)D_0036B160[index];
+    func_00119048(stream);
+    u8* descriptor = *(u8**)(self + 4);
+    *(void**)(self + 8) = (void*)func_00117B40(context, descriptor[1] * 12, 0x13);
+    s32 i = 0;
+    if (*(*(u8**)(self + 4) + 1)) do {
+        f32* out = (f32*)(*(u8**)(self + 8) + i * 12);
+        ++i;
+        out[0] = func_00119260((s32)stream);
+        out[1] = func_00119260((s32)stream);
+        out[2] = func_00119260((s32)stream);
+    } while (i < *(*(u8**)(self + 4) + 1));
+}
