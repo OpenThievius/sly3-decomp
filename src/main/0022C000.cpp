@@ -582,3 +582,17 @@ third: {
 finish:
     return;
 }
+
+s32 func_0022CFA8(u8* self)
+{
+    switch (*(s32*)(self + 0x1470)) {
+    case -1: return -1;
+    case 0: return 0;
+    case 3: return 1;
+    case 4: return 2;
+    case 5: return 3;
+    case 7: return 9;
+    case 8: return 5;
+    default: return 11;
+    }
+}

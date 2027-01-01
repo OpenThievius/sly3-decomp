@@ -624,3 +624,17 @@ void func_001E96E8(u8* self)
         return;
     }
 }
+
+s32 func_001E9FF0(u8* self)
+{
+    switch (*(s32*)(self + 0x1470)) {
+    case -1: return -1;
+    case 0: return 0;
+    case 4: return 1;
+    case 5: return 2;
+    case 6: return 3;
+    case 7: return 9;
+    case 8: return 5;
+    default: return 11;
+    }
+}
