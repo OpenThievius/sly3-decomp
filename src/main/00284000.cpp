@@ -415,3 +415,29 @@ void func_00287000(u8* self)
     typedef void (*Call)(void*);
     (*(Call*)(table + 164))(self + *(s16*)(table + 160));
 }
+
+struct State_00284F38 {
+    u8 pad0[0x30];
+    s32 key;
+    u8 pad34[0x7CA0];
+    s32 mode;
+};
+
+
+void func_00284F38(void* self)
+{
+    s32 key = -1;
+    switch (((State_00284F38*)&D_004BC230)->mode) {
+#ifdef SLY3_PAL
+    case 2: case 3: key = 0x1E7; break;
+    case 4: case 6: key = 0x1E6; break;
+#else
+    case 2: case 3: key = 0x1EC; break;
+    case 4: case 6: key = 0x1EB; break;
+#endif
+    case 5: key = ((State_00284F38*)&D_004BC230)->key; break;
+    }
+    if (key != -1) {
+        func_00271730(self, (u16*)func_00150630(&D_00475480, key));
+    }
+}
