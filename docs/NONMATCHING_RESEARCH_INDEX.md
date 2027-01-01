@@ -842,7 +842,6 @@ into `src/`.
 | --- | --- |
 | `func_0023A070` | Resolved in src/main/00238000.cpp. The transition stores the sentinel before dispatch. |
 | [`func_0011AE28`](../nonmatching/func_0011AE28.cpp) | List removal and iterator updates agree; loop and branch scheduling differ. |
-| [`func_0014BFB0`](../nonmatching/func_0014BFB0.cpp) | Initialization agrees; constant registers and store scheduling differ. |
 
 ## Interpolation and dispatch follow-up
 
@@ -2287,3 +2286,6 @@ the scheduling. The draft remains unlinked.
 
 - `func_0022C188` is linked in `src/main/0022C000.cpp`. Moving the
   independent integer stores after the float stores resolves both regions.
+
+- `func_0014BFB0` is linked in `src/main/00148000.cpp`. Grouping the
+  floating-point stores resolves the initialization in both regions.
