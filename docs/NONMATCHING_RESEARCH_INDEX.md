@@ -2451,3 +2451,10 @@ register scheduling difference in both regions.
 `func_001CF058` is linked in `src/main/001CC000.cpp`. The first
 initialization call uses global state and takes no argument. Correcting
 the call resolves the prologue scheduling in both regions.
+
+## Linked dispatch arguments
+
+`func_00179E58` is linked in `src/main/00178000.cpp`. The argument
+record includes 16 bytes of unused stack space to match the observed
+frame. The meaning of that space remains unknown. The argument order
+follows the existing callers and both regions match.

@@ -229,3 +229,29 @@ void func_00179FE0(u8* self)
         (*(u8***)(self + 0xD4))[i] = result;
     }
 }
+
+typedef unsigned int Quad_179E58 __attribute__((mode(TI)));
+
+struct DispatchArgs_179E58
+{
+    s32 first, second;
+    f32 x, y;
+    Quad_179E58 a, b;
+    u8 padding[16];
+};
+
+void func_00179E58(void* pointer, s32 first, s32 second,
+                   Quad_179E58 a, Quad_179E58 b, f32 x, f32 y)
+{
+    u8* self = (u8*)pointer;
+    DispatchArgs_179E58 args;
+    args.first = first;
+    args.second = second;
+    args.x = x;
+    args.y = y;
+    args.a = a;
+    args.b = b;
+    u8* table = *(u8**)(self + 0xC);
+    typedef void (*Call)(void*, void*);
+    (*(Call*)(table + 0x1BC))(self + *(s16*)(table + 0x1B8), &args);
+}
