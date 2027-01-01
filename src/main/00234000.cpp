@@ -869,3 +869,17 @@ u8* func_00234430(u8* self, u8* source)
     *(u32*)(self + 16) = (count * 4 + 15) >> 4;
     return self;
 }
+
+extern void func_00196D28(s32, u32, u32, u32, u32, s32, s32);
+void func_00236150(u8* self, s32 arg, s32 extra)
+{
+    u32 count = (u16)(*(u64*)(self + 8) >> 7);
+    count &= 0x1FF;
+    u32 block = 8;
+    if (count > 16)
+        block = 16;
+    count -= 1;
+    count += block;
+    s32 rounded = count & -(s32)block;
+    func_00196D28(arg, 1, 0, block, rounded / (s32)block, *(s32*)(self + 16), extra);
+}
