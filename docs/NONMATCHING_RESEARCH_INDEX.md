@@ -2470,3 +2470,11 @@ branch sequence and normalizes the result.
 `func_001C70D8` is linked in `src/main/001C4000.cpp`. Explicitly
 assigning the comparison result on both paths matches the retail
 prologue and branch delay slot.
+
+## Flagged parameter update
+
+`func_00245DE0` remains unlinked in
+`nonmatching/func_00245DE0.cpp`. The US comparison differs in four
+words. The branch-likely instruction and the registers used for the
+offset calculation still differ. The incoming values are retained when
+their flags are clear, following the observed register behavior.
