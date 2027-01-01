@@ -611,3 +611,26 @@ void func_001C78A0(u8* self)
     typedef void (*Call)(void*, s32, void*);
     (*(Call*)(table + 0x24))(self + *(s16*)(table + 0x20), 0, self);
 }
+
+extern s32 D_00323740[];
+void* func_001C4088(void* self, s32* out)
+{
+    s32 index = *(s32*)((u8*)self + 4);
+    void* value = 0;
+    u8* slots;
+    if (index == -1)
+        goto finish;
+    slots = (u8*)self + 56;
+    goto slot;
+next:
+    index = D_00323740[index];
+    if (index == -1)
+        goto finish;
+slot:
+    value = *(void**)((u32)slots + ((u32)index << 4));
+    if (!value)
+        goto next;
+finish:
+    *out = 0;
+    return value;
+}
