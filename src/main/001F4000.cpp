@@ -216,10 +216,13 @@ extern u8 D_00350860[];
 void* func_001F4900(void* arg) { void* p=func_001C9A50(0x30); func_002B86C8(p); *(void**)((u8*)p+0x20)=arg; *(void**)((u8*)p+0xC)=D_00350860; return p; }
 
 extern u8 D_0036E740[];
-extern void func_001F4B38(void*, s32);
+struct State_1F4B38;
+struct Object_1F4B38;
+extern void func_001F4B38(State_1F4B38*, Object_1F4B38*);
 void func_001F4B00(s32 unused, s32 index, s32 value)
 {
-    func_001F4B38(D_0036E740 + index * 0x11C0, value);
+    func_001F4B38((State_1F4B38*)(D_0036E740 + index * 0x11C0),
+                   (Object_1F4B38*)value);
 }
 
 
@@ -1049,4 +1052,49 @@ void func_001F4DD8(State_1F4DD8* self, s32 a, s32 b, f32 value)
         return;
     }
     self->value = value;
+}
+
+struct Dispatch_1F4B38 {
+    u8 pad[0x298];
+    s16 offset;
+    u8 pad2[2];
+    void (*method)(void*, s32);
+};
+struct Object_1F4B38 {
+    u8 pad[0xC];
+    Dispatch_1F4B38* dispatch;
+    u8 pad10[8];
+    s32 value;
+};
+struct State_1F4B38 {
+    u8 pad[0x1040];
+    s32 key;
+    u8 pad1044[0xC8];
+    Object_1F4B38* current;
+};
+extern void func_00168568(void*);
+extern s32 func_0013B500(void*, s32);
+extern s32 func_0025AE28(void*);
+extern void func_001856E0(void*, s32, s32);
+extern void func_001B67C0(void*, s32, s32, s32);
+extern void func_001F49C8(void*, s32);
+
+void func_001F4B38(State_1F4B38* self, Object_1F4B38* next)
+{
+    Object_1F4B38* old = self->current;
+    if (old == next) return;
+    if (old) {
+        Dispatch_1F4B38* dispatch = old->dispatch;
+        dispatch->method((u8*)old + dispatch->offset, -1);
+    }
+    if (next) {
+        Dispatch_1F4B38* dispatch = next->dispatch;
+        dispatch->method((u8*)next + dispatch->offset, self->key);
+    }
+    func_00168568(&D_00475480);
+    if (next && func_0013B500(next, 0x33) && self->key != -1 &&
+        !func_0025AE28(&D_00475480))
+        func_001856E0(&D_0036C700, self->key, next->value);
+    func_001B67C0(&D_00475480, 0, 0, 0);
+    func_001F49C8(&D_00475480, self->key);
 }

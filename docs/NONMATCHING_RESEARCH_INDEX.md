@@ -2393,3 +2393,8 @@ through register allocation in the record copies. It remains unlinked.
 
 `func_00180A88` is linked in `src/main/00180000.cpp`. Calculating the
 change flag before updating the mask matches both regional builds.
+
+## Linked state transition
+
+`func_001F4B38` is linked in `src/main/001F4000.cpp`. Modeling the
+dispatch offset and conditional state update matches both regions.
