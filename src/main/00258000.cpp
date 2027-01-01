@@ -521,3 +521,10 @@ void func_00259A40(u8* self) {
         } while (*(s32*)(self + 4) != state);
     }
 }
+
+struct StateCopy_0025AD70 { u32 words[18]; };
+void func_0025AD70(u8* self, StateCopy_0025AD70* source)
+{
+    *(s32*)(self + 0x4344) = 1;
+    *(StateCopy_0025AD70*)(self + 0x4348) = *source;
+}
