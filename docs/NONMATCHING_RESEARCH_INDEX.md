@@ -2369,3 +2369,10 @@ function is unlinked.
 
 - `func_001F9570` is linked in `src/main/001F8000.cpp`. Modeling the
   selector fields and testing equality for the counter matches both regions.
+
+## List traversal with a registered iterator
+
+[`func_0015AE70`](../nonmatching/func_0015AE70.cpp) models the
+registered iterator and callback traversal. Both regions differ in 43 of
+53 words. The call order and stack frame agree, but iterator stores and
+register scheduling still differ. The draft remains unlinked.
