@@ -321,3 +321,18 @@ void func_00203FB0(u8* self)
     func_002045B0(self);
     if (*(f32*)(self + 0x33C) != 0.0f || (*(s32*)(self + 0x428) && func_002058D8(self))) func_0023E228(self);
 }
+
+extern void func_001FF4C0(u8*);
+extern void func_002BE948(s32, s32);
+struct Guard_00203030 {
+    ~Guard_00203030() { func_002BE948((s32)this, 2); }
+};
+void func_00203030(u8* self)
+{
+    Guard_00203030 guard;
+    u8* node = *(u8**)(self + 0x6C);
+    while (node) {
+        func_001FF4C0(node);
+        node = *(u8**)(node + 0x24);
+    }
+}

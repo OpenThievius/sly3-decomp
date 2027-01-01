@@ -2497,3 +2497,10 @@ source windows. Saving the next pointer before the call preserves the
 observed traversal order. The GNU assembler adapter now retains the
 compiler's delay marker after a load in the call delay slot when the
 following branch consumes that register.
+
+## Linked cleanup and registry traversal
+
+`func_00203030` and `func_00235EC8` are linked in their source windows.
+The GNU adapter preserves compiler delay markers before branches that
+consume a loaded register, including branch-likely forms. The adapter
+keeps the existing behavior for equality branches.

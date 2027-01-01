@@ -899,3 +899,22 @@ f32 func_00237D48(u8* self)
         result += 0.5f;
     return result;
 }
+
+extern s32 D_00479D98;
+extern void func_002BF1A0(s32, s32);
+u8* func_00235EC8(s32 key)
+{
+    if (key == -1)
+        return 0;
+    u8* node = (u8*)D_00479D98;
+    u32 temporary;
+    while (node) {
+        if (*(s32*)node == key) {
+            func_002BF1A0((s32)&temporary, 2);
+            return node;
+        }
+        node = *(u8**)(node + 0x18);
+    }
+    func_002BF1A0((s32)&temporary, 2);
+    return 0;
+}
