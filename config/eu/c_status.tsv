@@ -2507,6 +2507,7 @@ func_00196B18	func_00196DB8	match
 func_00196B88	func_00196E28	match
 func_00196D28	func_00196FC8	match
 func_00196F00	func_001971A0	match
+func_00196F28	func_001971C8	match
 func_00196FC0	func_00197260	match
 func_001970F8	func_00197398	match
 func_00197118	func_001973B8	match
