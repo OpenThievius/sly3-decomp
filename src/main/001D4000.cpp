@@ -713,3 +713,34 @@ void func_001D6820(void* self, u8* arg, f32* out) {
         }
     }
 }
+
+extern void func_0021D4C8(void*);
+extern void func_0021D360(void*);
+extern void func_001D2ED0(void*, s32);
+extern u8 D_00468D30[];
+
+void func_001D4498(void* self, s32* value)
+{
+    switch (*value) {
+#ifdef SLY3_PAL
+    case 0x4C: goto special;
+#else
+    case 0x4E: goto special;
+#endif
+#ifdef SLY3_PAL
+    case 0x5A: case 0x5B: case 0x5C: case 0x5D:
+    case 0x5E: case 0x75: case 0x76: goto group;
+#else
+    case 0x5C: case 0x5D: case 0x5E: case 0x5F:
+    case 0x60: case 0x77: case 0x78: goto group;
+#endif
+    default: goto finish;
+    }
+group:
+    func_0021D360(D_00468D30);
+    goto finish;
+special:
+    func_0021D4C8(D_00468D30);
+finish:
+    func_001D2ED0(self, 9);
+}
