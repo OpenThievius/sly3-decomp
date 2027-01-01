@@ -181,6 +181,20 @@ class AssemblerOptionsTest(unittest.TestCase):
         self.assertEqual(compiler.gnu_assembly(independent, preserve_delays=True),
                          independent)
 
+    def test_gnu_load_branch_delay_is_opt_in(self):
+        source = ("\n$L8:\n\tlw\t$16,36($16)\n\t#nop\n\t.set\tnoreorder\n"
+                  "\t.set\tnomacro\n\tbnel\t$16,$0,$L8\n"
+                  "\tlw\t$2,0($16)\n")
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True),
+                         source)
+        self.assertEqual(compiler.gnu_assembly(source, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         source.replace("#nop", "nop"))
+        other = source.replace("lw\t$2,0($16)", "lw\t$4,8($16)")
+        self.assertEqual(compiler.gnu_assembly(other, preserve_delays=True,
+                                               preserve_load_branch_delays=True),
+                         other)
+
     def test_gnu_break_code_field(self):
         self.assertEqual(compiler.gnu_assembly("\tbreak\t7\n\t# break 7\n"),
                          "\tbreak\t0,7\n\t# break 7\n")

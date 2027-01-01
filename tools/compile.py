@@ -84,7 +84,7 @@ def assembler_flags(flags):
     return compiler, assembler if gnu else None
 
 
-def gnu_assembly(text, preserve_delays=False):
+def gnu_assembly(text, preserve_delays=False, preserve_load_branch_delays=False):
     """Adapt SN assembler spellings to GNU as without changing instruction bytes."""
     text = re.sub(r"(?m)^([ \t]*)move[ \t]+(\$[a-z0-9]+),(\$[a-z0-9]+)",
                   r"\1daddu\t\2,\3,$0", text)
@@ -149,10 +149,27 @@ def gnu_assembly(text, preserve_delays=False):
         r"(?m)^([ \t]*mtc1[ \t]+[^,\n]+,(\$f[0-9]+))\n"
         r"([ \t]*(?:sq|sd|sw|lw|l\.s|lui|addiu)[ \t]+[^\n]+)",
         transfer_follower, text)
+    if preserve_delays and preserve_load_branch_delays:
+        # Preserve a compiler-marked load delay before a backward branch.
+        def loop_load_delay(match):
+            label = match.group(4)
+            if text.rfind("\n" + label + ":", 0, match.start()) < 0:
+                return match.group(0)
+            # A likely branch can load the next entry's first word in
+            # its delay slot. Other loads retain the assembler's layout.
+            if match.group(3) and not re.match(r"[ \t]*lw[ \t]+\$[a-z0-9]+,0\(", match.group(5)):
+                return match.group(0)
+            return match.group(1) + "\tnop\n"
+
+        text = re.sub(
+            r"(?m)(^[ \t]*lw[ \t]+(\$[a-z0-9]+),[^\n]+\n)"
+            r"[ \t]*#nop[ \t]*\n"
+            r"(?=[ \t]*\.set[ \t]+noreorder\n[ \t]*\.set[ \t]+nomacro\n"
+            r"[ \t]*b(?:ne|nez)(l?)[ \t]+[^\n]*\2(?:,|[ \t])[^\n]*?(\$L\d+)\n([^\n]*))",
+            loop_load_delay, text)
     if preserve_delays:
         # A load in a call's delay slot may have an explicit compiler
         # delay marker before a branch consuming the loaded register.
-        # GNU as treats the marker as a comment.
         text = re.sub(
             r"(?m)(^[ \t]*jal[ \t]+[^\n]+\n[ \t]*lw[ \t]+(\$[a-z0-9]+),[^\n]+\n"
             r"[ \t]*\.set[ \t]+macro\n[ \t]*\.set[ \t]+reorder\n\n)"
@@ -215,6 +232,8 @@ def compile_file(src, out, flags=None, keep_asm=None, defines=()):
     run, cpp, cc1plus, ee_as = tools()
     src = Path(src).resolve()
     flags = flags if flags is not None else flags_for(src)
+    preserve_load_branch_delays = "--preserve-load-branch-delays" in flags
+    flags = [f for f in flags if f != "--preserve-load-branch-delays"]
     flags, gnu_flags = assembler_flags(flags)
     with tempfile.TemporaryDirectory(prefix="sly3-cc-") as tmp:
         ii, s = Path(tmp) / "unit.ii", Path(tmp) / "unit.s"
@@ -233,7 +252,8 @@ def compile_file(src, out, flags=None, keep_asm=None, defines=()):
             if assembler is None:
                 raise CompileError("GNU MIPS assembler not found")
             s = Path(tmp) / "gnu.s"
-            s.write_text(gnu_assembly(asm, preserve_delays="-O1" in gnu_flags))
+            s.write_text(gnu_assembly(asm, preserve_delays="-O1" in gnu_flags,
+                                      preserve_load_branch_delays=preserve_load_branch_delays))
             command = [assembler, "-march=r5900", "-mabi=eabi", "-EL"] + [
                 f for f in as_flags if f.startswith("-G")
             ] + gnu_flags
